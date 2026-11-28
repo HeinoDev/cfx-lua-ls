@@ -306,9 +306,9 @@ impl<'a> Q<'a> {
 
     /// The state a file's own code runs in.
     fn cx_of(&self, file: &str, fallback: FileSide) -> Cx {
-        match self.entry(file).and_then(|e| Some((e.resource?, e.rel.as_str()))) {
-            Some((id, rel)) => {
-                let side = match self.ws.resources[id].manifest.side(rel) {
+        match self.entry(file).and_then(|e| Some((e.resource?, e.side))) {
+            Some((id, side)) => {
+                let side = match side {
                     FileSide::Unknown => fallback,
                     s => s,
                 };
@@ -338,9 +338,7 @@ impl<'a> Q<'a> {
         let mut out: Vec<&str> = r
             .files
             .iter()
-            .filter(|f| {
-                ws.files.get(*f).is_some_and(|e| r.manifest.dynamic || side_sees(side, r.manifest.side(&e.rel)))
-            })
+            .filter(|f| ws.files.get(*f).is_some_and(|e| r.manifest.dynamic || side_sees(side, e.side)))
             .map(String::as_str)
             .collect();
         let m = &r.manifest;
@@ -1081,7 +1079,11 @@ impl<'a> Q<'a> {
             ty,
             method: f.is_some_and(|f| f.method),
             doc,
-            location: m.location.as_ref().and_then(|(file, o)| Some((self.entry(file)?.path.clone(), *o))),
+            // A TypeScript source is no entry: its path as written.
+            location: m.location.as_ref().and_then(|(file, o)| {
+                let path = self.entry(file).map(|e| e.path.clone()).or_else(|| Some(PathBuf::from(file)).filter(|p| p.is_absolute() && p.is_file()))?;
+                Some((path, *o))
+            }),
             side: FileSide::Unknown,
         }
     }
@@ -1215,7 +1217,13 @@ impl<'a> Q<'a> {
         let own = r.name.eq_ignore_ascii_case(name);
         let mut members: Vec<Member> = Vec::new();
         let mut sides: Vec<FileSide> = Vec::new();
-        let mut complete = !r.escrow && !r.manifest.dynamic && !r.foreign && !self.ws.duplicate_names.contains(&r.name.to_lowercase());
+        // TypeScript sources are scanned, not parsed: a computed name there is
+        // not seen, so their list is never taken as complete.
+        let mut complete = !r.escrow
+            && !r.manifest.dynamic
+            && !r.foreign
+            && r.ts.exports.is_empty()
+            && !self.ws.duplicate_names.contains(&r.name.to_lowercase());
         let add = |members: &mut Vec<Member>, sides: &mut Vec<FileSide>, m: Member, side: FileSide| {
             match members.iter().position(|x| x.name == m.name) {
                 Some(i) => {
@@ -1235,7 +1243,7 @@ impl<'a> Q<'a> {
         };
         for f in &r.files {
             let (Some(e), Some(api)) = (self.entry(f), self.api(f)) else { continue };
-            let side = r.manifest.side(&e.rel);
+            let side = e.side;
             if api.dynamic_exports && api.exports_from.is_empty() {
                 complete = false;
             }
@@ -1321,6 +1329,26 @@ impl<'a> Q<'a> {
                 add(&mut members, &mut sides, m, side);
             }
         }
+        // Exports of the TypeScript sources: parameters and doc as written.
+        for e in &r.ts.exports {
+            let ours = match &e.provided {
+                None => own,
+                Some(p) => p.eq_ignore_ascii_case(name),
+            };
+            if !ours {
+                continue;
+            }
+            let cx = Cx { file: String::new(), res: Some(id), side: e.side };
+            let values = e.params.as_ref().map(|ps| vec![(Ref::Doc(ts_fun(ps)), cx)]).unwrap_or_default();
+            let mut doc = String::new();
+            if let Some(ps) = &e.params {
+                let list: Vec<String> = ps.iter().map(|(n, t, o)| format!("{n}{}{}", if *o && !n.starts_with("...") { "?" } else { "" }, t.as_ref().map(|t| format!(": {t}")).unwrap_or_default())).collect();
+                doc = format!("```ts\n{}({})\n```\n", e.name, list.join(", "));
+            }
+            doc.push_str(&e.doc);
+            let m = Member { name: e.name.clone(), values, doc, location: Some((e.file.to_string_lossy().into_owned(), e.offset)) };
+            add(&mut members, &mut sides, m, e.side);
+        }
         // Exports of the JavaScript scripts (no parameters known).
         for (n, side) in r.js_exports.iter().filter(|_| own) {
             let m = Member { name: n.clone(), values: Vec::new(), doc: String::new(), location: None };
@@ -1354,6 +1382,20 @@ impl<'a> Q<'a> {
             })
             .collect()
     }
+}
+
+/// A TypeScript function's parameters as a doc function type: the types Lua
+/// shares (`number`, `string`, `boolean`) kept, the others left untyped.
+fn ts_fun(params: &[(String, Option<String>, bool)]) -> DocType {
+    let params = params
+        .iter()
+        .map(|(n, t, optional)| {
+            let rest = n.starts_with("...");
+            let ty = t.as_deref().filter(|_| !rest).and_then(|t| matches!(t, "number" | "string" | "boolean").then(|| DocType::Name(t.to_string())));
+            crate::luacats::FunParam { name: if rest { "...".into() } else { n.clone() }, ty, optional: *optional }
+        })
+        .collect();
+    DocType::Fun(Box::new(FunType { params, rets: Vec::new(), is_async: false }))
 }
 
 /// Edit distance, for "did you mean" (short names only).
@@ -2208,7 +2250,7 @@ impl Workspace {
         let values: Vec<cfx_lua_syntax::SyntaxNode> = args.children().collect();
         let first = values.first().filter(|f| f.kind() == LITERAL_EXPR)?;
         let name = crate::util::unquote(text[first.text_range()].trim())?;
-        if values.len() < skip || self.event_strings.contains_key(name) || overlay.event_strings.iter().any(|n| n == name) {
+        if values.len() < skip || self.event_strings.contains_key(name) || self.ts_events.contains(name) || overlay.event_strings.iter().any(|n| n == name) {
             return None;
         }
         let escrow = |res: Option<usize>| {
@@ -2357,7 +2399,7 @@ impl Workspace {
         let server_bound = count(&self.server_bound, &|a| a.server_bound.iter().any(|n| n == name));
         let fired = count(&self.fired_locally, &|a| a.fired_locally.iter().any(|n| n == name));
         let strings = count(&self.event_strings, &|a| a.event_strings.iter().any(|n| n == name));
-        if server_bound > 0 || fired == 0 || strings > 0 {
+        if server_bound > 0 || fired == 0 || strings > 0 || self.ts_events.contains(name) {
             return None;
         }
         let escrow = |res: &str| self.by_name.get(&res.to_lowercase()).is_some_and(|&id| self.resources[id].escrow);
@@ -2585,6 +2627,10 @@ impl Workspace {
                 out.entry(n).or_default().1 += 1;
             }
         }
+        for e in self.resources.iter().flat_map(|r| &r.ts.events) {
+            let c = out.entry(&e.name).or_default();
+            if e.handler { c.0 += 1 } else { c.1 += 1 }
+        }
         let mut v: Vec<(String, usize, usize)> = out.into_iter().map(|(n, (h, t))| (n.to_string(), h, t)).collect();
         v.sort();
         v
@@ -2597,6 +2643,7 @@ impl Workspace {
             out.extend(e.api.events_handled.iter().filter(|(n, _)| n == name).map(|(_, o)| (e.path.clone(), *o, true)));
             out.extend(e.api.events_triggered.iter().filter(|(n, _)| n == name).map(|(_, o)| (e.path.clone(), *o, false)));
         }
+        out.extend(self.resources.iter().flat_map(|r| &r.ts.events).filter(|e| e.name == name).map(|e| (e.file.clone(), e.offset, e.handler)));
         out.sort();
         out
     }
@@ -2611,6 +2658,9 @@ impl Workspace {
             for (n, o) in &e.api.events_triggered {
                 out.entry(n.clone()).or_default().push((e.path.clone(), *o, false));
             }
+        }
+        for e in self.resources.iter().flat_map(|r| &r.ts.events) {
+            out.entry(e.name.clone()).or_default().push((e.file.clone(), e.offset, e.handler));
         }
         out
     }
@@ -3252,6 +3302,65 @@ exports('D{i}', function(a) end)
         let used = BUDGET - q.budget.get();
         assert!(used < 200, "budget used: {used}");
         assert!((0..20).all(|i| raw.1.iter().any(|m| m.name == format!("D{i}"))), "{:?}", raw.1.iter().map(|m| &m.name).collect::<Vec<_>>());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// A TypeScript resource's exports (`registerExport` with its twin, the
+    /// parameters as written) reach Lua callers, and its events count as
+    /// handled: no argument-count finding against a Lua handler.
+    #[test]
+    fn typescript_exports_and_events() {
+        let root = std::env::temp_dir().join(format!("cfx-ts-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "core/fxmanifest.lua", "client_script 'dist/client.js'
+server_script 'dist/server.js'
+");
+        write(&root, "core/tsconfig.json", "{}");
+        write(&root, "core/dist/server.js", "(()=>{var e=n=>exports(n,()=>1)})();
+");
+        write(
+            &root,
+            "core/resource/server/money.ts",
+            "/** Adds money. */
+registerExport(
+  \"AddMoney\",
+  (src: number, amount: number, reason?: string) => true,
+);
+onNet(\"core:pay\", (a: number) => {});
+",
+        );
+        write(&root, "core/node_modules/x/index.ts", "registerExport('Hidden', () => 1);
+");
+        write(&root, "app/fxmanifest.lua", "client_script 'c.lua'
+server_script 's.lua'
+");
+        write(&root, "app/s.lua", "RegisterNetEvent('core:pay', function(a) end)
+");
+        let text = "exports['core']:addMoney(1, 2)
+TriggerServerEvent('core:pay', 1, 2, 3)
+";
+        write(&root, "app/c.lua", text);
+        write(&root, "app/s2.lua", "");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let e = ws.exports_of(&root.join("app/s2.lua"), "core").unwrap();
+        let mut names: Vec<&str> = e.items.iter().map(|i| i.name.as_str()).collect();
+        names.sort();
+        assert_eq!(names, ["AddMoney", "addMoney"]);
+        assert!(!e.complete);
+        let add = e.items.iter().find(|i| i.name == "AddMoney").unwrap();
+        assert_eq!(add.params.as_deref(), Some(&["src".to_string(), "amount".into(), "reason".into()][..]));
+        assert!(add.doc.contains("Adds money."), "{}", add.doc);
+        let (path, _) = add.location.clone().unwrap();
+        assert!(path.ends_with("money.ts"), "{path:?}");
+        assert!(ws.event_names().iter().any(|(n, h, _)| n == "core:pay" && *h == 2));
+        let p = crate::parse(text);
+        let n = crate::names(&p, text);
+        let found: Vec<&str> = crate::workspace::lint_file(&ws, &root.join("app/c.lua"), &p, text, &n, &crate::lint::LintConfig::default())
+            .into_iter()
+            .filter(|l| l.code.starts_with("fivem/event-") || l.code.contains("export"))
+            .map(|l| l.code)
+            .collect();
+        assert!(found.is_empty(), "{found:?}");
         std::fs::remove_dir_all(&root).unwrap();
     }
 

@@ -7,6 +7,7 @@
 //! only this summary, never a tree.
 
 mod query;
+mod ts;
 
 pub use query::{ApiItem, Exports, FileRanges, TypeTarget, WsSymbol, WsSymbolKind};
 
@@ -102,6 +103,9 @@ struct FileEntry {
     resource: Option<usize>,
     /// Relative to the resource folder, `/` separators.
     rel: String,
+    /// The side the manifest gives it (kept: matching the manifest's globs
+    /// again for every file of a state, in every query, was most of the time).
+    side: FileSide,
     globals: HashSet<String>,
     uses: HashSet<String>,
     escrow: bool,
@@ -122,6 +126,9 @@ struct Resource {
     /// A script whose exports cannot be read (a computed name in JavaScript, a
     /// glob over JavaScript files, a .NET assembly, a Lua script missing on disk).
     foreign: bool,
+    /// What its TypeScript sources register (a resource with a `tsconfig.json`
+    /// or `package.json`, built into the JavaScript the manifest loads).
+    ts: ts::TsIndex,
 }
 
 /// `exports('name', ...)` in a JavaScript file: the literal names, and whether
@@ -276,6 +283,9 @@ pub struct Workspace {
     event_handler_files: HashMap<String, Vec<String>>,
     /// `---@alias` / `---@enum` names, with the number of files.
     doc_names: HashMap<String, usize>,
+    /// Event names TypeScript sources handle or send: the event rules that
+    /// count handlers or senders stay silent on them.
+    ts_events: HashSet<String>,
 }
 
 /// What lint needs to know about one file.
@@ -421,15 +431,18 @@ impl Workspace {
 
     fn add(&mut self, manifests: Vec<PathBuf>, lua: Vec<PathBuf>) {
         // Resources: when two manifests nest, the deepest folder owns a file.
-        let parsed: Vec<(PathBuf, Manifest)> = manifests
+        let parsed: Vec<(PathBuf, Manifest, ts::TsIndex)> = manifests
             .par_iter()
             .filter_map(|m| {
                 let text = std::fs::read_to_string(m).ok()?;
                 let parse = crate::parse(&text);
-                Some((m.parent()?.to_path_buf(), Manifest::parse(&parse, &text)))
+                let root = m.parent()?.to_path_buf();
+                let typescript = root.join("tsconfig.json").is_file() || root.join("package.json").is_file();
+                let ts = if typescript { ts::index(&root) } else { ts::TsIndex::default() };
+                Some((root, Manifest::parse(&parse, &text), ts))
             })
             .collect();
-        for (root, manifest) in parsed {
+        for (root, manifest, ts) in parsed {
             let k = key(&root);
             if self.by_root.contains_key(&k) {
                 // `fxmanifest.lua` wins over `__resource.lua`; keep the first.
@@ -443,6 +456,7 @@ impl Workspace {
                 .unwrap_or_default();
             let id = self.resources.len();
             let (js_exports, foreign) = foreign_scripts(&root, &manifest);
+            self.ts_events.extend(ts.events.iter().map(|e| e.name.clone()));
             self.resources.push(Resource {
                 root,
                 name: name.clone(),
@@ -452,6 +466,7 @@ impl Workspace {
                 files: Vec::new(),
                 js_exports,
                 foreign,
+                ts,
             });
             self.by_root.insert(k, id);
             if self.by_name.contains_key(&name.to_lowercase()) {
@@ -523,6 +538,7 @@ impl Workspace {
             Some((id, rel)) => (Some(id), rel),
             None => (None, String::new()),
         };
+        let mut side = FileSide::Unknown;
         if let Some(id) = resource {
             let r = &mut self.resources[id];
             r.escrow |= escrow;
@@ -530,8 +546,9 @@ impl Workspace {
             if !r.files.contains(&k) {
                 r.files.push(k.clone());
             }
+            side = r.manifest.side(&rel);
         }
-        self.files.insert(k, FileEntry { path: path.to_path_buf(), resource, rel, globals, uses, escrow, api });
+        self.files.insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api });
     }
 
     /// A deleted file; `true` when other files' diagnostics may change. A deleted
@@ -652,6 +669,11 @@ impl Workspace {
                     let r = &mut self.resources[id];
                     (r.js_exports, r.foreign) = foreign_scripts(&r.root, &manifest);
                     r.manifest = manifest;
+                    for f in &self.resources[id].files {
+                        if let Some(e) = self.files.get_mut(f) {
+                            e.side = self.resources[id].manifest.side(&e.rel);
+                        }
+                    }
                 }
                 None => {
                     // A new resource: rescan its folder.
@@ -917,7 +939,7 @@ impl Workspace {
         let Some(entry) = self.files.get(&key(path)) else { return false };
         let Some(id) = entry.resource else { return false };
         let r = &self.resources[id];
-        self.imports(r, r.manifest.side(&entry.rel)).iter().flatten().any(|g| g.contains(name))
+        self.imports(r, entry.side).iter().flatten().any(|g| g.contains(name))
     }
 
     /// Whether a file sharing a Lua state with the file (same resource and side,
@@ -930,7 +952,7 @@ impl Workspace {
             return Some(self.files.iter().any(|(fk, e)| e.resource.is_none() && *fk != k && pred(e)));
         };
         let r = &self.resources[id];
-        let side = r.manifest.side(&entry.rel);
+        let side = entry.side;
         let visible = |other: FileSide| match side {
             FileSide::Client => matches!(other, FileSide::Client | FileSide::Shared | FileSide::Unknown),
             FileSide::Server => matches!(other, FileSide::Server | FileSide::Shared | FileSide::Unknown),
@@ -939,7 +961,7 @@ impl Workspace {
         Some(r.files.iter().any(|f| {
             *f != k
                 && self.files.get(f).is_some_and(|e| {
-                    pred(e) && (r.manifest.dynamic || visible(r.manifest.side(&e.rel)))
+                    pred(e) && (r.manifest.dynamic || visible(e.side))
                 })
         }))
     }

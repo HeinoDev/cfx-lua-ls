@@ -8,12 +8,13 @@ use crate::{Parse, TextRange};
 use cfx_lua_syntax::SyntaxKind::*;
 use cfx_lua_syntax::SyntaxNode;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FileSide {
     Client,
     Server,
     Shared,
     /// Not listed (or the manifest is dynamic): no side rules.
+    #[default]
     Unknown,
 }
 
