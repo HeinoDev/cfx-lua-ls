@@ -282,7 +282,7 @@ fn fn_params(text: &str, at: usize) -> Option<Vec<(String, Option<String>, bool)
             Some(r) => (r, true),
             None => (p, false),
         };
-        let name_end = p.find(|c: char| matches!(c, ':' | '=' | '?')).unwrap_or(p.len());
+        let name_end = p.find([':', '=', '?']).unwrap_or(p.len());
         let name = p[..name_end].trim();
         // A destructured parameter: one value, named after its shape.
         let name = if name.starts_with('{') || name.starts_with('[') { "options" } else { name };
