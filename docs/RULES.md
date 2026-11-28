@@ -51,7 +51,7 @@ Level: E error, W warning, I information, H hint. Fix: the quick fix that
 | `duplicate-index` | the same key twice in a table constructor | W | |
 | `newline-call` | a line starting with `(` continues the previous line as a call | W | |
 | `count-down-loop` | `for i = 10, 1` without a negative step | W | |
-| `deprecated` | a field, global or export whose definition in the workspace is marked `---@deprecated`; the message carries the definition's advice (Qbox's qb bridge marks its old API this way); with `cfx.lualsCompat` also a library global of another Lua version (`unpack`, kept by CfxLua). Narrower than LuaLS: silent in the resource that holds the definition (ox_lib still uses the `lib.vehicle` it deprecates for others) | W | |
+| `deprecated` | a field, global or export whose definition in the workspace is marked `---@deprecated`; the message carries the definition's advice (Qbox's qb bridge marks its old API this way); with `cfx.lualsCompat` also a library global of another Lua version (`unpack`, kept by CfxLua). In the resource that holds the definition it is a hint, still struck through, not a warning (ox_lib still uses the `lib.vehicle` it deprecates for others) | W | |
 | `unreachable-code` | statements after an `if` whose every branch (with an `else`) returns or calls `error` / `os.exit`, a `do` / `repeat` block that does, or a `while true` loop without `break`; unlike LuaLS a `return` inside a `for` / `while` loop does not count | H | |
 | `redundant-return` | a `return` without values as the last statement of a function | H | |
 | `unused-function` | a function stored in a local that nothing calls, or that only other unused functions call | H | |

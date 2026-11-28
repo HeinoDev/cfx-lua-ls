@@ -1551,7 +1551,9 @@ impl Workspace {
         // The file's own `---@deprecated` names (the index may hold an older copy).
         let own_deprecated: HashSet<&str> = overlay.deprecated_names().collect();
         // A resource still using what it deprecates for others (ox_lib's
-        // `lib.vehicle` inside ox_lib): not the caller's to change.
+        // `lib.vehicle` inside ox_lib): a hint, still struck through, not a
+        // warning.
+        let mut own_uses: Vec<crate::TextRange> = Vec::new();
         let own_resource = |item: &ApiItem| {
             cx.res.is_some() && item.location.as_ref().is_some_and(|(p, _)| self.resource_of(p).map(|(id, _)| id) == cx.res)
         };
@@ -1724,10 +1726,12 @@ impl Workspace {
                         q.budget.set(BUDGET);
                         if let Some(item) = q.member_item(&cx, &root, &fields)
                             && let Some(d) = item.deprecated()
-                            && !own_resource(&item)
                         {
                             // As LuaLS marks it: `T:f`.
                             let range = crate::TextRange::new(object.text_range().start(), m.text_range().end());
+                            if own_resource(&item) {
+                                own_uses.push(range);
+                            }
                             push("deprecated", range, deprecated_msg(m.text(), d), Some(crate::lint::Tag::Deprecated));
                         }
                     }
@@ -1741,10 +1745,12 @@ impl Workspace {
                     q.budget.set(BUDGET);
                     if let Some(item) = q.member_item(&cx, &root, &fields)
                         && let Some(d) = item.deprecated()
-                        && !own_resource(&item)
                     {
                         // As LuaLS marks it: `T.x`.
                         let range = crate::TextRange::new(n.text_range().start(), f.text_range().end());
+                        if own_resource(&item) {
+                            own_uses.push(range);
+                        }
                         push("deprecated", range, deprecated_msg(f.text(), d), Some(crate::lint::Tag::Deprecated));
                     }
                 }
@@ -1768,8 +1774,10 @@ impl Workspace {
                     if fields.is_empty()
                         && let Some(item) = q.global_item(&cx, &name)
                         && let Some(d) = item.deprecated()
-                        && !own_resource(&item)
                     {
+                        if own_resource(&item) {
+                            own_uses.push(t.text_range());
+                        }
                         push("deprecated", t.text_range(), deprecated_msg(&name, d), Some(crate::lint::Tag::Deprecated));
                     }
                 }
@@ -1853,6 +1861,9 @@ impl Workspace {
                     push("invisible", range, format!("Field `{field}` can only be accessed in same file `{file}`."), None);
                 }
             }
+        }
+        for l in out.iter_mut().filter(|l| l.code == "deprecated" && own_uses.contains(&l.range)) {
+            l.severity = crate::lint::Severity::Hint;
         }
         out
     }
@@ -3322,8 +3333,8 @@ exports('D{i}', function(a) end)
         std::fs::remove_dir_all(&root).unwrap();
     }
 
-    /// What a resource deprecates for others stays quiet inside it (ox_lib's
-    /// `lib.vehicle`), and is reported in other resources.
+    /// What a resource deprecates for others is a hint inside it (ox_lib's
+    /// `lib.vehicle`), still struck through; other resources get the warning.
     #[test]
     fn deprecated_inside_its_own_resource() {
         let root = std::env::temp_dir().join(format!("cfx-owndep-{}", std::process::id()));
@@ -3343,12 +3354,12 @@ OldThing()
         let ws = Workspace::scan(std::slice::from_ref(&root));
         let p = crate::parse(text);
         let n = crate::names(&p, text);
-        let found: Vec<&str> = crate::workspace::lint_file(&ws, &root.join("lib/use.lua"), &p, text, &n, &crate::lint::LintConfig::default())
+        let found: Vec<(&str, crate::lint::Severity)> = crate::workspace::lint_file(&ws, &root.join("lib/use.lua"), &p, text, &n, &crate::lint::LintConfig::default())
             .into_iter()
             .filter(|l| l.code == "deprecated")
-            .map(|l| &text[l.range])
+            .map(|l| (&text[l.range], l.severity))
             .collect();
-        assert!(found.is_empty(), "{found:?}");
+        assert_eq!(found, [("Lib.old", crate::lint::Severity::Hint), ("OldThing", crate::lint::Severity::Hint)]);
         std::fs::remove_dir_all(&root).unwrap();
     }
 

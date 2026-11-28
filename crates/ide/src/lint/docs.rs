@@ -24,7 +24,7 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ("count-down-loop", "A numeric `for` from a larger to a smaller bound without a negative step never runs (LuaLS)."),
     (
         "deprecated",
-        "A field, global or export whose definition in the workspace is marked `---@deprecated` (LuaLS); the message carries the definition's advice. Framework bridges mark their old API this way. Silent in the resource that holds the definition.",
+        "A field, global or export whose definition in the workspace is marked `---@deprecated` (LuaLS); the message carries the definition's advice. Framework bridges mark their old API this way. A hint, still struck through, in the resource that holds the definition.",
     ),
     (
         "unreachable-code",
