@@ -33,9 +33,11 @@ QBCore, Qbox and ESX. Written in Rust.
   (`Lua.hint.enable`, off by default, on in the screenshots) and type checks.
 - **Formatter.** EmmyLuaCodeStyle's style, from `.editorconfig`.
 
-![The quick fix menu offering "Use cache.ped" on PlayerPedId()](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/quick-fix.png)
+![Hovering PlayerPedId() shows the cache.ped suggestion and the native's docs; Ctrl+. offers "Use cache.ped" and applies it](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/quick-fix.gif)
 
-![Completion after lib. listing ox_lib's modules with their signatures](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/completion.png)
+![Typing lib. lists ox_lib's modules, lib.callback. its functions, and lib.callback.await( shows the parameters and offers the workspace's event names](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/completion.gif)
+
+![Passing the client's price into exports.ox_inventory:AddItem is flagged as you type](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/security.gif)
 
 ## Coming from the Lua (LuaLS) extension
 

@@ -65,7 +65,7 @@ modules for the file's side, and calls ox_lib already caches are pointed out:
 `PlayerPedId()` becomes `cache.ped` in one key, `GetVehiclePedIsIn(cache.ped, false)`
 is `cache.vehicle`.
 
-![The quick fix menu offering "Use cache.ped" on PlayerPedId()](docs/images/quick-fix.png)
+![Hovering PlayerPedId() shows the cache.ped suggestion and the native's docs; Ctrl+. offers "Use cache.ped" and applies it](docs/images/quick-fix.gif)
 
 **ai-lib.** Where `aiLib` comes from ai-lib (`@ai-lib/init.lua`, or a copy such
 as ai-core's `bridge/lib/`), `aiLib.` lists only the modules the file's side can
@@ -85,7 +85,7 @@ A resource written in TypeScript is read too: its `exports(...)` and
 `registerExport(...)` calls give Lua callers the names, parameters and JSDoc,
 and its `onNet` / `emitNet` events join the event index.
 
-![Completion after lib. listing ox_lib's modules with their signatures](docs/images/completion.png)
+![Typing lib. lists ox_lib's modules, lib.callback. its functions, and lib.callback.await( shows the parameters and offers the workspace's event names](docs/images/completion.gif)
 
 **Events.** Inside `TriggerServerEvent('` and the other event calls, completion
 offers the workspace's event names, and go-to-definition jumps from a trigger to
@@ -103,7 +103,9 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**127 rules.** Every LuaLS diagnostic, plus 64 of its own:
+**127 rules.** Every LuaLS diagnostic, plus 64 of its own, reported as you type:
+
+![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 
 | group | examples |
 |---|---|
