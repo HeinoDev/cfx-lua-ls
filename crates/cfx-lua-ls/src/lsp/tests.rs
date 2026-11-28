@@ -564,6 +564,62 @@ fn ai_lib_callback_names() {
     std::fs::remove_dir_all(&root).unwrap();
 }
 
+/// A TypeScript resource seen from Lua: its export completes with the
+/// parameters and jumps into the `.ts` file, and its callback name completes
+/// and jumps there too.
+#[test]
+fn typescript_exports_and_callbacks() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-ts-{}", std::process::id()));
+    let core = root.join("core");
+    std::fs::create_dir_all(core.join("resource/server")).unwrap();
+    std::fs::write(core.join("fxmanifest.lua"), "server_script 'dist/server.js'
+").unwrap();
+    std::fs::write(core.join("tsconfig.json"), "{}").unwrap();
+    let ts = "// money
+registerExport(
+  \"AddMoney\",
+  (src: number, amount: number) => true,
+);
+onClientCallback(\"app:shop\", (source) => 1);
+";
+    std::fs::write(core.join("resource/server/money.ts"), ts).unwrap();
+    let res = root.join("app");
+    std::fs::create_dir_all(&res).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'
+server_script 'server.lua'
+").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let server = to_uri(&res.join("server.lua"));
+    let text = "exports.core:AddMoney(1, 2)
+exports.core:
+";
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": server, "languageId": "lua", "version": 1, "text": text } }));
+    let items = c.request("textDocument/completion", json!({ "textDocument": { "uri": server }, "position": { "line": 1, "character": 13 } }));
+    let labels: Vec<&str> = items["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert!(labels.contains(&"AddMoney") && labels.contains(&"addMoney"), "{labels:?}");
+    let def = c.request("textDocument/definition", json!({ "textDocument": { "uri": server }, "position": { "line": 0, "character": 15 } }));
+    let def = def.as_array().cloned().unwrap_or_else(|| vec![def.clone()]);
+    assert!(def.iter().any(|d| d["uri"].as_str().unwrap().ends_with("resource/server/money.ts") && d["range"]["start"]["line"] == 2), "{def:?}");
+    let client = to_uri(&res.join("client.lua"));
+    let text = "aiLib.triggerServerCallback('app:')
+local r = aiLib.triggerServerCallback('app:shop', {})
+";
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": client, "languageId": "lua", "version": 1, "text": text } }));
+    let items = c.request("textDocument/completion", json!({ "textDocument": { "uri": client }, "position": { "line": 0, "character": 33 } }));
+    let labels: Vec<&str> = items["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert_eq!(labels, ["app:shop"]);
+    let def = c.request("textDocument/definition", json!({ "textDocument": { "uri": client }, "position": { "line": 1, "character": 42 } }));
+    let def = def.as_array().unwrap();
+    assert!(def.iter().any(|d| d["uri"].as_str().unwrap().ends_with("money.ts") && d["range"]["start"]["line"] == 5), "{def:?}");
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
 #[test]
 fn class_fields_and_names_across_files() {
     let root = std::env::temp_dir().join(format!("cfx-lua-ls-typed-{}", std::process::id()));

@@ -582,6 +582,10 @@ error ("invalid UTF-8 code").
 
 ## Open gaps
 
+- The TypeScript index is built when the workspace is scanned: editing a
+  `.ts` file does not update it until the server restarts (the stamp and the
+  file watcher see Lua files and manifests only).
+
 - `ox/missing-locale` reads only ox_lib's `locale('key')` against `locales/*.json`;
   ESX `_U` / `TranslateCap` with Lua locale tables, QBCore `Lang:t` and a
   resource's own language tables (`config.langs[config.lang].key`) are not

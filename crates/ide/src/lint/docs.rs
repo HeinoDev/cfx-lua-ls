@@ -24,7 +24,7 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ("count-down-loop", "A numeric `for` from a larger to a smaller bound without a negative step never runs (LuaLS)."),
     (
         "deprecated",
-        "A field, global or export whose definition in the workspace is marked `---@deprecated` (LuaLS); the message carries the definition's advice. Framework bridges mark their old API this way.",
+        "A field, global or export whose definition in the workspace is marked `---@deprecated` (LuaLS); the message carries the definition's advice. Framework bridges mark their old API this way. Silent in the resource that holds the definition.",
     ),
     (
         "unreachable-code",
@@ -223,7 +223,7 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ),
     (
         "fivem/event-argument-count",
-        "A net trigger (`TriggerServerEvent`, `TriggerClientEvent`, the latent ones) sending more arguments than the handlers of the event in the sender's resource, on the side it reaches, take.",
+        "A net trigger (`TriggerServerEvent`, `TriggerClientEvent`, the latent ones) sending more arguments than the handlers of the event in the sender's resource, on the side it reaches, take. Trailing `nil` / `{}` placeholders are not counted.",
     ),
     (
         "fivem/event-missing-arguments",
