@@ -642,10 +642,12 @@ pub(crate) fn suppress(parse: &Parse, text: &str, lints: Vec<Lint>) -> Vec<Lint>
             continue;
         }
         let Some(rest) = t.text().strip_prefix("---@diagnostic") else { continue };
-        let rest = rest.trim();
+        // A note after the directive (`---@diagnostic disable -- vendored`) is
+        // not part of it, as in LuaLS.
+        let rest = rest.split(" --").next().unwrap_or_default().trim();
         let (action, codes) = match rest.split_once(':') {
             Some((a, c)) => (a.trim(), Some(c.split(',').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect())),
-            None => (rest, None),
+            None => (rest.split_whitespace().next().unwrap_or_default(), None),
         };
         let kind = match action {
             "disable-next-line" => 0,

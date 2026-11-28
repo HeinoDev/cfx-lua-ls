@@ -1550,6 +1550,11 @@ impl Workspace {
         let (k, cx) = self.query_cx(path);
         // The file's own `---@deprecated` names (the index may hold an older copy).
         let own_deprecated: HashSet<&str> = overlay.deprecated_names().collect();
+        // A resource still using what it deprecates for others (ox_lib's
+        // `lib.vehicle` inside ox_lib): not the caller's to change.
+        let own_resource = |item: &ApiItem| {
+            cx.res.is_some() && item.location.as_ref().is_some_and(|(p, _)| self.resource_of(p).map(|(id, _)| id) == cx.res)
+        };
         let q = Q::new(self, Some((k.as_str(), overlay)));
         let mut push = |code: &'static str, range: crate::TextRange, message: String, tag: Option<crate::lint::Tag>| {
             if let Some(l) = crate::lint::make(code, range, message, tag, config) {
@@ -1719,6 +1724,7 @@ impl Workspace {
                         q.budget.set(BUDGET);
                         if let Some(item) = q.member_item(&cx, &root, &fields)
                             && let Some(d) = item.deprecated()
+                            && !own_resource(&item)
                         {
                             // As LuaLS marks it: `T:f`.
                             let range = crate::TextRange::new(object.text_range().start(), m.text_range().end());
@@ -1735,6 +1741,7 @@ impl Workspace {
                     q.budget.set(BUDGET);
                     if let Some(item) = q.member_item(&cx, &root, &fields)
                         && let Some(d) = item.deprecated()
+                        && !own_resource(&item)
                     {
                         // As LuaLS marks it: `T.x`.
                         let range = crate::TextRange::new(n.text_range().start(), f.text_range().end());
@@ -1761,6 +1768,7 @@ impl Workspace {
                     if fields.is_empty()
                         && let Some(item) = q.global_item(&cx, &name)
                         && let Some(d) = item.deprecated()
+                        && !own_resource(&item)
                     {
                         push("deprecated", t.text_range(), deprecated_msg(&name, d), Some(crate::lint::Tag::Deprecated));
                     }
@@ -2313,9 +2321,18 @@ impl Workspace {
         let sent = &values[skip..];
         let open = sent.last().is_some_and(|v| matches!(v.kind(), CALL_EXPR | METHOD_CALL_EXPR | VARARG_EXPR));
         let fewest_sent = sent.len() - usize::from(open);
+        // Trailing `nil` / `{}` placeholders carry nothing a handler could miss
+        // (`TriggerClientEvent('x:refresh', src, {})` to a handler without
+        // parameters).
+        let carried = sent.len()
+            - sent
+                .iter()
+                .rev()
+                .take_while(|v| matches!(text[v.text_range()].split_whitespace().collect::<String>().as_str(), "nil" | "{}"))
+                .count();
         // A `TriggerEvent` is often a hook other resources listen to, sent with
         // more than the resource's own handler reads (`ox_inventory:usedItem`).
-        if fewest_sent > max && net {
+        if fewest_sent > max && carried > max && net {
             let range = crate::TextRange::new(sent[max].text_range().start(), sent.last()?.text_range().end());
             return Some(("fivem/event-argument-count", range, format!("The handlers of `{name}` take {max} argument(s), but {} are sent.", sent.len())));
         }
@@ -2770,7 +2787,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
         write(&root, "app/fxmanifest.lua", "client_script 'c.lua'\nserver_script 's.lua'\n");
         write(&root, "app/s.lua", "aiLib.onClientEvent('app:pay', function(src, amount) print(src, amount) end)\n");
-        let text = "TriggerServerEvent('app:pay', 1, 2)\nTriggerServerEvent('app:pay', 1)\n";
+        let text = "TriggerServerEvent('app:pay', 1, 2)\nTriggerServerEvent('app:pay', 1)\nTriggerServerEvent('app:pay', 1, { })\nTriggerServerEvent('app:pay', 1, {}, nil)\n";
         write(&root, "app/c.lua", text);
         let ws = Workspace::scan(std::slice::from_ref(&root));
         let p = crate::parse(text);
@@ -2781,7 +2798,7 @@ mod tests {
             .map(|l| &text[l.range])
             .collect();
         assert_eq!(found, ["2"]);
-        assert_eq!(ws.event_sites("app:pay").len(), 3);
+        assert_eq!(ws.event_sites("app:pay").len(), 5);
         std::fs::remove_dir_all(&root).unwrap();
 
         let root = std::env::temp_dir().join(format!("cfx-evargs-{}", std::process::id()));
@@ -3302,6 +3319,36 @@ exports('D{i}', function(a) end)
         let used = BUDGET - q.budget.get();
         assert!(used < 200, "budget used: {used}");
         assert!((0..20).all(|i| raw.1.iter().any(|m| m.name == format!("D{i}"))), "{:?}", raw.1.iter().map(|m| &m.name).collect::<Vec<_>>());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// What a resource deprecates for others stays quiet inside it (ox_lib's
+    /// `lib.vehicle`), and is reported in other resources.
+    #[test]
+    fn deprecated_inside_its_own_resource() {
+        let root = std::env::temp_dir().join(format!("cfx-owndep-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "lib/fxmanifest.lua", "shared_scripts { 'defs.lua', 'use.lua' }
+");
+        write(&root, "lib/defs.lua", "Lib = {}
+---@deprecated
+Lib.old = {}
+---@deprecated
+function OldThing() end
+");
+        let text = "local a = Lib.old
+OldThing()
+";
+        write(&root, "lib/use.lua", text);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let p = crate::parse(text);
+        let n = crate::names(&p, text);
+        let found: Vec<&str> = crate::workspace::lint_file(&ws, &root.join("lib/use.lua"), &p, text, &n, &crate::lint::LintConfig::default())
+            .into_iter()
+            .filter(|l| l.code == "deprecated")
+            .map(|l| &text[l.range])
+            .collect();
+        assert!(found.is_empty(), "{found:?}");
         std::fs::remove_dir_all(&root).unwrap();
     }
 

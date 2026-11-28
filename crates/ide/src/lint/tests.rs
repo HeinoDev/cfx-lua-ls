@@ -75,6 +75,9 @@ fn luals_shape_rules() {
 fn suppression_comments() {
     let text = "---@diagnostic disable-next-line: undefined-global\nprint(A)\nprint(B) ---@diagnostic disable-line\n---@diagnostic disable: undefined-global\nprint(C)\n---@diagnostic enable: undefined-global\nprint(D)\n";
     assert_eq!(only(&codes(text), "undefined-global"), ["D"]);
+    // A note after the directive is not part of it.
+    let f = codes("---@diagnostic disable-next-line: undefined-global -- why\nprint(B)\n---@diagnostic disable -- vendored, kept unchanged\nprint(A)\n");
+    assert!(only(&f, "undefined-global").is_empty(), "{f:?}");
     let mut config = LintConfig::default();
     config.disable.insert("undefined-global".into());
     let ctx = Context { config: &config, ..Context::default() };
