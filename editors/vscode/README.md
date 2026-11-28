@@ -14,7 +14,7 @@ QBCore, Qbox and ESX. Written in Rust.
 - **Light.** Checking 623 files takes about 65 MB where lua-language-server
   takes a gigabyte, and runs about 20 times faster
   ([numbers](https://github.com/TGIANN/cfx-lua-ls#speed-and-memory)).
-- **121 rules.** Every LuaLS diagnostic, plus 58 of its own: client values passed
+- **127 rules.** Every LuaLS diagnostic, plus 64 of its own: client values passed
   unchecked into money and item calls, values joined into SQL text, unknown
   exports, events fired with the wrong arguments, natives on the wrong side,
   ox_lib's `cache` values, performance traps
@@ -23,8 +23,11 @@ QBCore, Qbox and ESX. Written in Rust.
   `PlayerPedId()` becomes `cache.ped` in one key.
 - **Your frameworks, from your workspace.** Exports and framework objects
   (`exports['qb-core']:GetCoreObject()`, `ESX.GetPlayerFromId(src).`) complete
-  with their parameters and docs; go-to-definition opens them. Event names
-  complete inside `TriggerServerEvent('` and jump to their handlers.
+  with their parameters and docs; go-to-definition opens them, from Lua and
+  from TypeScript resources alike. Event names complete inside
+  `TriggerServerEvent('` and jump to their handlers.
+- **ai-lib aware.** `aiLib.` lists the modules of the file's side, a module of
+  the other side is an error, and callback names complete and jump.
 - **Natives.** Hover, completion and signature help with the native docs.
 - **Types.** LuaCATS annotations across the workspace: hover, inlay hints
   (`Lua.hint.enable`, off by default, on in the screenshots) and type checks.

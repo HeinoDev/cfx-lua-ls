@@ -67,6 +67,13 @@ is `cache.vehicle`.
 
 ![The quick fix menu offering "Use cache.ped" on PlayerPedId()](docs/images/quick-fix.png)
 
+**ai-lib.** Where `aiLib` comes from ai-lib (`@ai-lib/init.lua`, or a copy such
+as ai-core's `bridge/lib/`), `aiLib.` lists only the modules the file's side can
+load, and reading a module of the other side is an error. `aiLib.cache` values
+are offered like ox_lib's, handlers of `aiLib.onClientEvent` take the sender
+first, and `aiLib.triggerServerCallback('` completes callback names and jumps to
+their `aiLib.onClientCallback`.
+
 **Your workspace is the library.** Nothing from a framework is built in: the
 server reads the copies of QBCore, Qbox, ESX and ox_lib in your workspace.
 `exports.res:` lists `res`'s exports (also through `provide`, so
@@ -74,6 +81,9 @@ server reads the copies of QBCore, Qbox, ESX and ox_lib in your workspace.
 value set from an export, such as `local QBCore = exports['qb-core']:GetCoreObject()`,
 completes its fields (`QBCore.Functions.`) with the parameters, doc comments and
 `---@deprecated` advice of their definitions, and go-to-definition opens them.
+A resource written in TypeScript is read too: its `exports(...)` and
+`registerExport(...)` calls give Lua callers the names, parameters and JSDoc,
+and its `onNet` / `emitNet` events join the event index.
 
 ![Completion after lib. listing ox_lib's modules with their signatures](docs/images/completion.png)
 
@@ -93,13 +103,14 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**121 rules.** Every LuaLS diagnostic, plus 58 of its own:
+**127 rules.** Every LuaLS diagnostic, plus 64 of its own:
 
 | group | examples |
 |---|---|
 | security | `fivem/unchecked-net-arg`, `security/sql-concatenation`, `qb/unchecked-player`, `fivem/net-event-same-side` |
 | FiveM API | `fivem/unknown-export`, `fivem/wrong-side-native`, `fivem/event-argument-count`, `fivem/manifest-missing-file` |
 | ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/missing-locale`, ... |
+| ai-lib | `ai/wrong-side`, `ai/cache-ped`, `ai/cache-vehicle`, ... |
 | performance | `perf/concat-in-loop`, `perf/closure-in-loop`, `perf/table-insert-append`, ... |
 | frameworks | `qb/core-object-event`, `esx/shared-object-event`, and the frameworks' own `---@deprecated` notes |
 

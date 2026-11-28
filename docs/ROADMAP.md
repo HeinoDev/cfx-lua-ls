@@ -560,6 +560,25 @@ error ("invalid UTF-8 code").
     --trusted-publishing`; Open VSX trusts a publisher only for an extension
     that already exists, so its first version is uploaded once by hand with a
     token.
+  - Done: ai-lib (ai-core's library). `aiLib.` lists the modules of the
+    file's side (`lua/<side>/<name>.lua`, else `lua/shared/`), `ai/wrong-side`
+    reports a module of the other side, `ai/cache-*` point at `aiLib.cache`
+    (ox_lib's `cache` rules stay off in those files), `aiLib.onClientEvent` /
+    `onClientCallback` handlers take the sender first (unchecked-net-arg and
+    the argument count skip it), and callbacks join the event index as
+    `aicore:cb:<name>` (completion without the prefix, definition).
+  - Done: TypeScript resources (`tsconfig.json` or `package.json` beside the
+    manifest). A scan of their `.ts` sources (comments, strings, templates and
+    regular expressions stepped over; `node_modules`, `dist`, `web` and test
+    files skipped; the side from a `client` / `server` / `shared` folder) reads
+    `exports(...)`, `registerExport(...)` with its twin casing and
+    `provideExport(...)` with the parameters and JSDoc, and the events of
+    `onNet` / `emitNet` and the lib's callbacks. Their export list never
+    counts as complete (a computed name is not seen), and their events
+    silence the argument-count and same-side rules.
+  - Done: each file's manifest side is kept in its entry; matching the
+    manifest's globs again for every file of a state was most of a check on
+    ai-core (5.5 s to 4.2 s for 1,322 files).
 
 ## Open gaps
 
