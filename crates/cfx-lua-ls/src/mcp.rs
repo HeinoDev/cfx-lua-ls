@@ -146,6 +146,7 @@ fn tools() -> Value {
                     "code": { "type": "string" },
                     "side": { "type": "string", "enum": ["client", "server", "shared"], "description": "Default: client." },
                     "ox_lib": { "type": "boolean", "description": "The manifest loads @ox_lib/init.lua (enables ox_lib suggestions and its globals)." },
+                    "ai_lib": { "type": "boolean", "description": "The manifest loads @ai-lib/init.lua (enables the aiLib.cache suggestions and the aiLib global)." },
                     "globals": { "type": "array", "items": { "type": "string" }, "description": "Globals defined elsewhere (Config, QBCore, ...)." },
                     "level": level
                 },
@@ -355,9 +356,13 @@ fn tool_snippet(args: &Value) -> Result<Value, String> {
     if ox {
         config.globals.extend(["locale", "SetInterval", "ClearInterval"].map(String::from));
     }
+    let ai = args["ai_lib"].as_bool().unwrap_or(false);
+    if ai {
+        config.globals.insert("aiLib".into());
+    }
     let parse = cfx_lua_ide::parse(code);
     let names = cfx_lua_ide::names(&parse, code);
-    let ctx = Context { side, ox_lib: ox, config: &config, ..Default::default() };
+    let ctx = Context { side, ox_lib: ox, ai_lib: ai, config: &config, ..Default::default() };
     let lints = cfx_lua_ide::lint::lint(&parse, code, &names, &ctx);
     let index = LineIndex::new(code);
     let file = PathBuf::from("snippet.lua");

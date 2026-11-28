@@ -48,15 +48,17 @@ pub(super) fn node(l: &mut Linter, n: &SyntaxNode) {
 
 fn call(l: &mut Linter, call: &SyntaxNode) {
     let client = l.ctx.side == FileSide::Client;
+    // With ai-lib too, its `aiLib.cache` is suggested instead (`lint/ai.rs`).
+    let cache = client && !l.ctx.ai_lib;
     let r = call.text_range();
     let args = Linter::args(call);
     let replace = |with: &str| Fix { title: format!("Use {with}"), edits: vec![(r, with.to_string())] };
     if let Some(native) = l.callee(call) {
         match native.as_str() {
-            "PlayerPedId" if client => {
+            "PlayerPedId" if cache => {
                 l.push_fix("ox/cache-ped", r, "ox_lib keeps the player's ped in `cache.ped`.", replace("cache.ped"));
             }
-            "PlayerId" if client => {
+            "PlayerId" if cache => {
                 let in_server_id = call
                     .parent()
                     .and_then(|a| a.parent())
@@ -65,7 +67,7 @@ fn call(l: &mut Linter, call: &SyntaxNode) {
                     l.push_fix("ox/cache-playerid", r, "ox_lib keeps the player id in `cache.playerId`.", replace("cache.playerId"));
                 }
             }
-            "GetPlayerServerId" if client => {
+            "GetPlayerServerId" if cache => {
                 let own = args.first().is_some_and(|a| {
                     l.callee(a).as_deref() == Some("PlayerId") || l.global_path(a).as_deref() == Some("cache.playerId")
                 });
@@ -73,7 +75,7 @@ fn call(l: &mut Linter, call: &SyntaxNode) {
                     l.push_fix("ox/cache-serverid", r, "ox_lib keeps the player's server id in `cache.serverId`.", replace("cache.serverId"));
                 }
             }
-            "GetVehiclePedIsIn" if client => {
+            "GetVehiclePedIsIn" if cache => {
                 if args.len() == 2 && is_self_ped(l, &args[0]) && l.src(args[1].text_range()).trim() == "false" {
                     l.push(
                         "ox/cache-vehicle",
@@ -82,7 +84,7 @@ fn call(l: &mut Linter, call: &SyntaxNode) {
                     );
                 }
             }
-            "GetSelectedPedWeapon" if client => {
+            "GetSelectedPedWeapon" if cache => {
                 if args.len() == 1 && is_self_ped(l, &args[0]) {
                     l.push(
                         "ox/cache-weapon",

@@ -2384,6 +2384,16 @@ impl Workspace {
         out
     }
 
+    /// Whether `aiLib` is ai-lib's in the file's state, outside ai-lib's own
+    /// files (its `cache.lua` has to call `PlayerPedId()`).
+    pub(crate) fn uses_ai_lib(&self, file: &Path) -> bool {
+        let (k, cx) = self.query_cx(file);
+        let q = Q::new(self, None);
+        q.ai_lib(cx.res, cx.side).is_some_and(|(id, prefix)| {
+            self.files.get(&k).is_none_or(|e| e.resource != Some(id) || !(e.rel.starts_with(&format!("{prefix}lua/")) || e.rel == format!("{prefix}init.lua")))
+        })
+    }
+
     fn query_cx(&self, file: &Path) -> (String, Cx) {
         let k = key(file);
         let q = Q::new(self, None);

@@ -3,6 +3,7 @@
 //! results then pass through the off switches: `---@diagnostic disable*` comments
 //! in the file and the configured disabled codes / severities.
 
+mod ai;
 mod docs;
 mod fivem;
 mod flow;
@@ -192,6 +193,11 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("ox/raycast", Some(Severity::Hint)),
     // ai-lib (where a resource loads `@ai-lib/init.lua` or carries a copy)
     ("ai/wrong-side", Some(Severity::Error)),
+    ("ai/cache-ped", Some(Severity::Information)),
+    ("ai/cache-playerid", Some(Severity::Information)),
+    ("ai/cache-serverid", Some(Severity::Information)),
+    ("ai/cache-vehicle", Some(Severity::Information)),
+    ("ai/cache-weapon", Some(Severity::Hint)),
     // Lua performance
     ("perf/concat-in-loop", Some(Severity::Warning)),
     ("perf/table-insert-append", Some(Severity::Hint)),
@@ -331,6 +337,8 @@ pub struct Context<'a> {
     pub resource: Option<&'a str>,
     /// `@ox_lib/init.lua` is loaded for this file's side.
     pub ox_lib: bool,
+    /// `aiLib` is ai-lib's in this file's state (`@ai-lib/init.lua` or a copy).
+    pub ai_lib: bool,
     /// Whether a global is defined by another file the file can see (its resource
     /// on the same side, the manifest's `@res/file.lua` imports).
     pub defined_elsewhere: &'a dyn Fn(&str) -> bool,
@@ -358,6 +366,7 @@ impl Default for Context<'_> {
             game: Game::Gta5,
             resource: None,
             ox_lib: false,
+            ai_lib: false,
             defined_elsewhere: &NO,
             used_elsewhere: &NO,
             globals_unknown: false,
@@ -584,6 +593,7 @@ pub fn lint(parse: &Parse, text: &str, names: &Names, ctx: &Context) -> Vec<Lint
                 flow::node(&mut l, &n);
                 fivem::node(&mut l, &n);
                 ox::node(&mut l, &n);
+                ai::node(&mut l, &n);
                 style::node(&mut l, &n);
                 framework::node(&mut l, &n);
             }

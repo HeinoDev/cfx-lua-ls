@@ -296,6 +296,7 @@ pub struct FileInfo {
 /// `locale` comes from a module `init.lua` loads when the manifest asks for it.
 const KNOWN_IMPORTS: &[(&str, &[&str])] = &[
     ("@ox_lib/init.lua", &["lib", "cache", "locale", "SetInterval", "ClearInterval", "noop", "require"]),
+    ("@ai-lib/init.lua", &["aiLib"]),
     ("@oxmysql/lib/mysql.lua", &["MySQL"]),
     ("@es_extended/imports.lua", &["ESX"]),
     ("@es_extended/locale.lua", &["_U", "_", "Translate", "TranslateCap", "Locales"]),
@@ -1111,6 +1112,7 @@ pub fn lint_file(
         game: info.game,
         resource: info.resource.as_deref(),
         ox_lib: info.ox_lib,
+        ai_lib: !info.manifest && ws.uses_ai_lib(path),
         defined_elsewhere: &defined,
         used_elsewhere: &used,
         globals_unknown: info.globals_unknown,

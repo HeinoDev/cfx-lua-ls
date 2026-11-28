@@ -264,6 +264,46 @@ print(w, other, players, h)
     assert!(codes(text).iter().all(|(c, _)| !c.starts_with("ox/")));
 }
 
+/// ai-lib's `aiLib.cache`, on the client only; with ox_lib loaded too, the
+/// ai-lib suggestion replaces ox_lib's.
+#[test]
+fn ai_lib_cache() {
+    let text = "local ped = PlayerPedId()
+local id = PlayerId()
+local sid = GetPlayerServerId(PlayerId())
+local sid2 = GetPlayerServerId(aiLib.cache.playerId)
+local veh = GetVehiclePedIsIn(aiLib.cache.ped, false)
+local w = GetSelectedPedWeapon(ped)
+local w2 = GetSelectedPedWeapon(PlayerPedId())
+print(ped, id, sid, sid2, veh, w, w2)
+";
+    let client = Context { side: FileSide::Client, ai_lib: true, ox_lib: true, ..Context::default() };
+    let f = run(text, &client);
+    assert_eq!(only(&f, "ai/cache-ped"), ["PlayerPedId()", "PlayerPedId()"]);
+    assert_eq!(only(&f, "ai/cache-playerid"), ["PlayerId()"]);
+    assert_eq!(only(&f, "ai/cache-serverid"), ["GetPlayerServerId(PlayerId())", "GetPlayerServerId(aiLib.cache.playerId)"]);
+    assert_eq!(only(&f, "ai/cache-vehicle"), ["GetVehiclePedIsIn(aiLib.cache.ped, false)"]);
+    assert_eq!(only(&f, "ai/cache-weapon"), ["GetSelectedPedWeapon(PlayerPedId())"]);
+    assert!(f.iter().all(|(c, _)| !c.starts_with("ox/cache-")), "{f:?}");
+    let p = parse("local ped = PlayerPedId()
+print(ped)
+");
+    let n = names(&p, "local ped = PlayerPedId()
+print(ped)
+");
+    let fixed = lint(&p, "local ped = PlayerPedId()
+print(ped)
+", &n, &client);
+    assert_eq!(apply_fixes("local ped = PlayerPedId()
+print(ped)
+", &fixed).0, "local ped = aiLib.cache.ped
+print(ped)
+");
+    let server = Context { side: FileSide::Server, ai_lib: true, ..Context::default() };
+    assert!(run(text, &server).iter().all(|(c, _)| !c.starts_with("ai/")));
+    assert!(codes(text).iter().all(|(c, _)| !c.starts_with("ai/")));
+}
+
 #[test]
 fn perf_and_style() {
     let f = codes("local s = ''\nfor i = 1, 3 do s = s .. i end\ntable.insert(list, 1)\nlocal t = { [1] = 'a', [2] = 'b' }\nlocal u = data[\"name\"]\nlocal fn = load(code)\nprint(s, t, u, fn)\n");

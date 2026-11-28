@@ -205,6 +205,15 @@ file's side.
 | id | flags | level | fix |
 |---|---|---|---|
 | `ai/wrong-side` | `aiLib.<name>` in a client file when ai-lib has the module only on the server, or the reverse (ai-lib raises an error on first use). Shared files are left alone: they can test `aiLib.side` | E | |
+| `ai/cache-ped` | `PlayerPedId()` in a client file | I | `aiLib.cache.ped` |
+| `ai/cache-playerid` | `PlayerId()` | I | `aiLib.cache.playerId` |
+| `ai/cache-serverid` | `GetPlayerServerId(PlayerId())` | I | `aiLib.cache.serverId` |
+| `ai/cache-vehicle` | `GetVehiclePedIsIn(<own ped>, false)` (`aiLib.cache.vehicle` is `false` on foot, not `0`) | I | |
+| `ai/cache-weapon` | `GetSelectedPedWeapon(<own ped>)` (`aiLib.cache.weapon` is `false` when unarmed) | H | |
+
+With ox_lib loaded as well, these replace `ox/cache-ped`, `ox/cache-playerid`,
+`ox/cache-serverid`, `ox/cache-vehicle` and `ox/cache-weapon`. ai-lib's own
+files (`init.lua`, `lua/`) are left alone.
 
 ## Lua performance
 
