@@ -315,6 +315,12 @@ const KNOWN_IMPORTS: &[(&str, &[&str])] = &[
     ("@qbx_core/modules/playerdata.lua", &["QBX"]),
 ];
 
+/// A TypeScript source by its name (`.ts`, `.tsx`, `.mts`, `.cts`).
+fn is_ts(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    n.ends_with(".ts") || n.ends_with(".tsx") || n.ends_with(".mts") || n.ends_with(".cts")
+}
+
 fn walk(dir: &Path, manifests: &mut Vec<PathBuf>, lua: &mut Vec<PathBuf>) {
     let Ok(entries) = std::fs::read_dir(dir) else { return };
     for entry in entries.flatten() {
@@ -334,9 +340,9 @@ fn walk(dir: &Path, manifests: &mut Vec<PathBuf>, lua: &mut Vec<PathBuf>) {
     }
 }
 
-/// What a folder holds on disk: each manifest and Lua file with its size and
-/// modification time. Two equal stamps mean nothing a scan reads has changed
-/// (JavaScript files aside).
+/// What a folder holds on disk: each manifest, Lua and TypeScript file with its
+/// size and modification time. Two equal stamps mean nothing a scan reads has
+/// changed (JavaScript files aside).
 pub type Stamp = Vec<(PathBuf, u64, Option<std::time::SystemTime>)>;
 
 /// The stamp of the folders, sorted by path.
@@ -353,7 +359,7 @@ pub fn stamp(folders: &[PathBuf]) -> Stamp {
                 if !matches!(name.as_ref(), "node_modules" | ".git" | "stream" | ".vscode") {
                     go(&entry.path(), out);
                 }
-            } else if name.to_ascii_lowercase().ends_with(".lua") {
+            } else if name.to_ascii_lowercase().ends_with(".lua") || is_ts(&name) {
                 let m = entry.metadata().ok();
                 let (len, time) = m.map_or((0, None), |m| (m.len(), m.modified().ok()));
                 out.push((entry.path(), len, time));
@@ -558,6 +564,9 @@ impl Workspace {
             *self = Workspace::scan_with(&self.folders, &self.library);
             return true;
         }
+        if is_ts(&path.to_string_lossy()) {
+            return self.update_ts(path);
+        }
         let k = key(path);
         let Some(e) = self.files.remove(&k) else { return false };
         self.forget(&k, &e.api);
@@ -629,7 +638,9 @@ impl Workspace {
             self.remove(p);
         }
         for p in changed {
-            if let Ok(bytes) = std::fs::read(p) {
+            if is_ts(&p.to_string_lossy()) {
+                self.update_ts(p);
+            } else if let Ok(bytes) = std::fs::read(p) {
                 self.update(p, &String::from_utf8_lossy(&bytes));
             }
         }
@@ -653,6 +664,27 @@ impl Workspace {
             }
             dir = d.parent();
         }
+    }
+
+    /// A TypeScript file changed, appeared or was deleted: its resource's
+    /// TypeScript index is read again. `true` when the exports or events changed.
+    pub fn update_ts(&mut self, path: &Path) -> bool {
+        let Some((id, rel)) = self.resource_of(path) else { return false };
+        if !ts::is_source(&rel) {
+            return false;
+        }
+        let root = &self.resources[id].root;
+        if !(root.join("tsconfig.json").is_file() || root.join("package.json").is_file()) {
+            return false;
+        }
+        let index = ts::index(root);
+        let r = &mut self.resources[id];
+        if r.ts.exports == index.exports && r.ts.events == index.events {
+            return false;
+        }
+        r.ts = index;
+        self.ts_events = self.resources.iter().flat_map(|r| &r.ts.events).map(|e| e.name.clone()).collect();
+        true
     }
 
     /// A file's new text (an open document): its globals, or the manifest.

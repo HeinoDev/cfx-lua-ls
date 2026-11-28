@@ -575,16 +575,14 @@ error ("invalid UTF-8 code").
     `provideExport(...)` with the parameters and JSDoc, and the events of
     `onNet` / `emitNet` and the lib's callbacks. Their export list never
     counts as complete (a computed name is not seen), and their events
-    silence the argument-count and same-side rules.
+    silence the argument-count and same-side rules. An edited, new or deleted
+    `.ts` file reads its resource's index again (the editor's file watcher,
+    the MCP server's disk stamp).
   - Done: each file's manifest side is kept in its entry; matching the
     manifest's globs again for every file of a state was most of a check on
     ai-core (5.5 s to 4.2 s for 1,322 files).
 
 ## Open gaps
-
-- The TypeScript index is built when the workspace is scanned: editing a
-  `.ts` file does not update it until the server restarts (the stamp and the
-  file watcher see Lua files and manifests only).
 
 - `ox/missing-locale` reads only ox_lib's `locale('key')` against `locales/*.json`;
   ESX `_U` / `TranslateCap` with Lua locale tables, QBCore `Lang:t` and a

@@ -3419,6 +3419,32 @@ TriggerServerEvent('core:pay', 1, 2, 3)
             .map(|l| l.code)
             .collect();
         assert!(found.is_empty(), "{found:?}");
+        // An edited, a new and a deleted TypeScript file are read again; a
+        // file `index` skips changes nothing.
+        let mut ws = ws;
+        let money = root.join("core/resource/server/money.ts");
+        std::fs::write(&money, "registerExport('Pay', (n: number) => 1);
+").unwrap();
+        assert!(ws.update_ts(&money));
+        let names = |ws: &Workspace| {
+            let mut v: Vec<String> = ws.exports_of(&root.join("app/s2.lua"), "core").unwrap().items.into_iter().map(|i| i.name).collect();
+            v.sort();
+            v
+        };
+        assert_eq!(names(&ws), ["Pay", "pay"]);
+        assert!(!ws.event_names().iter().any(|(n, ..)| n == "core:pay" && ws.ts_events.contains(n)));
+        let hidden = root.join("core/node_modules/x/index.ts");
+        assert!(!ws.update_ts(&hidden));
+        std::fs::remove_file(&money).unwrap();
+        assert!(ws.remove(&money));
+        assert!(names(&ws).is_empty());
+        // The MCP server's refresh from the disk stamp sees TypeScript files too.
+        let before = crate::workspace::stamp(std::slice::from_ref(&root));
+        write(&root, "core/resource/client/x.ts", "registerExport('Show', () => 1);
+");
+        let after = crate::workspace::stamp(std::slice::from_ref(&root));
+        ws.refresh(&before, &after);
+        assert!(ws.exports_on("core", FileSide::Client).unwrap().items.iter().any(|i| i.name == "Show"));
         std::fs::remove_dir_all(&root).unwrap();
     }
 

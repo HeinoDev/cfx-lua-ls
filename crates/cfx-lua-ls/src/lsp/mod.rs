@@ -905,6 +905,9 @@ impl Server<'_> {
                         changed = true;
                     } else if event.typ == lsp_types::FileChangeType::DELETED {
                         changed |= self.ws.remove(&path);
+                    } else if path.extension().is_some_and(|e| matches!(e.to_str(), Some("ts" | "tsx" | "mts" | "cts"))) {
+                        // A TypeScript resource's exports and events.
+                        changed |= self.ws.update_ts(&path);
                     } else if !self.docs.contains_key(&event.uri) {
                         // Open documents follow the editor, not the disk.
                         let text = std::fs::read_to_string(&path).unwrap_or_default();

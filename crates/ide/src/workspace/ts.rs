@@ -43,6 +43,19 @@ pub(crate) struct TsIndex {
 /// Folders that hold no resource code (dependencies, build output, the NUI).
 const SKIP: &[&str] = &["node_modules", ".git", "dist", "build", "out", "web", "ui", "nui", "html", "stream", "test", "tests", "__tests__"];
 
+/// Whether a changed file is one `index` reads, from its path inside the
+/// resource (`rel`, `/` separators).
+pub(crate) fn is_source(rel: &str) -> bool {
+    let lower = rel.to_ascii_lowercase();
+    let mut parts: Vec<&str> = lower.split('/').collect();
+    let Some(name) = parts.pop() else { return false };
+    (name.ends_with(".ts") || name.ends_with(".tsx") || name.ends_with(".mts") || name.ends_with(".cts"))
+        && !name.ends_with(".d.ts")
+        && !name.contains(".test.")
+        && !name.contains(".spec.")
+        && !parts.iter().any(|p| SKIP.contains(p))
+}
+
 /// The TypeScript files of a resource, with the side their path names.
 fn sources(root: &Path) -> Vec<(PathBuf, FileSide)> {
     fn go(dir: &Path, side: FileSide, out: &mut Vec<(PathBuf, FileSide)>, depth: usize) {
