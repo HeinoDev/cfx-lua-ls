@@ -151,6 +151,8 @@ struct Q<'a> {
     nesting: Cell<usize>,
     states: RefCell<HashMap<(Option<usize>, FileSide), StateFiles<'a>>>,
     exports: RefCell<HashMap<String, Option<Rc<RawExports>>>>,
+    /// The classes `---@class` binds to a global, local or table.
+    bound: RefCell<HashMap<Base, Rc<Vec<Base>>>>,
 }
 
 /// A resource's exports before they are shown: resource, members, the side
@@ -269,7 +271,15 @@ fn side_sees(asking: FileSide, other: FileSide) -> bool {
 
 impl<'a> Q<'a> {
     fn new(ws: &'a Workspace, overlay: Option<(&'a str, &'a api::FileApi)>) -> Q<'a> {
-        Q { ws, overlay, budget: Cell::new(BUDGET), nesting: Cell::new(0), states: RefCell::default(), exports: RefCell::default() }
+        Q {
+            ws,
+            overlay,
+            budget: Cell::new(BUDGET),
+            nesting: Cell::new(0),
+            states: RefCell::default(),
+            exports: RefCell::default(),
+            bound: RefCell::default(),
+        }
     }
 
     fn step(&self) -> bool {
@@ -902,6 +912,13 @@ impl<'a> Q<'a> {
                 }
             }
         }
+        // `---@class C` on the assignment (`C = {}`, `local M = setmetatable({}, mt)`):
+        // C's `---@field`s.
+        if exact || !a.path.is_empty() {
+            for base in self.bound_classes(&a.base).iter() {
+                out.push(Anchor { base: base.clone(), path: a.path.clone() });
+            }
+        }
         let top = if exact { a.path.len() } else { a.path.len().saturating_sub(1) };
         for k in 0..=top {
             if !exact && k == a.path.len() {
@@ -921,6 +938,29 @@ impl<'a> Q<'a> {
             }
         }
         out
+    }
+
+    fn bound_classes(&self, base: &Base) -> Rc<Vec<Base>> {
+        if let Some(v) = self.bound.borrow().get(base) {
+            return v.clone();
+        }
+        let owner = match base {
+            Base::Global { name, .. } => Owner::Global(name.clone()),
+            Base::Local { decl, .. } => Owner::Local(*decl),
+            Base::Table { id, .. } => Owner::Table(*id),
+            Base::Class { .. } => return Rc::default(),
+        };
+        let a = Anchor { base: base.clone(), path: Vec::new() };
+        let mut out = Vec::new();
+        for (file, cx) in self.anchor_files(&a) {
+            let Some(api) = self.api(file) else { continue };
+            for (_, c) in api.class_binds.iter().filter(|(o, _)| *o == owner) {
+                out.push(Base::Class { name: c.clone(), res: cx.res, side: cx.side });
+            }
+        }
+        let v = Rc::new(out);
+        self.bound.borrow_mut().insert(base.clone(), v.clone());
+        v
     }
 
     fn item(&self, m: &Member) -> ApiItem {
@@ -3113,6 +3153,29 @@ exports('D{i}', function(a) end)
         let used = BUDGET - q.budget.get();
         assert!(used < 200, "budget used: {used}");
         assert!((0..20).all(|i| raw.1.iter().any(|m| m.name == format!("D{i}"))), "{:?}", raw.1.iter().map(|m| &m.name).collect::<Vec<_>>());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// `---@class` on a global's assignment gives the global the class's
+    /// `---@field`s in other files, whatever the value (`{}`, `setmetatable`)
+    /// and with a `---@diagnostic` line in between (ai-lib's `aiLib`).
+    #[test]
+    fn class_on_global_assignment() {
+        let root = std::env::temp_dir().join(format!("cfx-classglobal-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "res/fxmanifest.lua", "shared_script 'defs.lua'\nclient_script 'use.lua'\n");
+        write(
+            &root,
+            "res/defs.lua",
+            "---@class A1\n---@field a fun(x: integer)\nA1 = {}\n\n---@class A2\n---@field a fun(x: integer)\n---@diagnostic disable-next-line: lowercase-global\nA2 = setmetatable({ side = 1 }, { __index = function() end })\n",
+        );
+        write(&root, "res/use.lua", "local x = 1\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let file = root.join("res/use.lua");
+        let text = std::fs::read_to_string(&file).unwrap();
+        let of = |e: &str| ws.members_of_expression(&file, &text, e).unwrap_or_default();
+        assert_eq!(names(&of("A1")), ["a"]);
+        assert_eq!(names(&of("A2")), ["a", "side"]);
         std::fs::remove_dir_all(&root).unwrap();
     }
 
