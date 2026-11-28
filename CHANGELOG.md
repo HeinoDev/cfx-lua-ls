@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.5.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.4.0...v1.5.0) (2026-11-28)
+
+
+### New Features
+
+* **ai-lib:** ai/cache-* suggests aiLib.cache for PlayerPedId, PlayerId, GetPlayerServerId, the own vehicle and weapon ([f64c02c](https://github.com/TGIANN/cfx-lua-ls/commit/f64c02c287ac0e4732d12fe8744a8ec8e1be2160))
+* **ai-lib:** aiLib. completes the modules of the file's side; ai/wrong-side flags a module of the other side ([3d353b9](https://github.com/TGIANN/cfx-lua-ls/commit/3d353b9837ba1bbd0a0a4c33135407e4c3f243fa))
+* **ai-lib:** events and callbacks of aiLib in the event index ([872dac4](https://github.com/TGIANN/cfx-lua-ls/commit/872dac40089e886466f3f27b6fe27c1ad9aed60e))
+* **ai-lib:** unchecked-net-arg reads aiLib.onClientEvent and aiLib.onClientCallback handlers ([058f755](https://github.com/TGIANN/cfx-lua-ls/commit/058f755fe037eb7b8c07603355f5bad4b6234115))
+* **ts:** edited TypeScript files update the index without a restart ([4c019d9](https://github.com/TGIANN/cfx-lua-ls/commit/4c019d91c21e15eed6269578f239d4be3d287cf0))
+* **ts:** read exports and events from TypeScript sources ([0a53f11](https://github.com/TGIANN/cfx-lua-ls/commit/0a53f1152f5e763eac6b1d540b45d3fafbbd2dcd))
+
+
+### Bug Fixes
+
+* **lint:** own deprecations are a struck-through hint, not hidden ([f9b162b](https://github.com/TGIANN/cfx-lua-ls/commit/f9b162b2b19faff9ab91d294b96275cbfe398e3b))
+* **lint:** placeholders, own deprecations and directive notes ([588607a](https://github.com/TGIANN/cfx-lua-ls/commit/588607aef4deaab7fb09a5d5ff1013167475e18c))
+* **types:** a global, local or table with `---@class` on its assignment has the class's fields in other files ([0f9a2d8](https://github.com/TGIANN/cfx-lua-ls/commit/0f9a2d8f77021da4d55e4c5dfb7e86053f9197b5))
+* **workspace:** `check .` inside a resource names it after its folder ([9f9b11c](https://github.com/TGIANN/cfx-lua-ls/commit/9f9b11c74b630c0c4a6214beef1e9049b4302695))
+
+
+### Performance
+
+* **exports:** a resource reading its own exports while registering them builds the list once ([9f9b11c](https://github.com/TGIANN/cfx-lua-ls/commit/9f9b11c74b630c0c4a6214beef1e9049b4302695))
+
 ## [1.4.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.3.0...v1.4.0) (2026-11-26)
 
 
