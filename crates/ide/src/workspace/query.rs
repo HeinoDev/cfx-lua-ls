@@ -1109,6 +1109,11 @@ impl<'a> Q<'a> {
         if let Some(v) = self.exports.borrow().get(&key) {
             return v.clone();
         }
+        // A resource whose export registration reads its own exports
+        // (`local core = exports['ai-core']` in one of its files) asks again while
+        // the list is being built: that inner ask sees none, instead of building
+        // the list again at every level until the budget runs out.
+        self.exports.borrow_mut().insert(key.clone(), None);
         let v = self.exports_uncached(name).map(Rc::new);
         self.exports.borrow_mut().insert(key, v.clone());
         v
@@ -3082,6 +3087,32 @@ local r = s:rep(7)
             "{found:?}"
         );
         assert!(found[0].2.contains("use GetPlayer") && found[1].2.contains("Did you mean `GetPlayer`?"), "{found:?}");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// A resource that registers exports through a name holding its own exports
+    /// (`local core = exports['core']`, ai-core's bridge) builds its list once:
+    /// the ask from inside the build sees none instead of starting it again.
+    #[test]
+    fn own_exports_read_while_registering() {
+        let root = std::env::temp_dir().join(format!("cfx-ownexp-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "core/fxmanifest.lua", "server_script 's.lua'
+");
+        let mut text = String::from("local core = exports['core']
+");
+        for i in 0..20 {
+            text.push_str(&format!("core.registerExport('E{i}', function(a) end)
+exports('D{i}', function(a) end)
+"));
+        }
+        write(&root, "core/s.lua", &text);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let q = Q::new(&ws, None);
+        let raw = q.exports_raw("core").unwrap();
+        let used = BUDGET - q.budget.get();
+        assert!(used < 200, "budget used: {used}");
+        assert!((0..20).all(|i| raw.1.iter().any(|m| m.name == format!("D{i}"))), "{:?}", raw.1.iter().map(|m| &m.name).collect::<Vec<_>>());
         std::fs::remove_dir_all(&root).unwrap();
     }
 

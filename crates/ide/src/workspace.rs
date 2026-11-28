@@ -434,7 +434,12 @@ impl Workspace {
                 // `fxmanifest.lua` wins over `__resource.lua`; keep the first.
                 continue;
             }
-            let name = root.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            // `check .` from inside a resource: the folder's own name.
+            let name = root
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .or_else(|| root.canonicalize().ok()?.file_name().map(|n| n.to_string_lossy().into_owned()))
+                .unwrap_or_default();
             let id = self.resources.len();
             let (js_exports, foreign) = foreign_scripts(&root, &manifest);
             self.resources.push(Resource {
