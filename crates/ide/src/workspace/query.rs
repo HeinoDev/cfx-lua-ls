@@ -390,6 +390,45 @@ impl<'a> Q<'a> {
             .collect()
     }
 
+    /// ai-lib in a state: the `init.lua` that defines the global `aiLib`, with
+    /// the `lua/` folder its modules load from beside it (`@ai-lib/init.lua`,
+    /// or a copy such as ai-core's `bridge/lib/`). (resource, folder prefix).
+    fn ai_lib(&self, res: Option<usize>, side: FileSide) -> Option<(usize, String)> {
+        let owner = Owner::Global("aiLib".into());
+        self.state_files(res, side).iter().find_map(|f| {
+            let e = self.entry(f)?;
+            let id = e.resource?;
+            let prefix = e.rel.strip_suffix("init.lua").filter(|p| p.is_empty() || p.ends_with('/'))?;
+            if self.api(f)?.defs_of(&owner).is_empty() {
+                return None;
+            }
+            let modules = format!("{prefix}lua/");
+            self.ws.resources[id].files.iter().any(|g| self.entry(g).is_some_and(|x| x.rel.starts_with(&modules))).then(|| (id, prefix.to_string()))
+        })
+    }
+
+    /// The side an ai-lib module runs on: it loads `lua/<side>/<name>.lua`, else
+    /// `lua/shared/<name>.lua`. `None`: no module file (set in `init.lua`).
+    fn ai_module_side(&self, (id, prefix): &(usize, String), name: &str) -> Option<FileSide> {
+        let file = format!("{name}.lua");
+        let (mut client, mut server, mut shared) = (false, false, false);
+        for f in &self.ws.resources[*id].files {
+            let Some(rest) = self.entry(f).and_then(|e| e.rel.strip_prefix(prefix.as_str())?.strip_prefix("lua/")) else { continue };
+            match rest.split_once('/') {
+                Some(("client", n)) if n == file => client = true,
+                Some(("server", n)) if n == file => server = true,
+                Some(("shared", n)) if n == file => shared = true,
+                _ => {}
+            }
+        }
+        match (client, server, shared) {
+            (_, _, true) | (true, true, _) => Some(FileSide::Shared),
+            (true, false, false) => Some(FileSide::Client),
+            (false, true, false) => Some(FileSide::Server),
+            _ => None,
+        }
+    }
+
     /// The files that may define the anchor or its fields, with their state.
     fn anchor_files(&self, a: &Anchor) -> Vec<(&'a str, Cx)> {
         match &a.base {
@@ -885,6 +924,15 @@ impl<'a> Q<'a> {
         }
         for alias in self.aliases(a, true) {
             self.members(&alias, out, seen);
+        }
+        // ai-lib's modules of the other side raise an error there.
+        if let Base::Global { name, res, side } = &a.base
+            && name == "aiLib"
+            && a.path.is_empty()
+            && matches!(side, FileSide::Client | FileSide::Server)
+            && let Some(lib) = self.ai_lib(*res, *side)
+        {
+            out.retain(|m| self.ai_module_side(&lib, &m.name).is_none_or(|s| side_sees(*side, s)));
         }
     }
 
@@ -1471,6 +1519,7 @@ impl Workspace {
         };
         let mut arities = ArityCx { known: HashMap::new(), written: HashSet::new() };
         let mut locale_keys: Option<Option<HashSet<String>>> = None;
+        let mut ai_lib: Option<Option<(usize, String)>> = None;
         arities.written = names
             .refs
             .iter()
@@ -1486,6 +1535,24 @@ impl Workspace {
                 && self.no_discard(&q, &cx, text, parse, names, &call)
             {
                 push("discard-returns", call.text_range(), "The return values of this function cannot be discarded.".to_string(), None);
+            }
+            if n.kind() == INDEX_EXPR
+                && matches!(cx.side, FileSide::Client | FileSide::Server)
+                && let Some(root) = n.first_child().filter(|c| c.kind() == NAME_EXPR && &text[c.text_range()] == "aiLib")
+                && root.first_token().is_some_and(|t| api::is_global(names, t.text_range()))
+                && let Some(field) = crate::lint::field_name(&n)
+                && let Some(lib) = ai_lib.get_or_insert_with(|| q.ai_lib(cx.res, cx.side))
+                && let Some(side) = q.ai_module_side(lib, field.text())
+                && !side_sees(cx.side, side)
+            {
+                let (here, there) = if cx.side == FileSide::Client { ("client", "server") } else { ("server", "client") };
+                let name = field.text();
+                push(
+                    "ai/wrong-side",
+                    n.text_range(),
+                    format!("`aiLib.{name}` is {there}-only: ai-lib has no `lua/{here}/{name}.lua` or `lua/shared/{name}.lua`, so reading it on the {here} raises an error."),
+                    None,
+                );
             }
             if matches!(n.kind(), CALL_EXPR | METHOD_CALL_EXPR) {
                 for (code, range, message) in self.arity_lints(&q, &cx, text, names, &n, &mut arities) {
@@ -3176,6 +3243,55 @@ exports('D{i}', function(a) end)
         let of = |e: &str| ws.members_of_expression(&file, &text, e).unwrap_or_default();
         assert_eq!(names(&of("A1")), ["a"]);
         assert_eq!(names(&of("A2")), ["a", "side"]);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// ai-lib: `aiLib.` lists the modules of the file's side (from the
+    /// `lua/<side>/<name>.lua` layout), and a module of the other side is an error
+    /// in a client or server file, not in a shared one. A part
+    /// (`lua/client/Points/point.lua`) is not a module.
+    #[test]
+    fn ai_lib_sides() {
+        let root = std::env::temp_dir().join(format!("cfx-ailib-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "ai-lib/fxmanifest.lua", "files { 'init.lua', 'lua/client/*.lua' }\n");
+        write(
+            &root,
+            "ai-lib/init.lua",
+            "---@class AiLib\n---@field side 'client'|'server'\n---@field cl fun() client\n---@field sv fun() server\n---@field sh fun()\n---@field both fun()\n---@field point fun()\n---@diagnostic disable-next-line: lowercase-global\naiLib = setmetatable({ side = 'client' }, {})\n",
+        );
+        for f in ["lua/client/cl.lua", "lua/server/sv.lua", "lua/shared/sh.lua", "lua/client/both.lua", "lua/server/both.lua", "lua/client/Points/point.lua"] {
+            write(&root, &format!("ai-lib/{f}"), "return function() end\n");
+        }
+        write(&root, "app/fxmanifest.lua", "shared_scripts { '@ai-lib/init.lua', 'sh.lua' }\nclient_script 'c.lua'\nserver_script 's.lua'\n");
+        write(&root, "app/c.lua", "aiLib.cl()\naiLib.sv()\naiLib.both()\naiLib.point()\n");
+        write(&root, "app/s.lua", "aiLib.sv()\naiLib.cl()\naiLib.sh()\n");
+        write(&root, "app/sh.lua", "if aiLib.side == 'server' then aiLib.sv() else aiLib.cl() end\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let wrong = |rel: &str| {
+            let file = root.join(rel);
+            let text = std::fs::read_to_string(&file).unwrap();
+            let p = crate::parse(&text);
+            let n = crate::names(&p, &text);
+            crate::workspace::lint_file(&ws, &file, &p, &text, &n, &crate::lint::LintConfig::default())
+                .into_iter()
+                .filter(|l| l.code == "ai/wrong-side")
+                .map(|l| text[l.range].to_string())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(wrong("app/c.lua"), ["aiLib.sv"]);
+        assert_eq!(wrong("app/s.lua"), ["aiLib.cl"]);
+        assert!(wrong("app/sh.lua").is_empty());
+        let members = |rel: &str| {
+            let file = root.join(rel);
+            let text = std::fs::read_to_string(&file).unwrap();
+            let mut v: Vec<String> = ws.members_of_expression(&file, &text, "aiLib").unwrap_or_default().into_iter().map(|i| i.name).collect();
+            v.sort();
+            v
+        };
+        assert_eq!(members("app/c.lua"), ["both", "cl", "point", "sh", "side"]);
+        assert_eq!(members("app/s.lua"), ["both", "point", "sh", "side", "sv"]);
+        assert_eq!(members("app/sh.lua"), ["both", "cl", "point", "sh", "side", "sv"]);
         std::fs::remove_dir_all(&root).unwrap();
     }
 

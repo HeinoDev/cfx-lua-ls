@@ -190,6 +190,8 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("ox/keybind", Some(Severity::Hint)),
     ("ox/add-command", Some(Severity::Hint)),
     ("ox/raycast", Some(Severity::Hint)),
+    // ai-lib (where a resource loads `@ai-lib/init.lua` or carries a copy)
+    ("ai/wrong-side", Some(Severity::Error)),
     // Lua performance
     ("perf/concat-in-loop", Some(Severity::Warning)),
     ("perf/table-insert-append", Some(Severity::Hint)),

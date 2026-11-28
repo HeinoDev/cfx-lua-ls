@@ -194,6 +194,18 @@ Only where the manifest loads `@ox_lib/init.lua` for the file's side.
 | `ox/add-command` | manual `chat:addSuggestion` | H | |
 | `ox/raycast` | hand-rolled shape tests | H | |
 
+## ai-lib
+
+Where `aiLib` comes from ai-lib: a resource that loads `@ai-lib/init.lua`, or one
+that carries a copy (ai-core's `bridge/lib/`). ai-lib loads `aiLib.<name>` on
+first use from `lua/<side>/<name>.lua`, else `lua/shared/<name>.lua`; that layout
+gives each module its side, and `aiLib.` completes only the modules of the
+file's side.
+
+| id | flags | level | fix |
+|---|---|---|---|
+| `ai/wrong-side` | `aiLib.<name>` in a client file when ai-lib has the module only on the server, or the reverse (ai-lib raises an error on first use). Shared files are left alone: they can test `aiLib.side` | E | |
+
 ## Lua performance
 
 | id | flags | level | fix |

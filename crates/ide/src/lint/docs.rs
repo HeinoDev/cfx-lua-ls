@@ -283,6 +283,10 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ("ox/keybind", "Key polling in a loop or `RegisterKeyMapping`: `lib.addKeybind`."),
     ("ox/add-command", "Manual `chat:addSuggestion`: `lib.addCommand` registers the command with its suggestion and permissions."),
     ("ox/raycast", "Hand-rolled shape tests: `lib.raycast.fromCoords` / `lib.raycast.cam`."),
+    (
+        "ai/wrong-side",
+        "`aiLib.<name>` in a client file where ai-lib has the module only for the server (`lua/server/<name>.lua`, no `lua/client/` or `lua/shared/` file), or the reverse: ai-lib raises an error on first use.",
+    ),
     ("perf/concat-in-loop", "`s = s .. x` on the same variable in a loop is quadratic; collect parts and `table.concat` them."),
     ("perf/table-insert-append", "`table.insert(t, v)` is a function call; `t[#t + 1] = v` is not."),
     ("perf/sequential-index-keys", "`{ [1] = a, [2] = b }` fills the hash part; `{ a, b }` fills the array part."),
