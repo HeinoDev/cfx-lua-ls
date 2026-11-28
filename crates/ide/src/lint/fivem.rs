@@ -37,16 +37,21 @@ fn called_name(call: &SyntaxNode) -> Option<String> {
 }
 
 /// A server net event handler (`RegisterNetEvent(name, fn)`, or
-/// `AddEventHandler(name, fn)` for a name the file registers as a net event)
-/// passing one of its parameters, read nowhere before, straight into a money,
-/// item, weapon, job or permission call.
+/// `AddEventHandler(name, fn)` for a name the file registers as a net event, or
+/// ai-lib's `aiLib.onClientEvent` / `aiLib.onClientCallback`, whose first
+/// parameter is the sender's id) passing one of its parameters, read nowhere
+/// before, straight into a money, item, weapon, job or permission call.
 fn unchecked_net_arg(l: &mut Linter, func: &SyntaxNode) {
     if l.ctx.side != FileSide::Server {
         return;
     }
     let Some(call) = func.parent().filter(|p| p.kind() == ARG_LIST).and_then(|a| a.parent()) else { return };
-    let net = match l.callee(&call).as_deref() {
+    let callee = l.callee(&call);
+    // ai-lib's gate checks the sender, the rate and an ace, not the arguments.
+    let ai_lib = matches!(callee.as_deref(), Some("aiLib.onClientEvent" | "aiLib.onClientCallback"));
+    let net = match callee.as_deref() {
         Some("RegisterNetEvent" | "RegisterServerEvent") => true,
+        _ if ai_lib => true,
         Some("AddEventHandler") => {
             let name = Linter::args(&call).first().filter(|a| a.kind() == LITERAL_EXPR).map(|a| l.src(a.text_range()).trim().to_string());
             name.is_some_and(|n| {
@@ -68,8 +73,15 @@ fn unchecked_net_arg(l: &mut Linter, func: &SyntaxNode) {
     }
     let Some(params) = func.children().find(|c| c.kind() == FUNC_BODY).and_then(|b| b.children().find(|c| c.kind() == PARAM_LIST)) else { return };
     let prange = params.text_range();
-    let decls: Vec<usize> =
-        l.names.decls.iter().enumerate().filter(|(_, d)| d.kind == crate::names::DeclKind::Param && prange.contains_range(d.range)).map(|(i, _)| i).collect();
+    let decls: Vec<usize> = l
+        .names
+        .decls
+        .iter()
+        .enumerate()
+        .filter(|(_, d)| d.kind == crate::names::DeclKind::Param && prange.contains_range(d.range))
+        .map(|(i, _)| i)
+        .skip(usize::from(ai_lib))
+        .collect();
     if decls.is_empty() {
         return;
     }

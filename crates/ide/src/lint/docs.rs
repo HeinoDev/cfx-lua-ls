@@ -249,7 +249,7 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ),
     (
         "fivem/unchecked-net-arg",
-        "A server net event handler (`RegisterNetEvent(name, fn)`, or `AddEventHandler` for a name the file registers as a net event) passing one of its parameters, read nowhere before, straight into a money, item, weapon, job or permission call (`addMoney`, `addAccountMoney`, `addInventoryItem`, `AddItem`, `setJob`, ...). The client chooses that value: check its type and range, and that the player may do it. Any earlier read of the parameter (a check, `tonumber`, a lookup) keeps it silent.",
+        "A server net event handler (`RegisterNetEvent(name, fn)`, `AddEventHandler` for a name the file registers as a net event, or ai-lib's `aiLib.onClientEvent` / `aiLib.onClientCallback` after their first parameter, the sender's id) passing one of its parameters, read nowhere before, straight into a money, item, weapon, job or permission call (`addMoney`, `addAccountMoney`, `addInventoryItem`, `AddItem`, `setJob`, ...). The client chooses that value: check its type and range, and that the player may do it. Any earlier read of the parameter (a check, `tonumber`, a lookup) keeps it silent.",
     ),
     (
         "fivem/source-after-wait",

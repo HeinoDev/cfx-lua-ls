@@ -451,6 +451,20 @@ fn unchecked_net_args() {
     let f = run(text, &server);
     assert_eq!(only(&f, "fivem/unchecked-net-arg"), ["item", "amount"], "{f:?}");
     assert!(only(&codes(text), "fivem/unchecked-net-arg").is_empty());
+    // ai-lib's handlers: the first parameter is the sender's id, the rest come
+    // from the client (the options gate the rate and an ace, not the values).
+    let text = "aiLib.onClientEvent('a:pay', function(src, amount)
+  exports['ai-core']:AddMoney(src, 'cash', amount)
+end, { rate = { count = 1, windowMs = 1000 } })
+aiLib.onClientCallback('a:buy', function(src, item)
+  return exports.inv:AddItem(src, item, 1)
+end)
+aiLib.onClientEvent('a:ok', function(src, n)
+  if type(n) ~= 'number' then return end
+  exports['ai-core']:AddMoney(src, 'cash', n)
+end)
+";
+    assert_eq!(only(&run(text, &server), "fivem/unchecked-net-arg"), ["amount", "item"]);
 }
 
 #[test]
