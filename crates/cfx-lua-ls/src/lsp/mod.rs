@@ -507,8 +507,16 @@ impl Server<'_> {
     fn event_completion(&self, doc: &Document, ev: &cfx_lua_ide::EventAt, offset: cfx_lua_ide::TextSize) -> lsp_types::CompletionResponse {
         const MAX: usize = 300;
         let typed = doc.text[usize::from(ev.content.start())..usize::from(offset)].to_ascii_lowercase();
-        let mut names: Vec<(String, usize, usize)> =
-            self.ws.event_names().into_iter().filter(|(n, _, _)| n.to_ascii_lowercase().contains(&typed) && *n != ev.name).collect();
+        // ai-lib's callbacks by the name written, without their net event prefix.
+        let prefix = cfx_lua_ide::CALLBACK_PREFIX;
+        let mut names: Vec<(String, usize, usize)> = self
+            .ws
+            .event_names()
+            .into_iter()
+            .filter(|(n, _, _)| *n != ev.name && n.starts_with(prefix) == ev.callback)
+            .map(|(n, h, t)| (if ev.callback { n[prefix.len()..].to_string() } else { n }, h, t))
+            .filter(|(n, _, _)| n.to_ascii_lowercase().contains(&typed))
+            .collect();
         names.sort_by_key(|(n, h, t)| (if ev.handler { *t == 0 } else { *h == 0 }, !n.to_ascii_lowercase().starts_with(&typed)));
         let incomplete = names.len() > MAX;
         let range = convert::range(&doc.index, ev.content, self.encoding);

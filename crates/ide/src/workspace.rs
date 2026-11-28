@@ -495,7 +495,7 @@ impl Workspace {
                 files.push(k.clone());
             }
         }
-        for (n, _) in &api.event_handlers {
+        for (n, ..) in &api.event_handlers {
             let files = self.event_handler_files.entry(n.clone()).or_default();
             if !files.contains(&k) {
                 files.push(k.clone());
@@ -560,7 +560,7 @@ impl Workspace {
                 }
             }
         }
-        for (n, _) in &api.event_handlers {
+        for (n, ..) in &api.event_handlers {
             if let Some(files) = self.event_handler_files.get_mut(n) {
                 files.retain(|f| f != k);
                 if files.is_empty() {

@@ -2220,7 +2220,7 @@ impl Workspace {
         }
         let mut files: Vec<&str> =
             self.event_handler_files.get(name).into_iter().flatten().map(String::as_str).filter(|f| *f != k).collect();
-        if overlay.event_handlers.iter().any(|(n, _)| n == name) {
+        if overlay.event_handlers.iter().any(|(n, ..)| n == name) {
             files.push(k);
         }
         let mut found: Option<(usize, usize)> = None;
@@ -2237,7 +2237,7 @@ impl Workspace {
                 return None;
             }
             let fapi = q.api(file)?;
-            for (_, handler) in fapi.event_handlers.iter().filter(|(n, _)| n == name) {
+            for (_, handler, sender_first) in fapi.event_handlers.iter().filter(|(n, ..)| n == name) {
                 q.budget.set(BUDGET);
                 let arity = match handler {
                     Ref::Func(id) => func_arity(fapi.funcs.get(*id as usize)?)?,
@@ -2258,6 +2258,9 @@ impl Workspace {
                         }
                     }
                 };
+                // ai-lib passes the sender's id before what was sent.
+                let shift = usize::from(*sender_first);
+                let arity = (arity.0.checked_sub(shift)?, arity.1.saturating_sub(shift));
                 if found.is_some_and(|f| f != arity) {
                     return None;
                 }
@@ -2712,6 +2715,25 @@ mod tests {
 
     #[test]
     fn event_arguments_against_the_handlers() {
+        // ai-lib: `aiLib.onClientEvent` handlers take the sender's id first.
+        let root = std::env::temp_dir().join(format!("cfx-evargs-ai-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "app/fxmanifest.lua", "client_script 'c.lua'\nserver_script 's.lua'\n");
+        write(&root, "app/s.lua", "aiLib.onClientEvent('app:pay', function(src, amount) print(src, amount) end)\n");
+        let text = "TriggerServerEvent('app:pay', 1, 2)\nTriggerServerEvent('app:pay', 1)\n";
+        write(&root, "app/c.lua", text);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let p = crate::parse(text);
+        let n = crate::names(&p, text);
+        let found: Vec<&str> = crate::workspace::lint_file(&ws, &root.join("app/c.lua"), &p, text, &n, &crate::lint::LintConfig::default())
+            .into_iter()
+            .filter(|l| l.code.starts_with("fivem/event-"))
+            .map(|l| &text[l.range])
+            .collect();
+        assert_eq!(found, ["2"]);
+        assert_eq!(ws.event_sites("app:pay").len(), 3);
+        std::fs::remove_dir_all(&root).unwrap();
+
         let root = std::env::temp_dir().join(format!("cfx-evargs-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         write(&root, "app/fxmanifest.lua", "client_script 'c.lua'\nserver_script 's.lua'\n");

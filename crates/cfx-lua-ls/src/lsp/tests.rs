@@ -531,6 +531,39 @@ fn event_names_across_resources() {
     std::fs::remove_dir_all(&root).unwrap();
 }
 
+/// ai-lib's callbacks: names without the `aicore:cb:` prefix inside
+/// `aiLib.triggerServerCallback('`, and the jump to `aiLib.onClientCallback`.
+#[test]
+fn ai_lib_callback_names() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-aicb-{}", std::process::id()));
+    let res = root.join("app");
+    std::fs::create_dir_all(&res).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'\nserver_script 'server.lua'\n").unwrap();
+    std::fs::write(res.join("server.lua"), "RegisterNetEvent('app:ev', function() end)\naiLib.onClientCallback('app:shop', function(src) end)\n").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("client.lua"));
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = "aiLib.triggerServerCallback('app:')\nTriggerServerEvent('app:')\nlocal r = aiLib.triggerServerCallback('app:shop', {})\n";
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
+    let labels = |line: u32, character: u32, c: &mut Client| -> Vec<String> {
+        let items = c.request("textDocument/completion", json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }));
+        items["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(labels(0, 33, &mut c), ["app:shop"]);
+    assert_eq!(labels(1, 24, &mut c), ["app:ev"]);
+    let def = c.request("textDocument/definition", json!({ "textDocument": { "uri": file }, "position": { "line": 2, "character": 42 } }));
+    let def = def.as_array().unwrap();
+    assert_eq!(def.len(), 1, "{def:?}");
+    assert!(def[0]["uri"].as_str().unwrap().ends_with("app/server.lua"), "{def:?}");
+    assert_eq!(def[0]["range"]["start"]["line"], 1);
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
 #[test]
 fn class_fields_and_names_across_files() {
     let root = std::env::temp_dir().join(format!("cfx-lua-ls-typed-{}", std::process::id()));

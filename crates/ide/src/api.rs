@@ -166,8 +166,10 @@ pub struct FileApi {
     pub export_events: Vec<String>,
     /// Event names the file registers a handler for, with the literal's offset.
     pub events_handled: Vec<(String, u32)>,
-    /// The handler functions among them (`AddEventHandler('e', fn)`).
-    pub event_handlers: Vec<(String, Ref)>,
+    /// The handler functions among them (`AddEventHandler('e', fn)`), and
+    /// whether the handler takes the sender's id first (ai-lib's
+    /// `aiLib.onClientEvent('e', function(source, ...))`).
+    pub event_handlers: Vec<(String, Ref, bool)>,
     /// Event names the file triggers.
     pub events_triggered: Vec<(String, u32)>,
     /// Of those, the ones sent to the server (`TriggerServerEvent`,
@@ -1074,7 +1076,7 @@ impl Builder<'_> {
                     if let Some(name) = first_string.clone() {
                         if let Some(rowan::NodeOrToken::Node(v)) = a.get(1) {
                             let handler = self.reference(v, 0);
-                            self.api.event_handlers.push((name.clone(), handler));
+                            self.api.event_handlers.push((name.clone(), handler, false));
                         }
                         self.api.events_handled.push((name, first_offset));
                     }
@@ -1094,6 +1096,32 @@ impl Builder<'_> {
                         }
                         self.api.events_triggered.push((name, first_offset));
                     }
+                }
+                _ => {}
+            }
+        }
+        // ai-lib's events and callbacks; a callback travels as the net event
+        // `aicore:cb:<name>` (ai-lib's wire format, the TypeScript lib's too).
+        if callee.kind() == INDEX_EXPR
+            && let Some(root) = callee.first_child().filter(|r| r.kind() == NAME_EXPR && &self.text[r.text_range()] == "aiLib")
+            && root.first_token().is_some_and(|t| is_global(self.names, t.text_range()))
+            && let Some(name) = first_string.clone()
+        {
+            let callback = format!("{}{name}", crate::assist::CALLBACK_PREFIX);
+            match callee_text.strip_prefix("aiLib.").unwrap_or("") {
+                f @ ("onClientEvent" | "onServerEvent") => {
+                    if let Some(rowan::NodeOrToken::Node(v)) = a.get(1) {
+                        let r = self.reference(v, 0);
+                        self.api.event_handlers.push((name.clone(), r, f == "onClientEvent"));
+                    }
+                    self.api.events_handled.push((name, first_offset));
+                }
+                "onClientCallback" | "onServerCallback" => self.api.events_handled.push((callback, first_offset)),
+                f @ ("triggerServerCallback" | "triggerClientCallback" | "callAction") => {
+                    if f != "triggerClientCallback" && !self.api.server_bound.contains(&callback) {
+                        self.api.server_bound.push(callback.clone());
+                    }
+                    self.api.events_triggered.push((callback, first_offset));
                 }
                 _ => {}
             }
