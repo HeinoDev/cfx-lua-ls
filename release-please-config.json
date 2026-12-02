@@ -23,6 +23,7 @@
         { "type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='cfx-lua-syntax')].version" },
         { "type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='cfx-lua-ide')].version" },
         { "type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='cfx-lua-fmt')].version" },
+        { "type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='cfx-lua-assets')].version" },
         { "type": "json", "path": "editors/vscode/package.json", "jsonpath": "$.version" },
         { "type": "json", "path": "editors/vscode/package-lock.json", "jsonpath": "$.version" },
         { "type": "json", "path": "editors/vscode/package-lock.json", "jsonpath": "$.packages[''].version" }
