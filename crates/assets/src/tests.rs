@@ -98,7 +98,7 @@ fn pointers_are_bounds_checked() {
     let file = build(165, &sys, &pages(1, 9), flags(1), flags(1));
     let r = open(&file, AssetType::Ydr).unwrap();
     assert_eq!(r.u32(SYSTEM_BASE + 0x10), Some(0x1234_5678));
-    assert_eq!(r.c_str(SYSTEM_BASE + 0x20, 64), Some("hello"));
+    assert_eq!(r.c_str(SYSTEM_BASE + 0x20, 64).as_deref(), Some("hello"));
     assert_eq!(r.c_str(SYSTEM_BASE + 0x20, 3), None);
     assert_eq!(r.bytes(GRAPHICS_BASE, 1), Some(&[9u8][..]));
     assert_eq!(r.u32(SYSTEM_BASE + 0x1ffe), None);
@@ -189,4 +189,62 @@ fn ycd_clips_read_and_damage_is_bounded() {
     // One list of 256 parts is fine; the page cannot hold it twice over.
     let list = ycd::clips(&ycd_page(1, 256, 0)).unwrap();
     assert!(matches!(&list[0].kind, ycd::ClipKind::List { parts, .. } if parts.len() == 256));
+}
+
+#[test]
+fn open_system_leaves_graphics_out() {
+    // Graphics that do not compress, so cutting the file cuts them.
+    let mut x = 1u32;
+    let graphics: Vec<u8> = (0..pages(2, 0).len())
+        .map(|_| {
+            x = x.wrapping_mul(1_103_515_245).wrapping_add(12345);
+            (x >> 16) as u8
+        })
+        .collect();
+    let file = build(13, &pages(1, 3), &graphics, flags(1), flags(2));
+    let r = open_system(&file, AssetType::Ytd).unwrap();
+    assert_eq!(r.system, pages(1, 3));
+    assert!(r.graphics.is_empty());
+    // A file cut inside its graphics pages still has all of its system pages.
+    assert!(open_system(&file[..file.len() / 2], AssetType::Ytd).is_ok());
+    assert!(open(&file[..file.len() / 2], AssetType::Ytd).is_err());
+}
+
+/// Gives at most 7 bytes per read, to cross every piece boundary.
+struct Trickle<'a>(&'a [u8]);
+impl std::io::Read for Trickle<'_> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let n = buf.len().min(7).min(self.0.len());
+        buf[..n].copy_from_slice(&self.0[..n]);
+        self.0 = &self.0[n..];
+        Ok(n)
+    }
+}
+
+#[test]
+fn read_system_matches_open_system() {
+    let mut x = 7u32;
+    let mut noise = |n: usize| -> Vec<u8> {
+        (0..n)
+            .map(|_| {
+                x = x.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                (x >> 16) as u8
+            })
+            .collect()
+    };
+    let file = build(13, &noise(pages(2, 0).len()), &noise(pages(1, 0).len()), flags(2), flags(1));
+    let whole = open_system(&file, AssetType::Ytd).unwrap();
+    for reader in [&mut Trickle(&file) as &mut dyn std::io::Read, &mut std::io::Cursor::new(&file)] {
+        let r = read_system(reader, AssetType::Ytd).unwrap().unwrap();
+        assert_eq!(r.system, whole.system);
+    }
+    // Cut inside the system pages, broken deflate, and every skip reason.
+    let cut = &file[..file.len() / 3];
+    assert!(matches!(read_system(Trickle(cut), AssetType::Ytd).unwrap(), Err(Skip::Truncated { .. })));
+    let mut bad = file.clone();
+    bad[Header::LEN] = 0xff;
+    assert!(read_system(Trickle(&bad), AssetType::Ytd).unwrap().is_err());
+    assert_eq!(read_system(Trickle(b""), AssetType::Ytd).unwrap().err(), Some(Skip::Empty));
+    assert_eq!(read_system(Trickle(b"FXAP\x01\x02"), AssetType::Ytd).unwrap().err(), Some(Skip::Escrow));
+    assert_eq!(read_system(Trickle(&file), AssetType::Ydr).unwrap().err(), Some(Skip::Version { found: 13, expected: 165 }));
 }

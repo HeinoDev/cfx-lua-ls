@@ -6,8 +6,10 @@
 //! checked: a file that is encrypted, damaged or of an unknown layout comes back as
 //! a [`Skip`] with the reason, never as a panic.
 
+pub mod drawable;
 pub mod game;
 pub mod ycd;
+pub mod ytd;
 
 use std::fmt;
 use std::path::Path;
@@ -183,6 +185,77 @@ pub const GRAPHICS_BASE: u64 = 0x6000_0000;
 /// Reads a file of type `ty`: checks what it is and the version its type has,
 /// then inflates its pages.
 pub fn open(bytes: &[u8], ty: AssetType) -> Result<Resource, Skip> {
+    open_pages(bytes, ty, true)
+}
+
+/// [`open`] without the graphics pages (texture pixels, vertex data), which
+/// are left empty: enough for names, sizes and counts, and stops inflating
+/// once the system pages are out.
+pub fn open_system(bytes: &[u8], ty: AssetType) -> Result<Resource, Skip> {
+    open_pages(bytes, ty, false)
+}
+
+/// [`open_system`] reading a piece at a time: stops once the system pages are
+/// out, so a 40 MB texture file costs a few KB of reading. `Err` only for a
+/// read error; the inner result is what [`open_system`] says of the same bytes.
+pub fn read_system(mut file: impl std::io::Read, ty: AssetType) -> std::io::Result<Result<Resource, Skip>> {
+    use miniz_oxide::inflate::stream::{InflateState, inflate};
+    use miniz_oxide::{DataFormat, MZError, MZFlush, MZStatus};
+    let mut chunk = vec![0u8; 64 << 10];
+    // The first piece: enough to say what the file is.
+    let mut input = Vec::new();
+    let mut eof = false;
+    while input.len() < 512 && !eof {
+        let n = file.read(&mut chunk)?;
+        eof = n == 0;
+        input.extend_from_slice(&chunk[..n]);
+    }
+    let header = match classify(&input) {
+        Kind::Resource(h) => h,
+        Kind::Escrow => return Ok(Err(Skip::Escrow)),
+        Kind::Empty => return Ok(Err(Skip::Empty)),
+        Kind::Xml => return Ok(Err(Skip::Xml)),
+        Kind::Unknown(h) => return Ok(Err(Skip::NotResource(h))),
+    };
+    if header.version != ty.version() {
+        return Ok(Err(Skip::Version { found: header.version, expected: ty.version() }));
+    }
+    let declared = header.system_size() + header.graphics_size();
+    if declared > MAX_PAGES {
+        return Ok(Err(Skip::TooLarge(declared)));
+    }
+    let mut system = vec![0u8; header.system_size() as usize];
+    input.drain(..Header::LEN);
+    let mut state = InflateState::new_boxed(DataFormat::Raw);
+    let mut filled = 0;
+    while filled < system.len() {
+        let flush = if eof { MZFlush::Finish } else { MZFlush::None };
+        let r = inflate(&mut state, &input, &mut system[filled..], flush);
+        input.drain(..r.bytes_consumed);
+        filled += r.bytes_written;
+        match r.status {
+            Ok(MZStatus::StreamEnd) => break,
+            Ok(_) | Err(MZError::Buf) => {
+                if r.bytes_consumed == 0 && r.bytes_written == 0 {
+                    // No progress: more input, or the data ends here.
+                    if eof {
+                        break;
+                    }
+                    let n = file.read(&mut chunk)?;
+                    eof = n == 0;
+                    input.extend_from_slice(&chunk[..n]);
+                }
+            }
+            Err(_) => return Ok(Err(Skip::Damaged)),
+        }
+    }
+    if filled < system.len() {
+        return Ok(Err(Skip::Truncated { declared, got: filled as u64 }));
+    }
+    Ok(Ok(Resource { header, system, graphics: Vec::new() }))
+}
+
+fn open_pages(bytes: &[u8], ty: AssetType, with_graphics: bool) -> Result<Resource, Skip> {
     let header = match classify(bytes) {
         Kind::Resource(h) => h,
         Kind::Escrow => return Err(Skip::Escrow),
@@ -199,7 +272,7 @@ pub fn open(bytes: &[u8], ty: AssetType) -> Result<Resource, Skip> {
         return Err(Skip::TooLarge(declared));
     }
     // `declared` fits in usize: it is at most MAX_PAGES.
-    let declared_len = declared as usize;
+    let declared_len = if with_graphics { declared } else { system } as usize;
     use miniz_oxide::inflate::TINFLStatus::{FailedCannotMakeProgress, HasMoreOutput};
     let mut pages = match miniz_oxide::inflate::decompress_to_vec_with_limit(&bytes[Header::LEN..], declared_len) {
         Ok(v) => v,
@@ -213,7 +286,7 @@ pub fn open(bytes: &[u8], ty: AssetType) -> Result<Resource, Skip> {
         return Err(Skip::Truncated { declared, got: pages.len() as u64 });
     }
     pages.truncate(declared_len);
-    let graphics = pages.split_off(system as usize);
+    let graphics = if with_graphics { pages.split_off(system as usize) } else { Vec::new() };
     Ok(Resource { header, system: pages, graphics })
 }
 
@@ -247,7 +320,9 @@ impl Resource {
     }
 
     /// A NUL-terminated string at `ptr`, at most `max` bytes long.
-    pub fn c_str(&self, ptr: u64, max: usize) -> Option<&str> {
+    /// A NUL-ended string of at most `max` bytes; bytes that are not UTF-8
+    /// (some tools write Latin-1) become U+FFFD.
+    pub fn c_str(&self, ptr: u64, max: usize) -> Option<std::borrow::Cow<'_, str>> {
         let (block, base) = match ptr >> 28 {
             5 => (&self.system, SYSTEM_BASE),
             6 => (&self.graphics, GRAPHICS_BASE),
@@ -257,15 +332,20 @@ impl Resource {
         let rest = block.get(start..)?;
         let rest = &rest[..rest.len().min(max)];
         let end = rest.iter().position(|&b| b == 0)?;
-        std::str::from_utf8(&rest[..end]).ok()
+        Some(String::from_utf8_lossy(&rest[..end]))
     }
 }
 
 /// Runs every reader that applies to a file of type `ty` and drops the result
 /// (the damage gate calls it on broken copies).
 pub fn readers(r: &Resource, ty: AssetType) {
-    if ty == AssetType::Ycd {
-        let _ = ycd::clips(r);
+    match ty {
+        AssetType::Ycd => drop(ycd::clips(r)),
+        AssetType::Ytd => drop(ytd::textures(r)),
+        AssetType::Ydr => drop(drawable::ydr(r)),
+        AssetType::Ydd => drop(drawable::ydd(r)),
+        AssetType::Yft => drop(drawable::yft(r)),
+        _ => {}
     }
 }
 

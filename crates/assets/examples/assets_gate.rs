@@ -14,7 +14,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
-use cfx_lua_assets::{AssetType, Resource, open, readers};
+use cfx_lua_assets::{AssetType, Resource, open, read_system, readers};
 use rayon::prelude::*;
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -55,7 +55,7 @@ fn main() {
     let start = Instant::now();
     let reasons: Mutex<BTreeMap<String, usize>> = Mutex::new(BTreeMap::new());
     let panics: Mutex<Vec<(PathBuf, &'static str)>> = Mutex::new(Vec::new());
-    let (read, damaged) = (AtomicUsize::new(0), AtomicUsize::new(0));
+    let (read, damaged, differ) = (AtomicUsize::new(0), AtomicUsize::new(0), AtomicUsize::new(0));
     files.par_iter().enumerate().for_each(|(n, path)| {
         let Ok(bytes) = std::fs::read(path) else { return };
         let ty = AssetType::from_path(path).unwrap();
@@ -75,6 +75,12 @@ fn main() {
         let Some(r) = opened else { return };
         read.fetch_add(1, Ordering::Relaxed);
         guard("readers", &mut || readers(&r, ty));
+        // The piece-at-a-time reader sees the same system pages.
+        guard("read_system", &mut || {
+            if !matches!(read_system(std::io::Cursor::new(&bytes), ty), Ok(Ok(s)) if s.system == r.system) {
+                differ.fetch_add(1, Ordering::Relaxed);
+            }
+        });
         if n % every != 0 {
             return;
         }
@@ -82,6 +88,9 @@ fn main() {
         for cut in [bytes.len() / 4, bytes.len() / 2, bytes.len() - 1] {
             guard("open cut", &mut || {
                 if let Ok(r) = open(&bytes[..cut], ty) {
+                    readers(&r, ty);
+                }
+                if let Ok(Ok(r)) = read_system(&bytes[..cut], ty) {
                     readers(&r, ty);
                 }
             });
@@ -93,6 +102,9 @@ fn main() {
             copy[at] ^= 1 << (rng.next() % 8);
             guard("open flipped", &mut || {
                 if let Ok(r) = open(&copy, ty) {
+                    readers(&r, ty);
+                }
+                if let Ok(Ok(r)) = read_system(&copy[..], ty) {
                     readers(&r, ty);
                 }
             });
@@ -124,9 +136,10 @@ fn main() {
     });
     let panics = panics.into_inner().unwrap();
     println!(
-        "files {}, read {}, damaged copies {}, panics {}, {:.1?}",
+        "files {}, read {}, read_system differs {}, damaged copies {}, panics {}, {:.1?}",
         files.len(),
         read.load(Ordering::Relaxed),
+        differ.load(Ordering::Relaxed),
         damaged.load(Ordering::Relaxed),
         panics.len(),
         start.elapsed()
@@ -137,7 +150,7 @@ fn main() {
     for (p, what) in panics.iter().take(20) {
         println!("  PANIC in {what}: {}", p.display());
     }
-    if !panics.is_empty() {
+    if !panics.is_empty() || differ.load(Ordering::Relaxed) > 0 {
         std::process::exit(1);
     }
 }

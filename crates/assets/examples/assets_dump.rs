@@ -3,7 +3,7 @@
 //!
 //! cargo run --release -p cfx-lua-assets --example assets_dump -- <list.txt>
 
-use cfx_lua_assets::{AssetType, open, ycd};
+use cfx_lua_assets::{AssetType, drawable, open, ycd, ytd};
 use std::path::Path;
 
 fn esc(s: &str) -> String {
@@ -38,6 +38,38 @@ fn ycd_json(r: &cfx_lua_assets::Resource) -> String {
     format!("\"clips\":[{}]", items.join(","))
 }
 
+fn ytd_json(r: &cfx_lua_assets::Resource) -> String {
+    let Some(list) = ytd::textures(r) else { return "\"error\":\"textures\"".into() };
+    let items: Vec<String> = list
+        .iter()
+        .map(|t| {
+            format!(
+                "{{\"name\":\"{}\",\"w\":{},\"h\":{},\"fmt\":\"{}\",\"levels\":{},\"bytes\":{}}}",
+                esc(t.name.as_deref().unwrap_or_default()),
+                t.width,
+                t.height,
+                t.format.name(),
+                t.levels,
+                t.bytes().unwrap_or(0)
+            )
+        })
+        .collect();
+    format!("\"textures\":[{}]", items.join(","))
+}
+
+fn drawable_json(d: &drawable::Drawable) -> String {
+    let mut parts = Vec::new();
+    for (i, l) in d.lods.iter().enumerate() {
+        if let Some(l) = l {
+            parts.push(format!("\"{}\":[{},{},{},{}]", ["High", "Med", "Low", "VLow"][i], l.models, l.geometries, l.vertices, l.indices));
+        }
+    }
+    let tex: Vec<String> = d.textures.iter().map(|t| format!("\"{}\"", esc(t.name.as_deref().unwrap_or_default()))).collect();
+    parts.push(format!("\"tex\":[{}]", tex.join(",")));
+    parts.push(format!("\"shaders\":{}", d.shaders));
+    format!("{{{}}}", parts.join(","))
+}
+
 fn main() {
     let list = std::env::args().nth(1).expect("list file");
     for path in std::fs::read_to_string(list).unwrap().lines().filter(|l| !l.is_empty()) {
@@ -48,9 +80,21 @@ fn main() {
             Err(e) => format!("\"skip\":\"{}\"", esc(&e.to_string())),
             Ok(r) => match ty {
                 AssetType::Ycd => ycd_json(&r),
+                AssetType::Ytd => ytd_json(&r),
+                AssetType::Yft => drawable::yft(&r).map_or("\"error\":\"drawable\"".into(), |d| format!("\"d\":[{}]", drawable_json(&d))),
+                AssetType::Ydr => drawable::ydr(&r).map_or("\"error\":\"drawable\"".into(), |d| format!("\"d\":[{}]", drawable_json(&d))),
+                AssetType::Ydd => drawable::ydd(&r).map_or("\"error\":\"drawable\"".into(), |l| {
+                    let d: Vec<String> = l.iter().map(|(_, d)| drawable_json(d)).collect();
+                    let h: Vec<String> = l.iter().map(|(h, _)| h.to_string()).collect();
+                    format!("\"d\":[{}],\"hashes\":[{}]", d.join(","), h.join(","))
+                }),
                 _ => "\"read\":true".into(),
             },
         };
-        println!("{{\"path\":\"{}\",{body}}}", esc(path));
+        let sizes = match cfx_lua_assets::classify(&bytes) {
+            cfx_lua_assets::Kind::Resource(h) => format!("\"virtual\":{},\"physical\":{},", h.system_size(), h.graphics_size()),
+            _ => String::new(),
+        };
+        println!("{{\"path\":\"{}\",{sizes}{body}}}", esc(path));
     }
 }
