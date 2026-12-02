@@ -4,6 +4,7 @@
 
 pub mod api;
 pub(crate) mod assist;
+pub mod assets;
 mod consts;
 mod diagnostics;
 mod doc_complete;

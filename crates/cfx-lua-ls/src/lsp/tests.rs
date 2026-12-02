@@ -895,3 +895,48 @@ fn workspace_library_resources() {
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn game_asset_names_in_native_arguments() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-assets-{}", std::process::id()));
+    let res = root.join("app");
+    std::fs::create_dir_all(res.join("stream/anims")).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'\n").unwrap();
+    std::fs::write(res.join("stream/my_prop.ydr"), b"FXAP\x01\x02").unwrap();
+    std::fs::write(res.join("stream/anims/my@dict.ycd"), b"RSC7").unwrap();
+    std::fs::write(root.join(".luarc.json"), "{ \"cfx.gameAssets\": true }").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("client.lua"));
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = "RequestModel('my_p')\nRequestModel('adder')\nTaskPlayAnim(ped, 'cellphone@self', 'selfie_i')\nRequestAnimDict('my@dict')\nRequestModel('my_prop')\nprint('adder')\n";
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
+    let complete = |c: &mut Client, line: u32, character: u32| {
+        let r = c.request("textDocument/completion", json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }));
+        r["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+    };
+    let hover = |c: &mut Client, line: u32, character: u32| {
+        let r = c.request("textDocument/hover", json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }));
+        r["contents"]["value"].as_str().unwrap_or_default().to_string()
+    };
+    // The workspace's stream file first.
+    assert_eq!(complete(&mut c, 0, 18).first().map(String::as_str), Some("my_prop"));
+    // The game's clips of the dict, with what was typed.
+    let clips = complete(&mut c, 2, 45);
+    assert!(clips.contains(&"selfie_in".to_string()) && clips.contains(&"selfie_in_from_text".to_string()), "{clips:?}");
+    assert!(!clips.contains(&"selfie_out".to_string()), "{clips:?}");
+    assert!(hover(&mut c, 1, 16).contains("GTA V model"));
+    // `selfie_i` is only typed so far: the dict has no such clip.
+    let h = hover(&mut c, 2, 42);
+    assert!(h.contains("animation clip") && h.contains("has no clip"), "{h}");
+    let h = hover(&mut c, 3, 20);
+    assert!(h.contains("stream file of `app`: `my@dict.ycd`") && !h.contains("GTA V"), "{h}");
+    assert!(hover(&mut c, 4, 17).contains("`my_prop.ydr` (encrypted)"));
+    // Not a native argument: the usual hover, not the asset one.
+    assert!(!hover(&mut c, 5, 9).contains("model"));
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}

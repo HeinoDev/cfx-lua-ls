@@ -48,6 +48,7 @@ dependencies = [
 name = "cfx-lua-ide"
 version = "1.5.0"
 dependencies = [
+ "cfx-lua-assets",
  "cfx-lua-fmt",
  "cfx-lua-syntax",
  "rayon",
@@ -60,6 +61,7 @@ dependencies = [
 name = "cfx-lua-ls"
 version = "1.5.0"
 dependencies = [
+ "cfx-lua-assets",
  "cfx-lua-fmt",
  "cfx-lua-ide",
  "cfx-lua-syntax",

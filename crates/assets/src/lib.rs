@@ -6,6 +6,8 @@
 //! checked: a file that is encrypted, damaged or of an unknown layout comes back as
 //! a [`Skip`] with the reason, never as a panic.
 
+pub mod game;
+
 use std::fmt;
 use std::path::Path;
 

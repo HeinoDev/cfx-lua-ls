@@ -177,6 +177,9 @@ pub(crate) fn apply(d: &mut Diagnostics, v: &Value) {
     if let Some(b) = get(v, "cfx", "lualsCompat").and_then(Value::as_bool) {
         d.lint.luals_compat = b;
     }
+    if let Some(b) = get(v, "cfx", "gameAssets").and_then(Value::as_bool) {
+        d.lint.game_assets = b;
+    }
     if let Some(b) = get(v, "type", "weakNilCheck").and_then(Value::as_bool) {
         d.lint.weak_nil_check = Some(b);
     }

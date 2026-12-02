@@ -290,6 +290,10 @@ pub struct LintConfig {
     /// `unpack` deprecated, an empty function body not a declaration, every
     /// unknown `---@diagnostic` code).
     pub luals_compat: bool,
+    /// `cfx.gameAssets`: model and animation names in native arguments get
+    /// completion and hover from the game's lists and the stream folders
+    /// (phase 8 of the roadmap, off until it is finished).
+    pub game_assets: bool,
     /// `type.weakNilCheck`, when set; unset: on, unless `luals_compat`.
     pub weak_nil_check: Option<bool>,
     /// `type.weakUnionCheck`: a union fits when one of its members does.

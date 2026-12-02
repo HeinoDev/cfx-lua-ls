@@ -17,6 +17,7 @@ use crate::lint::{Context, LintConfig};
 use crate::manifest::{FileSide, Manifest};
 use crate::names::{Access, Names, Target};
 use crate::{Parse, is_escrow};
+use cfx_lua_assets::AssetType;
 use cfx_lua_syntax::SyntaxKind::*;
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
@@ -286,6 +287,41 @@ pub struct Workspace {
     /// Event names TypeScript sources handle or send: the event rules that
     /// count handlers or senders stay silent on them.
     ts_events: HashSet<String>,
+    /// Model and animation files in each resource's `stream/` folder, by
+    /// lower-case name without the extension (names only: no file is opened).
+    stream: HashMap<String, Vec<StreamFile>>,
+}
+
+/// A `.ydr`, `.yft` or `.ycd` file a resource streams.
+#[derive(Debug, Clone)]
+struct StreamFile {
+    resource: usize,
+    ty: AssetType,
+    /// Relative to the resource folder, `/` separators.
+    rel: Box<str>,
+}
+
+type StreamHits = Vec<(String, AssetType, String)>;
+
+/// The model and animation files under `dir`, as (lower-case stem, type, path
+/// relative to the resource). `_hi` copies of `.yft` are the high detail LOD of
+/// another model, not a model name.
+fn stream_walk(dir: &Path, rel: &str, out: &mut StreamHits) {
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    for e in entries.flatten() {
+        let name = e.file_name();
+        let name = name.to_string_lossy();
+        let Ok(t) = e.file_type() else { continue };
+        let r = format!("{rel}/{name}");
+        if t.is_dir() {
+            stream_walk(&e.path(), &r, out);
+        } else if let Some(ty @ (AssetType::Ydr | AssetType::Yft | AssetType::Ycd)) = AssetType::from_path(Path::new(name.as_ref())) {
+            let stem = name.rsplit_once('.').map_or(name.as_ref(), |(s, _)| s).to_ascii_lowercase();
+            if !(ty == AssetType::Yft && stem.ends_with("_hi")) {
+                out.push((stem, ty, r));
+            }
+        }
+    }
 }
 
 /// What lint needs to know about one file.
@@ -436,6 +472,7 @@ impl Workspace {
     }
 
     fn add(&mut self, manifests: Vec<PathBuf>, lua: Vec<PathBuf>) {
+        let first_new = self.resources.len();
         // Resources: when two manifests nest, the deepest folder owns a file.
         let parsed: Vec<(PathBuf, Manifest, ts::TsIndex)> = manifests
             .par_iter()
@@ -490,6 +527,44 @@ impl Workspace {
         for (path, s) in summaries {
             self.insert(&path, s);
         }
+        let streams: Vec<(usize, StreamHits)> = (first_new..self.resources.len())
+            .into_par_iter()
+            .map(|id| {
+                let mut out = Vec::new();
+                stream_walk(&self.resources[id].root.join("stream"), "stream", &mut out);
+                (id, out)
+            })
+            .collect();
+        for (resource, files) in streams {
+            for (stem, ty, rel) in files {
+                self.stream.entry(stem).or_default().push(StreamFile { resource, ty, rel: rel.into() });
+            }
+        }
+    }
+
+    /// The stream files named `name` (no extension, any case): path, resource
+    /// name and type.
+    pub fn stream_files(&self, name: &str) -> Vec<(PathBuf, &str, AssetType)> {
+        let Some(files) = self.stream.get(&name.to_ascii_lowercase()) else { return Vec::new() };
+        files
+            .iter()
+            .map(|f| {
+                let r = &self.resources[f.resource];
+                (r.root.join(&*f.rel), r.name.as_str(), f.ty)
+            })
+            .collect()
+    }
+
+    /// Names of streamed models (`.ydr` / `.yft`) or, with `dicts`, animation
+    /// dictionaries (`.ycd`), with the number of files.
+    pub fn stream_names(&self, dicts: bool) -> Vec<(&str, usize)> {
+        self.stream
+            .iter()
+            .filter_map(|(n, files)| {
+                let count = files.iter().filter(|f| (f.ty == AssetType::Ycd) == dicts).count();
+                (count > 0).then_some((n.as_str(), count))
+            })
+            .collect()
     }
 
     fn resource_of(&self, path: &Path) -> Option<(usize, String)> {

@@ -9,6 +9,7 @@ license.workspace = true
 rayon.workspace = true
 cfx-lua-syntax.workspace = true
 cfx-lua-fmt.workspace = true
+cfx-lua-assets.workspace = true
 rowan.workspace = true
 serde_json.workspace = true
 regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }

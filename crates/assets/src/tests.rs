@@ -125,3 +125,22 @@ fn damaged_copies_never_panic() {
         let _ = open(&copy, AssetType::Ydr);
     }
 }
+
+#[test]
+fn joaat_known_values() {
+    assert_eq!(game::joaat("adder"), 0xB779_A091);
+    assert_eq!(game::joaat("ADDER"), 0xB779_A091);
+}
+
+#[test]
+fn embedded_game_lists() {
+    let g = game::game();
+    assert!(g.has_model("prop_cs_burger_01"));
+    assert!(g.has_model("Adder"));
+    assert!(!g.has_model("prop_does_not_exist_xyz"));
+    let d = g.dict("cellphone@self").unwrap();
+    assert!(d.clip("selfie").is_some_and(|s| s > 2.0 && s < 3.0));
+    assert!(d.clip("nope").is_none());
+    assert!(g.dict("no@such@dict").is_none());
+    assert!(g.dicts().count() > 20_000);
+}

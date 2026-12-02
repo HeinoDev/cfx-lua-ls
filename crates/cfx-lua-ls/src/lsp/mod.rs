@@ -5,6 +5,7 @@
 //! diagnostics with quick fixes over the workspace's resources.
 //! Only protocol messages go to stdout; logs go to stderr.
 
+mod assets;
 mod convert;
 mod document;
 pub(crate) mod format;
@@ -439,6 +440,15 @@ impl Server<'_> {
 
     fn hover(&self, p: &lsp_types::TextDocumentPositionParams) -> Option<lsp_types::Hover> {
         let (doc, offset) = self.at(p)?;
+        if self.diagnostics.lint.game_assets
+            && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
+            && let Some(markdown) = self.asset_hover(&a)
+        {
+            return Some(lsp_types::Hover {
+                contents: lsp_types::HoverContents::Markup(lsp_types::MarkupContent { kind: lsp_types::MarkupKind::Markdown, value: markdown }),
+                range: Some(convert::range(&doc.index, a.content, self.encoding)),
+            });
+        }
         let path = format::file_path(&p.text_document.uri);
         let cx = self.ide_context(&p.text_document.uri, path.as_deref());
         // `Lua.hover.expandAlias` (on unless the client turns it off, as in LuaLS).
@@ -460,6 +470,11 @@ impl Server<'_> {
         let cx = self.ide_context(&p.text_document.uri, path.as_deref());
         if let Some(ev) = cfx_lua_ide::event_at(doc.parse.as_ref()?, &doc.text, offset) {
             return Some(self.event_completion(doc, &ev, offset));
+        }
+        if self.diagnostics.lint.game_assets
+            && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
+        {
+            return Some(self.asset_completion(doc, &a, offset));
         }
         let opts = cfx_lua_ide::CompleteOptions { trigger, show_word: cfx_lua_ide::ShowWord::Fallback };
         let c = cfx_lua_ide::complete_with(doc.parse.as_ref()?, doc.names()?, &doc.text, offset, cx, opts)?;
