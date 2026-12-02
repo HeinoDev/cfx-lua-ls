@@ -164,11 +164,11 @@ fn figure(skeleton: &anim::Skeleton) -> (Vec<usize>, Vec<[usize; 2]>) {
     (drawn, lines)
 }
 
-/// One clip played on the freemode skeleton (`female` picks mp_f): the drawn
+/// One clip played on the male freemode skeleton: the drawn
 /// bones' world positions per frame, for a stick figure. A clip of several
 /// animations (body and face) is shown with the one that moves the most body
 /// bones; a clip whose bones are not a ped's is answered with the counts only.
-fn pose(r: &Resource, clip: usize, female: bool) -> Result<Value, String> {
+fn pose(r: &Resource, clip: usize) -> Result<Value, String> {
     let clips = ycd::clips(r).ok_or("the clip map is not readable")?;
     let c = clips.get(clip).ok_or("no such clip")?;
     let parts = match &c.kind {
@@ -176,7 +176,7 @@ fn pose(r: &Resource, clip: usize, female: bool) -> Result<Value, String> {
         ycd::ClipKind::List { parts, .. } => parts.clone(),
         ycd::ClipKind::Other(k) => return Err(format!("clip kind {k} is not known")),
     };
-    let skeleton = anim::freemode(female);
+    let skeleton = anim::freemode(false);
     let (part, a, (matched, total)) = parts
         .iter()
         .filter_map(|p| {
@@ -219,7 +219,7 @@ fn pose(r: &Resource, clip: usize, female: bool) -> Result<Value, String> {
 }
 
 /// Answers one viewer request: `{ path, part: "info" | "mesh" | "texture" |
-/// "pose", drawable?, lod?, texture?, clip?, female? }`.
+/// "pose", drawable?, lod?, texture?, clip? }`.
 pub(super) fn asset_view(params: &Value) -> Result<Value, String> {
     let path = PathBuf::from(params["path"].as_str().ok_or("`path` is required")?);
     let ty = AssetType::from_path(&path).ok_or("not a stream file this viewer reads")?;
@@ -236,9 +236,7 @@ pub(super) fn asset_view(params: &Value) -> Result<Value, String> {
         "info" => Ok(info(&r, ty)),
         "mesh" => mesh(&r, ty, index("drawable").unwrap_or(0), index("lod").unwrap_or(0)),
         "texture" => texture(&r, ty, index("drawable"), index("texture").unwrap_or(0)),
-        "pose" if ty == AssetType::Ycd => {
-            pose(&r, index("clip").unwrap_or(0), params["female"].as_bool().unwrap_or(false))
-        }
+        "pose" if ty == AssetType::Ycd => pose(&r, index("clip").unwrap_or(0)),
         p => Err(format!("unknown part `{p}`")),
     }
 }

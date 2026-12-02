@@ -708,23 +708,32 @@ error ("invalid UTF-8 code").
     sequences and their channels (static quaternion / vector / float,
     quantized float, indirect quantized float through a table, quaternions
     with one component rebuilt or stored whole), and FK by bone tag on the
-    embedded skeleton. Checks: a Python decoder written first agrees with
+    embedded skeleton. Checks: a Python decoder written first against
     CodeWalker's XML export of 600 sampled stream `.ycd` and one game dict
-    on every value (26,917 quantized, 793 indirect, every static, 2,758
-    quaternion slots; 36 static `w` differ by float rounding only); the Rust
-    decoder agrees with it on 1,416 animations at the first, middle and last
-    frame (4,199 frames, within f32 rounding). The game's
+    (2,030 sequences, every frame): 208,737 quantized, 97,585 indirect,
+    30,859 static float and 94,865 static vector channels and 15,086
+    quaternion slots equal; of 48,229 static quaternions 389 differ, all in
+    `w` only (at most 0.0002 against 0, float rounding where x, y, z are
+    nearly unit). The same holds on the 176 sequences whose slot lists end
+    before the block does (filler after them) and on the 613 with a coded
+    channel (below), whose 16,578 coded slots are left out of the count.
+    The Rust decoder agrees with the Python one on 1,416 animations at the
+    first, middle and last frame (4,199 frames, within f32 rounding). The game's
     `cellphone@self` `selfie` at frame 10 puts `PH_R_Hand` at (-0.463,
     -0.538, 0.524), the anchor the ped-anim skill measured in game is
     (-0.462, -0.538, 0.525) (`assets_anim` example). Sequences share one
-    frame at each joint: the last frame of one equals the first of the next
-    within 0.0006 against 0.024 for one frame step, and the frame counts add
-    up that way (495 x 3 + 492 = 1,977). A sequence of 0 frames at the end of
-    a dict (16 sequences, one dance) declares bits anyway and is skipped.
+    frame at each joint: of 611 joints in 216 animations, 610 repeat the
+    last frame of one sequence as the first of the next and 1 moves by one
+    frame step (quaternions compared up to sign, coded ones left out). The
+    animation's frame count is the sum with the shared frames counted once
+    in 192 of them and the plain sum in 24. A sequence of 0 frames at the end
+    of a dict (16 sequences, one dance) declares bits anyway and is skipped.
     Not decoded: the coded float kind (list 6; header: length in words, index
     width, value width, quantum, offset, then three bit offsets and a start
-    value; two fits failed). It is in 7.6% of files and 2.3% of channels,
-    mostly faces; those values stay at rest and the viewer counts them.
+    value; two fits failed). It is in 7.6% of files and 2.3% of channels;
+    14,336 of the 16,578 coded slots above are body bone translations and
+    rotations, so 6,119 body rotations (bone and sequence) are left at rest
+    because one of their parts is coded. The viewer counts those values.
     The viewer asks `pose` per clip: the server samples the clip at 30 fps
     (at most 450 frames, lower rate for longer clips) and sends the world
     positions of the 55 `SKEL_*` bones plus the line pairs (about 300 KB for
@@ -732,7 +741,9 @@ error ("invalid UTF-8 code").
     pause, a frame slider and the orbit camera. A list clip is shown with the
     part that moves the most body bones; a clip with fewer than half of its
     bone tracks on the ped (an object, a door) says so instead of playing.
-    Decoder and FK are in the damage gate.
+    Decoder and FK are in the damage gate: every stream file under the test
+    servers folder, 254,867 files, 149,139 read, 645,957 damaged copies
+    (every 3rd resource), 0 panics, 8.6 min.
 
 ## Open gaps
 
