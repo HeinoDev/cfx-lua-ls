@@ -678,8 +678,9 @@ error ("invalid UTF-8 code").
   - 8e. Viewer: a VS Code custom editor fed by the server (no second parser in
     TypeScript): 3D model, `ytd` texture preview, `ycd` clip list with
     durations and bones; an `FXAP` file shows "encrypted, no preview".
-    Done: "Open With > CfxLua Asset
-    Viewer" on `ydr` / `yft` / `ydd` / `ytd` / `ycd`. The page asks the
+    Done: `ydr` / `yft` / `ydd` / `ytd` / `ycd` open in the CfxLua Asset
+    Viewer by default (owner request: no "open anyway" for a binary file;
+    "Open With" still offers the text editor). The page asks the
     `cfx-lua-ls/assetView` request one part at a time (`info`, `mesh` per LOD,
     `texture` per texture); the extension puts the document's own path on
     every request. Meshes are positions and indices only (WebGL 2, flat

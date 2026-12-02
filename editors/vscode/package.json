@@ -92,7 +92,7 @@
       {
         "viewType": "cfxLuaLs.assetViewer",
         "displayName": "CfxLua Asset Viewer",
-        "priority": "option",
+        "priority": "default",
         "selector": [
           { "filenamePattern": "*.ydr" },
           { "filenamePattern": "*.yft" },
