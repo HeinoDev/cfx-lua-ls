@@ -532,7 +532,7 @@ function showPose(p, name) {
   player.play.disabled = player.scrub.disabled = false;
   const notes = [];
   if (p.matched < p.total) notes.push(`${p.total - p.matched} of ${p.total} bone tracks are not on the freemode ped`);
-  if (p.skipped) notes.push(`${p.skipped} ${p.skipped === 1 ? "value uses" : "values use"} a packing not decoded yet and ${p.skipped === 1 ? "stays" : "stay"} at rest`);
+  if (p.skipped) notes.push(`${p.skipped} ${p.skipped === 1 ? "value does" : "values do"} not read (a damaged file?) and ${p.skipped === 1 ? "stays" : "stay"} at rest`);
   say(`${name} on mp_m_freemode_01, ${p.frames} frames.` + (notes.length ? ` ${notes.join("; ")}.` : "") + " Drag to turn, wheel to zoom.");
   showFrame(0);
   playing(true);

@@ -581,7 +581,7 @@ error ("invalid UTF-8 code").
   - Done: each file's manifest side is kept in its entry; matching the
     manifest's globs again for every file of a state was most of a check on
     ai-core (5.5 s to 4.2 s for 1,322 files).
-- [ ] **8. Game assets:** stream files and the game's own model and animation
+- [x] **8. Game assets:** stream files and the game's own model and animation
   names (owner request, 2026-12-02). Readers written from scratch (see
   `CLAUDE.md`). Each step ships off by default until its check passes.
   - Rule for "does not exist": a diagnostic on correct code is a bug, and most
@@ -612,7 +612,7 @@ error ("invalid UTF-8 code").
     union), names only, compressed into the binary; completion and a hover
     that says where a name comes from (game or resource). Check: size of the
     embedded lists, corpus A startup against the 70 MB / 1.2 s baseline.
-    In progress, behind `Lua.cfx.gameAssets` (off):
+    Done, behind `Lua.cfx.gameAssets` (on by default):
     `tools/gen_game_names.ps1` writes `crates/assets/data/*.deflate` (Legacy
     then Enhanced into the same folder: 123,747 models, 159,500 archetype
     hashes, 21,533 dicts, 290,693 clips with lengths; 2.1 MB in the binary,
@@ -626,7 +626,7 @@ error ("invalid UTF-8 code").
     (GTA V / which resource, `(encrypted)` for escrow files, clip length).
     The file watcher and `update_stream` keep the index current; the MCP
     server reads the stream folders again before an asset question
-    (`reindex_stream`). MCP tools `asset` (where a model / dict / clip comes from, with LOD and clip facts) and `stream_audit` (8d). Left: turning it on.
+    (`reindex_stream`). MCP tools `asset` (where a model / dict / clip comes from, with LOD and clip facts) and `stream_audit` (8d). On by default since 4efed55 (owner decision).
   - 8c. Clips: `ycd` clip names and durations; the unknown-clip rule above.
     Done (behind `cfx.gameAssets`): `ycd::clips` (layout in its module doc,
     found from known names, hashes and times in real files). Against
@@ -729,12 +729,18 @@ error ("invalid UTF-8 code").
     animation's frame count is the sum with the shared frames counted once
     in 192 of them and the plain sum in 24. A sequence of 0 frames at the end
     of a dict (16 sequences, one dance) declares bits anyway and is skipped.
-    Not decoded: the coded float kind (list 6; header: length in words, index
-    width, value width, quantum, offset, then three bit offsets and a start
-    value; two fits failed). It is in 7.6% of files and 2.3% of channels;
-    14,336 of the 16,578 coded slots above are body bone translations and
-    rotations, so 6,119 body rotations (bone and sequence) are left at rest
-    because one of their parts is coded. The viewer counts those values.
+    The coded float kind (list 6, in 7.6% of files and 2.3% of channels,
+    mostly body bone translations and rotations) is second differences in
+    blocks of 64 frames, Rice coded (layout in `anim::linear`). The header
+    shape came from rage9-re's notes on GTA VI's class 10 (MIT / Apache-2.0,
+    documentation only); the GTA V codes differ (one stream, a Rice
+    parameter in place of 8 lanes) and were found from the values. All
+    16,578 coded channels of the 600 sampled files equal CodeWalker's export
+    (each walked by its length word, which ends exactly at the block's frame
+    data); the Rust decoder equals the Python one at the first, middle and
+    last frame of the 1,416 animations (1,017 samples with a coded channel);
+    the selfie anchor above is unchanged. A channel that does not read
+    (damage) stays at rest and the viewer counts it.
     The viewer asks `pose` per clip: the server samples the clip at 30 fps
     (at most 450 frames, lower rate for longer clips) and sends the world
     positions of the 55 `SKEL_*` bones plus the line pairs (about 300 KB for
@@ -744,7 +750,8 @@ error ("invalid UTF-8 code").
     bone tracks on the ped (an object, a door) says so instead of playing.
     Decoder and FK are in the damage gate: every stream file under the test
     servers folder, 254,867 files, 149,139 read, 645,957 damaged copies
-    (every 3rd resource), 0 panics, 8.6 min.
+    (every 3rd resource), 0 panics, 8.6 min; again with the coded kind
+    decoded: the same counts, 0 panics, 8.3 min.
 
 ## Open gaps
 

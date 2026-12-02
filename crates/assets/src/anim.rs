@@ -22,8 +22,8 @@
 //!   part: bits, quantum, offset; per frame: `bits` value bits), 5 indirect
 //!   quantized float (static part: index bits, value bits, table words,
 //!   quantum, offset, table; per frame: an index into the table, after all
-//!   kind 4 values), 6 a coded float this reader does not decode (static part:
-//!   its length in words first), 7 a quaternion whose component `slot & 3` is
+//!   kind 4 values), 6 a float coded as second differences (static part only,
+//!   see [`linear`]), 7 a quaternion whose component `slot & 3` is
 //!   rebuilt (>= 0) from the three stored before it, 8 a quaternion stored
 //!   whole (its `slot & 3` is not needed to read it).
 //! - frame values are packed from the lowest bit of each byte up.
@@ -133,6 +133,12 @@ struct Indirect<'r> {
     offset: f32,
 }
 
+struct Linear {
+    slot: usize,
+    /// One value per frame of the sequence.
+    values: Vec<f32>,
+}
+
 struct Sequence<'r> {
     frames: usize,
     stride: usize,
@@ -141,6 +147,7 @@ struct Sequence<'r> {
     base: Vec<f32>,
     quantized: Vec<Quantized>,
     indirect: Vec<Indirect<'r>>,
+    linear: Vec<Linear>,
     rebuilt: Vec<usize>,
 }
 
@@ -148,7 +155,8 @@ pub struct Animation<'r> {
     pub frames: usize,
     pub seconds: f32,
     pub tracks: Vec<Track>,
-    /// Channels left at the rest pose: a kind this reader does not decode.
+    /// Channels left at the rest pose: a kind 6 channel that does not read
+    /// (damage; every channel of the 600 checked files reads).
     pub skipped: usize,
     limit: usize,
     sequences: Vec<Sequence<'r>>,
@@ -176,6 +184,61 @@ fn le32(b: &[u8], at: usize) -> Option<u32> {
 
 fn f32_at(b: &[u8], at: usize) -> Option<f32> {
     le32(b, at).map(f32::from_bits)
+}
+
+/// A kind 6 channel's values for `frames` frames. `ch` is the whole channel:
+/// `+0x00` length in words (u32), `+0x04` offset bits, `+0x05` anchor bits,
+/// `+0x06` Rice parameter `k`, `+0x08` quantum, `+0x0C` offset (f32), then a
+/// bit stream read from the lowest bit up. Frames go in blocks of 64: the
+/// stream starts with each block's code offset (offset bits each), then each
+/// block's first value (anchor bits each), then the codes. A block's codes
+/// start at its offset (counted from the end of the anchors), one per frame
+/// after the first: `k` low bits, zero bits up to a 1 (the high part), and a
+/// sign bit (1 negative) when the value is not 0. Each code is the change of
+/// the step: `step += code; value += step`, the step 0 at the block's start.
+/// Checked against CodeWalker's XML export: 16,578 channels in 600 files equal.
+fn linear(ch: &[u8], frames: usize) -> Option<Vec<f32>> {
+    let (offset_bits, anchor_bits, k) = (u32::from(*ch.get(4)?), u32::from(*ch.get(5)?), u32::from(*ch.get(6)?));
+    if offset_bits > 32 || anchor_bits > 32 || k > 31 {
+        return None;
+    }
+    let (quantum, offset) = (f32_at(ch, 8)?, f32_at(ch, 12)?);
+    let data = ch.get(16..)?;
+    let blocks = frames.div_ceil(64);
+    let codes = blocks * (offset_bits + anchor_bits) as usize;
+    let mut out = Vec::with_capacity(frames);
+    for block in 0..blocks {
+        let mut p = codes.checked_add(bits(data, block * offset_bits as usize, offset_bits)? as usize)?;
+        let mut value =
+            i64::from(bits(data, blocks * offset_bits as usize + block * anchor_bits as usize, anchor_bits)?);
+        let mut step = 0i64;
+        out.push(value);
+        for _ in 1..(frames - 64 * block).min(64) {
+            let low = bits(data, p, k)?;
+            p += k as usize;
+            let mut high = 0i64;
+            while bits(data, p, 1)? == 0 {
+                // 30 is the most seen; more is damage.
+                high += 1;
+                p += 1;
+                if high > 64 {
+                    return None;
+                }
+            }
+            p += 1;
+            let mut code = (high << k) | i64::from(low);
+            if code != 0 {
+                if bits(data, p, 1)? == 1 {
+                    code = -code;
+                }
+                p += 1;
+            }
+            step = step.wrapping_add(code);
+            value = value.wrapping_add(step);
+            out.push(value);
+        }
+    }
+    Some(out.into_iter().map(|n| n as f32 * quantum + offset).collect())
 }
 
 fn sequence<'r>(r: &'r Resource, at: u64, slots: usize, skipped: &mut usize) -> Option<Sequence<'r>> {
@@ -209,7 +272,7 @@ fn sequence<'r>(r: &'r Resource, at: u64, slots: usize, skipped: &mut usize) -> 
     let whole = |s: usize| (s & !3) + 4;
     if !(within(0, |s| s + 4)
         && within(1, |s| s + 3)
-        && [2, 4, 5].into_iter().all(|k| within(k, |s| s + 1))
+        && [2, 4, 5, 6].into_iter().all(|k| within(k, |s| s + 1))
         && within(7, whole)
         && within(8, whole))
     {
@@ -259,12 +322,33 @@ fn sequence<'r>(r: &'r Resource, at: u64, slots: usize, skipped: &mut usize) -> 
         });
         o += 20 + words * 4;
     }
+    let mut linear_channels = Vec::with_capacity(counts[6]);
+    for &slot in &lists[6] {
+        let words = le32(b, o)? as usize;
+        let end = o.checked_add(words.checked_mul(4)?)?;
+        if words < 4 || end > start {
+            return None;
+        }
+        match linear(&b[o..end], frames) {
+            Some(values) => linear_channels.push(Linear { slot, values }),
+            None => *skipped += 1,
+        }
+        o = end;
+    }
     // A sequence without frames (seen last in a dict, never reached) may declare bits anyway.
     if (frames > 0 && frame_bits > stride * 8) || o > start {
         return None;
     }
-    *skipped += counts[6];
-    Some(Sequence { frames, stride, data, base, quantized, indirect, rebuilt: lists[7].clone() })
+    Some(Sequence {
+        frames,
+        stride,
+        data,
+        base,
+        quantized,
+        indirect,
+        linear: linear_channels,
+        rebuilt: lists[7].clone(),
+    })
 }
 
 /// The animation at `at`, its sequences parsed (values are read per frame).
@@ -322,6 +406,9 @@ impl Animation<'_> {
                 Some(n) => n as f32 * q.quantum + q.offset,
                 None => f32::NAN,
             };
+        }
+        for l in &s.linear {
+            v[l.slot] = l.values.get(local).copied().unwrap_or(f32::NAN);
         }
         for &e in &s.rebuilt {
             let (b, missing) = (e & !3, e & 3);
@@ -407,4 +494,71 @@ pub fn pose(skeleton: &Skeleton, animation: &Animation, values: &[f32]) -> Vec<[
         });
     }
     world.into_iter().map(|(_, t)| t).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::linear;
+
+    /// Writes `values` the way kind 6 stores them (`k` low bits, the high part
+    /// as zeros and a 1, a sign bit when not 0), offsets and anchors 16 bits.
+    fn encode(values: &[i64], k: u32) -> Vec<u8> {
+        let mut codes: Vec<bool> = Vec::new();
+        let put = |out: &mut Vec<bool>, v: u64, n: u32| (0..n).for_each(|i| out.push((v >> i) & 1 == 1));
+        let blocks = values.len().div_ceil(64);
+        let mut offsets = Vec::new();
+        for block in 0..blocks {
+            offsets.push(codes.len() as u64);
+            let mut step = 0i64;
+            for t in 64 * block + 1..values.len().min(64 * block + 64) {
+                let code = values[t] - values[t - 1] - step;
+                step += code;
+                let m = code.unsigned_abs();
+                put(&mut codes, m & ((1 << k) - 1), k);
+                (0..m >> k).for_each(|_| codes.push(false));
+                codes.push(true);
+                if m != 0 {
+                    codes.push(code < 0);
+                }
+            }
+        }
+        let mut bits = Vec::new();
+        offsets.iter().for_each(|&o| put(&mut bits, o, 16));
+        (0..blocks).for_each(|b| put(&mut bits, values[64 * b] as u64, 16));
+        bits.extend(codes);
+        let mut data = vec![0u8; bits.len().div_ceil(32) * 4];
+        for (i, b) in bits.iter().enumerate() {
+            data[i / 8] |= u8::from(*b) << (i % 8);
+        }
+        let mut ch = ((data.len() / 4 + 4) as u32).to_le_bytes().to_vec();
+        ch.extend([16, 16, k as u8, 0]);
+        ch.extend(0.5f32.to_le_bytes());
+        ch.extend((-1.0f32).to_le_bytes());
+        ch.extend(data);
+        ch
+    }
+
+    #[test]
+    fn linear_round_trip() {
+        // Two blocks and a part of a third: a curve, a jump at the block start, a flat run.
+        let values: Vec<i64> = (0..150)
+            .map(|t| {
+                if t < 64 {
+                    t * t / 8
+                } else if t < 128 {
+                    3000 - 7 * t
+                } else {
+                    5
+                }
+            })
+            .collect();
+        for k in [0, 1, 3] {
+            let got = linear(&encode(&values, k), values.len()).unwrap();
+            let want: Vec<f32> = values.iter().map(|&v| v as f32 * 0.5 - 1.0).collect();
+            assert_eq!(got, want, "k = {k}");
+        }
+        // Cut short: no panic, no values.
+        let ch = encode(&values, 1);
+        assert_eq!(linear(&ch[..ch.len() - 8], values.len()), None);
+    }
 }
