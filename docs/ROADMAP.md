@@ -597,6 +597,15 @@ error ("invalid UTF-8 code").
     deflate with a cap; every offset, count and pointer bounds-checked, no
     panic. Check: a gate over every stream file of corpora A-E plus truncated
     and bit-flipped copies, zero panics.
+    Done: crate `cfx-lua-assets` (`open`, `classify`, bounds-checked pointer
+    reads), `cargo run --release -p cfx-lua-assets --example gate -- <folders>`.
+    The page-size formula matches the inflated length of 56,611 of 56,630
+    resources; the other 19 hold a little more data than declared, and the
+    declared pages are kept. Corpora A-E: 135,347 files, 62,170 read, 73,072
+    escrow, 94 not a resource (zero headers), 3 empty, 8 XML; 435,190 damaged
+    copies, 0 panics (28 min with the copies). Every resource has one version
+    per type (165 ydr / ydd, 162 yft, 13 ytd, 46 ycd, 43 ybn, 2 ymap / ytyp);
+    no Gen9 file in the corpora.
   - 8b. Names: workspace index of stream file names (models, dicts, `ytyp`
     archetypes; file names only at startup, contents on demand); game lists
     generated offline by a `tools/` script from Legacy and Enhanced (their

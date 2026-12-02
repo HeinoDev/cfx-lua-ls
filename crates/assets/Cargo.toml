@@ -1,0 +1,9 @@
+[package]
+name = "cfx-lua-assets"
+description = "Reads GTA V stream files (ydr, yft, ytd, ycd, ...) for cfx-lua-ls"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+miniz_oxide = "0.9"
