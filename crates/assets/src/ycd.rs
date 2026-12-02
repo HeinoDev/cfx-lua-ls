@@ -105,21 +105,36 @@ fn clip(r: &Resource, hash: u32, at: u64) -> Option<Clip> {
 }
 
 /// The clips of a clip dictionary, or `None` when its map is not readable.
+///
+/// In a real file every entry, clip, part and name takes its own bytes of the
+/// system pages, so what is read is charged against their size: shared or
+/// looping pointers in a damaged file run out of budget instead of multiplying
+/// the output. An entry seen twice is damage too. (The count at `+0x32` is not
+/// a bound: a working file declares 30 and chains 32.)
 pub fn clips(r: &Resource) -> Option<Vec<Clip>> {
     let base = crate::SYSTEM_BASE;
     let map = r.u64(base + 0x28)?;
     let buckets = usize::from(r.u16(base + 0x30)?);
+    let mut budget = r.system.len();
+    let mut spend = |n: usize| {
+        budget = budget.checked_sub(n)?;
+        Some(())
+    };
+    let mut seen = std::collections::HashSet::new();
     let mut out = Vec::new();
-    let mut steps = 0;
     for b in 0..buckets as u64 {
+        spend(8)?;
         let mut entry = r.u64(map + b * 8)?;
         while entry != 0 {
-            steps += 1;
-            if steps > MAX_CLIPS {
+            if !seen.insert(entry) || out.len() >= MAX_CLIPS {
                 return None;
             }
+            spend(0x20)?;
             let hash = r.u32(entry)?;
-            out.push(clip(r, hash, r.u64(entry + 8)?)?);
+            let c = clip(r, hash, r.u64(entry + 8)?)?;
+            let parts = if let ClipKind::List { parts, .. } = &c.kind { parts.len() } else { 0 };
+            spend(0x68 + parts * 0x18 + c.full_name.as_ref().map_or(0, String::len))?;
+            out.push(c);
             entry = r.u64(entry + 0x10)?;
         }
     }

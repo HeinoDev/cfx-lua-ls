@@ -144,3 +144,49 @@ fn embedded_game_lists() {
     assert!(g.dict("no@such@dict").is_none());
     assert!(g.dicts().count() > 20_000);
 }
+
+/// A clip dictionary in one system page: `buckets` bucket pointers at 0x100,
+/// each to the entry at 0x200; the entry's clip at 0x300 (a list of `parts`
+/// parts at 0x400, or a single clip) named `pack:/a.clip` at 0x80.
+fn ycd_page(buckets: u16, parts: u16, entry_next: u64) -> Resource {
+    let mut s = vec![0u8; 0x2000];
+    let mut put = |at: usize, b: &[u8]| s[at..at + b.len()].copy_from_slice(b);
+    let p = |off: u64| (SYSTEM_BASE + off).to_le_bytes();
+    put(0x28, &p(0x100));
+    put(0x30, &buckets.to_le_bytes());
+    for b in 0..usize::from(buckets) {
+        put(0x100 + b * 8, &p(0x200));
+    }
+    put(0x200, &7u32.to_le_bytes());
+    put(0x208, &p(0x300));
+    put(0x210, &entry_next.to_le_bytes());
+    put(0x80, b"pack:/a.clip");
+    put(0x318, &p(0x80));
+    put(0x320, &12u16.to_le_bytes());
+    if parts == 0 {
+        put(0x310, &1u32.to_le_bytes());
+        put(0x35c, &2.0f32.to_le_bytes());
+        put(0x360, &1.0f32.to_le_bytes());
+    } else {
+        put(0x310, &2u32.to_le_bytes());
+        put(0x350, &p(0x400));
+        put(0x358, &parts.to_le_bytes());
+    }
+    Resource { header: Header { version: 46, system_flags: flags(1), graphics_flags: 0 }, system: s, graphics: Vec::new() }
+}
+
+#[test]
+fn ycd_clips_read_and_damage_is_bounded() {
+    let clips = ycd::clips(&ycd_page(1, 0, 0)).unwrap();
+    assert_eq!(clips.len(), 1);
+    assert_eq!(clips[0].hash, 7);
+    assert_eq!(clips[0].name().as_deref(), Some("a"));
+    assert_eq!(clips[0].seconds(), Some(2.0));
+    // An entry whose next pointer is itself.
+    assert!(ycd::clips(&ycd_page(1, 0, SYSTEM_BASE + 0x200)).is_none());
+    // Every bucket pointing at the same entry.
+    assert!(ycd::clips(&ycd_page(8, 0, 0)).is_none());
+    // One list of 256 parts is fine; the page cannot hold it twice over.
+    let list = ycd::clips(&ycd_page(1, 256, 0)).unwrap();
+    assert!(matches!(&list[0].kind, ycd::ClipKind::List { parts, .. } if parts.len() == 256));
+}
