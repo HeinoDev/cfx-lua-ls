@@ -96,6 +96,8 @@ pub(crate) fn handle(line: &str) -> Option<Value> {
                 "members" => tool_members(&args),
                 "events" => tool_events(&args),
                 "symbols" => tool_symbols(&args),
+                "asset" => tool_asset(&args),
+                "stream_audit" => tool_stream_audit(&args),
                 _ => return Some(error(id, -32602, &format!("unknown tool: {name}"))),
             };
             match outcome {
@@ -247,8 +249,108 @@ fn tools() -> Value {
                 "required": ["path"]
             },
             "annotations": { "readOnlyHint": true }
+        },
+        {
+            "name": "asset",
+            "title": "GTA V model, animation dictionary or clip",
+            "description": "Where a model, animation dictionary or clip name used in Lua comes from: GTA V's own lists (Legacy and Enhanced) and the stream files of the folder's resources. A model gets each stream file's LODs, triangle and vertex counts and embedded textures; a dictionary its clips with lengths (the stream .ycd files replace the game's dictionary of that name); a clip its length, or `found: false` when the dictionary's list is complete and lacks it. Encrypted (escrow) files are named, never read.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "folder": { "type": "string", "description": "Absolute path of the server's resources folder (or one resource)." },
+                    "kind": { "type": "string", "enum": ["model", "dict", "clip"] },
+                    "name": { "type": "string", "description": "The model, dictionary or clip name as written in Lua." },
+                    "dict": { "type": "string", "description": "The clip's dictionary (kind `clip`)." }
+                },
+                "required": ["folder", "kind", "name"]
+            },
+            "annotations": { "readOnlyHint": true }
+        },
+        {
+            "name": "stream_audit",
+            "title": "Stream folder audit",
+            "description": "Checks every resource's stream folder: files the game cannot load (stream/unreadable: empty, XML exports, extracted pages without the RSC7 header, binary saved as text, wrong version, broken data), files over FiveM's 16 MiB memory warning with their largest textures (stream/oversized), and file names streamed from two places (stream/duplicate: warning when the content differs, information for same-size copies). Encrypted files are counted, not read.",
+            "inputSchema": {
+                "type": "object",
+                "properties": { "folder": { "type": "string", "description": "Absolute path of the server's resources folder (or one resource)." } },
+                "required": ["folder"]
+            },
+            "annotations": { "readOnlyHint": true }
         }
     ])
+}
+
+/// A path under `folder`, with forward slashes.
+fn rel_slash(folder: &Path, p: &Path) -> String {
+    p.strip_prefix(folder).unwrap_or(p).to_string_lossy().replace('\\', "/")
+}
+
+fn tool_stream_audit(args: &Value) -> Result<Value, String> {
+    with_folder(args, |folder, ws| {
+        ws.reindex_stream();
+        let r = cfx_lua_ide::stream_audit::audit(ws);
+        let findings: Vec<Value> = r
+            .findings
+            .iter()
+            .map(|f| json!({ "file": rel_slash(folder, &f.path), "resource": f.resource, "code": f.code, "severity": crate::check::severity_name(f.severity), "message": f.message }))
+            .collect();
+        let mib = |n: u64| (n as f64 / f64::from(1 << 20)).round();
+        Ok(json!({ "files": r.files, "encrypted": r.encrypted, "physicalMiB": mib(r.physical_bytes), "virtualMiB": mib(r.virtual_bytes), "findings": findings }))
+    })
+}
+
+fn tool_asset(args: &Value) -> Result<Value, String> {
+    use cfx_lua_assets::AssetType;
+    use cfx_lua_assets::game::game;
+    use cfx_lua_ide::assets::{ClipList, dict_clips, drawable_summary, is_encrypted, stream_drawable};
+    let name = args["name"].as_str().ok_or("`name` is required")?;
+    let kind = args["kind"].as_str().ok_or("`kind` is required")?;
+    with_folder(args, |folder, ws| {
+        // The stamp covers Lua files only: stream files are listed again.
+        ws.reindex_stream();
+        let stream = |dicts: bool| -> Vec<Value> {
+            ws.stream_files(name)
+                .into_iter()
+                .filter(|(_, _, ty)| (*ty == AssetType::Ycd) == dicts)
+                .map(|(p, resource, ty)| {
+                    let mut o = json!({ "resource": resource, "file": rel_slash(folder, &p) });
+                    if is_encrypted(&p) {
+                        o["encrypted"] = json!(true);
+                    } else if let Some(d) = stream_drawable(&p, ty) {
+                        o["summary"] = json!(drawable_summary(&d));
+                    }
+                    o
+                })
+                .collect()
+        };
+        let clips = |list: &ClipList| -> Value { json!(list.clips.iter().map(|(n, s)| json!({ "name": n, "seconds": s })).collect::<Vec<_>>()) };
+        Ok(match kind {
+            "model" => json!({ "name": name, "gta": game().has_model(name), "stream": stream(false) }),
+            "dict" => {
+                let mut o = json!({ "name": name, "gta": game().dict(name).is_some(), "stream": stream(true) });
+                if let Some(list) = dict_clips(ws, name) {
+                    o["clipsFrom"] = json!(if list.stream { "stream" } else { "gta" });
+                    o["complete"] = json!(list.complete);
+                    o["clips"] = clips(&list);
+                }
+                o
+            }
+            "clip" => {
+                let dict = args["dict"].as_str().ok_or("`dict` is required for a clip")?;
+                let list = dict_clips(ws, dict).ok_or_else(|| format!("`{dict}` is neither in GTA V nor a readable stream file of {}", folder.display()))?;
+                let mut o = json!({ "name": name, "dict": dict, "clipsFrom": if list.stream { "stream" } else { "gta" } });
+                match list.seconds(name) {
+                    Some(secs) => {
+                        o["found"] = json!(true);
+                        o["seconds"] = json!(secs);
+                    }
+                    None => o["found"] = if list.complete { json!(false) } else { Value::Null },
+                }
+                o
+            }
+            _ => return Err(format!("unknown kind `{kind}`: model, dict or clip")),
+        })
+    })
 }
 
 fn level(args: &Value, default: Severity) -> Result<Severity, String> {
@@ -662,6 +764,42 @@ mod tests {
     }
 
     #[test]
+    fn asset_and_stream_audit() {
+        let root = std::env::temp_dir().join(format!("cfx-mcp-assets-{}", std::process::id()));
+        for (res, files) in [("app", &[("my_prop.ydr", &b"FXAP\x01"[..]), ("empty.ydr", b""), ("shared.ytd", b"RSC7\x0d\0\0\0")][..]), ("other", &[("shared.ytd", &b"RSC7"[..])][..])] {
+            std::fs::create_dir_all(root.join(res).join("stream")).unwrap();
+            std::fs::write(root.join(res).join("fxmanifest.lua"), "client_script 'c.lua'\n").unwrap();
+            for (name, bytes) in files {
+                std::fs::write(root.join(res).join("stream").join(name), bytes).unwrap();
+            }
+        }
+        let folder = root.to_string_lossy().to_string();
+        let s = |r: Value| r["structuredContent"].clone();
+
+        let r = s(call("asset", json!({ "folder": folder, "kind": "model", "name": "prop_cs_burger_01" })));
+        assert_eq!((r["gta"].as_bool(), r["stream"].as_array().map(Vec::len)), (Some(true), Some(0)), "{r}");
+        let r = s(call("asset", json!({ "folder": folder, "kind": "model", "name": "MY_PROP" })));
+        assert_eq!(r["stream"][0], json!({ "resource": "app", "file": "app/stream/my_prop.ydr", "encrypted": true }), "{r}");
+        let r = s(call("asset", json!({ "folder": folder, "kind": "clip", "dict": "cellphone@self", "name": "selfie" })));
+        assert_eq!((r["found"].as_bool(), r["clipsFrom"].as_str()), (Some(true), Some("gta")), "{r}");
+        assert!((r["seconds"].as_f64().unwrap() - 2.4).abs() < 0.01, "{r}");
+        let r = s(call("asset", json!({ "folder": folder, "kind": "clip", "dict": "cellphone@self", "name": "nope" })));
+        assert_eq!(r["found"], false, "{r}");
+
+        let r = s(call("stream_audit", json!({ "folder": folder })));
+        assert_eq!((r["files"].as_u64(), r["encrypted"].as_u64()), (Some(4), Some(1)), "{r}");
+        let found: Vec<(&str, &str, &str)> = r["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|f| (f["code"].as_str().unwrap(), f["severity"].as_str().unwrap(), f["file"].as_str().unwrap()))
+            .collect();
+        assert!(found.contains(&("stream/unreadable", "error", "app/stream/empty.ydr")), "{r}");
+        assert!(found.contains(&("stream/duplicate", "warning", "app/stream/shared.ytd")), "{r}");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
     fn protocol() {
         let init = handle(r#"{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}"#).unwrap();
         assert_eq!(init["result"]["protocolVersion"], "2025-06-18");
@@ -671,7 +809,7 @@ mod tests {
         assert_eq!(init["result"]["protocolVersion"], LATEST);
         assert!(handle(r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#).is_none());
         let list = handle(r#"{"jsonrpc":"2.0","id":2,"method":"tools/list"}"#).unwrap();
-        assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 9);
+        assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 11);
         assert_eq!(handle("{nope").unwrap()["error"]["code"], -32700);
         assert_eq!(handle(r#"{"jsonrpc":"2.0","id":3,"method":"x"}"#).unwrap()["error"]["code"], -32601);
         let bad = handle(r#"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"nope"}}"#).unwrap();

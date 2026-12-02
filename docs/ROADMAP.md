@@ -626,7 +626,7 @@ error ("invalid UTF-8 code").
     (GTA V / which resource, `(encrypted)` for escrow files, clip length).
     The file watcher and `update_stream` keep the index current; the MCP
     server reads the stream folders again before an asset question
-    (`reindex_stream`). Left: the MCP tools, then turning it on.
+    (`reindex_stream`). MCP tools `asset` (where a model / dict / clip comes from, with LOD and clip facts) and `stream_audit` (8d). Left: turning it on.
   - 8c. Clips: `ycd` clip names and durations; the unknown-clip rule above.
     Done (behind `cfx.gameAssets`): `ycd::clips` (layout in its module doc,
     found from known names, hashes and times in real files). Against
@@ -649,6 +649,27 @@ error ("invalid UTF-8 code").
     vertices, LODs, embedded textures), `ytd` (texture names, sizes, formats)
     in hover; `stream/*` rules (oversized `ytd`, the same stream file in two
     resources, ...) from the CLI and on request in the editor.
+    Done: `ytd::textures` (name, size, format, mip levels) and
+    `drawable::{ydr, yft, ydd}` (LOD models, geometries, vertices, indices,
+    triangles, shaders, embedded textures), layouts in the module docs. Against
+    CodeWalker on every readable file of corpora A-E: 20,341 of 20,342 `.ytd`
+    (93,448 textures; the other has a name that is not UTF-8, now read
+    lossy), all 10,943 `.ydr` and 813 `.ydd`, 8,461 of 8,462 `.yft` (an
+    empty geometry sharing another's vertex pointer, which CodeWalker's block
+    cache counts twice; ours follows the file's own counts). `read_system`
+    inflates the system pages a piece at a time (a 40 MB `.ytd` costs a few
+    KB of reading; equal to the whole-file read on all 62,170 files in the
+    gate). Model hover adds the stream file's LODs, triangles and embedded
+    textures. `stream_audit`: `stream/unreadable`, `stream/oversized`
+    (FiveM's 16 MiB warning; sizes equal to the server log on all 274 warned
+    files of corpus A still the same), `stream/duplicate` (one per name;
+    information when the sizes match); CLI `cfx-lua-ls stream`, the
+    `cfx-lua-ls/streamAudit` request behind "CfxLua: Check Stream Folders"
+    (findings in Problems on the stream files), MCP `stream_audit`; results
+    cached by size and time. Corpus A: 40,514 files (21,378 escrow) in 8.2 s,
+    3.3 s again; 48 unreadable (45 extracted copies without the header, 2
+    saved as text, 1 empty), 276 oversized, 2,180 conflicting and 416
+    same-size duplicates.
   - 8e. Viewer: a VS Code custom editor fed by the server (no second parser in
     TypeScript): 3D model, `ytd` texture preview, `ycd` clip list with
     durations and bones; an `FXAP` file shows "encrypted, no preview".

@@ -5,16 +5,10 @@ use super::{Document, Server, convert};
 use cfx_lua_assets::AssetType;
 use cfx_lua_assets::game::game;
 use cfx_lua_ide::assets::{AssetAt, AssetRole};
+use cfx_lua_ide::lint::Severity;
 
 /// At most this many completion items; the client asks again as the user types.
 const MAX: usize = 300;
-
-/// Whether the stream file is FiveM Asset Escrow (reads its first 4 bytes).
-fn encrypted(path: &std::path::Path) -> bool {
-    use std::io::Read;
-    let mut head = [0u8; 4];
-    std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut head)).is_ok() && &head == b"FXAP"
-}
 
 impl Server<'_> {
     pub(super) fn asset_completion(&self, doc: &Document, a: &AssetAt, offset: cfx_lua_ide::TextSize) -> lsp_types::CompletionResponse {
@@ -91,8 +85,14 @@ impl Server<'_> {
                     continue;
                 }
                 let file = path.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default();
-                let lock = if encrypted(&path) { " (encrypted)" } else { "" };
-                lines.push(format!("- stream file of `{resource}`: `{file}`{lock}"));
+                let about = if cfx_lua_ide::assets::is_encrypted(&path) {
+                    " (encrypted)".to_string()
+                } else if let Some(d) = cfx_lua_ide::assets::stream_drawable(&path, ty) {
+                    format!(": {}", cfx_lua_ide::assets::drawable_summary(&d))
+                } else {
+                    String::new()
+                };
+                lines.push(format!("- stream file of `{resource}`: `{file}`{about}"));
             }
         };
         let title = match a.role {
@@ -130,5 +130,45 @@ impl Server<'_> {
             lines.push("- not in GTA V's list nor in a stream folder of the workspace".into());
         }
         Some(format!("{title} `{name}`\n\n{}", lines.join("\n")))
+    }
+
+    /// Runs the stream audit, publishes its findings on the stream files (the
+    /// Problems panel) in place of the last run's, and answers with a summary.
+    pub(super) fn stream_audit(&mut self) -> Result<serde_json::Value, super::Error> {
+        use lsp_types::notification::{Notification as _, PublishDiagnostics};
+        let report = cfx_lua_ide::stream_audit::audit(&self.ws);
+        let mut by_file: std::collections::BTreeMap<String, (lsp_types::Uri, Vec<lsp_types::Diagnostic>)> = Default::default();
+        for f in &report.findings {
+            let Some(uri) = super::format::file_uri(&f.path) else { continue };
+            let severity = match f.severity {
+                Severity::Error => lsp_types::DiagnosticSeverity::ERROR,
+                Severity::Warning => lsp_types::DiagnosticSeverity::WARNING,
+                Severity::Information => lsp_types::DiagnosticSeverity::INFORMATION,
+                Severity::Hint => lsp_types::DiagnosticSeverity::HINT,
+            };
+            by_file.entry(uri.as_str().to_string()).or_insert_with(|| (uri, Vec::new())).1.push(lsp_types::Diagnostic {
+                severity: Some(severity),
+                code: Some(lsp_types::NumberOrString::String(f.code.into())),
+                source: Some(super::LINT_SOURCE.into()),
+                message: f.message.clone(),
+                ..Default::default()
+            });
+        }
+        let now: Vec<lsp_types::Uri> = by_file.values().map(|(u, _)| u.clone()).collect();
+        let cleared: Vec<lsp_types::Uri> = self.audited.iter().filter(|u| !now.contains(u)).cloned().collect();
+        let empty = cleared.into_iter().map(|u| (u, Vec::new()));
+        for (uri, diagnostics) in by_file.into_values().chain(empty) {
+            let params = lsp_types::PublishDiagnosticsParams { uri, diagnostics, version: None };
+            self.connection.sender.send(lsp_server::Message::Notification(lsp_server::Notification::new(PublishDiagnostics::METHOD.into(), params)))?;
+        }
+        self.audited = now;
+        let count = |s: Severity| report.findings.iter().filter(|f| f.severity == s).count();
+        Ok(serde_json::json!({
+            "files": report.files,
+            "encrypted": report.encrypted,
+            "errors": count(Severity::Error),
+            "warnings": count(Severity::Warning),
+            "information": count(Severity::Information),
+        }))
     }
 }

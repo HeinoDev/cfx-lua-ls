@@ -1,5 +1,5 @@
 //! cfx-lua-ls command line: `lsp` runs the language server on stdio, `check`
-//! prints diagnostics for folders, `mcp` serves AI agents (Model Context Protocol), `parse` checks the parser against real resources.
+//! prints diagnostics for folders, `stream` audits stream folders, `mcp` serves AI agents (Model Context Protocol), `parse` checks the parser against real resources.
 
 mod check;
 mod config;
@@ -28,10 +28,14 @@ fn main() {
             let rest = args[1..].to_vec();
             big_stack(move || check::check_cmd(&rest));
         }
+        Some("stream") => {
+            let rest = args[1..].to_vec();
+            big_stack(move || check::stream_cmd(&rest));
+        }
         Some("mcp") => big_stack(mcp::run_stdio),
         Some("parse") if args.len() > 1 => parse_cmd::parse_cmd(&args[1..]),
         _ => {
-            eprintln!("usage: cfx-lua-ls lsp | cfx-lua-ls mcp | cfx-lua-ls check <folder-or-file>... | cfx-lua-ls parse <file-or-folder>...");
+            eprintln!("usage: cfx-lua-ls lsp | cfx-lua-ls mcp | cfx-lua-ls check <folder-or-file>... | cfx-lua-ls stream <folder>... | cfx-lua-ls parse <file-or-folder>...");
             std::process::exit(2);
         }
     }

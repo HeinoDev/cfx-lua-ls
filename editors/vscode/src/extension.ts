@@ -22,6 +22,30 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         await config.update("spell.dict", [...words, word], target);
       }
     }),
+    // Checks every resource's stream folder; the findings go to the Problems
+    // panel on the stream files.
+    vscode.commands.registerCommand("cfxLuaLs.streamAudit", async () => {
+      if (!client) {
+        return;
+      }
+      const running = client;
+      const r = await vscode.window.withProgress(
+        { location: vscode.ProgressLocation.Notification, title: "CfxLua: checking stream folders" },
+        () =>
+          running.sendRequest<{ files: number; encrypted: number; errors: number; warnings: number; information: number }>(
+            "cfx-lua-ls/streamAudit",
+          ),
+      );
+      const found = r.errors + r.warnings + r.information;
+      const text =
+        `${r.files} stream files (${r.encrypted} encrypted, not read): ` +
+        (found ? `${r.errors} errors, ${r.warnings} warnings, ${r.information} notes.` : "nothing found.");
+      if (found && (await vscode.window.showInformationMessage(text, "Show Problems")) === "Show Problems") {
+        await vscode.commands.executeCommand("workbench.actions.view.problems");
+      } else if (!found) {
+        void vscode.window.showInformationMessage(text);
+      }
+    }),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration("cfxLuaLs.server.path")) {
         void restart(context);

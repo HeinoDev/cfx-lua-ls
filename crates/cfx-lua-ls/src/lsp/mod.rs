@@ -103,6 +103,7 @@ pub(crate) fn serve(connection: &Connection) -> Result<(), Error> {
             .and_then(serde_json::Value::as_bool)
             .unwrap_or(false),
         next_id: 0,
+        audited: Vec::new(),
     };
     for message in &connection.receiver {
         match message {
@@ -225,6 +226,8 @@ struct Server<'c> {
     spell_add_word: bool,
     /// Ids of the requests the server sends.
     next_id: i32,
+    /// Stream files the last `cfx-lua-ls/streamAudit` published findings for.
+    audited: Vec<Uri>,
 }
 
 impl Server<'_> {
@@ -301,6 +304,8 @@ impl Server<'_> {
                 Ok(p) => Response::new_ok(req.id, self.code_actions(&p)),
                 Err(e) => Response::new_err(req.id, ErrorCode::InvalidParams as i32, e.to_string()),
             },
+            // The stream folder audit, on request (`cfxLuaLs.streamAudit`).
+            "cfx-lua-ls/streamAudit" => Response::new_ok(req.id, self.stream_audit()?),
             Rename::METHOD => match serde_json::from_value::<lsp_types::RenameParams>(req.params) {
                 Ok(p) => match self.rename(&p) {
                     Ok(edit) => Response::new_ok(req.id, edit),

@@ -321,3 +321,75 @@ fn usage() -> ! {
     );
     std::process::exit(2);
 }
+
+/// `cfx-lua-ls stream <folder>...`: the stream folder audit
+/// (`cfx_lua_ide::stream_audit`).
+pub(crate) fn stream_cmd(args: &[String]) {
+    let mut format = "text".to_string();
+    let mut fail_on = Severity::Error;
+    let mut paths = Vec::new();
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--format" => format = it.next().cloned().unwrap_or_else(|| stream_usage()),
+            "--fail-on" => fail_on = it.next().and_then(|s| level(s)).unwrap_or_else(|| stream_usage()),
+            s if s.starts_with("--") => stream_usage(),
+            _ => paths.push(PathBuf::from(a)),
+        }
+    }
+    if paths.is_empty() {
+        stream_usage();
+    }
+    let started = std::time::Instant::now();
+    let (ws, _) = load(&paths);
+    let report = cfx_lua_ide::stream_audit::audit(&ws);
+    let base = std::env::current_dir().unwrap_or_default();
+    let mib = |n: u64| n as f64 / f64::from(1 << 20);
+    match format.as_str() {
+        "json" => {
+            let list: Vec<Value> = report
+                .findings
+                .iter()
+                .map(|f| {
+                    json!({ "file": relative(&f.path, &base), "resource": f.resource, "code": f.code,
+                        "severity": severity_name(f.severity), "message": f.message })
+                })
+                .collect();
+            println!(
+                "{}",
+                json!({ "findings": list, "summary": { "files": report.files, "encrypted": report.encrypted,
+                    "virtualMiB": mib(report.virtual_bytes), "physicalMiB": mib(report.physical_bytes) } })
+            );
+        }
+        "text" => {
+            for f in &report.findings {
+                println!("{}: {} [{}] {}", relative(&f.path, &base), severity_name(f.severity), f.code, f.message);
+            }
+            eprintln!(
+                "{} stream files of {} resources ({} encrypted, not read), {:.0} MiB physical and {:.0} MiB virtual memory in the rest, {} findings in {:.2?}",
+                report.files,
+                ws.resource_count(),
+                report.encrypted,
+                mib(report.physical_bytes),
+                mib(report.virtual_bytes),
+                report.findings.len(),
+                started.elapsed()
+            );
+            for (code, ..) in cfx_lua_ide::stream_audit::RULES {
+                let n = report.findings.iter().filter(|f| f.code == code).count();
+                if n > 0 {
+                    eprintln!("  {n:>6}  {code}");
+                }
+            }
+        }
+        _ => stream_usage(),
+    }
+    if report.findings.iter().any(|f| f.severity <= fail_on) {
+        std::process::exit(1);
+    }
+}
+
+fn stream_usage() -> ! {
+    eprintln!("usage: cfx-lua-ls stream <folder>... [--format text|json] [--fail-on error|warning]");
+    std::process::exit(2);
+}

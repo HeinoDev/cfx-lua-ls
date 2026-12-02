@@ -93,6 +93,11 @@
         "command": "cfxLuaLs.restartServer",
         "title": "Restart Language Server",
         "category": "CfxLua"
+      },
+      {
+        "command": "cfxLuaLs.streamAudit",
+        "title": "Check Stream Folders",
+        "category": "CfxLua"
       }
     ]
   },

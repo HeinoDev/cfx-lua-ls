@@ -619,6 +619,11 @@ impl Workspace {
             .collect()
     }
 
+    /// Name and folder of every resource.
+    pub fn resource_roots(&self) -> impl Iterator<Item = (&str, &Path)> {
+        self.resources.iter().map(|r| (r.name.as_str(), r.root.as_path()))
+    }
+
     fn resource_of(&self, path: &Path) -> Option<(usize, String)> {
         let mut dir = path.parent();
         while let Some(d) = dir {

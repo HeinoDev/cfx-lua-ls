@@ -186,8 +186,7 @@ fn stream_clips(path: &Path) -> ReadClips {
         return read.clone();
     }
     let read = (|| {
-        let bytes = std::fs::read(path).ok()?;
-        let r = cfx_lua_assets::open(&bytes, cfx_lua_assets::AssetType::Ycd).ok()?;
+        let r = cfx_lua_assets::read_system(std::fs::File::open(path).ok()?, AssetType::Ycd).ok()?.ok()?;
         let clips = cfx_lua_assets::ycd::clips(&r)?;
         let complete = clips.iter().all(|c| c.full_name.is_some());
         let named = clips.iter().filter_map(|c| Some((c.name()?, c.seconds()))).collect();
@@ -216,6 +215,38 @@ pub fn dict_clips(ws: &Workspace, dict: &str) -> Option<ClipList> {
     }
     let d = game().dict(dict)?;
     Some(ClipList { clips: d.clips().map(|(n, s)| (n.to_string(), Some(s))).collect(), complete: d.complete(), stream: false })
+}
+
+/// Whether a stream file is FiveM Asset Escrow (reads its first 4 bytes).
+pub fn is_encrypted(path: &Path) -> bool {
+    use std::io::Read;
+    let mut head = [0u8; 4];
+    std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut head)).is_ok() && &head == b"FXAP"
+}
+
+/// The drawable of a stream model file (`.ydr` / `.yft`), system pages only;
+/// `None` for escrow, damaged and other files.
+pub fn stream_drawable(path: &Path, ty: AssetType) -> Option<cfx_lua_assets::drawable::Drawable> {
+    let r = cfx_lua_assets::read_system(std::fs::File::open(path).ok()?, ty).ok()?.ok()?;
+    match ty {
+        AssetType::Ydr => cfx_lua_assets::drawable::ydr(&r),
+        AssetType::Yft => cfx_lua_assets::drawable::yft(&r),
+        _ => None,
+    }
+}
+
+/// One line about a drawable: LODs, the high LOD's size, embedded textures.
+pub fn drawable_summary(d: &cfx_lua_assets::drawable::Drawable) -> String {
+    let lods = d.lods.iter().filter(|l| l.is_some()).count();
+    let mut out = format!("{lods} LOD{}", if lods == 1 { "" } else { "s" });
+    if let Some(Some(high)) = d.lods.first() {
+        out += &format!(", {} triangles and {} vertices close up", high.triangles, high.vertices);
+    }
+    if !d.textures.is_empty() {
+        let bytes: u64 = d.textures.iter().filter_map(cfx_lua_assets::ytd::Texture::bytes).sum();
+        out += &format!(", {} embedded textures ({:.1} MiB)", d.textures.len(), bytes as f64 / f64::from(1 << 20));
+    }
+    out
 }
 
 /// The closest name within 2 edits, for "did you mean".

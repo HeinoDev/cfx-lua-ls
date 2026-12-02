@@ -239,6 +239,20 @@ files (`init.lua`, `lua/`) are left alone.
 | `naming/local` | a local variable or local function not in camelCase | I | rename |
 | `naming/const` | a `<const>` local holding a literal not in UPPER_SNAKE | I | |
 
+## Stream folders
+
+Not lint: `cfx-lua-ls stream <folder>`, the editor command "CfxLua: Check
+Stream Folders" (findings in the Problems panel on the stream files) and the MCP
+`stream_audit` tool check every resource's `stream/` folder on request. Only the
+header and the system pages of each file are read; escrow files are counted.
+The table is `RULES` in `crates/ide/src/stream_audit.rs`.
+
+| Code | What | Level |
+|---|---|---|
+| `stream/unreadable` | A file the game cannot load: empty, an XML export, inflated pages without the `RSC7` header (an extracted copy), binary data saved as text (`EF BF BD` in place of bytes), a version GTA V Legacy does not have, broken or cut compressed data | E |
+| `stream/oversized` | More than 16 MiB of physical (graphics pages) or virtual (system pages) memory, the sizes FiveM's "Oversized assets can and WILL lead to streaming issues" warning prints (equal on all 274 files of corpus A it warned about and that are still the same); the textures, their total and the three largest are listed | W |
+| `stream/duplicate` | The same file name (with extension) streamed from two places, once per name: warning when the sizes differ (the game keeps one, such as two maps replacing the same `ymap` / `ybn`), information when every copy has the same size (players download each) | W / I |
+
 ## Syntax messages
 
 - `..=` gets its own message ("`..=` is not supported in CfxLua; write `s = s .. x`")

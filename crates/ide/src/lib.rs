@@ -22,6 +22,7 @@ pub mod workspace;
 mod names;
 mod selection;
 mod semantic;
+pub mod stream_audit;
 mod symbols;
 mod util;
 
