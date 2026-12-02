@@ -19,6 +19,7 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#what-it-knows-about-fivem">Features</a> ·
+  <a href="#models-animations-and-stream-files">Assets</a> ·
   <a href="#check-a-whole-server">CLI</a> ·
   <a href="#in-github-actions">GitHub Actions</a> ·
   <a href="#for-ai-agents-mcp">MCP</a> ·
@@ -33,12 +34,16 @@
   which files run on the client, the server or both, what they import
   (`@ox_lib/init.lua`, `@oxmysql/...`, your framework) and which globals each
   file can see. Exports and events are followed across resources.
-- **It is light.** Checking 623 files takes about 65 MB where
-  lua-language-server takes a gigabyte, and runs about 20 times faster
+- **It is light.** Checking 586 files takes about 85 MB where
+  lua-language-server takes a gigabyte, and runs about 25 times faster
   (see [the numbers](#speed-and-memory)).
 - **It catches the bugs that cost a server.** Client values passed straight
   into money and item calls, values joined into SQL text, exports that do not
   exist, events fired with the wrong arguments, natives on the wrong side.
+- **It knows GTA V's assets.** Model and animation names are checked against
+  the game and your stream folders, stream files open in a built-in viewer
+  (models, textures, animations played on the freemode ped), and stream files
+  that are too big or streamed twice are reported.
 - **It speaks LuaLS.** Settings use LuaLS's keys (`.luarc.json`, `Lua.*`),
   the diagnostic codes and LuaCATS annotations are the same, and it passes
   LuaLS's own test cases ([details](#luals-compatibility)).
@@ -103,7 +108,7 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**127 rules.** Every LuaLS diagnostic, plus 64 of its own, reported as you type:
+**130 rules.** Every LuaLS diagnostic, plus 67 of its own, reported as you type:
 
 ![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 
@@ -111,6 +116,7 @@ off by default, on in the screenshots), and type checks
 |---|---|
 | security | `fivem/unchecked-net-arg`, `security/sql-concatenation`, `qb/unchecked-player`, `fivem/net-event-same-side` |
 | FiveM API | `fivem/unknown-export`, `fivem/wrong-side-native`, `fivem/event-argument-count`, `fivem/manifest-missing-file` |
+| game assets | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict` |
 | ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/missing-locale`, ... |
 | ai-lib | `ai/wrong-side`, `ai/cache-ped`, `ai/cache-vehicle`, ... |
 | performance | `perf/concat-in-loop`, `perf/closure-in-loop`, `perf/table-insert-append`, ... |
@@ -119,21 +125,52 @@ off by default, on in the screenshots), and type checks
 The full list, with what each rule flags and where it comes from, is in
 [docs/RULES.md](docs/RULES.md).
 
+## Models, animations and stream files
+
+**Names checked against the game.** Inside `RequestModel`, `CreateObject`,
+`RequestAnimDict`, `TaskPlayAnim` and the other natives that take one, model
+and animation names complete from GTA V's own lists and the workspace's stream
+files. Hover says where a name comes from (the game, or the resource that
+streams it) and what a dictionary holds; a clip its dictionary does not have is
+a warning with a "did you mean". On by default;
+`"cfx.gameAssets": false` turns it off.
+
+![Hovering an animation dictionary shows it comes from GTA V with 3 clips; the clip idle_e is flagged with "did you mean idle_a", and completion lists idle_a, idle_b and idle_c](docs/images/asset-names.gif)
+
+**Stream files open in the editor.** Click a `.ydr`, `.yft`, `.ydd`, `.ytd` or
+`.ycd` file and it opens in the asset viewer: a model with its LODs, triangle
+counts and embedded textures, a texture dictionary, or an animation dictionary
+whose clips play on the freemode ped. Escrow-encrypted files are named, never
+read.
+
+![A casino interior .ydr turns in the viewer, an embedded texture opens, then a .ytd shows the casino's wall art](docs/images/asset-model.gif)
+
+![A shadow boxing clip from a .ycd plays on a stick figure of the freemode ped while the camera turns](docs/images/asset-anim.gif)
+
+**Stream folder audit.** **CfxLua: Check Stream Folders** in the editor (or
+`cfx-lua-ls stream`, or the MCP `stream_audit` tool) checks every resource's
+`stream/` folder: files the game cannot load, files over FiveM's 16 MiB memory
+warning with their largest textures, and the same file name streamed from two
+resources.
+
+![Check Stream Folders lists two texture dictionaries over 16 MiB with their largest textures, and a file streamed by two resources, in the Problems panel](docs/images/asset-stream.gif)
+
 ## Speed and memory
 
-`--check` on the same 623 Lua files (6.6 MB) of a production server's own
-scripts, back to back on the same machine:
+`--check` on the same 586 Lua files (6.7 MB) of a production server's own
+scripts, back to back on the same machine (the escrow-encrypted files of that
+server left out, so both read the same files):
 
 | | time | peak memory |
 |---|---|---|
-| lua-language-server 3.19.2 | 59 s (52-74) | 1,040 MB |
-| **cfx-lua-ls 1.4.0** | **2.3 s (1.9-4.5)** | **65-69 MB** |
+| lua-language-server 3.19.2 | 45 s (43-47) | 1,010-1,060 MB |
+| **cfx-lua-ls** (main, December 2026) | **1.8 s (1.7-1.9)** | **81-87 MB** |
 
-Windows, 16 threads; median wall time of warm runs with the range in brackets,
-peak working set summed over the process and its children. Other programs were
-running (2-3 of the 16 threads busy), which adds noise to both; on an idle
-machine in November the same files took 33-36 s with LuaLS and 1.2 s with an
-earlier cfx-lua-ls build.
+Windows, 16 threads, a desktop with other programs open; median wall time with
+the range in brackets (3 LuaLS runs, 6 cfx-lua-ls runs), peak working set
+summed over the process and its children. GTA V's model and animation names
+(`cfx.gameAssets`) are part of the cfx-lua-ls figure; without them it is about
+75 MB.
 Commands: `lua-language-server --check=<dir> --checklevel=Warning` and
 `cfx-lua-ls check <dir> --all-files --level warning`.
 
@@ -147,6 +184,13 @@ Every resource is read with its manifest; escrow-encrypted files are skipped.
 `--format sarif` writes SARIF 2.1.0, `--fix` applies the quick fixes in place,
 `--fail-on <level>` sets the exit code for CI. All options are in
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md#check-options).
+
+```sh
+cfx-lua-ls stream path/to/resources
+```
+
+checks the stream folders: unreadable, oversized and duplicate files
+(`--format text|json`, `--fail-on error|warning`).
 
 ### In GitHub Actions
 
@@ -187,6 +231,8 @@ claude mcp add cfx-lua-ls -- /path/to/cfx-lua-ls mcp
 | `exports` | a resource's exports, from the server's own copy: parameters, side, deprecation, docs, file:line |
 | `members` | what an expression holds at the end of a file (`QBCore.Functions`, `lib.callback`) |
 | `events` | where an event is registered and triggered, or a search over event names |
+| `asset` | where a model, animation dictionary or clip comes from (GTA V or a stream file), with LODs, textures and clip lengths |
+| `stream_audit` | unreadable, oversized and duplicate files in the stream folders |
 
 ## LuaLS compatibility
 
@@ -220,8 +266,8 @@ LuaLS by default; `"cfx.lualsCompat": true` restores LuaLS's behaviour
 }
 ```
 
-Rule levels, groups, LuaLS's type switches, `Lua.workspace.library` and the
-`check` options: [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+`"cfx.gameAssets": false` turns off the model and animation names. Rule levels,
+groups, LuaLS's type switches, `Lua.workspace.library` and the `check` options: [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Build from source
 
