@@ -6,6 +6,7 @@
 //! Only protocol messages go to stdout; logs go to stderr.
 
 mod assets;
+mod view;
 mod convert;
 mod document;
 pub(crate) mod format;
@@ -306,6 +307,11 @@ impl Server<'_> {
             },
             // The stream folder audit, on request (`cfxLuaLs.streamAudit`).
             "cfx-lua-ls/streamAudit" => Response::new_ok(req.id, self.stream_audit()?),
+            // The asset viewer (VS Code custom editor), one part at a time.
+            "cfx-lua-ls/assetView" => match view::asset_view(&req.params) {
+                Ok(v) => Response::new_ok(req.id, v),
+                Err(msg) => Response::new_err(req.id, ErrorCode::RequestFailed as i32, msg),
+            },
             Rename::METHOD => match serde_json::from_value::<lsp_types::RenameParams>(req.params) {
                 Ok(p) => match self.rename(&p) {
                     Ok(edit) => Response::new_ok(req.id, edit),

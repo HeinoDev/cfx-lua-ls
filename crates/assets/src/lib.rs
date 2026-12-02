@@ -339,12 +339,41 @@ impl Resource {
 /// Runs every reader that applies to a file of type `ty` and drops the result
 /// (the damage gate calls it on broken copies).
 pub fn readers(r: &Resource, ty: AssetType) {
+    let pixels = |list: &[ytd::Texture]| {
+        for t in list {
+            for level in 0..t.levels {
+                let _ = t.mip(r, level);
+            }
+        }
+    };
+    let model = |at: u64| {
+        for lod in 0..4 {
+            drop(drawable::mesh_at(r, at, lod));
+        }
+        let _ = drawable::bounds_at(r, at);
+        if let Some(d) = drawable::drawable_at(r, at) {
+            pixels(&d.textures);
+        }
+    };
     match ty {
         AssetType::Ycd => drop(ycd::clips(r)),
-        AssetType::Ytd => drop(ytd::textures(r)),
-        AssetType::Ydr => drop(drawable::ydr(r)),
-        AssetType::Ydd => drop(drawable::ydd(r)),
-        AssetType::Yft => drop(drawable::yft(r)),
+        AssetType::Ytd => pixels(&ytd::textures(r).unwrap_or_default()),
+        AssetType::Ydr => model(SYSTEM_BASE),
+        AssetType::Ydd => {
+            drop(drawable::ydd(r));
+            if let (Some(list), Some(n)) = (r.u64(SYSTEM_BASE + 0x30), r.u16(SYSTEM_BASE + 0x38)) {
+                for i in 0..u64::from(n.min(64)) {
+                    if let Some(at) = r.u64(list + i * 8) {
+                        model(at);
+                    }
+                }
+            }
+        }
+        AssetType::Yft => {
+            if let Some(at) = r.u64(SYSTEM_BASE + 0x30) {
+                model(at);
+            }
+        }
         _ => {}
     }
 }

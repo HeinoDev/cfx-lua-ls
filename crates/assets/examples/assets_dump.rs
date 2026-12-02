@@ -44,13 +44,16 @@ fn ytd_json(r: &cfx_lua_assets::Resource) -> String {
         .iter()
         .map(|t| {
             format!(
-                "{{\"name\":\"{}\",\"w\":{},\"h\":{},\"fmt\":\"{}\",\"levels\":{},\"bytes\":{}}}",
+                "{{\"name\":\"{}\",\"w\":{},\"h\":{},\"fmt\":\"{}\",\"levels\":{},\"bytes\":{},\"sum\":{}}}",
                 esc(t.name.as_deref().unwrap_or_default()),
                 t.width,
                 t.height,
                 t.format.name(),
                 t.levels,
-                t.bytes().unwrap_or(0)
+                t.bytes().unwrap_or(0),
+                t.bytes()
+                    .and_then(|n| r.bytes(t.data, usize::try_from(n).ok()?))
+                    .map_or(-1, |b| b.iter().map(|&x| i64::from(x)).sum::<i64>())
             )
         })
         .collect();

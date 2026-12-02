@@ -81,21 +81,14 @@ pub struct Texture {
     pub height: u16,
     pub levels: u8,
     pub format: Format,
+    /// Pointer to the pixels, every mip level one after the other.
+    pub data: u64,
 }
 
 impl Texture {
     /// Bytes of the pixel data with every mip level, when the format is known.
     pub fn bytes(&self) -> Option<u64> {
-        let bits = u64::from(self.format.bits()?);
-        let block = self.format.0 > 0xff; // FourCC formats are 4x4 blocks
-        let (mut w, mut h, mut total) = (u64::from(self.width), u64::from(self.height), 0);
-        for _ in 0..self.levels.max(1) {
-            let (bw, bh) = if block { (w.div_ceil(4) * 4, h.div_ceil(4) * 4) } else { (w, h) };
-            total += bw * bh * bits / 8;
-            w = (w / 2).max(1);
-            h = (h / 2).max(1);
-        }
-        Some(total)
+        (0..self.levels.max(1)).map(|l| self.mip_bytes(l)).sum()
     }
 }
 
@@ -108,7 +101,29 @@ fn texture(r: &Resource, at: u64) -> Option<Texture> {
         height: r.u16(at + 0x52)?,
         levels: *r.bytes(at + 0x5D, 1)?.first()?,
         format: Format(r.u32(at + 0x58)?),
+        data: r.u64(at + 0x70)?,
     })
+}
+
+impl Texture {
+    /// Bytes of mip level `level` alone, when the format is known.
+    pub fn mip_bytes(&self, level: u8) -> Option<u64> {
+        let bits = u64::from(self.format.bits()?);
+        let w = (u64::from(self.width) >> level).max(1);
+        let h = (u64::from(self.height) >> level).max(1);
+        Some(if self.format.0 > 0xff { w.div_ceil(4) * h.div_ceil(4) * bits * 2 } else { w * h * bits / 8 })
+    }
+
+    /// Mip level `level`: its width, height and bytes in the stored format.
+    pub fn mip<'a>(&self, r: &'a Resource, level: u8) -> Option<(u16, u16, &'a [u8])> {
+        if level >= self.levels.max(1) {
+            return None;
+        }
+        let offset: u64 = (0..level).map(|l| self.mip_bytes(l)).sum::<Option<u64>>()?;
+        let len = usize::try_from(self.mip_bytes(level)?).ok()?;
+        let bytes = r.bytes(self.data.checked_add(offset)?, len)?;
+        Some(((self.width >> level).max(1), (self.height >> level).max(1), bytes))
+    }
 }
 
 /// The textures of the dictionary at `at` (`SYSTEM_BASE` for a `.ytd`), or

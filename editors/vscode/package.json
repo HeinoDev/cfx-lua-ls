@@ -88,6 +88,20 @@
         }
       }
     },
+    "customEditors": [
+      {
+        "viewType": "cfxLuaLs.assetViewer",
+        "displayName": "CfxLua Asset Viewer",
+        "priority": "option",
+        "selector": [
+          { "filenamePattern": "*.ydr" },
+          { "filenamePattern": "*.yft" },
+          { "filenamePattern": "*.ydd" },
+          { "filenamePattern": "*.ytd" },
+          { "filenamePattern": "*.ycd" }
+        ]
+      }
+    ],
     "commands": [
       {
         "command": "cfxLuaLs.restartServer",

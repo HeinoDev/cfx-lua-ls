@@ -46,6 +46,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         void vscode.window.showInformationMessage(text);
       }
     }),
+    // "Open With > CfxLua Asset Viewer" on stream files. The page has no parser:
+    // the server reads the file and answers `cfx-lua-ls/assetView`.
+    vscode.window.registerCustomEditorProvider("cfxLuaLs.assetViewer", new AssetViewer(context), {
+      supportsMultipleEditorsPerDocument: true,
+    }),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration("cfxLuaLs.server.path")) {
         void restart(context);
@@ -136,4 +141,53 @@ async function stop(): Promise<void> {
 async function restart(context: vscode.ExtensionContext): Promise<void> {
   await stop();
   await start(context);
+}
+
+/// A read-only editor for stream files. Each page message `{ id, params }` goes to
+/// the server with the document's own path (the page never chooses which file is
+/// read) and the answer comes back as `{ id, result }` or `{ id, error }`.
+class AssetViewer implements vscode.CustomReadonlyEditorProvider {
+  constructor(private readonly context: vscode.ExtensionContext) {}
+
+  openCustomDocument(uri: vscode.Uri): vscode.CustomDocument {
+    return { uri, dispose: () => {} };
+  }
+
+  resolveCustomEditor(document: vscode.CustomDocument, panel: vscode.WebviewPanel): void {
+    const media = vscode.Uri.joinPath(this.context.extensionUri, "media");
+    const webview = panel.webview;
+    webview.options = { enableScripts: true, localResourceRoots: [media] };
+    const css = webview.asWebviewUri(vscode.Uri.joinPath(media, "viewer.css"));
+    const js = webview.asWebviewUri(vscode.Uri.joinPath(media, "viewer.js"));
+    webview.html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src ${webview.cspSource}; require-trusted-types-for 'script'" />
+    <link rel="stylesheet" href="${css}" />
+  </head>
+  <body>
+    <nav id="side" aria-label="Contents"></nav>
+    <main id="stage"><canvas id="view" aria-label="Preview"></canvas></main>
+    <p id="status" role="status"></p>
+    <script src="${js}"></script>
+  </body>
+</html>`;
+    webview.onDidReceiveMessage(async (m: { id: number; params?: Record<string, unknown> }) => {
+      if (typeof m?.id !== "number") {
+        return;
+      }
+      const running = client;
+      if (!running) {
+        void webview.postMessage({ id: m.id, error: "The CfxLua language server is not running." });
+        return;
+      }
+      try {
+        const result = await running.sendRequest("cfx-lua-ls/assetView", { ...m.params, path: document.uri.fsPath });
+        void webview.postMessage({ id: m.id, result });
+      } catch (e) {
+        void webview.postMessage({ id: m.id, error: e instanceof Error ? e.message : String(e) });
+      }
+    });
+  }
 }

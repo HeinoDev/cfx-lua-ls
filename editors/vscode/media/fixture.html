@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- The viewer outside VS Code, for trying it in a browser: a cube, a checker
+     texture and a clip list built in viewer.js. ?kind=model|textures|clips|encrypted
+     Not packaged (.vscodeignore). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; require-trusted-types-for 'script'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asset viewer fixture</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <nav id="side" aria-label="Contents"></nav>
+    <main id="stage"><canvas id="view" aria-label="Preview"></canvas></main>
+    <p id="status" role="status"></p>
+    <script src="viewer.js"></script>
+  </body>
+</html>

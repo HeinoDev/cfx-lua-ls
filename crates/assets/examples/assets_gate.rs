@@ -129,7 +129,15 @@ fn main() {
                     system[at..at + 8].copy_from_slice(&target.to_le_bytes());
                 }
             }
-            let copy = Resource { header: r.header, system, graphics: r.graphics.clone() };
+            // Graphics pages too (vertex, index and pixel data the viewer reads).
+            let mut graphics = r.graphics.clone();
+            if !graphics.is_empty() {
+                for _ in 0..4 {
+                    let at = rng.next() as usize % graphics.len();
+                    graphics[at] ^= 1 << (rng.next() % 8);
+                }
+            }
+            let copy = Resource { header: r.header, system, graphics };
             guard("readers on damaged pages", &mut || readers(&copy, ty));
             damaged.fetch_add(1, Ordering::Relaxed);
         }
