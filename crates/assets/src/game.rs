@@ -81,8 +81,14 @@ impl<'a> Dict<'a> {
     pub fn clips(&self) -> impl Iterator<Item = (&'a str, f32)> + use<'a> {
         self.line.split('\t').skip(1).filter_map(|c| {
             let (name, secs) = c.rsplit_once(':')?;
-            Some((name, secs.parse().unwrap_or(0.0)))
+            (name != "*").then(|| (name, secs.parse().unwrap_or(0.0)))
         })
+    }
+
+    /// Every clip of the dict has a name in the list (some are kept by hash
+    /// only, marked `*` by the generator): only then can a name be missing.
+    pub fn complete(&self) -> bool {
+        !self.line.split('\t').skip(1).any(|c| c.starts_with("*:"))
     }
 
     /// The length of a clip in seconds, when the dict has it.

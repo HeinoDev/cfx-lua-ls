@@ -12,7 +12,8 @@
     models.deflate      model names: file names of .ydr / .yft (without the _hi LOD copies)
     archetypes.deflate  hash of every archetype in every .ytyp, 8 hex digits
                         (ytyp files keep archetype names as hashes only)
-    anims.deflate       dict<TAB>clip:seconds<TAB>clip:seconds... per .ycd
+    anims.deflate       dict<TAB>clip:seconds<TAB>clip:seconds... per .ycd; a clip
+                        named "*" marks a dict with clips known by hash only
 #>
 param(
     [Parameter(Mandatory)][string]$CodeWalker,
@@ -100,15 +101,24 @@ foreach ($file in $rpf.AllRpfs) {
                     }
                     foreach ($entry in $ycd.ClipMap.Values) {
                         $clip = $entry.Clip
-                        if (-not $clip -or -not $clip.ShortName) { continue }
+                        # A clip kept by its hash only: the dict's list is not complete
+                        # ("*"), so no clip name can be called missing from it.
+                        if (-not $clip -or -not $clip.ShortName) { $anims[$stem]["*"] = "0"; continue }
                         # One animation: its range over the rate. Several played together
-                        # (body and face): the length the list declares.
+                        # (body and face): the length the list declares, or the longest
+                        # part when it declares 0.
                         $seconds = 0
                         if ($clip.PSObject.Properties["EndTime"]) {
                             $rate = if ($clip.Rate -gt 0) { $clip.Rate } else { 1.0 }
                             $seconds = ($clip.EndTime - $clip.StartTime) / $rate
                         } elseif ($clip.PSObject.Properties["Duration"]) {
                             $seconds = $clip.Duration
+                            if ($seconds -le 0) {
+                                foreach ($p in $clip.Animations) {
+                                    $r = if ($p.Rate -gt 0) { $p.Rate } else { 1.0 }
+                                    $seconds = [math]::Max($seconds, ($p.EndTime - $p.StartTime) / $r)
+                                }
+                            }
                         }
                         $anims[$stem][$clip.ShortName.ToLowerInvariant()] = ([math]::Round($seconds, 2)).ToString($inv)
                     }

@@ -184,6 +184,18 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
         "`exports.res:Name()` where `res` is in the workspace, all its exports are known, and none is called `Name`: the call fails with \"No such export\".",
     ),
     (
+        "fivem/unknown-anim-clip",
+        "A literal clip name passed with a literal dict (`TaskPlayAnim(ped, 'dict', 'clip')`, `PlayEntityAnim`, `GetAnimDuration`, ...) that the dict does not have. The dict's clips come from the workspace's stream `.ycd` files of that name (they replace the game's), else from GTA V's list; nothing is reported when a file cannot be read (escrow) or keeps a clip by hash only. Needs `cfx.gameAssets`.",
+    ),
+    (
+        "fivem/unknown-model",
+        "A literal model name (`RequestModel`, `CreateObject`, `CreatePed`, ...; inside `joaat` / `GetHashKey` only in such an argument) that is neither a GTA V model nor a stream file of the workspace, reported only when a name within two edits exists (a typo): the model may come from a resource outside the workspace. Needs `cfx.gameAssets`.",
+    ),
+    (
+        "fivem/unknown-anim-dict",
+        "A literal animation dictionary (`RequestAnimDict`, `TaskPlayAnim`, ...) that is neither in GTA V nor a stream `.ycd` of the workspace, reported only when a name within two edits exists. Needs `cfx.gameAssets`.",
+    ),
+    (
         "fivem/export-wrong-side",
         "An export the resource registers only on the other side: exports live in each side's Lua state, so a server script cannot call a client export or the reverse.",
     ),

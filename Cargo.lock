@@ -34,6 +34,7 @@ name = "cfx-lua-assets"
 version = "1.5.0"
 dependencies = [
  "miniz_oxide",
+ "rayon",
 ]
 
 [[package]]

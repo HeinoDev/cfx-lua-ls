@@ -7,6 +7,7 @@
 //! only this summary, never a tree.
 
 mod query;
+pub(crate) use query::distance;
 mod ts;
 
 pub use query::{ApiItem, Exports, FileRanges, TypeTarget, WsSymbol, WsSymbolKind};
@@ -540,6 +541,57 @@ impl Workspace {
                 self.stream.entry(stem).or_default().push(StreamFile { resource, ty, rel: rel.into() });
             }
         }
+    }
+
+    /// Reads every resource's `stream/` folder again (the MCP server, which has
+    /// no file watcher, before it answers about stream files).
+    pub fn reindex_stream(&mut self) {
+        let streams: Vec<(usize, StreamHits)> = (0..self.resources.len())
+            .into_par_iter()
+            .map(|id| {
+                let mut out = Vec::new();
+                stream_walk(&self.resources[id].root.join("stream"), "stream", &mut out);
+                (id, out)
+            })
+            .collect();
+        self.stream.clear();
+        for (resource, files) in streams {
+            for (stem, ty, rel) in files {
+                self.stream.entry(stem).or_default().push(StreamFile { resource, ty, rel: rel.into() });
+            }
+        }
+    }
+
+    /// A model or animation file created (`exists`) or deleted under a
+    /// resource's `stream/` folder; `true` when the index changed.
+    pub fn update_stream(&mut self, path: &Path, exists: bool) -> bool {
+        let Some(ty @ (AssetType::Ydr | AssetType::Yft | AssetType::Ycd)) = AssetType::from_path(path) else { return false };
+        let Some((resource, rel)) = self.resource_of(path) else { return false };
+        if !rel.starts_with("stream/") {
+            return false;
+        }
+        let Some(name) = path.file_name().map(|n| n.to_string_lossy().into_owned()) else { return false };
+        let stem = name.rsplit_once('.').map_or(name.as_str(), |(s, _)| s).to_ascii_lowercase();
+        if ty == AssetType::Yft && stem.ends_with("_hi") {
+            return false;
+        }
+        let files = self.stream.entry(stem.clone()).or_default();
+        let at = files.iter().position(|f| f.resource == resource && *f.rel == *rel);
+        let changed = match (at, exists) {
+            (None, true) => {
+                files.push(StreamFile { resource, ty, rel: rel.into() });
+                true
+            }
+            (Some(i), false) => {
+                files.swap_remove(i);
+                true
+            }
+            _ => false,
+        };
+        if files.is_empty() {
+            self.stream.remove(&stem);
+        }
+        changed
     }
 
     /// The stream files named `name` (no extension, any case): path, resource

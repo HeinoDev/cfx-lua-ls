@@ -918,6 +918,9 @@ impl Server<'_> {
                     } else if path.file_name().is_some_and(|n| n == ".editorconfig") {
                         // codestyle-check reads it.
                         changed = true;
+                    } else if cfx_lua_assets::AssetType::from_path(&path).is_some() {
+                        // A model or animation in a stream folder.
+                        changed |= self.ws.update_stream(&path, event.typ != lsp_types::FileChangeType::DELETED);
                     } else if event.typ == lsp_types::FileChangeType::DELETED {
                         changed |= self.ws.remove(&path);
                     } else if path.extension().is_some_and(|e| matches!(e.to_str(), Some("ts" | "tsx" | "mts" | "cts"))) {

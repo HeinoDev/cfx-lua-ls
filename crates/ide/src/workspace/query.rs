@@ -1399,7 +1399,7 @@ fn ts_fun(params: &[(String, Option<String>, bool)]) -> DocType {
 }
 
 /// Edit distance, for "did you mean" (short names only).
-fn distance(a: &str, b: &str) -> usize {
+pub(crate) fn distance(a: &str, b: &str) -> usize {
     let (a, b): (Vec<char>, Vec<char>) = (a.to_lowercase().chars().collect(), b.to_lowercase().chars().collect());
     let mut row: Vec<usize> = (0..=b.len()).collect();
     for i in 1..=a.len() {
@@ -1566,6 +1566,9 @@ impl Workspace {
         let deprecated_msg = |name: &str, advice: &str| {
             if advice.is_empty() { format!("`{name}` is deprecated.") } else { format!("`{name}` is deprecated: {advice}") }
         };
+        if config.game_assets {
+            crate::assets::lints(self, parse, text, &mut |code, range, message| push(code, range, message, None));
+        }
         let mut arities = ArityCx { known: HashMap::new(), written: HashSet::new() };
         let mut locale_keys: Option<Option<HashSet<String>>> = None;
         let mut ai_lib: Option<Option<(usize, String)>> = None;

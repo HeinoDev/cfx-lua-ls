@@ -937,6 +937,59 @@ fn game_asset_names_in_native_arguments() {
     assert!(hover(&mut c, 4, 17).contains("`my_prop.ydr` (encrypted)"));
     // Not a native argument: the usual hover, not the asset one.
     assert!(!hover(&mut c, 5, 9).contains("model"));
+    // A stream file added on disk, reported by the file watcher.
+    std::fs::write(res.join("stream/my_prop2.ydr"), b"RSC7").unwrap();
+    c.notify("workspace/didChangeWatchedFiles", json!({ "changes": [{ "uri": to_uri(&res.join("stream/my_prop2.ydr")), "type": 1 }] }));
+    assert!(complete(&mut c, 0, 18).contains(&"my_prop2".to_string()));
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn game_asset_names_checked() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-asset-lint-{}", std::process::id()));
+    let res = root.join("app");
+    std::fs::create_dir_all(res.join("stream")).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'\n").unwrap();
+    // A stream dict that cannot be read replaces the game's: nothing is said.
+    std::fs::write(res.join("stream/cellphone@self.ycd"), b"FXAP\x01").unwrap();
+    std::fs::write(root.join(".luarc.json"), "{ \"cfx.gameAssets\": true }").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("client.lua"));
+    let (c, handle) = Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = [
+        "TaskPlayAnim(ped, 'amb@prop_human_bum_bin@idle_b', 'exit', 4.0)",
+        "TaskPlayAnim(ped, 'amb@prop_human_bum_bin@idle_a', 'idle_x', 4.0)",
+        "RemoveAnimDict('apickup_object')",
+        "RequestModel('prop_cs_burgr_01')",
+        "TaskPlayAnim(ped, 'cellphone@self', 'nope', 4.0)",
+        "TaskPlayAnim(ped, 'amb@prop_human_bum_bin@idle_a', 'idle_a', 4.0)",
+        "RequestModel('my_server_only_model')",
+        "",
+    ]
+    .join("\n");
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
+    let d = c.diagnostics();
+    let found: Vec<(String, u64, String)> = d["diagnostics"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|x| x["code"].as_str().unwrap().contains("unknown-"))
+        .map(|x| (x["code"].as_str().unwrap().to_string(), x["range"]["start"]["line"].as_u64().unwrap(), x["message"].as_str().unwrap().to_string()))
+        .collect();
+    let lines: Vec<(&str, u64)> = found.iter().map(|(c, l, _)| (c.as_str(), *l)).collect();
+    assert_eq!(
+        lines,
+        [("fivem/unknown-anim-clip", 0), ("fivem/unknown-anim-clip", 1), ("fivem/unknown-anim-dict", 2), ("fivem/unknown-model", 3)],
+        "{found:?}"
+    );
+    assert!(found[0].2.contains("`amb@prop_human_bum_bin@exit` has it."), "{}", found[0].2);
+    assert!(found[1].2.contains("Did you mean `idle_a`?"), "{}", found[1].2);
+    assert!(found[2].2.contains("Did you mean `pickup_object`?"), "{}", found[2].2);
+    assert!(found[3].2.contains("Did you mean `prop_cs_burger_01`?"), "{}", found[3].2);
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }

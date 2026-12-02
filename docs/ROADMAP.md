@@ -598,7 +598,7 @@ error ("invalid UTF-8 code").
     panic. Check: a gate over every stream file of corpora A-E plus truncated
     and bit-flipped copies, zero panics.
     Done: crate `cfx-lua-assets` (`open`, `classify`, bounds-checked pointer
-    reads), `cargo run --release -p cfx-lua-assets --example gate -- <folders>`.
+    reads), `cargo run --release -p cfx-lua-assets --example assets_gate -- <folders>`.
     The page-size formula matches the inflated length of 56,611 of 56,630
     resources; the other 19 hold a little more data than declared, and the
     declared pages are kept. Corpora A-E: 135,347 files, 62,170 read, 73,072
@@ -624,8 +624,27 @@ error ("invalid UTF-8 code").
     indexes `stream/` of every resource by name (corpus A: about 95,000 files,
     +10 MB, no measurable time); completion (stream names first) and hover
     (GTA V / which resource, `(encrypted)` for escrow files, clip length).
-    Left: the MCP tools, then turning it on.
+    The file watcher and `update_stream` keep the index current; the MCP
+    server reads the stream folders again before an asset question
+    (`reindex_stream`). Left: the MCP tools, then turning it on.
   - 8c. Clips: `ycd` clip names and durations; the unknown-clip rule above.
+    Done (behind `cfx.gameAssets`): `ycd::clips` (layout in its module doc,
+    found from known names, hashes and times in real files). Against
+    CodeWalker's export of all 9,133 readable `.ycd` of corpora A-E: 13,633
+    single and 5,287 list clips, every name, start, end, rate and length
+    equal. Some files keep a clip by hash only (no name pointer) and some
+    list clips declare length 0 (the longest part is used); the generator
+    marks dicts with unnamed clips (`*`, none in the game today). The
+    `idle_a:1 / idle_b:10 / idle_c:15` lengths of a game dict were checked
+    against their parts (15.03-16.03 s and so on). A stream `.ycd` replaces
+    the game's dict of its name; an unreadable one silences the rule.
+    `fivem/unknown-anim-clip` (warning; "did you mean", or the sibling dict
+    that has the clip), `fivem/unknown-model` and `fivem/unknown-anim-dict`
+    (hints, only with a name within two edits). On corpora A-E: 2 findings,
+    both real (`RemoveAnimDict('apickup_object')`, and `exit` asked of
+    `amb@prop_human_bum_bin@idle_b`, which only has `idle_d`). Gate with page
+    damage (`assets_gate`, every 3rd resource): 269,555 damaged copies, 0
+    panics, 3.7 min.
   - 8d. Asset facts and stream audit: `ydr` / `yft` / `ydd` (polygons,
     vertices, LODs, embedded textures), `ytd` (texture names, sizes, formats)
     in hover; `stream/*` rules (oversized `ytd`, the same stream file in two

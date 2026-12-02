@@ -44,9 +44,9 @@ impl Server<'_> {
                 }
             }
             AssetRole::Clip => {
-                if let Some(d) = a.dict.as_deref().and_then(|d| game().dict(d)) {
-                    for (n, secs) in d.clips().filter(|(n, _)| matches(n)) {
-                        items.push((n.to_string(), format!("{secs:.2} s")));
+                if let Some(list) = a.dict.as_deref().and_then(|d| cfx_lua_ide::assets::dict_clips(&self.ws, d)) {
+                    for (n, secs) in list.clips.iter().filter(|(n, _)| matches(n)) {
+                        items.push((n.clone(), secs.map_or_else(String::new, |s| format!("{s:.2} s"))));
                     }
                 }
             }
@@ -108,13 +108,20 @@ impl Server<'_> {
                     lines.push(format!("- GTA V, {} clips", d.clips().count()));
                 }
                 stream_lines(true, &mut lines);
+                if let Some(list) = cfx_lua_ide::assets::dict_clips(&self.ws, name).filter(|l| l.stream) {
+                    lines.push(format!("- the stream files hold {} clips", list.clips.len()));
+                }
                 "animation dictionary"
             }
             AssetRole::Clip => {
                 let dict = a.dict.as_deref()?;
-                match g.dict(dict)?.clip(name) {
-                    Some(secs) => lines.push(format!("- `{dict}`, {secs:.2} s")),
-                    None => lines.push(format!("- GTA V's `{dict}` has no clip with this name")),
+                let list = cfx_lua_ide::assets::dict_clips(&self.ws, dict)?;
+                let from = if list.stream { "the stream file" } else { "GTA V" };
+                match list.seconds(name) {
+                    Some(Some(secs)) => lines.push(format!("- `{dict}` ({from}), {secs:.2} s")),
+                    Some(None) => lines.push(format!("- `{dict}` ({from})")),
+                    None if list.complete => lines.push(format!("- `{dict}` ({from}) has no clip with this name")),
+                    None => return None,
                 }
                 "animation clip"
             }

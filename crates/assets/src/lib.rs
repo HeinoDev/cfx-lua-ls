@@ -7,6 +7,7 @@
 //! a [`Skip`] with the reason, never as a panic.
 
 pub mod game;
+pub mod ycd;
 
 use std::fmt;
 use std::path::Path;
@@ -257,6 +258,14 @@ impl Resource {
         let rest = &rest[..rest.len().min(max)];
         let end = rest.iter().position(|&b| b == 0)?;
         std::str::from_utf8(&rest[..end]).ok()
+    }
+}
+
+/// Runs every reader that applies to a file of type `ty` and drops the result
+/// (the damage gate calls it on broken copies).
+pub fn readers(r: &Resource, ty: AssetType) {
+    if ty == AssetType::Ycd {
+        let _ = ycd::clips(r);
     }
 }
 

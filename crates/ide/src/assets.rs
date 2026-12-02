@@ -6,9 +6,16 @@
 //! argument (`CreateObject(joaat('x'), ...)`) it is.
 
 use crate::selection::token_at;
+use crate::workspace::Workspace;
 use crate::{Parse, TextRange, TextSize};
+use cfx_lua_assets::AssetType;
+use cfx_lua_assets::game::game;
 use cfx_lua_syntax::SyntaxKind::*;
 use cfx_lua_syntax::{SyntaxNode, SyntaxToken};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, OnceLock};
+use std::time::SystemTime;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AssetRole {
@@ -142,6 +149,138 @@ pub fn asset_args(parse: &Parse, text: &str) -> Vec<AssetAt> {
         .filter(|t| t.kind() == STRING && string_content(t).is_some_and(|(_, closed)| closed))
         .filter_map(|t| classify(&t, text))
         .collect()
+}
+
+/// A dict's clips, as far as they could be read.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ClipList {
+    /// Lower-case names with their length in seconds.
+    pub clips: Vec<(String, Option<f32>)>,
+    /// Every clip has a name here, so a name not in the list is not in the dict.
+    pub complete: bool,
+    /// Read from the workspace's stream files (which replace the game's dict of
+    /// the same name), not from the game's list.
+    pub stream: bool,
+}
+
+impl ClipList {
+    pub fn seconds(&self, clip: &str) -> Option<Option<f32>> {
+        let clip = clip.to_ascii_lowercase();
+        self.clips.iter().find(|(n, _)| *n == clip).map(|(_, s)| *s)
+    }
+}
+
+type ReadClips = Option<Arc<(Vec<(String, Option<f32>)>, bool)>>;
+
+/// The clips of one `.ycd`, cached by path, size and modification time;
+/// `None` when it cannot be read (escrow, damaged, another layout).
+fn stream_clips(path: &Path) -> ReadClips {
+    type Cache = HashMap<PathBuf, (u64, Option<SystemTime>, ReadClips)>;
+    static CACHE: OnceLock<Mutex<Cache>> = OnceLock::new();
+    let meta = std::fs::metadata(path).ok()?;
+    let stamp = (meta.len(), meta.modified().ok());
+    let cache = CACHE.get_or_init(Default::default);
+    if let Some((len, time, read)) = cache.lock().ok()?.get(path)
+        && (*len, *time) == stamp
+    {
+        return read.clone();
+    }
+    let read = (|| {
+        let bytes = std::fs::read(path).ok()?;
+        let r = cfx_lua_assets::open(&bytes, cfx_lua_assets::AssetType::Ycd).ok()?;
+        let clips = cfx_lua_assets::ycd::clips(&r)?;
+        let complete = clips.iter().all(|c| c.full_name.is_some());
+        let named = clips.iter().filter_map(|c| Some((c.name()?, c.seconds()))).collect();
+        Some(Arc::new((named, complete)))
+    })();
+    cache.lock().ok()?.insert(path.to_path_buf(), (stamp.0, stamp.1, read.clone()));
+    read
+}
+
+/// What is known of a dict's clips: the workspace's stream `.ycd` files of that
+/// name when there are any (all of them must be readable), else the game's.
+pub fn dict_clips(ws: &Workspace, dict: &str) -> Option<ClipList> {
+    let files: Vec<PathBuf> = ws.stream_files(dict).into_iter().filter(|(_, _, ty)| *ty == AssetType::Ycd).map(|(p, _, _)| p).collect();
+    if !files.is_empty() {
+        let mut list = ClipList { clips: Vec::new(), complete: true, stream: true };
+        for f in &files {
+            let read = stream_clips(f)?;
+            list.complete &= read.1;
+            for c in &read.0 {
+                if !list.clips.iter().any(|(n, _)| *n == c.0) {
+                    list.clips.push(c.clone());
+                }
+            }
+        }
+        return Some(list);
+    }
+    let d = game().dict(dict)?;
+    Some(ClipList { clips: d.clips().map(|(n, s)| (n.to_string(), Some(s))).collect(), complete: d.complete(), stream: false })
+}
+
+/// The closest name within 2 edits, for "did you mean".
+fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>) -> Option<&'a str> {
+    let lower = name.to_ascii_lowercase();
+    candidates
+        .filter(|c| c.len().abs_diff(lower.len()) <= 2)
+        .map(|c| (crate::workspace::distance(&lower, c), c))
+        .filter(|(d, _)| *d <= 2)
+        .min()
+        .map(|(_, c)| c)
+}
+
+/// `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`.
+/// A clip is reported only against a complete list of its dict; a model or a
+/// dict only when a close name exists (a typo), since it may come from a
+/// resource outside the workspace.
+pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn FnMut(&'static str, TextRange, String)) {
+    let g = game();
+    for a in asset_args(parse, text) {
+        if a.name.is_empty() {
+            continue;
+        }
+        match a.role {
+            Clip => {
+                let Some(dict) = a.dict.as_deref() else { continue };
+                let Some(list) = dict_clips(ws, dict) else { continue };
+                if !list.complete || list.seconds(&a.name).is_some() {
+                    continue;
+                }
+                // A typo, or the clip of a sibling dict (`amb@x@idle_b` / `exit`
+                // lives in `amb@x@exit`).
+                let lower = a.name.to_ascii_lowercase();
+                let sibling = || {
+                    let family = dict.to_ascii_lowercase();
+                    let family = family.rsplit_once('@')?.0.to_string() + "@";
+                    g.dicts().find(|d| d.name.starts_with(&family) && d.clip(&lower).is_some()).map(|d| d.name)
+                };
+                let hint = match closest(&a.name, list.clips.iter().map(|(n, _)| n.as_str())) {
+                    Some(c) => format!(" Did you mean `{c}`?"),
+                    None => sibling().map(|d| format!(" `{d}` has it.")).unwrap_or_default(),
+                };
+                let from = if list.stream { "the workspace's stream file" } else { "GTA V" };
+                push("fivem/unknown-anim-clip", a.content, format!("`{dict}` ({from}) has no clip `{}`.{hint}", a.name));
+            }
+            Model => {
+                if g.has_model(&a.name) || ws.stream_files(&a.name).iter().any(|(_, _, ty)| *ty != AssetType::Ycd) {
+                    continue;
+                }
+                let stream = ws.stream_names(false);
+                if let Some(c) = closest(&a.name, stream.iter().map(|(n, _)| *n).chain(g.models())) {
+                    push("fivem/unknown-model", a.content, format!("No GTA V model or stream file of the workspace is called `{}`. Did you mean `{c}`?", a.name));
+                }
+            }
+            Dict => {
+                if g.dict(&a.name).is_some() || ws.stream_files(&a.name).iter().any(|(_, _, ty)| *ty == AssetType::Ycd) {
+                    continue;
+                }
+                let stream = ws.stream_names(true);
+                if let Some(c) = closest(&a.name, stream.iter().map(|(n, _)| *n).chain(g.dicts().map(|d| d.name))) {
+                    push("fivem/unknown-anim-dict", a.content, format!("No GTA V animation dictionary or stream file of the workspace is called `{}`. Did you mean `{c}`?", a.name));
+                }
+            }
+        }
+    }
 }
 
 #[cfg(test)]
