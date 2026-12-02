@@ -227,7 +227,8 @@ function draw() {
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const aspect = canvas.width / canvas.height;
   if (scene.kind === "mesh" || scene.kind === "pose") {
-    const d = scene.radius * 3.4 * camera.zoom;
+    // A stick figure is a person, not a model to see whole from afar.
+    const d = scene.radius * (scene.kind === "pose" ? 2.4 : 3.4) * camera.zoom;
     const c = scene.center;
     const eye = [c[0] + d * Math.cos(camera.pitch) * Math.cos(camera.yaw), c[1] + d * Math.cos(camera.pitch) * Math.sin(camera.yaw), c[2] + d * Math.sin(camera.pitch)];
     const view = lookAt(eye, c);
@@ -500,7 +501,9 @@ function showPose(p, name) {
   player.play.disabled = player.scrub.disabled = true;
   player.time.textContent = "";
   if (p.kind === "notPed") {
-    say(`${name}: ${p.matched} of ${p.total} bone tracks are on the freemode ped, so it is not played (a clip for an object or another skeleton).`);
+    say(p.total === 0
+      ? `${name}: moves no body bone (face, camera or other tracks only), so there is nothing to show on the stick figure.`
+      : `${name}: ${p.matched} of ${p.total} bone tracks are on the freemode ped, so it is not played (a clip for an object or another skeleton).`);
     draw();
     return;
   }

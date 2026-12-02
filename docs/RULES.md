@@ -131,9 +131,9 @@ the qb-core and qbx_core sources; nothing from them is built in.
 | id | flags | level | fix |
 |---|---|---|---|
 | `fivem/unknown-export` | `exports.res:Name()` where `res` has no export `Name` (fails with "No such export"), with a "did you mean" | W | |
-| `fivem/unknown-anim-clip` | A literal clip its literal dict does not have (stream `.ycd` files of that name first, else GTA V's list), with a "did you mean"; silent when the dict cannot be read in full. Needs `cfx.gameAssets` | W | |
-| `fivem/unknown-model` | A literal model that is neither a GTA V model nor a stream file of the workspace, only when a name within two edits exists. Needs `cfx.gameAssets` | H | |
-| `fivem/unknown-anim-dict` | A literal dict that is neither in GTA V nor a stream `.ycd` of the workspace, only when a name within two edits exists. Needs `cfx.gameAssets` | H | |
+| `fivem/unknown-anim-clip` | A literal clip its literal dict does not have (stream `.ycd` files of that name first, else GTA V's list), with a "did you mean"; silent when the dict cannot be read in full. Off with `"cfx.gameAssets": false` | W | |
+| `fivem/unknown-model` | A literal model that is neither a GTA V model nor a stream file of the workspace, only when a name within two edits exists. Off with `"cfx.gameAssets": false` | H | |
+| `fivem/unknown-anim-dict` | A literal dict that is neither in GTA V nor a stream `.ycd` of the workspace, only when a name within two edits exists. Off with `"cfx.gameAssets": false` | H | |
 | `fivem/export-wrong-side` | an export `res` registers only on the other side (each side's Lua state has its own exports) | E | |
 | `fivem/export-dot-call` | `exports.res.Name(a)`: exports take `self` first (`function(self, ...)` in scheduler.lua), so `a` is lost | W | `:` |
 | `fivem/nui-message-encoded` | `SendNUIMessage(json.encode(t))`: `SendNUIMessage` encodes the table itself, the page gets a string | I | |

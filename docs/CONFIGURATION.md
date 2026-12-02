@@ -47,6 +47,16 @@ globals of another Lua version (`unpack`) are `deprecated`, an empty function
 body still needs its `---@return` values, and every unknown code in
 `---@diagnostic` is reported.
 
+## `cfx.gameAssets`
+
+On by default. Model and animation names in native arguments
+(`RequestModel`, `CreateObject`, `RequestAnimDict`, `TaskPlayAnim`, ...)
+complete from GTA V's own names and the workspace's stream files, hover
+says where a name comes from (the game, or which resource streams it, and a
+clip's length), and `fivem/unknown-model`, `fivem/unknown-anim-dict` and
+`fivem/unknown-anim-clip` check them. `"cfx.gameAssets": false` turns all of
+it off.
+
 ## Libraries outside the workspace
 
 When you open a single resource, point `Lua.workspace.library` at folders that

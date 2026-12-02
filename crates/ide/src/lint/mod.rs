@@ -294,8 +294,10 @@ pub struct LintConfig {
     /// unknown `---@diagnostic` code).
     pub luals_compat: bool,
     /// `cfx.gameAssets`: model and animation names in native arguments get
-    /// completion and hover from the game's lists and the stream folders
-    /// (phase 8 of the roadmap, off until it is finished).
+    /// completion, hover and checks from the game's lists and the stream
+    /// folders (on in the server's settings unless turned off; off here, so
+    /// a bare config such as the MCP snippet linter, which sees no stream
+    /// folder, does not check names).
     pub game_assets: bool,
     /// `type.weakNilCheck`, when set; unset: on, unless `luals_compat`.
     pub weak_nil_check: Option<bool>,

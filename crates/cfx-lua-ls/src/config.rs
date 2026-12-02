@@ -31,7 +31,8 @@ impl Default for Diagnostics {
     fn default() -> Self {
         Diagnostics {
             enable: true,
-            lint: LintConfig::default(),
+            // `cfx.gameAssets` is on unless a setting turns it off.
+            lint: LintConfig { game_assets: true, ..LintConfig::default() },
             format_default: Default::default(),
             folders: Vec::new(),
             group_severity: Default::default(),

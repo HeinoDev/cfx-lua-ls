@@ -185,15 +185,15 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ),
     (
         "fivem/unknown-anim-clip",
-        "A literal clip name passed with a literal dict (`TaskPlayAnim(ped, 'dict', 'clip')`, `PlayEntityAnim`, `GetAnimDuration`, ...) that the dict does not have. The dict's clips come from the workspace's stream `.ycd` files of that name (they replace the game's), else from GTA V's list; nothing is reported when a file cannot be read (escrow) or keeps a clip by hash only. Needs `cfx.gameAssets`.",
+        "A literal clip name passed with a literal dict (`TaskPlayAnim(ped, 'dict', 'clip')`, `PlayEntityAnim`, `GetAnimDuration`, ...) that the dict does not have. The dict's clips come from the workspace's stream `.ycd` files of that name (they replace the game's), else from GTA V's list; nothing is reported when a file cannot be read (escrow) or keeps a clip by hash only. Off with `\"cfx.gameAssets\": false`.",
     ),
     (
         "fivem/unknown-model",
-        "A literal model name (`RequestModel`, `CreateObject`, `CreatePed`, ...; inside `joaat` / `GetHashKey` only in such an argument) that is neither a GTA V model nor a stream file of the workspace, reported only when a name within two edits exists (a typo): the model may come from a resource outside the workspace. Needs `cfx.gameAssets`.",
+        "A literal model name (`RequestModel`, `CreateObject`, `CreatePed`, ...; inside `joaat` / `GetHashKey` only in such an argument) that is neither a GTA V model nor a stream file of the workspace, reported only when a name within two edits exists (a typo): the model may come from a resource outside the workspace. Off with `\"cfx.gameAssets\": false`.",
     ),
     (
         "fivem/unknown-anim-dict",
-        "A literal animation dictionary (`RequestAnimDict`, `TaskPlayAnim`, ...) that is neither in GTA V nor a stream `.ycd` of the workspace, reported only when a name within two edits exists. Needs `cfx.gameAssets`.",
+        "A literal animation dictionary (`RequestAnimDict`, `TaskPlayAnim`, ...) that is neither in GTA V nor a stream `.ycd` of the workspace, reported only when a name within two edits exists. Off with `\"cfx.gameAssets\": false`.",
     ),
     (
         "fivem/export-wrong-side",
