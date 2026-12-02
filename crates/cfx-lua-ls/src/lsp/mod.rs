@@ -1136,7 +1136,7 @@ impl Server<'_> {
         let diagnostics = doc
             .and_then(|d| d.parse.as_ref().map(|p| (d, p)))
             .map(|(d, p)| {
-                let syntax = cfx_lua_ide::syntax_diagnostics(p).into_iter().map(|diag| lsp_types::Diagnostic {
+                let syntax = cfx_lua_ide::syntax_diagnostics(p, self.diagnostics.lint.lua_version).into_iter().map(|diag| lsp_types::Diagnostic {
                     range: convert::range(&d.index, diag.range, self.encoding),
                     severity: Some(DiagnosticSeverity::ERROR),
                     code: Some(NumberOrString::String(diag.code)),

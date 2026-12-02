@@ -90,7 +90,7 @@ pub(crate) fn build(
                 b.emit_token();
             }
             Event::Error(index) => {
-                let Some(ParseError { code, message, span }) = parse_errors[index as usize].take() else { continue };
+                let Some(ParseError { code, message, only, span }) = parse_errors[index as usize].take() else { continue };
                 // A span covers its tokens. Otherwise an error directly followed by a token
                 // (err_and_bump) covers that token, and any other sits at the end of the last
                 // real token ("expected ...").
@@ -99,7 +99,7 @@ pub(crate) fn build(
                     (None, Some(Event::Token)) => b.next_real_token_range(),
                     _ => TextRange::empty(b.last_end),
                 };
-                b.errors.push(SyntaxError { range, code, message });
+                b.errors.push(SyntaxError { range, code, message, only });
             }
             Event::Tombstone => {}
         }

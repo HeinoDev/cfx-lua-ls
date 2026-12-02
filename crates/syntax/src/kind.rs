@@ -46,6 +46,10 @@ pub enum SyntaxKind {
     TRUE_KW,
     UNTIL_KW,
     WHILE_KW,
+    /// Lua 5.5 `global` at the start of a declaration (`global x`, `global *`,
+    /// `global function f`). Elsewhere `global` is a `NAME`, as in Lua 5.5 built
+    /// with `LUA_COMPAT_GLOBAL` and in 5.4.
+    GLOBAL_KW,
 
     // ---- punctuation ----
     PLUS,      // +
@@ -121,9 +125,15 @@ pub enum SyntaxKind {
     BREAK_STAT,
     GOTO_STAT,
     LABEL_STAT,
+    /// Lua 5.5 `global [<attrib>] name [<attrib>] {, name [<attrib>]} [= exprs]`
+    /// or `global [<attrib>] *`. `global function f()` is a `FUNCTION_STAT`
+    /// starting with `GLOBAL_KW`.
+    GLOBAL_STAT,
 
     // parts
     LOCAL_NAME,
+    /// A name of a `GLOBAL_STAT`, with its attribute.
+    GLOBAL_NAME,
     ATTRIB,
     VAR_LIST,
     EXPR_LIST,
@@ -170,7 +180,7 @@ impl SyntaxKind {
     }
 
     pub fn is_keyword(self) -> bool {
-        (AND_KW as u16..=WHILE_KW as u16).contains(&(self as u16))
+        (AND_KW as u16..=GLOBAL_KW as u16).contains(&(self as u16))
     }
 
     pub fn is_compound_assign(self) -> bool {
@@ -184,6 +194,7 @@ impl SyntaxKind {
             self,
             EMPTY_STAT
                 | LOCAL_STAT
+                | GLOBAL_STAT
                 | LOCAL_FUNCTION_STAT
                 | FUNCTION_STAT
                 | ASSIGN_STAT
@@ -263,6 +274,7 @@ impl SyntaxKind {
             TRUE_KW => "'true'",
             UNTIL_KW => "'until'",
             WHILE_KW => "'while'",
+            GLOBAL_KW => "'global'",
             EQ => "'='",
             L_PAREN => "'('",
             R_PAREN => "')'",

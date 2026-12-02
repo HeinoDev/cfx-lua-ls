@@ -53,7 +53,6 @@ impl Drop for Typed {
 /// `(suite, file, n, reason)`.
 const SKIP: &[(&str, &str, usize, &str)] = &[
     ("definition", "label", 5, "duplicate label: a compile error in Lua 5.4"),
-    ("definition", "set", 6, "`global` declarations are Lua 5.5"),
     ("references", "all", 5, "case commented out in LuaLS"),
     ("references", "common", 29, "case commented out in LuaLS"),
     ("rename", "init", 3, "a field of a global: rename refuses, other files may use it"),

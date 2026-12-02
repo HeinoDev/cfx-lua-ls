@@ -22,9 +22,6 @@ fn run(script: &str, settings: &TypeSettings) -> Option<String> {
 /// Cases left out on purpose, each with why (cases with a LuaLS setting not
 /// read here are left out too; see `settings_of`).
 const NOT_SCORED: &[(&str, &str)] = &[
-    // `function f(...args)` names the varargs: Lua 5.5 syntax. CfxLua is Lua 5.4,
-    // where it is a syntax error.
-    ("common 550", "Lua 5.5 named varargs"),
     // `foo ?? 2` under `Lua.runtime.nonstandardSymbol: ['??']`: CfxLua has no
     // `??` operator. Its token list (`ref/cfxlua/llex.h`) has none, and `?` is
     // read only in `suffixedexp` as safe navigation (`a?.b` / `a?[k]`,

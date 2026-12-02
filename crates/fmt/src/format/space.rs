@@ -82,6 +82,10 @@ impl Fmt<'_, '_> {
                         self.space_right(n, 0);
                     } else {
                         self.space_left(n, 0);
+                        // Lua 5.5 attribute first: `local <const> x`, `global <const> *`.
+                        if matches!(t.token_kind(t.next_token(n)), Some(Tk::Name | Tk::Star)) {
+                            self.space_right(n, 1);
+                        }
                     }
                 }
                 Tk::Comma => {
@@ -92,7 +96,7 @@ impl Fmt<'_, '_> {
                     self.space_left(n, 0);
                     self.space_right(n, 1);
                 }
-                Tk::If | Tk::Local | Tk::Elseif | Tk::Return | Tk::Goto | Tk::For | Tk::Else | Tk::Function | Tk::End => {
+                Tk::If | Tk::Local | Tk::Global | Tk::Elseif | Tk::Return | Tk::Goto | Tk::For | Tk::Else | Tk::Function | Tk::End => {
                     self.space_right(n, 1);
                 }
                 Tk::Then | Tk::Do | Tk::Until | Tk::While => self.space_around(n, 1),

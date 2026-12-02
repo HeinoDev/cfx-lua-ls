@@ -89,6 +89,9 @@ fn statement(p: &mut Parser) {
         }
         FUNCTION_KW => function_stat(p),
         LOCAL_KW => local_stat(p),
+        // Lua 5.5 reads `global` as a declaration only before these (`LUA_COMPAT_GLOBAL`
+        // in lparser.c); none of them can follow a name that starts a 5.4 statement.
+        NAME if p.at_global_word() && matches!(p.nth(1), LT | NAME | STAR | FUNCTION_KW) => global_stat(p),
         COLON2 => {
             let m = p.start();
             p.bump();
@@ -199,6 +202,43 @@ fn function_stat(p: &mut Parser) {
     m.complete(p, FUNCTION_STAT);
 }
 
+/// `global function f() end`, `global [<attrib>] x [<attrib>], y [= exprs]`, `global [<attrib>] *`.
+fn global_stat(p: &mut Parser) {
+    let m = p.start();
+    let at = p.token_pos();
+    p.bump_as(GLOBAL_KW);
+    p.lua55_syntax("UNSUPPORT_GLOBAL", "`global` declarations are Lua 5.5 (FiveM for GTA V Enhanced)", at, at + 1);
+    if p.eat(FUNCTION_KW) {
+        let n = p.start();
+        p.expect_name();
+        n.complete(p, FUNC_NAME);
+        func_body(p);
+        m.complete(p, FUNCTION_STAT);
+        return;
+    }
+    // A leading attribute is the default of every name.
+    let mut eq_taken = p.at(LT) && attrib(p);
+    if !eq_taken && p.eat(STAR) {
+        m.complete(p, GLOBAL_STAT);
+        return;
+    }
+    while !eq_taken {
+        let n = p.start();
+        p.expect_name();
+        if p.at(LT) {
+            eq_taken = attrib(p);
+        }
+        n.complete(p, GLOBAL_NAME);
+        if !p.eat(COMMA) {
+            break;
+        }
+    }
+    if eq_taken || p.eat(EQ) {
+        expr_list(p);
+    }
+    m.complete(p, GLOBAL_STAT);
+}
+
 fn local_stat(p: &mut Parser) {
     let m = p.start();
     p.bump();
@@ -210,14 +250,32 @@ fn local_stat(p: &mut Parser) {
     }
     // `>=` straight after an attribute (`local x <const>= 1`) closes it and is the `=`.
     let mut eq_taken = false;
+    let mut first = true;
     loop {
         let n = p.start();
-        if p.at(LT) {
-            // Lua 5.5 writes the attribute first (`local <const> x`); 5.4 does not.
+        if p.at(LT) && first {
+            // Lua 5.5 may write one attribute first (`local <const> x, y`), the default of
+            // every name; 5.4 does not.
             let from = p.token_pos();
             attrib(p);
-            let msg = "Lua 5.4 writes the attribute after the name: `local x <const>`";
-            p.error_span("UNSUPPORT_SYMBOL", msg, from, p.token_pos());
+            let msg = "Lua 5.4 writes the attribute after the name: `local x <const>` (attribute first is Lua 5.5)";
+            p.lua55_syntax("UNSUPPORT_SYMBOL", msg, from, p.token_pos());
+            if p.at(FUNCTION_KW) {
+                // `local <const> function f()`: the rest is read as a function statement.
+                let at = p.token_pos();
+                p.error_span("MISS_NAME", "expected a name", at, at + 1);
+                n.complete(p, LOCAL_NAME);
+                break;
+            }
+            p.expect_name();
+            if p.at(LT) {
+                eq_taken = attrib(p);
+            }
+        } else if p.at(LT) {
+            // Only the first name may have its attribute in front.
+            let at = p.token_pos();
+            p.error_span("UNKNOWN_SYMBOL", "unexpected symbol near '<'", at, at + 1);
+            attrib(p);
             p.expect_name();
         } else {
             p.expect_name();
@@ -226,6 +284,7 @@ fn local_stat(p: &mut Parser) {
             }
         }
         n.complete(p, LOCAL_NAME);
+        first = false;
         if eq_taken || !p.eat(COMMA) {
             break;
         }
@@ -373,7 +432,7 @@ fn func_body(p: &mut Parser) {
                         p.bump();
                         if p.at(NAME) {
                             let at = p.token_pos();
-                            p.error_span("UNSUPPORT_NAMED_VARARG", "named varargs (`...name`) are Lua 5.5", at, at + 1);
+                            p.lua55_syntax("UNSUPPORT_NAMED_VARARG", "named varargs (`...name`) are Lua 5.5", at, at + 1);
                             p.bump();
                         }
                         a.complete(p, PARAM);

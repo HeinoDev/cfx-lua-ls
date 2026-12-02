@@ -71,6 +71,7 @@ or both servers run and every problem shows twice.
 | `cfxLuaLs.server.path` | empty | Absolute path to `cfx-lua-ls`, from user settings only (a workspace cannot choose the program that runs). Empty: the binary shipped in the extension, else `cfx-lua-ls` from an absolute `PATH` folder. |
 | `cfxLuaLs.trace.server` | `off` | `messages` / `verbose` log the protocol to the output channel. |
 | `cfx.gameAssets` | `true` | `false` turns off the GTA V model and animation names (completion, hover and the three `unknown-*` rules). Set in `.luarc.json`. |
+| `Lua.runtime.version` | `Lua 5.4` | `Lua 5.5` reads the files as FiveM for GTA V Enhanced: `global` declarations and the other 5.5 syntax are allowed and checked, and code 5.5 cannot compile is an error. |
 | `Lua.*` | | LuaLS's settings: `Lua.diagnostics.*`, `Lua.workspace.library`, `Lua.hint.enable`, ... ([configuration](https://github.com/TGIANN/cfx-lua-ls/blob/main/docs/CONFIGURATION.md)) |
 
 Commands: **CfxLua: Restart Language Server**, **CfxLua: Check Stream Folders**.

@@ -93,6 +93,10 @@ pub struct Names {
     pub refs: Vec<NameRef>,
     /// `(declaration, the visible local of the same name it hides)`.
     pub shadows: Vec<(usize, usize)>,
+    /// Names a Lua 5.5 `global` declaration covers: the declared names (each
+    /// also a `Write` reference, LuaLS's `setglobal`) and the references in
+    /// their scope.
+    pub declared_globals: Vec<TextRange>,
     pub varargs: Vec<Vararg>,
 }
 
@@ -125,6 +129,8 @@ struct Walk<'a> {
     funcs: Vec<Func>,
     /// Locals of the `local` statement being walked, visible once it ends.
     pending: Vec<Vec<PendingLocal>>,
+    /// Names of the `global` statement being walked, in scope once it ends.
+    pending_globals: Vec<Vec<String>>,
     /// Loop variables, visible in the loop body.
     loop_vars: Vec<(String, TextRange, TextRange)>,
     /// The labels of every scope, by scope id; kept after the scope closes.
@@ -142,6 +148,7 @@ pub fn names(parse: &Parse, text: &str) -> Names {
         scopes: vec![Scope { locals: Vec::new(), id: 0, function: true }],
         funcs: vec![Func { vararg: None }],
         pending: Vec::new(),
+        pending_globals: Vec::new(),
         loop_vars: Vec::new(),
         labels: vec![Vec::new()],
         gotos: Vec::new(),
@@ -158,6 +165,9 @@ pub fn names(parse: &Parse, text: &str) -> Names {
     w.names
 }
 
+/// A scope entry for a name a Lua 5.5 `global` declaration made global again.
+const GLOBAL_SLOT: usize = usize::MAX;
+
 fn name_text(text: &str, range: TextRange) -> &str {
     &text[range]
 }
@@ -169,13 +179,20 @@ impl Walk<'_> {
         self.scopes.push(Scope { locals: Vec::new(), id, function });
     }
 
+    /// The local `name` is, or `None` for a global (also one a Lua 5.5
+    /// `global` declaration puts back in scope over a local).
     fn lookup(&self, name: &str) -> Option<usize> {
         for scope in self.scopes.iter().rev() {
             if let Some(&(_, id)) = scope.locals.iter().rev().find(|(n, _)| n == name) {
-                return Some(id);
+                return (id != GLOBAL_SLOT).then_some(id);
             }
         }
         None
+    }
+
+    /// The name is in the scope of a Lua 5.5 `global` declaration of it.
+    fn is_declared_global(&self, name: &str) -> bool {
+        self.scopes.iter().rev().find_map(|s| s.locals.iter().rev().find(|(n, _)| n == name)).is_some_and(|&(_, id)| id == GLOBAL_SLOT)
     }
 
     fn add_decl(&mut self, decl: Decl) -> usize {
@@ -236,6 +253,7 @@ impl Walk<'_> {
                 }
             }
             LOCAL_STAT => self.pending.push(Vec::new()),
+            GLOBAL_STAT => self.pending_globals.push(Vec::new()),
             LOCAL_FUNCTION_STAT => {
                 if let Some(name) = child_token(n, NAME) {
                     let range = name.text_range();
@@ -273,6 +291,11 @@ impl Walk<'_> {
             FUNC_BODY => {
                 self.scopes.pop();
                 self.funcs.pop();
+            }
+            GLOBAL_STAT => {
+                let names = self.pending_globals.pop().unwrap_or_default();
+                let scope = self.scopes.last_mut().unwrap();
+                scope.locals.extend(names.into_iter().map(|n| (n, GLOBAL_SLOT)));
             }
             LOCAL_STAT => {
                 let pending = self.pending.pop().unwrap_or_default();
@@ -350,7 +373,17 @@ impl Walk<'_> {
             NAME_EXPR => {
                 let access = name_access(&parent);
                 let target = self.lookup(text).map_or(Target::Global, Target::Decl);
+                if target == Target::Global && self.is_declared_global(text) {
+                    self.names.declared_globals.push(range);
+                }
                 self.names.refs.push(NameRef { range, target, access });
+            }
+            GLOBAL_NAME => {
+                self.names.declared_globals.push(range);
+                self.names.refs.push(NameRef { range, target: Target::Global, access: Access::Write });
+                if let Some(p) = self.pending_globals.last_mut() {
+                    p.push(text.to_string());
+                }
             }
             FUNC_NAME => {
                 let first = parent.children_with_tokens().filter_map(|e| e.into_token()).find(|t| t.kind() == NAME);
@@ -359,7 +392,17 @@ impl Walk<'_> {
                 }
                 let single = parent.children_with_tokens().filter_map(|e| e.into_token()).filter(|t| t.kind() == NAME).count() == 1;
                 let access = if single { Access::Write } else { Access::FieldSet };
+                if parent.parent().is_some_and(|stat| child_token(&stat, GLOBAL_KW).is_some()) {
+                    // `global function f`: a declaration, in scope for its own body.
+                    self.names.declared_globals.push(range);
+                    self.names.refs.push(NameRef { range, target: Target::Global, access });
+                    self.scopes.last_mut().unwrap().locals.push((text.to_string(), GLOBAL_SLOT));
+                    return;
+                }
                 let target = self.lookup(text).map_or(Target::Global, Target::Decl);
+                if target == Target::Global && self.is_declared_global(text) {
+                    self.names.declared_globals.push(range);
+                }
                 self.names.refs.push(NameRef { range, target, access });
             }
             _ => {}

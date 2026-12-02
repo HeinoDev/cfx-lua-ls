@@ -40,8 +40,7 @@ const HOVER_NOT_SCORED: &[(u64, &str)] = &[
     (43, "CfxLua's `utf8` holds `strcmputf8i` and `strlenutf8` too, which plain Lua 5.4 lacks"),
     (58, "`_G` in FiveM holds the thousands of CFX and GTA natives, not only Lua 5.4's globals"),
     (107, "LuaLS's Chinese locale text for an alias (`展开为`); this port writes `Expand to`"),
-    (191, "a named vararg (`...args`) is Lua 5.5 syntax, which CfxLua (Lua 5.4) does not parse"),
-    (192, "`global *` is Lua 5.5 syntax, which CfxLua (Lua 5.4) does not parse"),
+    (192, "a hover on the `*` of Lua 5.5's `global *`: LuaLS shows the declaration as `(global) any`; this port gives no hover on a symbol"),
     (139, "LuaLS reads `//` as a comment there (`runtime.nonstandardSymbol`); in CfxLua it is Lua 5.4 floor division (`TK_IDIV` in `ref/cfxlua/llex.h`), so `1 // 2` is 0"),
 ];
 

@@ -782,4 +782,31 @@ fn lua55_incompatibilities() {
     // RedM stays on Lua 5.4.
     let rdr = Context { game: crate::library::Game::Rdr3, ..Context::default() };
     assert!(run("local global = 1\nfor i = 1, 2 do i = 3 end\n", &rdr).iter().all(|(c, _)| !c.starts_with("fivem/lua55")));
+
+    // `runtime.version: "Lua 5.5"`: the file does not compile, so an error; a configured level stands.
+    let src = "local global = 1\nfor i = 1, 2 do i = 3 end\nerror()\n";
+    let p = parse(src);
+    let n = names(&p, src);
+    let level = |config: &LintConfig, code: &str| {
+        let ctx = Context { config, ..Context::default() };
+        lint(&p, src, &n, &ctx).into_iter().find(|d| d.code == code).map(|d| d.severity)
+    };
+    let config = LintConfig { lua_version: crate::LuaVersion::Lua55, ..Default::default() };
+    assert_eq!(level(&config, "fivem/lua55-global-name"), Some(Severity::Error));
+    assert_eq!(level(&config, "fivem/lua55-for-variable"), Some(Severity::Error));
+    assert_eq!(level(&config, "fivem/lua55-nil-error"), Some(Severity::Hint));
+    let mut quiet = LintConfig { lua_version: crate::LuaVersion::Lua55, ..Default::default() };
+    quiet.severity.insert("fivem/lua55-global-name".into(), Some(Severity::Information));
+    assert_eq!(level(&quiet, "fivem/lua55-global-name"), Some(Severity::Information));
+}
+
+#[test]
+fn lua55_global_declarations() {
+    // A declared global is meant: no lowercase-global, and it defines the name for the file.
+    let f = codes("global x, y = 1, 2\nglobal function f() end\nprint(x, y, f)\n");
+    assert!(only(&f, "lowercase-global").is_empty(), "{f:?}");
+    assert!(only(&f, "undefined-global").is_empty(), "{f:?}");
+    // `global x` puts the global back in scope over a local of the same name.
+    let f = codes("local x = 1\nprint(x)\nglobal x\nx = 2\n");
+    assert!(only(&f, "unused-local").is_empty() && only(&f, "lowercase-global").is_empty(), "{f:?}");
 }

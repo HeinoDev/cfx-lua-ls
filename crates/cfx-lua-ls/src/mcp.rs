@@ -468,7 +468,7 @@ fn tool_snippet(args: &Value) -> Result<Value, String> {
     let lints = cfx_lua_ide::lint::lint(&parse, code, &names, &ctx);
     let index = LineIndex::new(code);
     let file = PathBuf::from("snippet.lua");
-    let mut found: Vec<Found> = cfx_lua_ide::syntax_diagnostics(&parse)
+    let mut found: Vec<Found> = cfx_lua_ide::syntax_diagnostics(&parse, config.lua_version)
         .into_iter()
         .map(|d| Found {
             file: file.clone(),

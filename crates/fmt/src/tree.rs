@@ -37,6 +37,8 @@ pub(crate) enum Tk {
     If,
     In,
     Local,
+    /// Lua 5.5 `global`, at the start of a declaration (a name elsewhere).
+    Global,
     Nil,
     Not,
     Or,
@@ -483,7 +485,7 @@ type PResult<T = ()> = Result<T, Fail>;
 
 struct Parser<'t> {
     text: &'t str,
-    tokens: &'t [RawToken],
+    tokens: &'t mut [RawToken],
     pos: usize,
     events: Vec<Event>,
 }
@@ -610,6 +612,11 @@ impl Parser<'_> {
                 } else {
                     self.local_statement()
                 }
+            }
+            Some(Tk::Name)
+                if self.current_text() == "global" && matches!(self.lookahead(), Some(Tk::Lt | Tk::Name | Tk::Star | Tk::Function)) =>
+            {
+                self.global_statement()
             }
             Some(Tk::DbColon) => self.label_statement(),
             Some(Tk::Return) => self.return_statement(),
@@ -747,10 +754,45 @@ impl Parser<'_> {
         Ok(())
     }
 
+    /// Lua 5.5 `global function f`, `global [<a>] *` and `global [<a>] x [<a>], y [= e]`,
+    /// shaped as their `local` counterparts.
+    fn global_statement(&mut self) -> PResult {
+        self.tokens[self.pos].kind = Tk::Global;
+        let m = self.mark();
+        self.next();
+        if self.test_and_next(Tk::Function) {
+            self.check_and_next(Tk::Name)?;
+            self.function_body()?;
+            self.test_and_next(Tk::Semi);
+            self.complete(m, Nk::LocalFunctionStatement);
+            return Ok(());
+        }
+        let nm = self.mark();
+        self.local_attribute()?;
+        if !self.test_and_next(Tk::Star) {
+            loop {
+                self.check_and_next(Tk::Name)?;
+                self.local_attribute()?;
+                if !self.test_and_next(Tk::Comma) {
+                    break;
+                }
+            }
+        }
+        self.complete(nm, Nk::NameDefList);
+        if self.test_and_next(Tk::Assign) {
+            self.expression_list(None)?;
+        }
+        self.test_and_next(Tk::Semi);
+        self.complete(m, Nk::LocalStatement);
+        Ok(())
+    }
+
     fn local_statement(&mut self) -> PResult {
         let m = self.mark();
         self.check_and_next(Tk::Local)?;
         let nm = self.mark();
+        // Lua 5.5: `local <const> x, y`.
+        self.local_attribute()?;
         loop {
             self.check_and_next(Tk::Name)?;
             self.local_attribute()?;
@@ -806,7 +848,7 @@ impl Parser<'_> {
     }
 
     fn expression_statement(&mut self) -> PResult {
-        // `global` statements are Lua 5.5; in CfxLua `global` is a plain name.
+        // Lua 5.5 `global` statements are read by `statement`; here `global` is a plain name.
         let m = self.mark();
         self.suffixed_expression()?;
         // CfxLua: `a, b in t` unpacks like `a, b = t.a, t.b`.
@@ -1196,8 +1238,8 @@ impl<'a> Tree<'a> {
     /// Their tree for `text`, or `None` when their grammar does not cover it. Call
     /// only on text our parser accepted.
     pub(crate) fn new(text: &'a str) -> Option<Tree<'a>> {
-        let raw = convert_tokens(text)?;
-        let mut p = Parser { text, tokens: &raw, pos: 0, events: Vec::new() };
+        let mut raw = convert_tokens(text)?;
+        let mut p = Parser { text, tokens: &mut raw, pos: 0, events: Vec::new() };
         p.block().ok()?;
         if p.current().is_some() {
             return None;

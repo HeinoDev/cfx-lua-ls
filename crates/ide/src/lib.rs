@@ -26,7 +26,7 @@ pub mod stream_audit;
 mod symbols;
 mod util;
 
-pub use cfx_lua_syntax::{Parse, TextRange, TextSize, parse};
+pub use cfx_lua_syntax::{LuaVersion, Parse, TextRange, TextSize, parse};
 pub use assist::{
     CALLBACK_PREFIX, CompleteOptions, Completion, CompletionKind, Completions, EventAt, FileCtx, Hover, ShowWord, Signature, SignatureHelp, api_definition, complete, complete_with, event_at,
     hover, hover_with, signature_help,

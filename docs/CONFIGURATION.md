@@ -47,6 +47,24 @@ globals of another Lua version (`unpack`) are `deprecated`, an empty function
 body still needs its `---@return` values, and every unknown code in
 `---@diagnostic` is reported.
 
+## `runtime.version`
+
+`"Lua 5.4"` (the default) reads files as CfxLua 5.4: FiveM for GTA V Legacy,
+RedM, and code meant to run on both builds. Lua 5.5 syntax (`global`
+declarations, `local <const> x`, `...args`) is a syntax error there, and the
+`fivem/lua55-*` rules warn about code that breaks on 5.5.
+
+`"Lua 5.5"` reads them as FiveM for GTA V Enhanced does since 3 December 2026:
+the 5.5 syntax is allowed and its compile errors are reported (a name not
+declared in the scope of a `global` declaration, an assignment to a
+`<const>` global, `<close>` on a global), and the `fivem/lua55-*` rules that
+stop a file compiling are errors, unless their level is set. Any other value
+means 5.4.
+
+```json
+{ "runtime.version": "Lua 5.5" }
+```
+
 ## `cfx.gameAssets`
 
 On by default. Model and animation names in native arguments

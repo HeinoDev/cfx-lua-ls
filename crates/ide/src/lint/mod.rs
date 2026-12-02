@@ -304,6 +304,9 @@ pub struct LintConfig {
     /// a bare config such as the MCP snippet linter, which sees no stream
     /// folder, does not check names).
     pub game_assets: bool,
+    /// `runtime.version`: `"Lua 5.5"` reads files as FiveM for GTA V Enhanced
+    /// does; anything else as CfxLua 5.4.
+    pub lua_version: crate::LuaVersion,
     /// `type.weakNilCheck`, when set; unset: on, unless `luals_compat`.
     pub weak_nil_check: Option<bool>,
     /// `type.weakUnionCheck`: a union fits when one of its members does.
@@ -572,7 +575,7 @@ pub fn lint(parse: &Parse, text: &str, names: &Names, ctx: &Context) -> Vec<Lint
     flow::duplicate_set_fields(&mut l);
     luadoc::run(&mut l);
     signature::run(&mut l);
-    if parse.errors().is_empty() {
+    if parse.errors_in(ctx.config.lua_version).is_empty() {
         name_style::run(&mut l);
         spell::run(&mut l);
     }

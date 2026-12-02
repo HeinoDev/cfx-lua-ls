@@ -261,3 +261,44 @@ fn syntax_shapes_from_other_lua_versions() {
     err("function t[1]() end");
     assert_eq!(codes("s ..= 'x'"), ["UNSUPPORT_SYMBOL"]);
 }
+
+fn codes55(src: &str) -> Vec<&'static str> {
+    let p = parse(src);
+    assert_eq!(p.syntax().text().to_string(), src, "tree is not lossless");
+    p.errors_in(crate::LuaVersion::Lua55).iter().map(|e| e.code).collect()
+}
+
+#[test]
+fn lua55_declarations() {
+    // Statements, and `global` still a plain name elsewhere.
+    let root = parse("global x, y <const> = 1, 2\nglobal <const> *\nglobal function f() end\n").syntax();
+    assert!(has(&root, GLOBAL_STAT) && has(&root, GLOBAL_NAME));
+    assert!(codes55("local global = 1 global = 2 t.global = global").is_empty());
+    assert!(codes("local global = 1 global = 2 t.global = global").is_empty());
+    assert_eq!(codes("global x"), ["UNSUPPORT_GLOBAL"]);
+    assert_eq!(codes("local <const> x = 1"), ["UNSUPPORT_SYMBOL"]);
+
+    // Free names in the scope of a declaration (`buildvar` in lparser.c).
+    assert!(codes55("x = 1 global y y = 2").is_empty()); // before it, `x` is free
+    assert_eq!(codes55("global y x = 1"), ["VARIABLE_NOT_DECLARED"]);
+    assert_eq!(codes55("global y print(x)"), ["VARIABLE_NOT_DECLARED", "VARIABLE_NOT_DECLARED"]);
+    assert!(codes55("global y, print print(y)").is_empty());
+    assert!(codes55("global y global * x = print").is_empty());
+    assert!(codes55("local x global y x = 1 x.a = 1").is_empty()); // locals are found first
+    assert_eq!(codes55("global y t.a = 1"), ["VARIABLE_NOT_DECLARED"]);
+    assert!(codes55("do global y end x = 1").is_empty()); // the block ends its scope
+    assert_eq!(codes55("global y function f() x = 1 end"), ["VARIABLE_NOT_DECLARED", "VARIABLE_NOT_DECLARED"]);
+    assert!(codes55("global function f() return f end").is_empty()); // in scope for its body
+    assert!(codes55("global x = x").is_empty()); // active after the values: no declaration yet
+    assert_eq!(codes55("global y global x = x"), ["VARIABLE_NOT_DECLARED"]);
+
+    // Attributes.
+    assert_eq!(codes55("global x <const> x = 1"), ["ASSIGN_CONST_GLOBAL"]);
+    assert_eq!(codes55("global <const> * x = 1"), ["ASSIGN_CONST_GLOBAL"]);
+    // A named declaration outside a `global *` still decides (`searchvar`).
+    assert_eq!(codes55("global <const> x, y, z global * z = 1"), ["ASSIGN_CONST_GLOBAL"]);
+    assert_eq!(codes55("global x <close>"), ["GLOBAL_CLOSE_ATTRIBUTE"]);
+    assert_eq!(codes55("local <const> x, y = 1, 2 y = 3"), ["SET_CONST"]); // the prefix is every name's
+    assert!(codes55("local <const> x, y <close> = 1, nil").is_empty()); // a postfix one wins
+    assert_eq!(codes55("local <close> x, y = nil, nil"), ["MULTI_CLOSE"]);
+}

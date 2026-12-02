@@ -760,6 +760,18 @@ error ("invalid UTF-8 code").
   in citizenfx/fivem): compound operators, `in` unpacking, set constructors, safe
   navigation `?.`/`?[`, C block comments, back-tick hashes. `defer` is a function
   in FiveM, not a keyword.
+- **Lua 5.5 for GTA V Enhanced, behind `runtime.version`** (2026-12-03; Enhanced
+  moved to 5.5 that day, Legacy and RedM stay on 5.4). One parse serves both:
+  `global` is a declaration only at a statement start before `<`, a name, `*`
+  or `function` (5.5's `LUA_COMPAT_GLOBAL` reading, which LuaLS's 5.5 tests
+  follow), and each syntax error is tagged as 5.4 only, 5.5 only or both, so
+  `errors_in(version)` picks the view. The 5.5 compile rules (`buildvar` /
+  `searchvar`, const globals, `<close>` on a global, a leading attribute as the
+  default of every local) follow `lparser.c` of Lua 5.5.1. The default stays
+  5.4, byte for byte on the corpora; the `fivem/lua55-*` rules warn there and
+  are errors in 5.5 mode. LuaLS's 5.5 cases are scored: syntax 36 (one
+  skipped: `_ENV` declared global with no global access), definition, hover,
+  types, `lowercase-global`.
 - **Lossless tree** (rowan). Comments and whitespace are part of the tree, so the
   formatter and doc comments work on the same tree as everything else. LuaCATS
   comment blocks directly above a statement or table field belong to that node.

@@ -73,6 +73,15 @@
           "default": "off",
           "description": "Log the messages between VS Code and the server to the output channel."
         },
+        "Lua.runtime.version": {
+          "type": "string",
+          "enum": [
+            "Lua 5.4",
+            "Lua 5.5"
+          ],
+          "default": "Lua 5.4",
+          "markdownDescription": "The Lua the files are read as (the same key as lua-language-server). `Lua 5.4`: CfxLua 5.4, FiveM for GTA V Legacy and RedM, and code meant for both builds; Lua 5.5 syntax is an error and code that breaks on 5.5 is a warning. `Lua 5.5`: FiveM for GTA V Enhanced; `global` declarations, `local <const> x` and `...args` are allowed and their rules checked."
+        },
         "Lua.spell.dict": {
           "type": "array",
           "items": {

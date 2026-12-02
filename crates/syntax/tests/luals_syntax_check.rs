@@ -1,7 +1,8 @@
 //! LuaLS `test/parser_test/syntax_check.lua` (commit in CLAUDE.md), extracted to
 //! `data/luals_syntax_check.json` by `tools/extract_luals_syntax_check.lua`.
 //!
-//! Only the Lua 5.4 cases run; the others target Lua 5.1, 5.3, 5.5 or LuaJIT.
+//! The Lua 5.4 cases run against `errors_in(Lua54)`, the Lua 5.5 ones against
+//! `errors_in(Lua55)`; the others target Lua 5.1, 5.3 or LuaJIT.
 //! Cases before the file's first `Version = ...` line ran in LuaLS with no
 //! version set; they are checked against Lua 5.4 (`lparser.c` decides whether
 //! something is an error, the fixture decides the range).
@@ -10,11 +11,16 @@
 //! - an expectation: exactly one error, with that code and range;
 //! - `multi`: LuaLS reports several errors; one of ours has that code and range.
 
-use cfx_lua_syntax::parse;
+use cfx_lua_syntax::{LuaVersion, parse};
 use serde_json::Value;
 
-/// Lua 5.4 cases we do not follow, with the reason.
-const SKIP: &[(&str, &str)] = &[];
+/// Cases we do not follow, with the reason.
+const SKIP: &[(&str, &str)] = &[(
+    "global _ENV
+global X
+",
+    "Lua 5.5 reports `_ENV` being global only when a global is accessed (`buildglobal` in lparser.c); a declaration alone compiles",
+)];
 
 #[test]
 fn luals_syntax_check() {
@@ -23,16 +29,18 @@ fn luals_syntax_check() {
     let mut failures = Vec::new();
     let mut ran = 0;
     for (i, case) in cases.iter().enumerate() {
-        if case["version"] != "Lua 5.4" {
-            continue;
-        }
+        let version = match case["version"].as_str() {
+            Some("Lua 5.4") => LuaVersion::Lua54,
+            Some("Lua 5.5") => LuaVersion::Lua55,
+            _ => continue,
+        };
         let script = case["script"].as_str().expect("script");
         if SKIP.iter().any(|(s, _)| *s == script) {
             continue;
         }
         ran += 1;
         let parse = parse(script);
-        let errors = parse.errors();
+        let errors = parse.errors_in(version);
         let shown: Vec<String> = errors
             .iter()
             .map(|e| format!("{} {}..{} {}", e.code, u32::from(e.range.start()), u32::from(e.range.end()), e.message))
@@ -53,7 +61,7 @@ fn luals_syntax_check() {
             }
         };
         if !ok {
-            failures.push(format!("case {i}: {script:?}\n  expected {expect} at {}\n  got {shown:?}", case["targets"]));
+            failures.push(format!("case {i} ({version:?}): {script:?}\n  expected {expect} at {}\n  got {shown:?}", case["targets"]));
         }
     }
     assert!(ran > 50, "only {ran} cases ran");

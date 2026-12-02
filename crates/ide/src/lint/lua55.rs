@@ -7,7 +7,8 @@
 use super::{Fix, Linter};
 use crate::library::Game;
 use crate::names::{Access, DeclKind, Target};
-use crate::TextRange;
+use crate::{LuaVersion, TextRange};
+use super::Severity;
 use cfx_lua_syntax::SyntaxKind::*;
 use cfx_lua_syntax::SyntaxToken;
 
@@ -50,10 +51,7 @@ fn global_names(l: &mut Linter) {
             _ => None,
         };
         let msg = "`global` is a reserved word in Lua 5.5: this stops compiling on FiveM for GTA V Enhanced. Rename it, or use a string key (`[\"global\"]`).";
-        match fix {
-            Some(fix) => l.push_fix("fivem/lua55-global-name", r, msg, fix),
-            None => l.push("fivem/lua55-global-name", r, msg),
-        }
+        push(l, "fivem/lua55-global-name", r, msg.into(), fix);
     }
 }
 
@@ -80,7 +78,24 @@ fn for_variables(l: &mut Linter) {
         .collect();
     for (range, name) in writes {
         let msg = format!("Lua 5.5 makes the loop variable `{name}` read only: this stops compiling on FiveM for GTA V Enhanced. Copy it first (`local {name} = {name}` at the top of the loop body) and change the copy.");
-        l.push("fivem/lua55-for-variable", range, msg);
+        push(l, "fivem/lua55-for-variable", range, msg, None);
+    }
+}
+
+/// Read as Lua 5.5 (`runtime.version`), the file does not compile: an error
+/// unless the rule's level is configured.
+fn push(l: &mut Linter, code: &'static str, range: TextRange, message: String, fix: Option<Fix>) {
+    if l.ctx.config.lua_version == LuaVersion::Lua55 {
+        let before = l.out.len();
+        l.push_level(code, range, message, Severity::Error, None);
+        if let (Some(fix), Some(found)) = (fix, l.out.get_mut(before)) {
+            found.fix = Some(fix);
+        }
+        return;
+    }
+    match fix {
+        Some(fix) => l.push_fix(code, range, message, fix),
+        None => l.push(code, range, message),
     }
 }
 

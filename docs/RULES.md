@@ -127,7 +127,11 @@ are off in RedM resources (`game 'rdr3'`). Stock Lua 5.5 builds with
 `LUA_COMPAT_GLOBAL`, which keeps `global` a plain name; Cfx's announcement says
 `global` is reserved in FiveM, and the rule follows the announcement. The
 fourth change, a chain of `__call` metamethods limited to 15 objects, cannot be
-seen in the source and has no rule.
+seen in the source and has no rule. With `"runtime.version": "Lua 5.5"` (a
+resource for Enhanced only) the file is read as 5.5: `global` declarations and
+the other 5.5 syntax are allowed and checked, and the two rules marked W are
+errors unless their level is set
+([CONFIGURATION.md](CONFIGURATION.md#runtimeversion)).
 
 | id | flags | level | fix |
 |---|---|---|---|

@@ -187,6 +187,10 @@ pub(crate) fn apply(d: &mut Diagnostics, v: &Value) {
     if let Some(b) = get(v, "type", "weakUnionCheck").and_then(Value::as_bool) {
         d.lint.weak_union_check = b;
     }
+    if let Some(s) = get(v, "runtime", "version").and_then(Value::as_str) {
+        // LuaLS's values; this server reads CfxLua 5.4 or Lua 5.5.
+        d.lint.lua_version = if s == "Lua 5.5" { cfx_lua_ide::LuaVersion::Lua55 } else { cfx_lua_ide::LuaVersion::Lua54 };
+    }
     if let Some(m) = get(v, "runtime", "special").and_then(Value::as_object) {
         d.lint.special = m.iter().filter_map(|(k, b)| Some((k.clone(), b.as_str()?.to_string()))).collect();
     }

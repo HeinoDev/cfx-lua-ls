@@ -1,14 +1,17 @@
 //! Checks Lua makes while compiling a chunk (`lparser.c`), run over the finished
 //! tree: `break` outside a loop, `...` outside a vararg function, goto / label
 //! rules, assignment to `<const>` / `<close>` locals, attributes, and the limit
-//! of 200 active locals per function.
+//! of 200 active locals per function. In a file with Lua 5.5 `global`
+//! declarations also their rules (`buildvar` in 5.5's lparser.c): a free name
+//! in the scope of a declaration that does not name it, with no `global *`, is
+//! not declared, and a `<const>` global cannot be assigned.
 //!
 //! Walks the green tree directly with an explicit stack: no allocation per node
 //! (a red-tree walk doubled the parse time), and expression chains can nest
 //! deeper than any call stack.
 
 use crate::SyntaxKind::{self, *};
-use crate::{CfxLua, SyntaxError};
+use crate::{CfxLua, Only, SyntaxError};
 use rowan::{Children, GreenNodeData, GreenTokenData, Language, NodeOrToken, TextRange, TextSize};
 
 /// `MAXVARS` in lparser.c.
@@ -17,10 +20,11 @@ const MAX_LOCALS: usize = 200;
 const NUMERIC_FOR_HIDDEN: usize = 3;
 const GENERIC_FOR_HIDDEN: usize = 4;
 
-pub(crate) fn validate(root: &GreenNodeData, errors: &mut Vec<SyntaxError>) {
+/// `globals`: the file has `global` declarations.
+pub(crate) fn validate(root: &GreenNodeData, errors: &mut Vec<SyntaxError>, globals: bool) {
     let root = Node { data: root, offset: TextSize::from(0) };
     let main = Func { vararg: true, locals: Vec::new(), pending: 0, limit_reported: false, first_scope: 0 };
-    let mut v = Validator { funcs: vec![main], scopes: Vec::new(), statements: Vec::new(), errors };
+    let mut v = Validator { funcs: vec![main], scopes: Vec::new(), statements: Vec::new(), global_statements: Vec::new(), globals, errors };
     let mut stack: Vec<(Node, Elements)> = Vec::new();
     v.enter(root, &stack);
     stack.push((root, root.elements()));
@@ -134,11 +138,24 @@ enum Attr {
 }
 
 struct Local<'g> {
-    /// `None` for hidden loop state.
+    /// `None` for hidden loop state and for `global *`.
     name: Option<Tok<'g>>,
     /// The implicit `self` of a method (it has no token).
     is_self: bool,
     attr: Attr,
+    /// A Lua 5.5 `global` declaration, not a local.
+    global: bool,
+}
+
+/// What a free name is, as 5.5's `buildvar` finds it.
+enum Resolved {
+    Local(Attr),
+    /// Named by a `global` declaration, or allowed by a `global *` (with its attribute).
+    Global(Attr),
+    /// A global with no declaration in scope.
+    Free,
+    /// In the scope of a declaration that does not name it, and of no `global *`.
+    Undeclared,
 }
 
 impl Local<'_> {
@@ -178,6 +195,10 @@ struct Validator<'g, 'e> {
     scopes: Vec<Scope<'g>>,
     /// Locals of the `local` statements being walked (one per function level).
     statements: Vec<Vec<Local<'g>>>,
+    /// Names of the `global` statements being walked, active after their values.
+    global_statements: Vec<Vec<Local<'g>>>,
+    /// The file has `global` declarations: free names are checked.
+    globals: bool,
     errors: &'e mut Vec<SyntaxError>,
 }
 
@@ -191,7 +212,13 @@ impl<'g> Validator<'g, '_> {
     }
 
     fn error(&mut self, range: TextRange, code: &'static str, message: String) {
-        self.errors.push(SyntaxError { range, code, message });
+        self.errors.push(SyntaxError { range, code, message, only: Only::Any });
+    }
+
+    /// A rule of Lua 5.5 `global` declarations: not an error when read as 5.4,
+    /// which reports the declaration itself.
+    fn error55(&mut self, range: TextRange, code: &'static str, message: String) {
+        self.errors.push(SyntaxError { range, code, message, only: Only::Lua55 });
     }
 
     /// `stack` holds the ancestors of `node`, each with its remaining children.
@@ -206,6 +233,16 @@ impl<'g> Validator<'g, '_> {
                 }
             }
             LOCAL_STAT => self.enter_local(node),
+            GLOBAL_STAT => self.enter_global(node),
+            NAME_EXPR if self.globals => {
+                // Assignment targets are checked by their statement.
+                let target = parent.is_some_and(|p| {
+                    p.kind() == VAR_LIST || (p.kind() == COMPOUND_ASSIGN_STAT && p.nodes().next().is_some_and(|n| n.range() == node.range()))
+                });
+                if !target && let Some(name) = node.token(NAME) {
+                    self.check_read(name);
+                }
+            }
             ASSIGN_STAT => {
                 if let Some(list) = node.node(VAR_LIST) {
                     for target in list.nodes().filter(|n| n.kind() == NAME_EXPR) {
@@ -221,6 +258,12 @@ impl<'g> Validator<'g, '_> {
                     self.check_assign(target);
                 }
             }
+            FUNCTION_STAT if node.token(GLOBAL_KW).is_some() => {
+                // `global function f`: `f` is declared before its body.
+                if let Some(name) = node.node(FUNC_NAME).and_then(|n| n.token(NAME)) {
+                    self.func().locals.push(Local { name: Some(name), is_self: false, attr: Attr::None, global: true });
+                }
+            }
             FUNCTION_STAT => {
                 // `function x() end` assigns the variable `x`; `function t.x()` does not.
                 if let Some(name) = node.node(FUNC_NAME) {
@@ -230,6 +273,10 @@ impl<'g> Validator<'g, '_> {
                     });
                     if plain {
                         self.check_assign(name);
+                    } else if self.globals
+                        && let Some(first) = name.token(NAME)
+                    {
+                        self.check_read(first);
                     }
                 }
             }
@@ -277,6 +324,10 @@ impl<'g> Validator<'g, '_> {
                 func.pending -= locals.len();
                 func.locals.extend(locals);
             }
+            GLOBAL_STAT => {
+                let names = self.global_statements.pop().unwrap_or_default();
+                self.func().locals.extend(names);
+            }
             _ => {}
         }
     }
@@ -292,7 +343,7 @@ impl<'g> Validator<'g, '_> {
             _ => return,
         };
         for _ in 0..hidden {
-            self.func().locals.push(Local { name: None, is_self: false, attr: Attr::None });
+            self.func().locals.push(Local { name: None, is_self: false, attr: Attr::None, global: false });
         }
         let stat = parent.expect("loop statement");
         for name in stat.tokens().filter(|t| t.kind() == NAME) {
@@ -311,7 +362,7 @@ impl<'g> Validator<'g, '_> {
             .and_then(|p| p.node(FUNC_NAME))
             .is_some_and(|n| n.token(COLON).is_some());
         if is_method {
-            self.func().locals.push(Local { name: None, is_self: true, attr: Attr::None });
+            self.func().locals.push(Local { name: None, is_self: true, attr: Attr::None, global: false });
         }
         for param in params {
             if param.token(DOT3).is_none()
@@ -325,15 +376,29 @@ impl<'g> Validator<'g, '_> {
     fn enter_local(&mut self, stat: Node<'g>) {
         let mut locals = Vec::new();
         let mut close_seen = false;
+        // Lua 5.5: an attribute before the first name is the default of every name.
+        let mut default = Attr::None;
         for local in stat.nodes().filter(|n| n.kind() == LOCAL_NAME) {
-            let attr = match local.node(ATTRIB) {
-                Some(attrib) => self.attribute(attrib, &mut close_seen),
-                None => Attr::None,
-            };
             let name = local.token(NAME);
+            let mut attr = default;
+            for attrib in local.nodes().filter(|n| n.kind() == ATTRIB) {
+                if name.is_none_or(|n| attrib.range().start() < n.range().start()) {
+                    default = self.attribute_kind(attrib);
+                    attr = default;
+                } else {
+                    attr = self.attribute_kind(attrib);
+                }
+            }
+            if attr == Attr::Close {
+                if close_seen {
+                    let range = local.nodes().filter(|n| n.kind() == ATTRIB).last().map_or(local.range(), Node::range);
+                    self.error(range, "MULTI_CLOSE", "multiple to-be-closed variables in local list".into());
+                }
+                close_seen = true;
+            }
             self.check_limit(name.map_or(local.range(), Tok::range), 1);
             self.func().pending += 1;
-            locals.push(Local { name, is_self: false, attr });
+            locals.push(Local { name, is_self: false, attr, global: false });
         }
         if let Some(t) = stat.token(IN_KW) {
             // lparser.c holds the table in a hidden `(in)` local while unpacking.
@@ -342,18 +407,11 @@ impl<'g> Validator<'g, '_> {
         self.statements.push(locals);
     }
 
-    fn attribute(&mut self, attrib: Node<'g>, close_seen: &mut bool) -> Attr {
+    fn attribute_kind(&mut self, attrib: Node<'g>) -> Attr {
         let Some(name) = attrib.token(NAME) else { return Attr::None };
         match name.text() {
             "const" => Attr::Const,
-            "close" => {
-                if *close_seen {
-                    let msg = "multiple to-be-closed variables in local list".into();
-                    self.error(attrib.range(), "MULTI_CLOSE", msg);
-                }
-                *close_seen = true;
-                Attr::Close
-            }
+            "close" => Attr::Close,
             other => {
                 let msg = format!("unknown attribute '{other}'");
                 self.error(name.range(), "UNKNOWN_ATTRIBUTE", msg);
@@ -362,12 +420,73 @@ impl<'g> Validator<'g, '_> {
         }
     }
 
+    /// A `global` statement's attribute: `<close>` is not allowed.
+    fn global_attribute(&mut self, attrib: Node<'g>) -> Attr {
+        let attr = self.attribute_kind(attrib);
+        if attr == Attr::Close {
+            self.error55(attrib.range(), "GLOBAL_CLOSE_ATTRIBUTE", "global variables cannot be to-be-closed".into());
+            return Attr::None;
+        }
+        attr
+    }
+
+    /// `global [<a>] x [<a>], y [= values]` or `global [<a>] *`.
+    fn enter_global(&mut self, stat: Node<'g>) {
+        let default = match stat.node(ATTRIB) {
+            Some(attrib) => self.global_attribute(attrib),
+            None => Attr::None,
+        };
+        if stat.token(STAR).is_some() {
+            self.func().locals.push(Local { name: None, is_self: false, attr: default, global: true });
+            return;
+        }
+        let mut names = Vec::new();
+        for g in stat.nodes().filter(|n| n.kind() == GLOBAL_NAME) {
+            let attr = match g.node(ATTRIB) {
+                Some(attrib) => self.global_attribute(attrib),
+                None => default,
+            };
+            names.push(Local { name: g.token(NAME), is_self: false, attr, global: true });
+        }
+        self.global_statements.push(names);
+    }
+
     /// Declare an active local in the current function.
     fn declare(&mut self, name: Option<Tok<'g>>, attr: Attr) {
         if let Some(n) = name {
             self.check_limit(n.range(), 1);
         }
-        self.func().locals.push(Local { name, is_self: false, attr });
+        self.func().locals.push(Local { name, is_self: false, attr, global: false });
+    }
+
+    /// `searchvar` / `buildvar` of 5.5's lparser.c over every function level.
+    fn resolve(&self, name: &str) -> Resolved {
+        let mut collective = None;
+        let mut declared_others = false;
+        for local in self.funcs.iter().rev().flat_map(|f| f.locals.iter().rev()) {
+            if local.global {
+                match local.name {
+                    None => {
+                        collective.get_or_insert(local.attr);
+                    }
+                    Some(n) if n.text() == name => return Resolved::Global(local.attr),
+                    Some(_) => declared_others = true,
+                }
+            } else if local.is_named(name) {
+                return Resolved::Local(local.attr);
+            }
+        }
+        match collective {
+            Some(attr) => Resolved::Global(attr),
+            None if declared_others => Resolved::Undeclared,
+            None => Resolved::Free,
+        }
+    }
+
+    fn check_read(&mut self, name: Tok<'g>) {
+        if let Resolved::Undeclared = self.resolve(name.text()) {
+            self.error55(name.range(), "VARIABLE_NOT_DECLARED", format!("variable '{}' not declared", name.text()));
+        }
     }
 
     fn check_limit(&mut self, range: TextRange, extra: usize) {
@@ -383,16 +502,14 @@ impl<'g> Validator<'g, '_> {
     /// `target` is a NAME_EXPR or a plain FUNC_NAME.
     fn check_assign(&mut self, target: Node<'g>) {
         let Some(name) = target.token(NAME) else { return };
-        let attr = self
-            .funcs
-            .iter()
-            .rev()
-            .flat_map(|f| f.locals.iter().rev())
-            .find(|l| l.is_named(name.text()))
-            .map_or(Attr::None, |l| l.attr);
-        if attr != Attr::None {
-            let msg = format!("attempt to assign to const variable '{}'", name.text());
-            self.error(name.range(), "SET_CONST", msg);
+        let msg = || format!("attempt to assign to const variable '{}'", name.text());
+        match self.resolve(name.text()) {
+            Resolved::Local(Attr::None) | Resolved::Free | Resolved::Global(Attr::None | Attr::Close) => {}
+            Resolved::Local(_) => self.error(name.range(), "SET_CONST", msg()),
+            Resolved::Global(Attr::Const) => self.error55(name.range(), "ASSIGN_CONST_GLOBAL", msg()),
+            Resolved::Undeclared => {
+                self.error55(name.range(), "VARIABLE_NOT_DECLARED", format!("variable '{}' not declared", name.text()));
+            }
         }
     }
 

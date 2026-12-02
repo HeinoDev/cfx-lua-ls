@@ -235,6 +235,7 @@ lowercase-global 3
 lowercase-global 4
 lowercase-global 5
 lowercase-global 6
+lowercase-global 7
 missing-fields 0
 missing-fields 1
 missing-fields 10

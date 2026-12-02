@@ -86,6 +86,9 @@ fn with_settings(base: &LintConfig, settings: &serde_json::Map<String, Value>) -
             "Lua.type.weakUnionCheck" => c.weak_union_check = v.as_bool() == Some(true),
             "Lua.type.castNumberToInteger" => c.cast_number_to_integer = v.as_bool() == Some(true),
             "Lua.type.checkTableShape" => c.check_table_shape = v.as_bool() == Some(true),
+            "Lua.runtime.version" => {
+                c.lua_version = if v.as_str() == Some("Lua 5.5") { cfx_lua_ide::LuaVersion::Lua55 } else { cfx_lua_ide::LuaVersion::Lua54 };
+            }
             _ => return None,
         }
     }

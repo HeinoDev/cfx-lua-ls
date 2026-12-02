@@ -23,7 +23,7 @@ pub fn format(text: &str, style: &Style) -> Option<String> {
         Some(body) => ("\u{feff}", body),
         None => ("", text),
     };
-    if !cfx_lua_syntax::parse(body).errors().is_empty() {
+    if !cfx_lua_syntax::parse(body).errors_in(cfx_lua_syntax::LuaVersion::Lua55).is_empty() {
         return None;
     }
     let tree = tree::Tree::new(body)?;
@@ -44,7 +44,7 @@ pub fn format_range(text: &str, style: &Style, start_line: usize, end_line: usiz
         Some(body) => ("\u{feff}", body),
         None => ("", text),
     };
-    if !cfx_lua_syntax::parse(body).errors().is_empty() {
+    if !cfx_lua_syntax::parse(body).errors_in(cfx_lua_syntax::LuaVersion::Lua55).is_empty() {
         return None;
     }
     let tree = tree::Tree::new(body)?;
@@ -66,7 +66,7 @@ pub fn diagnose(text: &str, style: &Style) -> Vec<StyleDiagnostic> {
     }
     let bom = if text.starts_with('\u{feff}') { '\u{feff}'.len_utf8() } else { 0 };
     let body = &text[bom..];
-    if !cfx_lua_syntax::parse(body).errors().is_empty() {
+    if !cfx_lua_syntax::parse(body).errors_in(cfx_lua_syntax::LuaVersion::Lua55).is_empty() {
         return Vec::new();
     }
     let Some(tree) = tree::Tree::new(body) else { return Vec::new() };
@@ -106,6 +106,29 @@ mod tests {
         assert_eq!(fmt("local a = 1\n\n\n").unwrap(), "local a = 1\n");
         let style = Style { insert_final_newline: false, ..Style::default() };
         assert_eq!(format("local a = 1\n\n", &style).unwrap(), "local a = 1");
+    }
+
+    #[test]
+    fn lua55_statements() {
+        let src = "global x,y=1,2
+global <const>   *
+global function   f(a) return a end
+local <const>   a,b=1,2
+local function g(...args) return args end
+local global = 1
+t.global=global*2
+";
+        assert_eq!(
+            fmt(src).unwrap(),
+            "global x, y = 1, 2
+global <const> *
+global function f(a) return a end
+local <const> a, b = 1, 2
+local function g(...args) return args end
+local global = 1
+t.global = global * 2
+"
+        );
     }
 
     #[test]

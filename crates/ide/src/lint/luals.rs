@@ -106,9 +106,10 @@ pub(super) fn names(l: &mut Linter) {
             }
         }
         if r.access == Access::Write {
-            // lowercase-global
+            // lowercase-global; a Lua 5.5 `global` declaration means it.
             let first = name.chars().find(|c| c.is_alphanumeric());
             if first.is_some_and(|c| c.is_lowercase())
+                && !n.declared_globals.contains(&r.range)
                 && !config_globals.contains(name)
                 && !lib.has_global(name, l.ctx.game)
                 && !has_class_doc_at(l, r.range.start())

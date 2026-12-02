@@ -47,7 +47,7 @@ pub(crate) fn diagnose(ws: &Workspace, path: &Path, text: &str, config: &crate::
     }
     let parse = cfx_lua_ide::parse(text);
     let index = LineIndex::new(text);
-    let mut out: Vec<Found> = cfx_lua_ide::syntax_diagnostics(&parse)
+    let mut out: Vec<Found> = cfx_lua_ide::syntax_diagnostics(&parse, config.lint.lua_version)
         .into_iter()
         .map(|d| Found {
             file: path.to_path_buf(),

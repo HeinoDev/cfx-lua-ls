@@ -1182,7 +1182,11 @@ impl<'a> FileTypes<'a> {
                         _ => None,
                     })
                     .unwrap_or_else(|| "any".to_string());
-                params.push(format!("...{ty}"));
+                // Lua 5.5 names the varargs: `...args: T`.
+                match p.children_with_tokens().filter_map(|e| e.into_token()).find(|t| t.kind() == NAME) {
+                    Some(name) => params.push(format!("...{}: {ty}", name.text())),
+                    None => params.push(format!("...{ty}")),
+                }
                 continue;
             }
             params.push(match inf.param_type(&tok) {
@@ -4143,6 +4147,10 @@ impl<'a> Infer<'a> {
 
     /// A parameter: its `---@param` type, else `any`.
     fn param_type(&self, tok: &SyntaxToken) -> T {
+        // Lua 5.5's named varargs `...args`: a table of them.
+        if tok.kind() == NAME && tok.parent().is_some_and(|p| p.kind() == PARAM && p.first_token().is_some_and(|t| t.kind() == DOT3)) {
+            return name("table");
+        }
         let Some(body) = tok.parent_ancestors().find(|a| a.kind() == FUNC_BODY) else { return name("any") };
         let Some(holder) = body.parent() else { return name("any") };
         let stat = match holder.kind() {

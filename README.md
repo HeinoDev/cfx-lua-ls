@@ -243,11 +243,11 @@ against LuaLS's own test cases:
 
 | LuaLS test set | passing | not scored |
 |---|---|---|
-| type inference | 608 / 608 | 2 (Lua 5.5 syntax, a `??` operator CfxLua does not have) |
-| diagnostics | 537 / 537 | 1 (Lua 5.5 `global`) |
-| hover | 184 / 184, word for word | 9 (Chinese locale text, plain Lua 5.4's `utf8` / `_G`, `//` comments, Lua 5.5) |
+| type inference | 609 / 609 | 1 (a `??` operator CfxLua does not have) |
+| diagnostics | 538 / 538 | |
+| hover | 185 / 185, word for word | 8 (Chinese locale text, plain Lua 5.4's `utf8` / `_G`, `//` comments, a hover on `global *`) |
 | completion | 209 / 209 | |
-| names (definition, references, rename) | 122 / 136 | 14, each with its reason in the test |
+| names (definition, references, rename) | 123 / 136 | 13, each with its reason in the test |
 
 Every LuaLS diagnostic code is implemented, the ones LuaLS ships off stay off,
 and `codestyle-check`, `name-style-check` and `spell-check` give LuaLS's
@@ -267,7 +267,9 @@ LuaLS by default; `"cfx.lualsCompat": true` restores LuaLS's behaviour
 }
 ```
 
-`"cfx.gameAssets": false` turns off the model and animation names. Rule levels,
+`"cfx.gameAssets": false` turns off the model and animation names, and
+`"runtime.version": "Lua 5.5"` reads a resource made only for GTA V Enhanced
+as Lua 5.5. Rule levels,
 groups, LuaLS's type switches, `Lua.workspace.library` and the `check` options: [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Build from source

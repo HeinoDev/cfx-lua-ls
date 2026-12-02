@@ -36,6 +36,7 @@ pub(crate) fn global_writes_in(root: &cfx_lua_syntax::SyntaxNode, text: &str, na
         .iter()
         .filter(|r| r.target == Target::Global && r.access == Access::Write)
         .map(|r| text[r.range].to_string())
+        .chain(names.declared_globals.iter().map(|r| text[*r].to_string()))
         .collect();
     // `_G`, `_ENV`, `_ENV._G`, `_G._G._G`.
     fn is_env(text: &str, names: &Names, n: &cfx_lua_syntax::SyntaxNode) -> bool {

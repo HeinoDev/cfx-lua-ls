@@ -16,15 +16,29 @@ pub(crate) enum Event {
 
 pub(crate) struct Parser<'t> {
     tokens: &'t [SyntaxKind],
+    /// Whether each token is the word `global` (a `NAME` to the lexer).
+    global_words: &'t [bool],
     pos: usize,
     pub(crate) events: Vec<Event>,
     pub(crate) errors: Vec<ParseError>,
+    /// Tokens the grammar gave another kind (`global` -> `GLOBAL_KW`).
+    pub(crate) remaps: Vec<(usize, SyntaxKind)>,
     depth: u32,
+}
+
+/// Which Lua reads an error: syntax of Lua 5.5 is an error only in 5.4, the
+/// rules of `global` declarations only in 5.5.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Only {
+    Any,
+    Lua54,
+    Lua55,
 }
 
 pub(crate) struct ParseError {
     pub(crate) code: &'static str,
     pub(crate) message: String,
+    pub(crate) only: Only,
     /// Non-trivia token indices `[from, to)` the error covers; `None` places it by
     /// position (see `build.rs`).
     pub(crate) span: Option<(u32, u32)>,
@@ -34,8 +48,19 @@ pub(crate) struct ParseError {
 const MAX_DEPTH: u32 = 200;
 
 impl<'t> Parser<'t> {
-    pub(crate) fn new(tokens: &'t [SyntaxKind]) -> Self {
-        Parser { tokens, pos: 0, events: Vec::with_capacity(tokens.len() * 2), errors: Vec::new(), depth: 0 }
+    pub(crate) fn new(tokens: &'t [SyntaxKind], global_words: &'t [bool]) -> Self {
+        Parser { tokens, global_words, pos: 0, events: Vec::with_capacity(tokens.len() * 2), errors: Vec::new(), remaps: Vec::new(), depth: 0 }
+    }
+
+    /// The current token is the word `global`.
+    pub(crate) fn at_global_word(&self) -> bool {
+        self.at(NAME) && self.global_words.get(self.pos).copied().unwrap_or(false)
+    }
+
+    /// Consume the current token as `kind`.
+    pub(crate) fn bump_as(&mut self, kind: SyntaxKind) {
+        self.remaps.push((self.pos, kind));
+        self.bump();
     }
 
     pub(crate) fn nth(&self, n: usize) -> SyntaxKind {
@@ -101,12 +126,17 @@ impl<'t> Parser<'t> {
     }
 
     pub(crate) fn error(&mut self, code: &'static str, message: impl Into<String>) {
-        self.push_error(ParseError { code, message: message.into(), span: None });
+        self.push_error(ParseError { code, message: message.into(), only: Only::Any, span: None });
     }
 
     /// An error covering the non-trivia tokens `[from, to)` (indices from `token_pos`).
     pub(crate) fn error_span(&mut self, code: &'static str, message: impl Into<String>, from: usize, to: usize) {
-        self.push_error(ParseError { code, message: message.into(), span: Some((from as u32, to as u32)) });
+        self.push_error(ParseError { code, message: message.into(), only: Only::Any, span: Some((from as u32, to as u32)) });
+    }
+
+    /// Lua 5.5 syntax: an error when the file is read as Lua 5.4.
+    pub(crate) fn lua55_syntax(&mut self, code: &'static str, message: impl Into<String>, from: usize, to: usize) {
+        self.push_error(ParseError { code, message: message.into(), only: Only::Lua54, span: Some((from as u32, to as u32)) });
     }
 
     fn push_error(&mut self, error: ParseError) {
