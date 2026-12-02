@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/TGIANN/cfx-lua-ls/compare/v1.6.0...v1.6.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **release:** bump cfx-lua-assets in Cargo.lock so the release builds with --locked ([6fe1cee](https://github.com/TGIANN/cfx-lua-ls/commit/6fe1cee6e4e3bc0886445cf374718267c8654a4f))
+
 ## [1.6.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.5.0...v1.6.0) (2026-12-02)
 
 
