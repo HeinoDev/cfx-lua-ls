@@ -809,4 +809,6 @@ fn lua55_global_declarations() {
     // `global x` puts the global back in scope over a local of the same name.
     let f = codes("local x = 1\nprint(x)\nglobal x\nx = 2\n");
     assert!(only(&f, "unused-local").is_empty() && only(&f, "lowercase-global").is_empty(), "{f:?}");
+    // `local <const> a, b = 1, 2`: both are constants.
+    assert_eq!(only(&codes("local <const> a, b = 1, 2\nprint(a, b)\n"), "naming/const"), ["a", "b"]);
 }

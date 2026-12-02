@@ -83,7 +83,9 @@ impl Fmt<'_, '_> {
                     } else {
                         self.space_left(n, 0);
                         // Lua 5.5 attribute first: `local <const> x`, `global <const> *`.
-                        if matches!(t.token_kind(t.next_token(n)), Some(Tk::Name | Tk::Star)) {
+                        let attribute = t.parent(n);
+                        let before = t.prev_token(t.first_child(attribute));
+                        if t.node_kind(attribute) == Some(Nk::Attribute) && matches!(t.token_kind(before), Some(Tk::Local | Tk::Global)) {
                             self.space_right(n, 1);
                         }
                     }

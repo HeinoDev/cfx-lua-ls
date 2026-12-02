@@ -355,13 +355,23 @@ fn naming(l: &mut Linter, stat: &SyntaxNode) {
         _ => {
             let values: Vec<SyntaxNode> =
                 stat.children().find(|c| c.kind() == EXPR_LIST).map(|v| v.children().collect()).unwrap_or_default();
+            // Lua 5.5: an attribute before the first name is every name's, unless one has its own after it.
+            let mut prefix_const = false;
             stat.children()
                 .filter(|c| c.kind() == LOCAL_NAME)
                 .enumerate()
                 .filter_map(|(i, ln)| {
                     let name = ln.children_with_tokens().filter_map(|e| e.into_token()).find(|t| t.kind() == NAME)?;
-                    let constant = ln.children().any(|a| a.kind() == ATTRIB && l.src(a.text_range()).contains("const"));
-                    Some((name, values.get(i).cloned(), constant))
+                    let is_const = |a: &SyntaxNode| l.src(a.text_range()).contains("const");
+                    let mut own = None;
+                    for a in ln.children().filter(|a| a.kind() == ATTRIB) {
+                        if a.text_range().start() < name.text_range().start() {
+                            prefix_const = is_const(&a);
+                        } else {
+                            own = Some(is_const(&a));
+                        }
+                    }
+                    Some((name, values.get(i).cloned(), own.unwrap_or(prefix_const)))
                 })
                 .collect()
         }

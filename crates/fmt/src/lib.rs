@@ -110,25 +110,12 @@ mod tests {
 
     #[test]
     fn lua55_statements() {
-        let src = "global x,y=1,2
-global <const>   *
-global function   f(a) return a end
-local <const>   a,b=1,2
-local function g(...args) return args end
-local global = 1
-t.global=global*2
-";
-        assert_eq!(
-            fmt(src).unwrap(),
-            "global x, y = 1, 2
-global <const> *
-global function f(a) return a end
-local <const> a, b = 1, 2
-local function g(...args) return args end
-local global = 1
-t.global = global * 2
-"
-        );
+        let src = "global x,y=1,2\nglobal <const>   *\nglobal function   f(a) return a end\nlocal <const>   a,b=1,2\nlocal function g(...args) return args end\nlocal global = 1\nt.global=global*2\n";
+        let out = "global x, y = 1, 2\nglobal <const> *\nglobal function f(a) return a end\nlocal <const> a, b = 1, 2\nlocal function g(...args) return args end\nlocal global = 1\nt.global = global * 2\n";
+        assert_eq!(fmt(src).unwrap(), out);
+        // A postfix attribute at a line end keeps the line as it is.
+        assert_eq!(fmt("local x <close> = f()\ng()\n").unwrap(), "local x <close> = f()\ng()\n");
+        assert_eq!(fmt("local x <const>\ny = 1\n").unwrap(), "local x <const>\ny = 1\n");
     }
 
     #[test]

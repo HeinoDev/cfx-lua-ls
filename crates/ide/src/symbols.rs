@@ -77,7 +77,8 @@ struct Builder<'a> {
 impl Builder<'_> {
     fn node(&mut self, node: &SyntaxNode) {
         match node.kind() {
-            LOCAL_STAT => self.local_stat(node),
+            // Lua 5.5 `global x = v` lists its names as `local` does.
+            LOCAL_STAT | GLOBAL_STAT => self.local_stat(node),
             LOCAL_FUNCTION_STAT => self.local_function(node),
             FUNCTION_STAT => self.function_stat(node),
             ASSIGN_STAT => self.assign_stat(node),
@@ -110,7 +111,7 @@ impl Builder<'_> {
 
     fn local_stat(&mut self, node: &SyntaxNode) {
         let exprs = exprs(node);
-        for (i, local) in node.children().filter(|c| c.kind() == LOCAL_NAME).enumerate() {
+        for (i, local) in node.children().filter(|c| matches!(c.kind(), LOCAL_NAME | GLOBAL_NAME)).enumerate() {
             let Some(name) = token(&local, NAME) else { continue };
             let r = name.text_range();
             let value = value_at(&exprs, i).map(|e| self.value_of(e));
@@ -750,6 +751,13 @@ mod tests {
         assert_eq!(s[0].detail, "{a, b}");
         assert_eq!(s[0].children.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), ["a", "b"]);
         assert_eq!((s[1].kind, s[1].detail.as_str()), (SymbolKind::Number, "`name`"));
+    }
+
+    #[test]
+    fn lua55_globals() {
+        let s = symbols("global Config = { speed = 1 }\nglobal function Greet() end\n");
+        assert_eq!(s.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), ["Config", "Greet"], "{s:#?}");
+        assert_eq!(s[0].children.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), ["speed"]);
     }
 
     #[test]

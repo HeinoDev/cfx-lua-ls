@@ -322,7 +322,14 @@ impl Walk<'_> {
         let text = name_text(self.text, range);
         match parent.kind() {
             LOCAL_NAME => {
-                let attrib = parent.children().find(|c| c.kind() == ATTRIB).and_then(|a| {
+                // A postfix attribute, else Lua 5.5's prefix one (`local <const> a, b`).
+                let own = parent.children().filter(|c| c.kind() == ATTRIB).last();
+                let prefix = || {
+                    let first = parent.parent()?.children().find(|c| c.kind() == LOCAL_NAME)?;
+                    let name = child_token(&first, NAME)?;
+                    first.children().find(|c| c.kind() == ATTRIB && c.text_range().start() < name.text_range().start())
+                };
+                let attrib = own.or_else(prefix).and_then(|a| {
                     let name = child_token(&a, NAME)?;
                     match &self.text[name.text_range()] {
                         "const" => Some(Attrib::Const),

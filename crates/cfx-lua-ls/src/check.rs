@@ -148,7 +148,7 @@ pub(crate) fn fix_text(
         return None;
     }
     let parse = cfx_lua_ide::parse(text);
-    if !parse.errors().is_empty() {
+    if !parse.errors_in(config.lint.lua_version).is_empty() {
         return None;
     }
     let names = cfx_lua_ide::names(&parse, text);

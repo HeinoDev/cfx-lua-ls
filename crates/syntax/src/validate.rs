@@ -365,10 +365,10 @@ impl<'g> Validator<'g, '_> {
             self.func().locals.push(Local { name: None, is_self: true, attr: Attr::None, global: false });
         }
         for param in params {
-            if param.token(DOT3).is_none()
-                && let Some(name) = param.token(NAME)
-            {
-                self.declare(Some(name), Attr::None);
+            if let Some(name) = param.token(NAME) {
+                // Lua 5.5's `...args` is read only (`RDKVAVAR`).
+                let attr = if param.token(DOT3).is_some() { Attr::Const } else { Attr::None };
+                self.declare(Some(name), attr);
             }
         }
     }
@@ -484,14 +484,37 @@ impl<'g> Validator<'g, '_> {
     }
 
     fn check_read(&mut self, name: Tok<'g>) {
-        if let Resolved::Undeclared = self.resolve(name.text()) {
-            self.error55(name.range(), "VARIABLE_NOT_DECLARED", format!("variable '{}' not declared", name.text()));
+        match self.resolve(name.text()) {
+            Resolved::Undeclared => {
+                self.error55(name.range(), "VARIABLE_NOT_DECLARED", format!("variable '{}' not declared", name.text()));
+            }
+            Resolved::Free | Resolved::Global(_) => {
+                self.check_env(name);
+            }
+            Resolved::Local(_) => {}
         }
     }
 
+    /// `buildglobal`: a global is `_ENV.name`, an error when a `global _ENV`
+    /// declaration is the `_ENV` in scope. Reports and returns `true` then.
+    fn check_env(&mut self, name: Tok<'g>) -> bool {
+        if !self.globals {
+            return false;
+        }
+        let env = self.funcs.iter().rev().flat_map(|f| f.locals.iter().rev()).find(|l| l.name.is_some_and(|n| n.text() == "_ENV"));
+        if !env.is_some_and(|l| l.global) {
+            return false;
+        }
+        self.error55(name.range(), "ENV_IS_GLOBAL", format!("_ENV is global when accessing variable '{}'", name.text()));
+        true
+    }
+
     fn check_limit(&mut self, range: TextRange, extra: usize) {
+        let globals = self.globals;
         let func = self.func();
-        if func.limit_reported || func.locals.len() + func.pending + extra <= MAX_LOCALS {
+        // Lua 5.5 counts registers: `global` declarations take none.
+        let locals = if globals { func.locals.iter().filter(|l| !l.global).count() } else { func.locals.len() };
+        if func.limit_reported || locals + func.pending + extra <= MAX_LOCALS {
             return;
         }
         func.limit_reported = true;
@@ -503,7 +526,11 @@ impl<'g> Validator<'g, '_> {
     fn check_assign(&mut self, target: Node<'g>) {
         let Some(name) = target.token(NAME) else { return };
         let msg = || format!("attempt to assign to const variable '{}'", name.text());
-        match self.resolve(name.text()) {
+        let resolved = self.resolve(name.text());
+        if matches!(resolved, Resolved::Free | Resolved::Global(_)) && self.check_env(name) {
+            return;
+        }
+        match resolved {
             Resolved::Local(Attr::None) | Resolved::Free | Resolved::Global(Attr::None | Attr::Close) => {}
             Resolved::Local(_) => self.error(name.range(), "SET_CONST", msg()),
             Resolved::Global(Attr::Const) => self.error55(name.range(), "ASSIGN_CONST_GLOBAL", msg()),

@@ -780,6 +780,39 @@ impl Builder<'_> {
                 let (owner, path) = env_global(owner, parts[1..].iter().map(|t| t.text().to_string()).collect());
                 self.def(owner, path, Ref::Func(f), u32::from(last.text_range().start()), n);
             }
+            GLOBAL_STAT => {
+                // Lua 5.5 `global x, y = a, b`: a global assignment; `---@type`
+                // or `---@class` above it types the first name.
+                let names: Vec<SyntaxToken> =
+                    n.children().filter(|c| c.kind() == GLOBAL_NAME).filter_map(|c| c.first_token()).filter(|t| t.kind() == NAME).collect();
+                let values: Vec<SyntaxNode> =
+                    n.children().find(|c| c.kind() == EXPR_LIST).map(|l| l.children().collect()).unwrap_or_default();
+                let tags = self.stat_tags(n);
+                for (i, t) in names.iter().enumerate() {
+                    let Some(owner) = self.owner_of(t) else { continue };
+                    let mut value = values.get(i).map(|v| self.reference(v, 0)).unwrap_or(Ref::Unknown);
+                    if i == 0 {
+                        if let Some(f) = values.first().and_then(|v| self.func_of(v)) {
+                            self.func_tags(f, &tags);
+                        }
+                        for tag in &tags {
+                            match tag {
+                                Tag::Class { name, .. } => {
+                                    self.api.class_binds.push((owner.clone(), name.clone()));
+                                    if let Ref::Table(id) = value {
+                                        self.api.class_binds.push((Owner::Table(id), name.clone()));
+                                    }
+                                }
+                                Tag::Type { tys } if tys.first().is_some_and(strong_type) => value = Ref::Doc(tys[0].clone()),
+                                _ => {}
+                            }
+                        }
+                    }
+                    if value != Ref::Unknown {
+                        self.def(owner, Vec::new(), value, u32::from(t.text_range().start()), n);
+                    }
+                }
+            }
             ASSIGN_STAT => {
                 let targets: Vec<SyntaxNode> =
                     n.children().find(|c| c.kind() == VAR_LIST).map(|l| l.children().collect()).unwrap_or_default();

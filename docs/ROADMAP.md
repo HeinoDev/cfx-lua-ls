@@ -766,11 +766,14 @@ error ("invalid UTF-8 code").
   or `function` (5.5's `LUA_COMPAT_GLOBAL` reading, which LuaLS's 5.5 tests
   follow), and each syntax error is tagged as 5.4 only, 5.5 only or both, so
   `errors_in(version)` picks the view. The 5.5 compile rules (`buildvar` /
-  `searchvar`, const globals, `<close>` on a global, a leading attribute as the
-  default of every local) follow `lparser.c` of Lua 5.5.1. The default stays
-  5.4, byte for byte on the corpora; the `fivem/lua55-*` rules warn there and
-  are errors in 5.5 mode. LuaLS's 5.5 cases are scored: syntax 36 (one
-  skipped: `_ENV` declared global with no global access), definition, hover,
+  `searchvar`, const globals, `<close>` on a global, `_ENV` named by a
+  `global` at a global access, the read-only `...args`, a leading attribute as
+  the default of every local, declarations taking no register) follow
+  `lparser.c` of Lua 5.5.1. The default stays 5.4, byte for byte on the
+  corpora; the `fivem/lua55-*` rules warn there and are errors in 5.5 mode.
+  Declared globals reach the workspace index and document symbols. LuaLS's
+  5.5 cases are scored: syntax 36 (one skipped: LuaLS flags `global _ENV` at a
+  later declaration, Lua 5.5 only at a global access), definition, hover,
   types, `lowercase-global`.
 - **Lossless tree** (rowan). Comments and whitespace are part of the tree, so the
   formatter and doc comments work on the same tree as everything else. LuaCATS

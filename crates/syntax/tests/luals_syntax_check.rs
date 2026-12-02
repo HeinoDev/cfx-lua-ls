@@ -16,10 +16,8 @@ use serde_json::Value;
 
 /// Cases we do not follow, with the reason.
 const SKIP: &[(&str, &str)] = &[(
-    "global _ENV
-global X
-",
-    "Lua 5.5 reports `_ENV` being global only when a global is accessed (`buildglobal` in lparser.c); a declaration alone compiles",
+    "global _ENV\nglobal X\n",
+    "LuaLS reports `_ENV` being global at the declaration of `X`; Lua 5.5 only when a global is accessed (`buildglobal` in lparser.c), so this file compiles. The access case is checked (`ENV_IS_GLOBAL`)",
 )];
 
 #[test]

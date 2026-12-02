@@ -481,7 +481,7 @@ fn tool_snippet(args: &Value) -> Result<Value, String> {
         .collect();
     found.extend(lints.iter().filter(|l| l.severity <= min).map(|l| check::found(&file, &index, code, l)));
     let mut out = report(found, Path::new(""), 500, 1);
-    if parse.errors().is_empty() {
+    if parse.errors_in(config.lua_version).is_empty() {
         let fixable: Vec<_> = lints.into_iter().filter(|l| l.severity <= min).collect();
         let (text, n) = cfx_lua_ide::lint::apply_fixes(code, &fixable);
         if n > 0 {

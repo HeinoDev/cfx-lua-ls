@@ -301,4 +301,19 @@ fn lua55_declarations() {
     assert_eq!(codes55("local <const> x, y = 1, 2 y = 3"), ["SET_CONST"]); // the prefix is every name's
     assert!(codes55("local <const> x, y <close> = 1, nil").is_empty()); // a postfix one wins
     assert_eq!(codes55("local <close> x, y = nil, nil"), ["MULTI_CLOSE"]);
+
+    // Named varargs: a read-only local.
+    assert!(codes55("global print local function f(...args) print(args.n) end").is_empty());
+    assert_eq!(codes55("function f(...args) args = nil end"), ["SET_CONST"]);
+    // Global declarations take no register.
+    let many: String = (0..250).map(|i| format!("global g{i}\n")).collect();
+    assert!(codes55(&format!("{many}local a, b = 1, 2")).is_empty());
+
+    // `_ENV` named in a `global` declaration: an error on a global access, not before.
+    assert!(codes55("global _ENV global X").is_empty());
+    assert_eq!(codes55("global _ENV, X X = 1"), ["ENV_IS_GLOBAL"]);
+    assert_eq!(codes55("global _ENV, print print(1)"), ["ENV_IS_GLOBAL"]);
+    assert_eq!(codes55("global * local _ENV = {} global _ENV x = 1"), ["ENV_IS_GLOBAL"]); // the innermost `_ENV` decides
+    assert!(codes55("global _ENV, print do local _ENV = {} print(1) end").is_empty()); // a local `_ENV` hides it
+    assert!(codes55("global * print(1)").is_empty()); // `*` does not name `_ENV`
 }
