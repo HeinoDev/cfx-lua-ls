@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.6.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.5.0...v1.6.0) (2026-12-02)
+
+
+### New Features
+
+* GTA V model and animation names on by default, with the asset viewer and stream folder audit ([4efed55](https://github.com/TGIANN/cfx-lua-ls/commit/4efed55283a59f6700d8c7ab1a99cd592aff911f))
+* Lua 5.5 for GTA V Enhanced behind runtime.version ([1b4a9b8](https://github.com/TGIANN/cfx-lua-ls/commit/1b4a9b864c4946a47dcbcd29ee6b1d7b795f96fe))
+* Lua 5.5 rules for FiveM for GTA V Enhanced: global as a name, assigned for variables, nil errors ([8118124](https://github.com/TGIANN/cfx-lua-ls/commit/81181247cda5e60d8c56e0409399db4a94b3a35d))
+
+
+### Bug Fixes
+
+* **assets:** bound ycd reading by the page size and reject looping entries ([9dab360](https://github.com/TGIANN/cfx-lua-ls/commit/9dab360fd0dd447cb1b0430a59c7ca452efffd2c))
+* Lua 5.5 globals in the index, symbols and fixes ([988475e](https://github.com/TGIANN/cfx-lua-ls/commit/988475e8e3aa42f662b2eaff43f40ae8a1abd08b))
+
 ## [1.5.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.4.0...v1.5.0) (2026-11-28)
 
 
