@@ -248,6 +248,18 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ("fivem/backtick-hash", "A CfxLua backtick hash: hashes are written with `joaat(\"name\")` (owner decision)."),
     ("fivem/gethashkey", "`GetHashKey(x)` goes through the native bridge; `joaat(x)` is a plain Lua function."),
     ("fivem/citizen-prefix", "`Citizen.Wait` / `Citizen.CreateThread` / `Citizen.SetTimeout`: the globals without the prefix are the same functions."),
+    (
+        "fivem/lua55-global-name",
+        "`global` as a name (local, parameter, field, method, table key, label): a reserved word in Lua 5.5, which FiveM for GTA V Enhanced runs since 3 December 2026, so the file stops compiling there. A string key (`t[\"global\"]`) still works; the quick fix writes one for fields and keys.",
+    ),
+    (
+        "fivem/lua55-for-variable",
+        "An assignment to a `for` loop's control variable (the numeric loop's variable, the first name of a generic loop), also from a closure: read only in Lua 5.5 (FiveM for GTA V Enhanced). Copy it into a local of the same name in the loop body.",
+    ),
+    (
+        "fivem/lua55-nil-error",
+        "`error()` / `error(nil)`: Lua 5.5 (FiveM for GTA V Enhanced) raises a string message in place of the nil, so a `pcall` caller that tests for a nil error sees a string.",
+    ),
     ("fivem/native-distance", "`GetDistanceBetweenCoords` / `Vdist` / `Vdist2` call a native; `#(a - b)` is a vector operation in Lua."),
     ("fivem/getplayerped-self", "`GetPlayerPed(-1)`: `PlayerPedId()` (or `cache.ped` with ox_lib) returns the local ped directly."),
     (

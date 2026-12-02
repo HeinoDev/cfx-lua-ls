@@ -559,6 +559,8 @@ impl Names {
 }
 
 /// A Lua name that is not a keyword (CfxLua has the Lua 5.4 keywords).
+/// A name usable after `.` and as a plain table key. `global` is not: Lua 5.5
+/// reserves it (FiveM for GTA V Enhanced), so code written here works on both.
 pub fn is_name(s: &str) -> bool {
     let mut chars = s.chars();
     let Some(first) = chars.next() else { return false };
@@ -567,7 +569,7 @@ pub fn is_name(s: &str) -> bool {
         && !matches!(
             s,
             "and" | "break" | "do" | "else" | "elseif" | "end" | "false" | "for" | "function" | "goto" | "if" | "in"
-                | "local" | "nil" | "not" | "or" | "repeat" | "return" | "then" | "true" | "until" | "while"
+                | "local" | "nil" | "not" | "or" | "repeat" | "return" | "then" | "true" | "until" | "while" | "global"
         )
 }
 

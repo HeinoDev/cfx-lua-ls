@@ -117,6 +117,24 @@ Level: E error, W warning, I information, H hint. Fix: the quick fix that
 | `fivem/source-after-wait` | `source` read after a `Wait` / yield in an event handler (the scheduler restores the previous `source` at the first yield) | W | |
 | `fivem/unchecked-net-arg` | a server net event handler (also ai-lib's `aiLib.onClientEvent` / `aiLib.onClientCallback`, whose first parameter is the sender's id) passing a parameter it never read before into a money, item, weapon, job or permission call (`addMoney`, `addAccountMoney`, `addInventoryItem`, `AddItem`, `setJob`, ...); for `setJob` only the job and grade, not the duty flag | W | |
 
+## Lua 5.5 (FiveM for GTA V Enhanced)
+
+FiveM for GTA V Enhanced runs Lua 5.5 since 3 December 2026; Legacy and RedM
+stay on Lua 5.4. These rules flag code that runs on 5.4 but does not compile,
+or behaves differently, on 5.5, so a resource that passes them runs on both
+(the manual's "Incompatibilities in the Language" and Cfx's announcement). They
+are off in RedM resources (`game 'rdr3'`). Stock Lua 5.5 builds with
+`LUA_COMPAT_GLOBAL`, which keeps `global` a plain name; Cfx's announcement says
+`global` is reserved in FiveM, and the rule follows the announcement. The
+fourth change, a chain of `__call` metamethods limited to 15 objects, cannot be
+seen in the source and has no rule.
+
+| id | flags | level | fix |
+|---|---|---|---|
+| `fivem/lua55-global-name` | `global` as a name: local, parameter, global, field (`t.global`), method, table key (`{ global = 1 }`), label | W | `["global"]` for fields and keys |
+| `fivem/lua55-for-variable` | an assignment (also `+=`, also from a closure) to a `for` loop's control variable: the numeric loop's variable, the first name of a generic loop (`k` in `for k, v in pairs(t)`, not `v`) | W | |
+| `fivem/lua55-nil-error` | `error()` / `error(nil)`: 5.5 raises a string message in place of the nil, so `pcall` returns `false, "<message>"` | H | |
+
 ## Exports, NUI and frameworks
 
 The export rules read the exporting resource from the workspace: its

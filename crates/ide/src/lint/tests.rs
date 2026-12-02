@@ -755,3 +755,31 @@ set('verified', 1)
     // Only the last call: `'government'` is no plan.
     assert_eq!(only(&f, "param-type-mismatch").len(), 1, "{f:?}");
 }
+
+#[test]
+fn lua55_incompatibilities() {
+    // `global` in every name position, not in a string key.
+    let src = "local global = 1\nlocal t = { global = 2, ['global'] = 3 }\nprint(t.global, t['global'])\nfunction t:global() end\nlocal function f(global) return global end\n";
+    let f = codes(src);
+    assert_eq!(only(&f, "fivem/lua55-global-name").len(), 6, "{f:?}");
+    // `t['global']` is the fix, not a string key to shorten.
+    assert!(!has(&f, "style/string-key-access", "['global']"));
+    let p = parse(src);
+    let n = names(&p, src);
+    let d = lint(&p, src, &n, &Context::default());
+    let fixed: Vec<_> = d.iter().filter_map(|d| d.fix.as_ref()).map(|f| (src[f.edits[0].0].to_string(), f.edits[0].1.clone())).collect();
+    assert_eq!(fixed, [("global".to_string(), "[\"global\"]".to_string()), (".global".to_string(), "[\"global\"]".to_string())]);
+
+    // Only the control variable is read only, also from a closure; a shadowing local is the fix.
+    let f = codes("for i = 1, 3 do i = i + 1 end\nfor k, v in pairs({}) do v = 1 k = nil end\nfor i = 1, 3 do local i = i i = 2 end\nfor j = 1, 3 do local g = function() j += 1 end end\n");
+    assert_eq!(only(&f, "fivem/lua55-for-variable"), ["i", "k", "j"]);
+
+    let f = codes("error()\nerror(nil)\nerror('x')\nerror(nil, 2)\n");
+    assert_eq!(only(&f, "fivem/lua55-nil-error"), ["error()", "error(nil)"]);
+    let f = codes("local function error() end\nerror()\n");
+    assert!(only(&f, "fivem/lua55-nil-error").is_empty());
+
+    // RedM stays on Lua 5.4.
+    let rdr = Context { game: crate::library::Game::Rdr3, ..Context::default() };
+    assert!(run("local global = 1\nfor i = 1, 2 do i = 3 end\n", &rdr).iter().all(|(c, _)| !c.starts_with("fivem/lua55")));
+}

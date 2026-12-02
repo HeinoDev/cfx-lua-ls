@@ -9,6 +9,7 @@ mod fivem;
 mod flow;
 mod framework;
 mod luadoc;
+mod lua55;
 mod luals;
 pub mod name_style;
 mod spell;
@@ -145,6 +146,10 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/backtick-hash", Some(Severity::Warning)),
     ("fivem/gethashkey", Some(Severity::Information)),
     ("fivem/citizen-prefix", Some(Severity::Hint)),
+    // Lua 5.5 (FiveM for GTA V Enhanced)
+    ("fivem/lua55-global-name", Some(Severity::Warning)),
+    ("fivem/lua55-for-variable", Some(Severity::Warning)),
+    ("fivem/lua55-nil-error", Some(Severity::Hint)),
     ("fivem/native-distance", Some(Severity::Warning)),
     ("fivem/getplayerped-self", Some(Severity::Warning)),
     ("fivem/loop-without-wait", Some(Severity::Warning)),
@@ -585,6 +590,7 @@ pub fn lint(parse: &Parse, text: &str, names: &Names, ctx: &Context) -> Vec<Lint
         }
     }
     luals::text(&mut l, &root);
+    lua55::run(&mut l);
     for event in root.preorder_with_tokens() {
         match event {
             WalkEvent::Enter(NodeOrToken::Node(n)) => {
