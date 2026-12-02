@@ -47,7 +47,7 @@ pub const RULES: [(&str, Severity, &str); 3] = [
     (
         "stream/unreadable",
         Severity::Error,
-        "A stream file the game cannot load: empty, an XML export, not a GTA V resource, a version GTA V (Legacy) does not have, or compressed data that is broken or ends early.",
+        "A stream file the game cannot load: empty, an XML export, not a GTA V resource (extracted pages, binary saved as text), or compressed data that is broken or ends early. A version GTA V (Legacy) does not have is a warning: it may load.",
     ),
     (
         "stream/oversized",
@@ -121,6 +121,14 @@ fn facts(path: &Path, ty: AssetType) -> FileFacts {
         }
         Ok(Err(Skip::Escrow)) => {
             out.encrypted = true;
+            return out;
+        }
+        Ok(Err(Skip::Version { found, expected })) => {
+            out.problem = Some((
+                "stream/unreadable",
+                Severity::Warning,
+                format!("Resource version {found}, where GTA V (Legacy) files of this type have {expected}: made for another build of the game (Enhanced?), so it may not load; try it in game."),
+            ));
             return out;
         }
         Ok(Err(skip @ Skip::NotResource(_))) => {

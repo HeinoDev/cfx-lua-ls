@@ -248,3 +248,31 @@ fn read_system_matches_open_system() {
     assert_eq!(read_system(Trickle(b"FXAP\x01\x02"), AssetType::Ytd).unwrap().err(), Some(Skip::Escrow));
     assert_eq!(read_system(Trickle(&file), AssetType::Ydr).unwrap().err(), Some(Skip::Version { found: 13, expected: 165 }));
 }
+
+#[test]
+fn ydd_entries_share_one_budget() {
+    // 4096 entries all pointing at the same drawable at 0x100, whose high LOD
+    // list at 0x200 holds one model with one geometry: alone it reads, but the
+    // page cannot pay for it 4096 times.
+    let mut s = vec![0u8; 0x2000 + 4096 * 8];
+    let mut put = |at: usize, b: &[u8]| s[at..at + b.len()].copy_from_slice(b);
+    let p = |off: u64| (SYSTEM_BASE + off).to_le_bytes();
+    put(0x20, &p(0x1000));
+    put(0x28, &4096u16.to_le_bytes());
+    put(0x30, &p(0x2000));
+    put(0x38, &4096u16.to_le_bytes());
+    for i in 0..4096 {
+        put(0x2000 + i * 8, &p(0x100));
+    }
+    put(0x150, &p(0x200));
+    put(0x200, &p(0x210));
+    put(0x208, &1u16.to_le_bytes());
+    put(0x210, &p(0x300));
+    put(0x308, &p(0x320));
+    put(0x310, &1u16.to_le_bytes());
+    put(0x320, &p(0x400));
+    let r = Resource { header: Header { version: 165, system_flags: 0, graphics_flags: 0 }, system: s, graphics: Vec::new() };
+    let one = drawable::drawable_at(&r, SYSTEM_BASE + 0x100).unwrap();
+    assert_eq!(one.lods[0].as_ref().map(|l| l.geometries), Some(1));
+    assert!(drawable::ydd(&r).is_none());
+}

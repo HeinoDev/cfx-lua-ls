@@ -528,7 +528,8 @@ impl Workspace {
         for (path, s) in summaries {
             self.insert(&path, s);
         }
-        let streams: Vec<(usize, StreamHits)> = (first_new..self.resources.len())
+        let ids: Vec<usize> = (first_new..self.resources.len()).filter(|&id| !self.nested(id)).collect();
+        let streams: Vec<(usize, StreamHits)> = ids
             .into_par_iter()
             .map(|id| {
                 let mut out = Vec::new();
@@ -546,7 +547,8 @@ impl Workspace {
     /// Reads every resource's `stream/` folder again (the MCP server, which has
     /// no file watcher, before it answers about stream files).
     pub fn reindex_stream(&mut self) {
-        let streams: Vec<(usize, StreamHits)> = (0..self.resources.len())
+        let ids: Vec<usize> = (0..self.resources.len()).filter(|&id| !self.nested(id)).collect();
+        let streams: Vec<(usize, StreamHits)> = ids
             .into_par_iter()
             .map(|id| {
                 let mut out = Vec::new();
@@ -567,7 +569,7 @@ impl Workspace {
     pub fn update_stream(&mut self, path: &Path, exists: bool) -> bool {
         let Some(ty @ (AssetType::Ydr | AssetType::Yft | AssetType::Ycd)) = AssetType::from_path(path) else { return false };
         let Some((resource, rel)) = self.resource_of(path) else { return false };
-        if !rel.starts_with("stream/") {
+        if !rel.starts_with("stream/") || self.nested(resource) {
             return false;
         }
         let Some(name) = path.file_name().map(|n| n.to_string_lossy().into_owned()) else { return false };
@@ -619,9 +621,15 @@ impl Workspace {
             .collect()
     }
 
-    /// Name and folder of every resource.
+    /// Name and folder of every resource FiveM can start: not one inside
+    /// another resource's folder (the server does not look there, so its
+    /// `stream/` is not streamed either).
     pub fn resource_roots(&self) -> impl Iterator<Item = (&str, &Path)> {
-        self.resources.iter().map(|r| (r.name.as_str(), r.root.as_path()))
+        (0..self.resources.len()).filter(|&id| !self.nested(id)).map(|id| (self.resources[id].name.as_str(), self.resources[id].root.as_path()))
+    }
+
+    fn nested(&self, id: usize) -> bool {
+        self.resources[id].root.ancestors().skip(1).any(|d| self.by_root.contains_key(&key(d)))
     }
 
     fn resource_of(&self, path: &Path) -> Option<(usize, String)> {

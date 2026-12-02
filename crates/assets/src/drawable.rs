@@ -75,14 +75,19 @@ fn lod(r: &Resource, at: u64, budget: &mut usize) -> Option<Lod> {
 
 /// The drawable at `at` (`SYSTEM_BASE` for a `.ydr`).
 pub fn drawable_at(r: &Resource, at: u64) -> Option<Drawable> {
-    // Every list entry, model and geometry takes bytes of the pages: shared or
-    // looping pointers in a damaged file run out of budget.
-    let mut budget = r.system.len();
+    drawable_in(r, at, &mut r.system.len())
+}
+
+/// Every list entry, model, geometry, texture and name takes bytes of the
+/// pages, charged to one budget per file: shared or looping pointers in a
+/// damaged file run out of it instead of multiplying the work.
+fn drawable_in(r: &Resource, at: u64, budget: &mut usize) -> Option<Drawable> {
+    *budget = budget.checked_sub(0xB0)?;
     let mut d = Drawable::default();
     for (i, slot) in d.lods.iter_mut().enumerate() {
         let ptr = r.u64(at + 0x50 + 8 * i as u64)?;
         if ptr != 0 {
-            *slot = Some(lod(r, ptr, &mut budget)?);
+            *slot = Some(lod(r, ptr, budget)?);
         }
     }
     let name = r.u64(at + 0xA8)?;
@@ -95,6 +100,8 @@ pub fn drawable_at(r: &Resource, at: u64) -> Option<Drawable> {
         let dict = r.u64(group + 0x08)?;
         if dict != 0 {
             d.textures = ytd::textures_at(r, dict)?;
+            let names: usize = d.textures.iter().map(|t| t.name.as_ref().map_or(0, String::len)).sum();
+            *budget = budget.checked_sub(d.textures.len() * 0x90 + names)?;
         }
     }
     Some(d)
@@ -113,7 +120,8 @@ pub fn ydd(r: &Resource) -> Option<Vec<(u32, Drawable)>> {
     if count > MAX_LIST || usize::from(r.u16(SYSTEM_BASE + 0x28)?) != count {
         return None;
     }
-    (0..count as u64).map(|i| Some((r.u32(hashes + i * 4)?, drawable_at(r, r.u64(list + i * 8)?)?))).collect()
+    let mut budget = r.system.len();
+    (0..count as u64).map(|i| Some((r.u32(hashes + i * 4)?, drawable_in(r, r.u64(list + i * 8)?, &mut budget)?))).collect()
 }
 
 /// The drawable of a `.yft` (the whole body; broken-off parts are not read).

@@ -654,22 +654,27 @@ error ("invalid UTF-8 code").
     triangles, shaders, embedded textures), layouts in the module docs. Against
     CodeWalker on every readable file of corpora A-E: 20,341 of 20,342 `.ytd`
     (93,448 textures; the other has a name that is not UTF-8, now read
-    lossy), all 10,943 `.ydr` and 813 `.ydd`, 8,461 of 8,462 `.yft` (an
-    empty geometry sharing another's vertex pointer, which CodeWalker's block
-    cache counts twice; ours follows the file's own counts). `read_system`
+    lossy), all 10,943 `.ydr` and 813 `.ydd`, 8,461 of 8,462 `.yft` (the
+    other has an empty geometry, count 0 in both places, whose vertex data
+    pointer is the same as another geometry's; CodeWalker reports that one's
+    5,035 vertices for it, ours the file's 0). `read_system`
     inflates the system pages a piece at a time (a 40 MB `.ytd` costs a few
     KB of reading; equal to the whole-file read on all 62,170 files in the
     gate). Model hover adds the stream file's LODs, triangles and embedded
     textures. `stream_audit`: `stream/unreadable`, `stream/oversized`
     (FiveM's 16 MiB warning; sizes equal to the server log on all 274 warned
-    files of corpus A still the same), `stream/duplicate` (one per name;
+    files of corpus A still the same; the other warned files are escrow, gone,
+    or changed after the log), `stream/duplicate` (one per name;
     information when the sizes match); CLI `cfx-lua-ls stream`, the
     `cfx-lua-ls/streamAudit` request behind "CfxLua: Check Stream Folders"
     (findings in Problems on the stream files), MCP `stream_audit`; results
-    cached by size and time. Corpus A: 40,514 files (21,378 escrow) in 8.2 s,
-    3.3 s again; 48 unreadable (45 extracted copies without the header, 2
-    saved as text, 1 empty), 276 oversized, 2,180 conflicting and 416
-    same-size duplicates.
+    cached by size and time. Resources inside another resource's folder are
+    left out of the stream index and the audit (FiveM does not start them;
+    the server log has no warning for a 32 MiB `.ytd` in one). A version
+    GTA V Legacy does not have is a warning (it may be an Enhanced file).
+    Corpus A: 40,486 files (21,354 escrow) in 7.1 s, 3.3 s again; 48
+    unreadable (45 extracted copies without the header, 2 saved as text, 1
+    empty), 275 oversized, 2,180 conflicting and 416 same-size duplicates.
   - 8e. Viewer: a VS Code custom editor fed by the server (no second parser in
     TypeScript): 3D model, `ytd` texture preview, `ycd` clip list with
     durations and bones; an `FXAP` file shows "encrypted, no preview".
