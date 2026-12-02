@@ -1,7 +1,7 @@
 // The asset viewer page. It has no parser: every fact comes from the language
 // server (`cfx-lua-ls/assetView`) through the extension, one part at a time.
 // Outside VS Code (no acquireVsCodeApi) it shows a cube, a checker texture and
-// a clip list built here, so the page can be tried in a browser.
+// a clip list with a waving arm built here, so the page can be tried in a browser.
 "use strict";
 
 const vscode = typeof acquireVsCodeApi === "function" ? acquireVsCodeApi() : null;
@@ -53,6 +53,17 @@ function fixture(p) {
     const idx = new Uint32Array([0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 2, 3, 7, 2, 7, 6, 1, 2, 6, 1, 6, 5, 3, 0, 4, 3, 4, 7]);
     return { positions: base64Of(new Uint8Array(pos.buffer)), indices: base64Of(new Uint8Array(idx.buffer)), skipped: 0 };
   }
+  if (params.part === "pose") {
+    // A body, a shoulder and an arm of two bones waving for 2 s.
+    const frames = 61, joints = 4, pos = new Float32Array(frames * joints * 3);
+    for (let f = 0; f < frames; f++) {
+      const a = Math.sin((f / (frames - 1)) * Math.PI * 4) * 0.8;
+      const pts = [[0, 0, 0], [0, 0, 0.6], [0.3 * Math.cos(a), 0, 0.6 + 0.3 * Math.sin(a)], [0.3 * Math.cos(a) + 0.3 * Math.cos(2 * a), 0, 0.6 + 0.3 * Math.sin(a) + 0.3 * Math.sin(2 * a)]];
+      pts.forEach((q, j) => pos.set(q, (f * joints + j) * 3));
+    }
+    if (params.clip === 1) return { kind: "notPed", matched: 0, total: 12 };
+    return { kind: "pose", seconds: 2, frames, joints, lines: [[0, 1], [1, 2], [2, 3]], positions: base64Of(new Uint8Array(pos.buffer)), matched: 40, total: 42, skipped: 3 };
+  }
   if (params.part === "texture") {
     const w = 64, h = 64, px = new Uint8Array(w * h * 4);
     for (let y = 0; y < h; y++)
@@ -88,7 +99,6 @@ function el(tag, attrs, ...children) {
 }
 
 const side = document.getElementById("side");
-const stage = document.getElementById("stage");
 const status = document.getElementById("status");
 const canvas = document.getElementById("view");
 
@@ -153,7 +163,17 @@ const quadProgram = gl && program(
   }`,
 );
 
-let scene = null; // { kind: "mesh", vao, count, center, radius } | { kind: "texture", tex, w, h, mode }
+// A stick figure: joints as points, bones as lines, one frame's positions at a time.
+const lineProgram = gl && program(
+  `#version 300 es
+  in vec3 pos; uniform mat4 mvp;
+  void main() { gl_Position = mvp * vec4(pos, 1.0); gl_PointSize = 5.0; }`,
+  `#version 300 es
+  precision highp float; uniform vec3 tint; out vec4 color;
+  void main() { color = vec4(tint, 1.0); }`,
+);
+
+let scene = null; // { kind: "mesh", vao, count, center, radius } | { kind: "texture", tex, w, h, mode } | { kind: "pose", ... }
 const camera = { yaw: 0.7, pitch: 0.45, zoom: 1 };
 
 function resize() {
@@ -206,13 +226,26 @@ function draw() {
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const aspect = canvas.width / canvas.height;
-  if (scene.kind === "mesh") {
+  if (scene.kind === "mesh" || scene.kind === "pose") {
     const d = scene.radius * 3.4 * camera.zoom;
     const c = scene.center;
     const eye = [c[0] + d * Math.cos(camera.pitch) * Math.cos(camera.yaw), c[1] + d * Math.cos(camera.pitch) * Math.sin(camera.yaw), c[2] + d * Math.sin(camera.pitch)];
     const view = lookAt(eye, c);
     const proj = perspective(Math.PI / 4, aspect, Math.max(d / 1000, 0.001), d * 10);
     gl.enable(gl.DEPTH_TEST);
+    if (scene.kind === "pose") {
+      gl.useProgram(lineProgram);
+      gl.uniformMatrix4fv(gl.getUniformLocation(lineProgram, "mvp"), false, multiply(proj, view));
+      gl.bindVertexArray(scene.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scene.buffers[0]);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, scene.positions, scene.frame * scene.joints * 3, scene.joints * 3);
+      const tint = gl.getUniformLocation(lineProgram, "tint");
+      gl.uniform3f(tint, 0.82, 0.84, 0.88);
+      gl.drawElements(gl.LINES, scene.count, gl.UNSIGNED_SHORT, 0);
+      gl.uniform3f(tint, 0.95, 0.6, 0.25);
+      gl.drawArrays(gl.POINTS, 0, scene.joints);
+      return;
+    }
     gl.useProgram(meshProgram);
     gl.uniformMatrix4fv(gl.getUniformLocation(meshProgram, "mvp"), false, multiply(proj, view));
     gl.uniformMatrix4fv(gl.getUniformLocation(meshProgram, "view"), false, view);
@@ -245,7 +278,8 @@ const quadVao = gl && (() => {
 
 function freeScene() {
   if (!scene) return;
-  if (scene.kind === "mesh") {
+  if (scene.kind === "pose") cancelAnimationFrame(scene.timer);
+  if (scene.kind === "mesh" || scene.kind === "pose") {
     gl.deleteVertexArray(scene.vao);
     scene.buffers.forEach((b) => gl.deleteBuffer(b));
   } else gl.deleteTexture(scene.tex);
@@ -334,7 +368,7 @@ function showTexture(t, name) {
 // Turning and zooming the model.
 let drag = null;
 canvas.addEventListener("pointerdown", (e) => {
-  if (scene?.kind !== "mesh") return;
+  if (scene?.kind !== "mesh" && scene?.kind !== "pose") return;
   drag = { x: e.clientX, y: e.clientY };
   canvas.setPointerCapture(e.pointerId);
 });
@@ -347,7 +381,7 @@ canvas.addEventListener("pointermove", (e) => {
 });
 canvas.addEventListener("pointerup", () => (drag = null));
 canvas.addEventListener("wheel", (e) => {
-  if (scene?.kind !== "mesh") return;
+  if (scene?.kind !== "mesh" && scene?.kind !== "pose") return;
   e.preventDefault();
   camera.zoom = Math.max(0.05, Math.min(20, camera.zoom * Math.exp(e.deltaY * 0.001)));
   requestAnimationFrame(draw);
@@ -425,15 +459,107 @@ function showTextures(info) {
   side.querySelector("button")?.click();
 }
 
+// Playback controls under the clip list, bound to the pose on screen.
+const player = {
+  play: el("button", { type: "button", disabled: "" }, "Pause"),
+  scrub: el("input", { type: "range", min: "0", max: "0", value: "0", "aria-label": "Frame", disabled: "" }),
+  time: el("output", {}, ""),
+};
+
+function showFrame(f) {
+  scene.frame = f;
+  player.scrub.value = String(f);
+  player.time.textContent = `${((f / Math.max(scene.frames - 1, 1)) * scene.seconds).toFixed(2)} / ${scene.seconds.toFixed(2)} s`;
+  draw();
+}
+
+function playing(on) {
+  cancelAnimationFrame(scene.timer);
+  scene.playing = on;
+  player.play.textContent = on ? "Pause" : "Play";
+  if (!on) return;
+  // Frames are spread evenly over the clip: the clock picks the frame.
+  const start = performance.now() - (scene.frame / Math.max(scene.frames - 1, 1)) * scene.seconds * 1000;
+  const tick = (now) => {
+    const t = scene.seconds > 0 ? (((now - start) / 1000) % scene.seconds) / scene.seconds : 0;
+    showFrame(Math.round(t * (scene.frames - 1)));
+    scene.timer = requestAnimationFrame(tick);
+  };
+  scene.timer = requestAnimationFrame(tick);
+}
+
+player.play.addEventListener("click", () => scene?.kind === "pose" && playing(!scene.playing));
+player.scrub.addEventListener("input", () => {
+  if (scene?.kind !== "pose") return;
+  playing(false);
+  showFrame(Number(player.scrub.value));
+});
+
+function showPose(p, name) {
+  freeScene();
+  player.play.disabled = player.scrub.disabled = true;
+  player.time.textContent = "";
+  if (p.kind === "notPed") {
+    say(`${name}: ${p.matched} of ${p.total} bone tracks are on the freemode ped, so it is not played (a clip for an object or another skeleton).`);
+    draw();
+    return;
+  }
+  const positions = new Float32Array(bytesOf(p.positions).buffer);
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < positions.length; i += 3)
+    for (let k = 0; k < 3; k++) {
+      lo[k] = Math.min(lo[k], positions[i + k]);
+      hi[k] = Math.max(hi[k], positions[i + k]);
+    }
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+  gl.bufferData(gl.ARRAY_BUFFER, p.joints * 12, gl.DYNAMIC_DRAW);
+  const at = gl.getAttribLocation(lineProgram, "pos");
+  gl.enableVertexAttribArray(at);
+  gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
+  const ib = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(p.lines.flat()), gl.STATIC_DRAW);
+  const center = [0, 1, 2].map((k) => (lo[k] + hi[k]) / 2);
+  const radius = Math.max(Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2, 0.3);
+  scene = { kind: "pose", vao, buffers: [vb, ib], count: p.lines.length * 2, center, radius, positions, joints: p.joints, frames: p.frames, seconds: p.seconds, frame: 0, playing: false, timer: 0 };
+  player.scrub.max = String(p.frames - 1);
+  player.play.disabled = player.scrub.disabled = false;
+  const notes = [];
+  if (p.matched < p.total) notes.push(`${p.total - p.matched} of ${p.total} bone tracks are not on the freemode ped`);
+  if (p.skipped) notes.push(`${p.skipped} ${p.skipped === 1 ? "value uses" : "values use"} a packing not decoded yet and ${p.skipped === 1 ? "stays" : "stay"} at rest`);
+  say(`${name} on mp_m_freemode_01, ${p.frames} frames.` + (notes.length ? ` ${notes.join("; ")}.` : "") + " Drag to turn, wheel to zoom.");
+  showFrame(0);
+  playing(true);
+}
+
 function showClips(info) {
-  canvas.hidden = true;
-  const rows = info.clips.map((c) =>
-    el("tr", {}, el("td", {}, c.name ?? `(hash ${c.hash})`), el("td", { class: "num" }, c.seconds == null ? "?" : `${c.seconds.toFixed(2)} s`), el("td", { class: "num" }, String(c.parts))),
-  );
-  const table = el("table", {}, el("caption", {}, `${info.clips.length} clips`), el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Clip"), el("th", { scope: "col" }, "Length"), el("th", { scope: "col" }, "Parts"))), el("tbody", {}, ...rows));
-  stage.append(el("div", { class: "table" }, table));
-  side.replaceChildren(el("p", { class: "note" }, "Clip dictionary"));
+  const list = el("ul", { class: "list" });
+  let first = null;
+  info.clips.forEach((c, i) => {
+    const name = c.name ?? `(hash ${c.hash})`;
+    const parts = c.parts > 1 ? ` · ${c.parts} parts` : "";
+    const b = el("button", { type: "button", "aria-pressed": "false" }, el("span", {}, name), el("small", {}, (c.seconds == null ? "?" : `${c.seconds.toFixed(2)} s`) + parts));
+    b.addEventListener("click", async () => {
+      pick(side, b);
+      say(`Loading ${name}…`);
+      try {
+        showPose(await ask({ part: "pose", clip: i }), name);
+      } catch (err) {
+        freeScene();
+        draw();
+        say(`${name}: ${err.message}`);
+      }
+    });
+    list.append(el("li", {}, b));
+    first ??= b;
+  });
+  const controls = el("div", { class: "player" }, player.play, player.scrub, player.time);
+  side.replaceChildren(el("section", {}, el("h2", {}, `Clips (${info.clips.length})`), list), controls);
   say("Names as scripts use them (TaskPlayAnim, PlayEntityAnim).");
+  if (gl) first?.click();
 }
 
 async function main() {

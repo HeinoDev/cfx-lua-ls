@@ -276,3 +276,118 @@ fn ydd_entries_share_one_budget() {
     assert_eq!(one.lods[0].as_ref().map(|l| l.geometries), Some(1));
     assert!(drawable::ydd(&r).is_none());
 }
+
+/// A clip dictionary with one animation of two frames and two tracks: the
+/// root's translation (a static vector) and the pelvis's rotation (x, y
+/// quantized, z from a table, w rebuilt).
+fn anim_page() -> Resource {
+    let mut s = vec![0u8; 0x2000];
+    let mut put = |at: usize, b: &[u8]| s[at..at + b.len()].copy_from_slice(b);
+    let p = |off: u64| (SYSTEM_BASE + off).to_le_bytes();
+    put(0x18, &p(0x100));
+    put(0x118, &p(0x140));
+    put(0x120, &1u16.to_le_bytes());
+    put(0x140, &p(0x180));
+    put(0x180, &5u32.to_le_bytes());
+    put(0x188, &p(0x200));
+    // Animation: 2 frames, 127 per sequence, 1/30 s, one sequence, 2 tracks.
+    put(0x214, &2u16.to_le_bytes());
+    put(0x216, &127u16.to_le_bytes());
+    put(0x218, &(1.0f32 / 30.0).to_le_bytes());
+    put(0x240, &p(0x280));
+    put(0x248, &1u16.to_le_bytes());
+    put(0x250, &p(0x2a0));
+    put(0x258, &2u16.to_le_bytes());
+    put(0x280, &p(0x300));
+    put(0x2a0, &0u32.to_le_bytes());
+    put(0x2a4, &(11816u32 | 1 << 16 | 1 << 24).to_le_bytes());
+    // Sequence block at 0x300.
+    let mut b = vec![0u8; 0x20];
+    for v in [1.0f32, 2.0, 3.0] {
+        b.extend(v.to_le_bytes());
+    }
+    for _ in 0..2 {
+        b.extend(8u32.to_le_bytes());
+        b.extend(0.01f32.to_le_bytes());
+        b.extend((-1.0f32).to_le_bytes());
+    }
+    for w in [1u32, 8, 1] {
+        b.extend(w.to_le_bytes());
+    }
+    b.extend(0.01f32.to_le_bytes());
+    b.extend(0.0f32.to_le_bytes());
+    b.extend((10u32 | 20 << 8).to_le_bytes());
+    let statics = b.len() - 0x20;
+    for frame in [100u32 | 100 << 8, 150 | 100 << 8 | 1 << 16] {
+        b.extend(frame.to_le_bytes());
+    }
+    for c in [0u16, 1, 0, 0, 2, 1, 0, 1, 0] {
+        b.extend(c.to_le_bytes());
+    }
+    // Slot lists, each padded to four entries: vector at 0, x y at 4 5, z at 6, w rebuilt (4 | 3).
+    for list in [[0u16, 8, 8, 8], [4, 5, 8, 8], [6, 8, 8, 8], [7, 8, 8, 8]] {
+        for v in list {
+            b.extend(v.to_le_bytes());
+        }
+    }
+    let len = b.len() as u32;
+    b[0x0C..0x10].copy_from_slice(&(statics as u32).to_le_bytes());
+    b[0x10..0x14].copy_from_slice(&len.to_le_bytes());
+    b[0x16..0x18].copy_from_slice(&2u16.to_le_bytes());
+    b[0x18..0x1A].copy_from_slice(&4u16.to_le_bytes());
+    b[0x1C..0x1E].copy_from_slice(&16u16.to_le_bytes());
+    put(0x300, &b);
+    Resource {
+        header: Header { version: 46, system_flags: flags(1), graphics_flags: 0 },
+        system: s,
+        graphics: Vec::new(),
+    }
+}
+
+#[test]
+fn anim_values_and_pose() {
+    let r = anim_page();
+    let list = anim::animations(&r).unwrap();
+    assert_eq!(list.len(), 1);
+    assert_eq!(list[0].0, 5);
+    let a = anim::animation_at(&r, list[0].1).unwrap();
+    assert_eq!((a.frames, a.skipped, a.tracks.len()), (2, 0, 2));
+    let close = |got: &[f32], want: &[f32]| got.iter().zip(want).all(|(g, w)| (g - w).abs() < 1e-5);
+    let v0 = a.values(0).unwrap();
+    assert!(close(&v0[..3], &[1.0, 2.0, 3.0]));
+    assert!(v0[3].is_nan());
+    assert!(close(&v0[4..], &[0.0, 0.0, 0.1, 0.99f32.sqrt()]));
+    let v1 = a.values(1).unwrap();
+    assert!(close(&v1[4..], &[0.5, 0.0, 0.2, 0.71f32.sqrt()]));
+    // Past the end stays on the last frame.
+    assert_eq!(a.values(usize::MAX).map(|v| v[4]), Some(v1[4]));
+
+    let skeleton = anim::freemode(false);
+    assert_eq!(skeleton.bones.len(), 128);
+    assert_eq!(anim::freemode(true).bones.len(), 128);
+    assert_eq!(anim::matched(skeleton, &a), (2, 2));
+    let rest = anim::pose(skeleton, &a, &[]);
+    let posed = anim::pose(skeleton, &a, &v1);
+    assert!(close(&posed[0], &[1.0, 2.0, 3.0]));
+    // The pelvis turned: a thigh moved relative to the root.
+    let thigh = skeleton.bones.iter().position(|b| b.name == "SKEL_L_Thigh").unwrap();
+    let rel = |p: &[[f32; 3]]| [p[thigh][0] - p[0][0], p[thigh][1] - p[0][1], p[thigh][2] - p[0][2]];
+    assert!(!close(&rel(&posed), &rel(&rest)));
+}
+
+#[test]
+fn anim_damage_is_bounded() {
+    let r = anim_page();
+    for at in 0x100..0x400 {
+        for flip in [0x01u8, 0x80, 0xff] {
+            let mut copy = r.system.clone();
+            copy[at] ^= flip;
+            let d = Resource {
+                header: Header { version: 46, system_flags: flags(1), graphics_flags: 0 },
+                system: copy,
+                graphics: Vec::new(),
+            };
+            readers(&d, AssetType::Ycd);
+        }
+    }
+}

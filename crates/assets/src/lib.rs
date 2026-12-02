@@ -6,6 +6,7 @@
 //! checked: a file that is encrypted, damaged or of an unknown layout comes back as
 //! a [`Skip`] with the reason, never as a panic.
 
+pub mod anim;
 pub mod drawable;
 pub mod game;
 pub mod ycd;
@@ -356,7 +357,18 @@ pub fn readers(r: &Resource, ty: AssetType) {
         }
     };
     match ty {
-        AssetType::Ycd => drop(ycd::clips(r)),
+        AssetType::Ycd => {
+            drop(ycd::clips(r));
+            for (_, at) in anim::animations(r).unwrap_or_default().into_iter().take(64) {
+                if let Some(a) = anim::animation_at(r, at) {
+                    for frame in [0, a.frames / 2, a.frames.saturating_sub(1), usize::MAX] {
+                        if let Some(v) = a.values(frame) {
+                            let _ = anim::pose(anim::freemode(false), &a, &v);
+                        }
+                    }
+                }
+            }
+        }
         AssetType::Ytd => pixels(&ytd::textures(r).unwrap_or_default()),
         AssetType::Ydr => model(SYSTEM_BASE),
         AssetType::Ydd => {

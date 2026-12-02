@@ -678,7 +678,7 @@ error ("invalid UTF-8 code").
   - 8e. Viewer: a VS Code custom editor fed by the server (no second parser in
     TypeScript): 3D model, `ytd` texture preview, `ycd` clip list with
     durations and bones; an `FXAP` file shows "encrypted, no preview".
-    Done (bones in the clip list wait for 8f): "Open With > CfxLua Asset
+    Done: "Open With > CfxLua Asset
     Viewer" on `ydr` / `yft` / `ydd` / `ytd` / `ycd`. The page asks the
     `cfx-lua-ls/assetView` request one part at a time (`info`, `mesh` per LOD,
     `texture` per texture); the extension puts the document's own path on
@@ -692,7 +692,9 @@ error ("invalid UTF-8 code").
     drawables, 113,324 geometries, 2 left out (the `pbgjv` empty geometry
     above); the decoded box equals the stored one on 23,376 drawables, lies
     inside it on 510 and goes outside on 1,298 (372 `ydr`, mostly map
-    pieces; not explained yet). `media/fixture.html` runs the page in a
+    pieces). The outside case is the file's own box: CodeWalker reads the
+    same vertices (`cs4_07_glue_02.ydr`: one geometry, the same 4 vertices)
+    outside the box the file stores. `media/fixture.html` runs the page in a
     browser with a cube, a checker texture and a clip list. The mesh and
     every texture mip are in the damage gate (gate3: 0 panics).
   - 8f. Playback (owner request): the freemode skeletons (`mp_m` / `mp_f`:
@@ -700,6 +702,37 @@ error ("invalid UTF-8 code").
     script like the name lists) embedded, and `ycd` animation channels
     decoded to play a clip on a stick figure in the viewer. No ped mesh is
     embedded.
+    Done: `tools/gen_skeletons.ps1` writes `crates/assets/data/skeletons.txt`
+    (128 bones per ped: name, tag, parent, rest translation and rotation;
+    24 KB). `anim` (layout in its module doc): the animation map, the
+    sequences and their channels (static quaternion / vector / float,
+    quantized float, indirect quantized float through a table, quaternions
+    with one component rebuilt or stored whole), and FK by bone tag on the
+    embedded skeleton. Checks: a Python decoder written first agrees with
+    CodeWalker's XML export of 600 sampled stream `.ycd` and one game dict
+    on every value (26,917 quantized, 793 indirect, every static, 2,758
+    quaternion slots; 36 static `w` differ by float rounding only); the Rust
+    decoder agrees with it on 1,416 animations at the first, middle and last
+    frame (4,199 frames, within f32 rounding). The game's
+    `cellphone@self` `selfie` at frame 10 puts `PH_R_Hand` at (-0.463,
+    -0.538, 0.524), the anchor the ped-anim skill measured in game is
+    (-0.462, -0.538, 0.525) (`assets_anim` example). Sequences share one
+    frame at each joint: the last frame of one equals the first of the next
+    within 0.0006 against 0.024 for one frame step, and the frame counts add
+    up that way (495 x 3 + 492 = 1,977). A sequence of 0 frames at the end of
+    a dict (16 sequences, one dance) declares bits anyway and is skipped.
+    Not decoded: the coded float kind (list 6; header: length in words, index
+    width, value width, quantum, offset, then three bit offsets and a start
+    value; two fits failed). It is in 7.6% of files and 2.3% of channels,
+    mostly faces; those values stay at rest and the viewer counts them.
+    The viewer asks `pose` per clip: the server samples the clip at 30 fps
+    (at most 450 frames, lower rate for longer clips) and sends the world
+    positions of the 55 `SKEL_*` bones plus the line pairs (about 300 KB for
+    the longest clip); the page only draws lines and points, with play /
+    pause, a frame slider and the orbit camera. A list clip is shown with the
+    part that moves the most body bones; a clip with fewer than half of its
+    bone tracks on the ped (an object, a door) says so instead of playing.
+    Decoder and FK are in the damage gate.
 
 ## Open gaps
 

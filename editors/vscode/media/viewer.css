@@ -130,35 +130,51 @@ select {
   border: 1px solid var(--vscode-dropdown-border, #3c3c3c);
 }
 
-.table {
-  padding: 8px 12px;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-caption {
-  text-align: start;
-  color: var(--muted);
-  padding-block-end: 6px;
-}
-
-th,
-td {
-  text-align: start;
-  padding: 3px 8px;
-  border-block-end: 1px solid var(--line);
-}
-
-th {
+/* Clip playback: stays under the clip list while it scrolls. */
+.player {
   position: sticky;
-  top: 0;
+  bottom: -8px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+  align-items: center;
+  margin: 8px -8px -8px;
+  padding: 8px;
   background: var(--bg);
+  border-block-start: 1px solid var(--line);
 }
 
-.num {
-  text-align: end;
+.player button {
+  padding: 3px 10px;
+  color: var(--vscode-button-foreground, #ffffff);
+  background: var(--vscode-button-background, #0e639c);
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.player button:hover:not(:disabled) {
+  background: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+.player :disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.player button:focus-visible,
+.player input:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.player input {
+  width: 100%;
+  accent-color: var(--vscode-button-background, #0e639c);
+}
+
+.player output {
+  grid-column: 1 / -1;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }

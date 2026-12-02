@@ -2,7 +2,7 @@
 //! file. The viewer has no parser of its own: it asks for `info`, then one
 //! LOD's `mesh` or one `texture` at a time, so no answer carries a whole file.
 
-use cfx_lua_assets::{AssetType, Resource, drawable, open, ycd, ytd};
+use cfx_lua_assets::{AssetType, Resource, anim, drawable, open, ycd, ytd};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -10,6 +10,11 @@ use std::time::SystemTime;
 
 /// The largest mip level sent: the first at most this wide and high.
 const MAX_SIDE: u16 = 1024;
+/// Clip playback: frames per second sent, and at most this many frames (a
+/// longer clip is sent at a lower rate).
+const POSE_FPS: f32 = 30.0;
+const MAX_POSE_FRAMES: usize = 450;
+
 
 fn base64(bytes: &[u8]) -> String {
     const ABC: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -137,8 +142,84 @@ fn mesh(r: &Resource, ty: AssetType, drawable_index: usize, lod: usize) -> Resul
     Ok(json!({ "positions": base64(&positions), "indices": base64(&indices), "skipped": m.skipped }))
 }
 
-/// Answers one viewer request: `{ path, part: "info" | "mesh" | "texture",
-/// drawable?, lod?, texture? }`.
+/// The body bones a stick figure draws (`SKEL_*`; the helper, IK and
+/// muscle bones are left out) and its lines, each a pair of indices into that
+/// list: a bone to its nearest drawn ancestor.
+fn figure(skeleton: &anim::Skeleton) -> (Vec<usize>, Vec<[usize; 2]>) {
+    let drawn: Vec<usize> =
+        (0..skeleton.bones.len()).filter(|&i| skeleton.bones[i].name.starts_with("SKEL_")).collect();
+    let place = |i: usize| drawn.iter().position(|&d| d == i);
+    let mut lines = Vec::new();
+    for (n, &i) in drawn.iter().enumerate() {
+        let mut p = skeleton.bones[i].parent;
+        // Parents come first, so the walk ends within the bone count.
+        while let Ok(at) = usize::try_from(p) {
+            if let Some(m) = place(at) {
+                lines.push([m, n]);
+                break;
+            }
+            p = skeleton.bones.get(at).map_or(-1, |b| b.parent);
+        }
+    }
+    (drawn, lines)
+}
+
+/// One clip played on the freemode skeleton (`female` picks mp_f): the drawn
+/// bones' world positions per frame, for a stick figure. A clip of several
+/// animations (body and face) is shown with the one that moves the most body
+/// bones; a clip whose bones are not a ped's is answered with the counts only.
+fn pose(r: &Resource, clip: usize, female: bool) -> Result<Value, String> {
+    let clips = ycd::clips(r).ok_or("the clip map is not readable")?;
+    let c = clips.get(clip).ok_or("no such clip")?;
+    let parts = match &c.kind {
+        ycd::ClipKind::Single(p) => vec![p.clone()],
+        ycd::ClipKind::List { parts, .. } => parts.clone(),
+        ycd::ClipKind::Other(k) => return Err(format!("clip kind {k} is not known")),
+    };
+    let skeleton = anim::freemode(female);
+    let (part, a, (matched, total)) = parts
+        .iter()
+        .filter_map(|p| {
+            let a = anim::animation_at(r, p.animation)?;
+            let m = anim::matched(skeleton, &a);
+            Some((p, a, m))
+        })
+        .max_by_key(|(_, _, m)| m.0)
+        .ok_or("the animation is not readable")?;
+    if total == 0 || matched * 2 < total {
+        return Ok(json!({ "kind": "notPed", "matched": matched, "total": total }));
+    }
+    let span = (part.end - part.start).max(0.0);
+    let seconds = part.seconds().max(0.0);
+    let last = a.frames.saturating_sub(1);
+    let count = ((seconds * POSE_FPS).ceil() as usize + 1).clamp(1, MAX_POSE_FRAMES);
+    let (drawn, lines) = figure(skeleton);
+    let mut positions = Vec::with_capacity(count * drawn.len() * 12);
+    for i in 0..count {
+        let t = part.start + if count > 1 { span * i as f32 / (count - 1) as f32 } else { 0.0 };
+        let f =
+            if a.seconds > 0.0 { ((t / a.seconds) * last as f32).round().clamp(0.0, last as f32) as usize } else { 0 };
+        let values = a.values(f).ok_or("a frame is not readable")?;
+        let world = anim::pose(skeleton, &a, &values);
+        for &i in &drawn {
+            positions.extend(world[i].iter().flat_map(|v| v.to_le_bytes()));
+        }
+    }
+    Ok(json!({
+        "kind": "pose",
+        "seconds": seconds,
+        "frames": count,
+        "joints": drawn.len(),
+        "lines": lines,
+        "positions": base64(&positions),
+        "matched": matched,
+        "total": total,
+        "skipped": a.skipped,
+    }))
+}
+
+/// Answers one viewer request: `{ path, part: "info" | "mesh" | "texture" |
+/// "pose", drawable?, lod?, texture?, clip?, female? }`.
 pub(super) fn asset_view(params: &Value) -> Result<Value, String> {
     let path = PathBuf::from(params["path"].as_str().ok_or("`path` is required")?);
     let ty = AssetType::from_path(&path).ok_or("not a stream file this viewer reads")?;
@@ -155,6 +236,9 @@ pub(super) fn asset_view(params: &Value) -> Result<Value, String> {
         "info" => Ok(info(&r, ty)),
         "mesh" => mesh(&r, ty, index("drawable").unwrap_or(0), index("lod").unwrap_or(0)),
         "texture" => texture(&r, ty, index("drawable"), index("texture").unwrap_or(0)),
+        "pose" if ty == AssetType::Ycd => {
+            pose(&r, index("clip").unwrap_or(0), params["female"].as_bool().unwrap_or(false))
+        }
         p => Err(format!("unknown part `{p}`")),
     }
 }
@@ -178,5 +262,16 @@ mod tests {
         assert_eq!(pixels("L8", 2, 1, &[9, 7]), Some(("RGBA8", vec![9, 9, 9, 255, 7, 7, 7, 255])));
         assert_eq!(pixels("A8R8G8B8", 2, 2, &[0; 4]), None);
         assert_eq!(pixels("R5G6B5", 1, 1, &[0, 0]), None);
+    }
+
+    #[test]
+    fn stick_figure_is_one_tree_of_body_bones() {
+        let skeleton = anim::freemode(false);
+        let (drawn, lines) = figure(skeleton);
+        assert!(drawn.iter().all(|&i| skeleton.bones[i].name.starts_with("SKEL_")));
+        // Every drawn bone but the root hangs on exactly one line.
+        assert_eq!(lines.len(), drawn.len() - 1);
+        let head = drawn.iter().position(|&i| skeleton.bones[i].name == "SKEL_Head").unwrap();
+        assert!(lines.iter().any(|l| l[1] == head));
     }
 }
