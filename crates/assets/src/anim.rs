@@ -36,6 +36,9 @@ static SKELETONS: &str = include_str!("../data/skeletons.txt");
 /// More would not be a real file.
 const MAX_ANIMATIONS: usize = 65_536;
 const MAX_SEQUENCES: usize = 4096;
+/// Kind 6 values decoded for one animation (frames times channels): 159,642
+/// is the most in the 600 checked files.
+const MAX_LINEAR_VALUES: usize = 1 << 22;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Bone {
@@ -197,6 +200,8 @@ fn f32_at(b: &[u8], at: usize) -> Option<f32> {
 /// sign bit (1 negative) when the value is not 0. Each code is the change of
 /// the step: `step += code; value += step`, the step 0 at the block's start.
 /// Checked against CodeWalker's XML export: 16,578 channels in 600 files equal.
+/// A block may not start inside the codes of the one before (the files never
+/// do), so each value costs at least one bit of the channel.
 fn linear(ch: &[u8], frames: usize) -> Option<Vec<f32>> {
     let (offset_bits, anchor_bits, k) = (u32::from(*ch.get(4)?), u32::from(*ch.get(5)?), u32::from(*ch.get(6)?));
     if offset_bits > 32 || anchor_bits > 32 || k > 31 {
@@ -207,8 +212,12 @@ fn linear(ch: &[u8], frames: usize) -> Option<Vec<f32>> {
     let blocks = frames.div_ceil(64);
     let codes = blocks * (offset_bits + anchor_bits) as usize;
     let mut out = Vec::with_capacity(frames);
+    let mut used = codes;
     for block in 0..blocks {
         let mut p = codes.checked_add(bits(data, block * offset_bits as usize, offset_bits)? as usize)?;
+        if p < used {
+            return None;
+        }
         let mut value =
             i64::from(bits(data, blocks * offset_bits as usize + block * anchor_bits as usize, anchor_bits)?);
         let mut step = 0i64;
@@ -237,11 +246,18 @@ fn linear(ch: &[u8], frames: usize) -> Option<Vec<f32>> {
             value = value.wrapping_add(step);
             out.push(value);
         }
+        used = p;
     }
     Some(out.into_iter().map(|n| n as f32 * quantum + offset).collect())
 }
 
-fn sequence<'r>(r: &'r Resource, at: u64, slots: usize, skipped: &mut usize) -> Option<Sequence<'r>> {
+fn sequence<'r>(
+    r: &'r Resource,
+    at: u64,
+    slots: usize,
+    skipped: &mut usize,
+    budget: &mut usize,
+) -> Option<Sequence<'r>> {
     let len = r.u32(at + 0x10)? as usize;
     let b = r.bytes(at, len)?;
     let frames = usize::from(le16(b, 0x16)?);
@@ -322,6 +338,7 @@ fn sequence<'r>(r: &'r Resource, at: u64, slots: usize, skipped: &mut usize) -> 
         });
         o += 20 + words * 4;
     }
+    *budget = budget.checked_sub(frames.checked_mul(counts[6])?)?;
     let mut linear_channels = Vec::with_capacity(counts[6]);
     for &slot in &lists[6] {
         let words = le32(b, o)? as usize;
@@ -370,6 +387,7 @@ pub fn animation_at(r: &Resource, at: u64) -> Option<Animation<'_>> {
         .collect::<Option<Vec<_>>>()?;
     let list = r.u64(at + 0x40)?;
     let mut skipped = 0;
+    let mut budget = MAX_LINEAR_VALUES;
     let mut sequences = Vec::with_capacity(count);
     // Shared or repeated sequence pointers are damage: each block is read once.
     let mut seen = std::collections::HashSet::new();
@@ -378,7 +396,7 @@ pub fn animation_at(r: &Resource, at: u64) -> Option<Animation<'_>> {
         if !seen.insert(s) {
             return None;
         }
-        sequences.push(sequence(r, s, ntracks * 4, &mut skipped)?);
+        sequences.push(sequence(r, s, ntracks * 4, &mut skipped, &mut budget)?);
     }
     Some(Animation { frames, seconds, tracks, skipped, limit, sequences })
 }
@@ -560,5 +578,9 @@ mod tests {
         // Cut short: no panic, no values.
         let ch = encode(&values, 1);
         assert_eq!(linear(&ch[..ch.len() - 8], values.len()), None);
+        // The second block pointed back at the first one's codes.
+        let mut shared = ch.clone();
+        shared[18..20].copy_from_slice(&0u16.to_le_bytes());
+        assert_eq!(linear(&shared, values.len()), None);
     }
 }
