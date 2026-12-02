@@ -581,6 +581,37 @@ error ("invalid UTF-8 code").
   - Done: each file's manifest side is kept in its entry; matching the
     manifest's globs again for every file of a state was most of a check on
     ai-core (5.5 s to 4.2 s for 1,322 files).
+- [ ] **8. Game assets:** stream files and the game's own model and animation
+  names (owner request, 2026-12-02). Readers written from scratch (see
+  `CLAUDE.md`). Each step ships off by default until its check passes.
+  - Rule for "does not exist": a diagnostic on correct code is a bug, and most
+    servers hold escrow stream files that cannot be read. So a name is known
+    from a file name even when the file is encrypted (`a3d_grabber.ydr` proves
+    the model, `x@y.ycd` the dict); an unknown clip is reported only when the
+    dict's clip list was actually read; an unknown model or dict only as a near
+    miss ("did you mean"); and only on literal arguments of natives that take a
+    model or an animation, never on a bare `joaat` or back-tick hash.
+  - 8a. Container: classify every stream file by its header (`FXAP` escrow,
+    `RSC7` with the resource version its type expects, XML, empty, unknown)
+    and give the reason it is skipped; `RSC7` sizes from the flags, raw
+    deflate with a cap; every offset, count and pointer bounds-checked, no
+    panic. Check: a gate over every stream file of corpora A-E plus truncated
+    and bit-flipped copies, zero panics.
+  - 8b. Names: workspace index of stream file names (models, dicts, `ytyp`
+    archetypes; file names only at startup, contents on demand); game lists
+    generated offline by a `tools/` script from Legacy and Enhanced (their
+    union), names only, compressed into the binary; completion and a hover
+    that says where a name comes from (game or resource). Check: size of the
+    embedded lists, corpus A startup against the 70 MB / 1.2 s baseline.
+  - 8c. Clips: `ycd` clip names and durations; the unknown-clip rule above.
+  - 8d. Asset facts and stream audit: `ydr` / `yft` / `ydd` (polygons,
+    vertices, LODs, embedded textures), `ytd` (texture names, sizes, formats)
+    in hover; `stream/*` rules (oversized `ytd`, the same stream file in two
+    resources, ...) from the CLI and on request in the editor.
+  - 8e. Viewer: a VS Code custom editor fed by the server (no second parser in
+    TypeScript): 3D model, `ytd` texture preview, `ycd` clip list with
+    durations and bones; an `FXAP` file shows "encrypted, no preview".
+    Playback needs a ped skeleton from the game: decided later.
 
 ## Open gaps
 

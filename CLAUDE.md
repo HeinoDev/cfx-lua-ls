@@ -18,6 +18,13 @@ Re-create with these pinned versions if missing:
 
 Do not read Qbox Lua (qbx-editor) source for ideas: it is GPL-3, this project is MIT.
 
+Game asset readers (phase 8) are written from scratch, from what the files
+themselves show and from public format descriptions. Do not read CodeWalker source
+(no licence: "released for educational purposes only") or Sollumz source (GPL-3).
+Running CodeWalker locally as a tool is fine: to generate the game name lists and
+to compare our output with its. No game or paid asset goes into the repo; test
+fixtures are built in code.
+
 ## Rules
 
 - Port LuaLS behaviour, not its memory model.
