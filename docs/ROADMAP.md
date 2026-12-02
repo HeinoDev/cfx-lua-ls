@@ -586,7 +586,7 @@ error ("invalid UTF-8 code").
   `CLAUDE.md`). Each step ships off by default until its check passes.
   - Rule for "does not exist": a diagnostic on correct code is a bug, and most
     servers hold escrow stream files that cannot be read. So a name is known
-    from a file name even when the file is encrypted (`a3d_grabber.ydr` proves
+    from a file name even when the file is encrypted (`my_prop.ydr` proves
     the model, `x@y.ycd` the dict); an unknown clip is reported only when the
     dict's clip list was actually read; an unknown model or dict only as a near
     miss ("did you mean"); and only on literal arguments of natives that take a
@@ -621,7 +621,7 @@ error ("invalid UTF-8 code").
     `.yft` file name or by the hash of the name written. `ide::assets` finds
     the model / dict / clip arguments of 30 natives and ox_lib calls
     (`joaat` / `GetHashKey` only inside a model argument); the workspace
-    indexes `stream/` of every resource by name (crew: about 95,000 files,
+    indexes `stream/` of every resource by name (corpus A: about 95,000 files,
     +10 MB, no measurable time); completion (stream names first) and hover
     (GTA V / which resource, `(encrypted)` for escrow files, clip length).
     Left: the MCP tools, then turning it on.
