@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.7.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.6.1...v1.7.0) (2026-12-03)
+
+
+### New Features
+
+* **assets:** decode the coded float channels of ycd clips ([f31a1e0](https://github.com/TGIANN/cfx-lua-ls/commit/f31a1e00919e3409f2cb6dec37e5acf658009bf9))
+* **lint:** check ESX, qb-core and own translation keys ([3404420](https://github.com/TGIANN/cfx-lua-ls/commit/3404420cd1a573ab8fe860f0e958e0af5f49c4c9))
+
+
+### Bug Fixes
+
+* **assets:** bound the coded float channels of a clip by its own bits and a per-animation budget ([11b8452](https://github.com/TGIANN/cfx-lua-ls/commit/11b8452780d26cccaf897ee138ead25823873fae))
+* **lint:** re-check open files when a translation table changes ([a7cb45d](https://github.com/TGIANN/cfx-lua-ls/commit/a7cb45d48966c0f81ed8d9580022ee2c6b50586b))
+
 ## [1.6.1](https://github.com/TGIANN/cfx-lua-ls/compare/v1.6.0...v1.6.1) (2026-12-02)
 
 
