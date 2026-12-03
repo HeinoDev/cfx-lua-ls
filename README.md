@@ -108,7 +108,7 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**138 rules.** Every LuaLS diagnostic, plus 75 of its own, reported as you type:
+**139 rules.** Every LuaLS diagnostic, plus 76 of its own, reported as you type:
 
 ![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 
@@ -116,7 +116,7 @@ off by default, on in the screenshots), and type checks
 |---|---|
 | security | `fivem/unchecked-net-arg`, `security/sql-concatenation`, `qb/unchecked-player`, `fivem/net-event-same-side` |
 | FiveM API | `fivem/unknown-export`, `fivem/wrong-side-native`, `fivem/event-argument-count`, `fivem/manifest-missing-file` |
-| game assets | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict` |
+| game assets and items | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`, `fivem/unknown-item` |
 | Lua 5.5 (GTA V Enhanced) | `fivem/lua55-global-name`, `fivem/lua55-for-variable`, `fivem/lua55-nil-error` |
 | ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/callback`, ... |
 | translations | `ox/missing-locale`, `esx/missing-locale`, `qb/missing-locale`, `fivem/missing-translation` |
@@ -141,6 +141,16 @@ have is a warning with a "did you mean", a model one letter or two off a known
 one a hint. On by default; `"cfx.gameAssets": false` turns it off.
 
 ![Hovering an animation dictionary shows it comes from GTA V with 3 clips; the clip idle_e is flagged with "did you mean idle_a", and completion lists idle_a, idle_b and idle_c](docs/images/asset-names.gif)
+
+**Item names checked against your inventory.** The item given to
+`tgiCore.addItem`, `xPlayer.addInventoryItem`, `Player.Functions.AddItem`,
+`exports.ox_inventory:AddItem` and the other item calls is looked up in the
+workspace's item lists: tgiann-inventory's `data/items.json`, ox_inventory's
+`data/items.lua` and `data/weapons.lua`, qb-core's `QBShared.Items`, and the
+items ESX resources insert with SQL. A name no list has is a warning, with a
+"did you mean" when one is close: the usual cause is a script whose items were
+never added to the inventory. Hover shows an item's label, weight and list;
+completion offers the list's names.
 
 **Stream files open in the editor.** Click a `.ydr`, `.yft`, `.ydd`, `.ytd` or
 `.ycd` file and it opens in the asset viewer: a model with its LODs, triangle

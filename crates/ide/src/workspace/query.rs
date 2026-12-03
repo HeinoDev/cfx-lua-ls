@@ -1616,6 +1616,16 @@ impl Workspace {
                     push(code, range, message, None);
                 }
             }
+            // Item names given to inventory calls.
+            if matches!(n.kind(), CALL_EXPR | METHOD_CALL_EXPR) {
+                for at in crate::items::call_items(self, Path::new(&cx.file), text, names, &n, cx.side) {
+                    if at.closed
+                        && let Some(message) = crate::items::unknown_item(self, &at.name)
+                    {
+                        push("fivem/unknown-item", at.content, message, None);
+                    }
+                }
+            }
             // ESX `_U('key')`, qb-core `Lang:t('key')` and the resource's own `t('key')`.
             if matches!(n.kind(), CALL_EXPR | METHOD_CALL_EXPR)
                 && let Some(callee) = n.first_child().filter(|c| c.kind() == NAME_EXPR)
@@ -2964,6 +2974,82 @@ mod tests {
         assert!(hits("app/lib.lua").is_empty());
         assert!(hits("app/module.lua").is_empty());
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn item_names_against_inventory_lists() {
+        let root = std::env::temp_dir().join(format!("cfx-items-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let hits = |ws: &Workspace, file: &str| {
+            let text = std::fs::read_to_string(root.join(file)).unwrap();
+            let p = crate::parse(&text);
+            let n = crate::names(&p, &text);
+            crate::workspace::lint_file(ws, &root.join(file), &p, &text, &n, &crate::lint::LintConfig::default())
+                .into_iter()
+                .filter(|l| l.code == "fivem/unknown-item")
+                .map(|l| text[l.range].to_string())
+                .collect::<Vec<_>>()
+        };
+        write(&root, "shop/fxmanifest.lua", "server_script 's.lua'\n");
+        let calls = [
+            "local xPlayer = ESX.GetPlayerFromId(1)",
+            "tgiCore.addItem(xPlayer, 'breadd', 1)",
+            "tgiCore.addItem(xPlayer, 'Bread', 1)",
+            "xPlayer.addInventoryItem('fish', 1)",
+            "xPlayer.addInventoryItem('nope', 1)",
+            "exports.ox_inventory:AddItem(1, 'weapon_pistol', 1)",
+            "exports.ox_inventory:Search(1, 'count', { 'burger', 'nope2' })",
+            "exports['qs-inventory']:AddItem(1, 'nope3')",
+            "exports['qb-inventory']:AddItem(1, 'nope4')",
+            "local P = QBCore.Functions.GetPlayer(1)",
+            "P.Functions.AddItem('phone', 1)",
+            "P.Functions.HasItem({ phonee = 1 })",
+            "Shop.Functions.RemoveItem('nope5')",
+            "QBCore.Functions.AddItem('pizza', {})",
+            "tgiCore.itemName('pizza')",
+            "local Market = {}",
+            "Market.Functions = { RemoveItem = nil }",
+            "local m = Market",
+            "m.Functions.RemoveItem('nope6')",
+            "local function addInventoryItem() end",
+        ]
+        .join("\n");
+        write(&root, "shop/s.lua", &calls);
+        // No item list in the workspace: nothing is checked.
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        assert!(hits(&ws, "shop/s.lua").is_empty());
+        write(&root, "tgiann-inventory/fxmanifest.lua", "server_script 'x.lua'\n");
+        write(
+            &root,
+            "tgiann-inventory/data/items.json",
+            r#"{ "records": { "bread": { "label": { "en": "Bread" }, "weight": 200 } } }"#,
+        );
+        write(&root, "qb-core/fxmanifest.lua", "shared_script 'shared/items.lua'\n");
+        write(&root, "qb-core/shared/items.lua", "QBShared = {}\nQBShared.Items = { ['phone'] = { label = 'Phone' } }\n");
+        write(&root, "ox_inventory/fxmanifest.lua", "server_script 'x.lua'\n");
+        write(&root, "ox_inventory/data/items.lua", "return { ['burger'] = { label = 'Burger' } }\n");
+        write(&root, "ox_inventory/data/weapons.lua", "return { Weapons = { ['WEAPON_PISTOL'] = { label = 'Pistol' } } }\n");
+        write(&root, "addon/fxmanifest.lua", "server_script 'x.lua'\n");
+        write(&root, "addon/addon.sql", "INSERT INTO `items` (`name`, `label`) VALUES ('fish', 'Fish');\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        // Unknown names in the calls the item positions are known for; other
+        // inventories' exports, an absent inventory and a resource's own
+        // `Functions` table are left alone.
+        assert_eq!(hits(&ws, "shop/s.lua"), ["breadd", "nope", "nope2", "phonee", "nope6"]);
+        // The resource defining `RemoveItem` itself: its `m.Functions.RemoveItem` is its own.
+        write(&root, "shop/own.lua", "local Market = {}\nMarket.RemoveItem = function() end\n");
+        let mut ws = Workspace::scan(std::slice::from_ref(&root));
+        assert_eq!(hits(&ws, "shop/s.lua"), ["breadd", "nope", "nope2", "phonee"]);
+        // The JSON list changes on disk.
+        let json = root.join("tgiann-inventory/data/items.json");
+        std::fs::write(&json, r#"{ "records": { "bread": {}, "breadd": {} } }"#).unwrap();
+        assert!(ws.update_item_file(&json, true));
+        assert_eq!(hits(&ws, "shop/s.lua"), ["nope", "nope2", "phonee"]);
+        // A list with a computed key turns the rule off.
+        write(&root, "ox_inventory/data/items.lua", "local k = 'x'\nreturn { [k] = { label = 'X' } }\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        assert!(hits(&ws, "shop/s.lua").is_empty());
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

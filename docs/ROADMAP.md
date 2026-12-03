@@ -812,6 +812,22 @@ error ("invalid UTF-8 code").
   checked by hand on several). qb-core is left out: its `Lang:t` falls back to
   the fallback locale. The empty `en.lua` of tgiann-support (fixed on
   2026-12-04) is the case this was made for.
+- Item names (2026-12-04): `fivem/unknown-item` checks the item argument of
+  tgiann-core, ESX and qb-core player calls and of the ox_inventory,
+  tgiann-inventory and qb-inventory exports against the workspace's item
+  lists, with hover (label, weight, list) and completion. Measured first with a
+  throwaway script on the five corpora. Taking every `X.Functions.AddItem`
+  gave about 400 findings on one corpus, most of them a market script's own
+  `Data.Functions.RemoveItem('market_sell', ...)` and the items of an older
+  tgiann-inventory kept in an `itemsData` table; the player must now be a
+  local, a resource that defines the method itself is skipped, and `itemsData`
+  is read. Exports are checked only when the inventory is in the workspace (a
+  bridge's `exports.ox_inventory:AddItem(src, 'money')` on a server without ox
+  said nothing true), and `INSERT INTO items` names from `.sql` files count, so
+  stock ESX addons stay quiet. Result: 0, 20, 37, 18 and 0 findings, every one
+  read: store scripts whose items were never added to the inventory, two typos
+  with the right "did you mean" (`kirmizi_kkart`, `hackv22`), and a fuel and a
+  weapons script missing their items in a qb-core list. Check times unchanged.
 
 ## Design decisions
 

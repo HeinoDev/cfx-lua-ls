@@ -5,6 +5,7 @@ use super::{Document, Server, convert};
 use cfx_lua_assets::AssetType;
 use cfx_lua_assets::game::game;
 use cfx_lua_ide::assets::{AssetAt, AssetRole};
+use cfx_lua_ide::items::ItemAt;
 use cfx_lua_ide::lint::Severity;
 
 /// At most this many completion items; the client asks again as the user types.
@@ -154,6 +155,76 @@ impl Server<'_> {
             lines.push("- not in GTA V's list nor in a stream folder of the workspace".into());
         }
         Some(format!("{title} `{name}`\n\n{}", lines.join("\n")))
+    }
+
+    /// The item name of an inventory call under the cursor.
+    pub(super) fn item_at(
+        &self,
+        doc: &Document,
+        path: Option<&std::path::Path>,
+        offset: cfx_lua_ide::TextSize,
+    ) -> Option<ItemAt> {
+        let path = path?;
+        let side = self.ws.info(path).side;
+        cfx_lua_ide::items::item_at(&self.ws, path, doc.parse.as_ref()?, doc.names()?, &doc.text, side, offset)
+    }
+
+    /// Markdown for an item name: its label and weight and the list it is in.
+    pub(super) fn item_hover(&self, it: &ItemAt) -> Option<String> {
+        let index = self.ws.item_index()?;
+        let name = &it.name;
+        let Some((item, from)) = index.items.get(&name.to_lowercase()) else {
+            return Some(format!("item `{name}`\n\n- in no item list of the workspace"));
+        };
+        let mut lines = Vec::new();
+        if let Some(label) = &item.label {
+            lines.push(format!("- {label}"));
+        }
+        if let Some(w) = item.weight {
+            lines.push(format!("- weight {w}"));
+        }
+        lines.push(format!("- `{from}`"));
+        Some(format!("item `{name}`\n\n{}", lines.join("\n")))
+    }
+
+    /// The workspace's items whose name holds what was typed.
+    pub(super) fn item_completion(
+        &self,
+        doc: &Document,
+        it: &ItemAt,
+        offset: cfx_lua_ide::TextSize,
+    ) -> Option<lsp_types::CompletionResponse> {
+        let index = self.ws.item_index()?;
+        let typed = doc.text[usize::from(it.content.start())..usize::from(offset)].to_lowercase();
+        let mut items: Vec<(&str, Option<&str>)> = index
+            .items
+            .iter()
+            .filter(|(k, _)| k.contains(&typed))
+            .map(|(_, (item, _))| (item.name.as_str(), item.label.as_deref()))
+            .collect();
+        items.sort_by(|a, b| {
+            (!a.0.to_lowercase().starts_with(&typed), a.0).cmp(&(!b.0.to_lowercase().starts_with(&typed), b.0))
+        });
+        let incomplete = items.len() > MAX;
+        let range = convert::range(&doc.index, it.content, self.encoding);
+        let items = items
+            .into_iter()
+            .take(MAX)
+            .enumerate()
+            .map(|(i, (n, label))| lsp_types::CompletionItem {
+                label: n.to_string(),
+                kind: Some(lsp_types::CompletionItemKind::VALUE),
+                detail: label.map(str::to_string),
+                filter_text: Some(n.to_string()),
+                sort_text: Some(format!("{i:05}")),
+                text_edit: Some(lsp_types::CompletionTextEdit::Edit(lsp_types::TextEdit {
+                    range,
+                    new_text: n.to_string(),
+                })),
+                ..Default::default()
+            })
+            .collect();
+        Some(lsp_types::CompletionResponse::List(lsp_types::CompletionList { is_incomplete: incomplete, items }))
     }
 
     /// Runs the stream audit, publishes its findings on the stream files (the

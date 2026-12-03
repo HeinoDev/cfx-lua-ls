@@ -1080,3 +1080,69 @@ fn model_names_in_backticks_comparisons_and_fields() {
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn item_names_hover_completion_and_list_changes() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-items-{}", std::process::id()));
+    let inv = root.join("tgiann-inventory");
+    std::fs::create_dir_all(inv.join("data")).unwrap();
+    std::fs::write(inv.join("fxmanifest.lua"), "server_script 'x.lua'\n").unwrap();
+    let json = inv.join("data/items.json");
+    std::fs::write(&json, r#"{ "records": { "bread": { "label": { "en": "Bread" }, "weight": 200 } } }"#).unwrap();
+    let res = root.join("shop");
+    std::fs::create_dir_all(&res).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "server_script 'server.lua'\n").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("server.lua"));
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = [
+        "tgiCore.addItem(xPlayer, 'bread', 1)",
+        "tgiCore.addItem(xPlayer, 'water', 1)",
+        "tgiCore.removeItem(xPlayer, 'bre",
+    ]
+    .join("\n");
+    c.notify(
+        "textDocument/didOpen",
+        json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }),
+    );
+    let lines = |d: &serde_json::Value| -> Vec<u64> {
+        d["diagnostics"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|x| x["code"] == "fivem/unknown-item")
+            .map(|x| x["range"]["start"]["line"].as_u64().unwrap())
+            .collect()
+    };
+    assert_eq!(lines(&c.diagnostics()), [1]);
+    let mut request = |method: &str, line: u64, character: u64| {
+        c.request(
+            method,
+            json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }),
+        )
+    };
+    let h = request("textDocument/hover", 0, 28);
+    let h = h["contents"]["value"].as_str().unwrap();
+    assert!(h.contains("Bread") && h.contains("weight 200") && h.contains("tgiann-inventory/data/items.json"), "{h}");
+    let h = request("textDocument/hover", 1, 28);
+    assert!(h["contents"]["value"].as_str().unwrap().contains("in no item list"), "{h}");
+    let r = request("textDocument/completion", 2, 32);
+    let labels: Vec<&str> = r["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert_eq!(labels, ["bread"], "{r}");
+    // The list gains the item on disk: the finding goes.
+    std::fs::write(&json, r#"{ "records": { "bread": {}, "water": {} } }"#).unwrap();
+    c.notify("workspace/didChangeWatchedFiles", json!({ "changes": [{ "uri": to_uri(&json), "type": 2 }] }));
+    let d = loop {
+        let d = c.diagnostics();
+        if d["uri"] == file {
+            break d;
+        }
+    };
+    assert!(lines(&d).is_empty(), "{d}");
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}

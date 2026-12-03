@@ -461,6 +461,14 @@ impl Server<'_> {
             });
         }
         let path = format::file_path(&p.text_document.uri);
+        if let Some(it) = self.item_at(doc, path.as_deref(), offset)
+            && let Some(markdown) = self.item_hover(&it)
+        {
+            return Some(lsp_types::Hover {
+                contents: lsp_types::HoverContents::Markup(lsp_types::MarkupContent { kind: lsp_types::MarkupKind::Markdown, value: markdown }),
+                range: Some(convert::range(&doc.index, it.content, self.encoding)),
+            });
+        }
         let cx = self.ide_context(&p.text_document.uri, path.as_deref());
         // `Lua.hover.expandAlias` (on unless the client turns it off, as in LuaLS).
         let expand_alias = self.client_settings.as_ref().and_then(|s| s.get("hover")).and_then(|h| h.get("expandAlias")).and_then(|v| v.as_bool()).unwrap_or(true);
@@ -487,6 +495,11 @@ impl Server<'_> {
             && a.hash.is_none()
         {
             return Some(self.asset_completion(doc, &a, offset));
+        }
+        if let Some(it) = self.item_at(doc, path.as_deref(), offset)
+            && let Some(list) = self.item_completion(doc, &it, offset)
+        {
+            return Some(list);
         }
         let opts = cfx_lua_ide::CompleteOptions { trigger, show_word: cfx_lua_ide::ShowWord::Fallback };
         let c = cfx_lua_ide::complete_with(doc.parse.as_ref()?, doc.names()?, &doc.text, offset, cx, opts)?;
@@ -933,6 +946,9 @@ impl Server<'_> {
                     } else if cfx_lua_assets::AssetType::from_path(&path).is_some() {
                         // A model or animation in a stream folder.
                         changed |= self.ws.update_stream(&path, event.typ != lsp_types::FileChangeType::DELETED);
+                    } else if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("json") || e.eq_ignore_ascii_case("sql")) {
+                        // An item list or an SQL file that inserts items.
+                        changed |= self.ws.update_item_file(&path, event.typ != lsp_types::FileChangeType::DELETED);
                     } else if event.typ == lsp_types::FileChangeType::DELETED {
                         changed |= self.ws.remove(&path);
                     } else if path.extension().is_some_and(|e| matches!(e.to_str(), Some("ts" | "tsx" | "mts" | "cts"))) {

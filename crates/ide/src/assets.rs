@@ -535,7 +535,7 @@ fn game_models_near<'a>(len: usize) -> impl Iterator<Item = &'a str> {
 
 /// The closest name within 2 edits (1 for a name of up to 4 letters, which
 /// two edits turn into almost any other), for "did you mean".
-fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>) -> Option<&'a str> {
+pub(crate) fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>) -> Option<&'a str> {
     let lower = name.to_ascii_lowercase();
     let budget = if lower.len() <= 4 { 1 } else { 2 };
     // Which characters a name has: one edit adds or removes at most two, so a

@@ -497,7 +497,7 @@ fn env_global(mut owner: Owner, mut path: Vec<String>) -> (Owner, Vec<String>) {
     (owner, path)
 }
 
-fn name_target(names: &Names, r: TextRange) -> Option<Target> {
+pub(crate) fn name_target(names: &Names, r: TextRange) -> Option<Target> {
     names.refs.binary_search_by_key(&r.start(), |x| x.range.start()).ok().map(|i| names.refs[i].target)
 }
 

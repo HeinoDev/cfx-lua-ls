@@ -6,6 +6,7 @@
 //! both) and through the manifest's `@resource/file.lua` imports. Closed files keep
 //! only this summary, never a tree.
 
+mod items;
 mod locale;
 mod query;
 #[cfg(test)]
@@ -116,6 +117,7 @@ struct FileEntry {
     escrow: bool,
     api: FileApi,
     locale: locale::Facts,
+    items: items::Facts,
 }
 
 #[derive(Debug)]
@@ -295,6 +297,10 @@ pub struct Workspace {
     /// Model and animation files in each resource's `stream/` folder, by
     /// lower-case name without the extension (names only: no file is opened).
     stream: HashMap<String, Vec<StreamFile>>,
+    /// Item lists in JSON and items SQL files insert, by file key.
+    item_files: HashMap<String, items::ItemFile>,
+    /// Built on first use; reset when an item list changes.
+    item_index: std::sync::OnceLock<Option<std::sync::Arc<items::ItemIndex>>>,
 }
 
 /// A `.ydr`, `.yft` or `.ycd` file a resource streams.
@@ -362,7 +368,7 @@ fn is_ts(name: &str) -> bool {
     n.ends_with(".ts") || n.ends_with(".tsx") || n.ends_with(".mts") || n.ends_with(".cts")
 }
 
-fn walk(dir: &Path, manifests: &mut Vec<PathBuf>, lua: &mut Vec<PathBuf>) {
+fn walk(dir: &Path, manifests: &mut Vec<PathBuf>, lua: &mut Vec<PathBuf>, sql: &mut Vec<PathBuf>) {
     let Ok(entries) = std::fs::read_dir(dir) else { return };
     for entry in entries.flatten() {
         let path = entry.path();
@@ -370,19 +376,22 @@ fn walk(dir: &Path, manifests: &mut Vec<PathBuf>, lua: &mut Vec<PathBuf>) {
         let name = name.to_string_lossy();
         if entry.file_type().is_ok_and(|t| t.is_dir()) {
             if !matches!(name.as_ref(), "node_modules" | ".git" | "stream" | ".vscode") {
-                walk(&path, manifests, lua);
+                walk(&path, manifests, lua, sql);
             }
         } else if name.eq_ignore_ascii_case("fxmanifest.lua") || name.eq_ignore_ascii_case("__resource.lua") {
             manifests.push(path.clone());
             lua.push(path);
         } else if name.to_ascii_lowercase().ends_with(".lua") {
             lua.push(path);
+        } else if name.to_ascii_lowercase().ends_with(".sql") {
+            // Items ESX resources insert.
+            sql.push(path);
         }
     }
 }
 
-/// What a folder holds on disk: each manifest, Lua and TypeScript file with its
-/// size and modification time. Two equal stamps mean nothing a scan reads has
+/// What a folder holds on disk: each manifest, Lua, TypeScript and SQL file and
+/// item list (`items.json`, `weapons.json`) with its size and modification time. Two equal stamps mean nothing a scan reads has
 /// changed (JavaScript files aside).
 pub type Stamp = Vec<(PathBuf, u64, Option<std::time::SystemTime>)>;
 
@@ -400,7 +409,11 @@ pub fn stamp(folders: &[PathBuf]) -> Stamp {
                 if !matches!(name.as_ref(), "node_modules" | ".git" | "stream" | ".vscode") {
                     go(&entry.path(), out);
                 }
-            } else if name.to_ascii_lowercase().ends_with(".lua") || is_ts(&name) {
+            } else if name.to_ascii_lowercase().ends_with(".lua")
+                || is_ts(&name)
+                || name.to_ascii_lowercase().ends_with(".sql")
+                || matches!(name.as_ref(), "items.json" | "weapons.json")
+            {
                 let m = entry.metadata().ok();
                 let (len, time) = m.map_or((0, None), |m| (m.len(), m.modified().ok()));
                 out.push((entry.path(), len, time));
@@ -424,6 +437,7 @@ struct Summary {
     /// files its manifest does not list may still run.
     loader: bool,
     locale: locale::Facts,
+    items: items::Facts,
 }
 
 fn summarize(text: &str) -> Summary {
@@ -435,6 +449,7 @@ fn summarize(text: &str) -> Summary {
             loader: false,
             api: FileApi::default(),
             locale: locale::Facts::default(),
+            items: items::Facts::default(),
         };
     }
     let parse = crate::parse(text);
@@ -446,6 +461,7 @@ fn summarize(text: &str) -> Summary {
         || text.contains("lib.require(");
     let api = crate::api::file_api(&parse, text, &names);
     let locale = locale::Facts::read(text, &parse.syntax());
+    let items = items::Facts::read(text, &parse.syntax());
     Summary {
         globals: global_writes(&parse, text, &names).into_iter().collect(),
         uses,
@@ -453,6 +469,7 @@ fn summarize(text: &str) -> Summary {
         loader,
         api,
         locale,
+        items,
     }
 }
 
@@ -470,14 +487,14 @@ impl Workspace {
     /// resource are left out.
     pub fn scan_with(folders: &[PathBuf], library: &[PathBuf]) -> Workspace {
         let mut ws = Workspace { folders: folders.to_vec(), library: library.to_vec(), ..Workspace::default() };
-        let (mut manifests, mut lua) = (Vec::new(), Vec::new());
+        let (mut manifests, mut lua, mut sql) = (Vec::new(), Vec::new(), Vec::new());
         for f in folders {
-            walk(f, &mut manifests, &mut lua);
+            walk(f, &mut manifests, &mut lua, &mut sql);
         }
-        ws.add(manifests, lua);
-        let (mut manifests, mut lua) = (Vec::new(), Vec::new());
+        ws.add(manifests, lua, sql);
+        let (mut manifests, mut lua, mut sql) = (Vec::new(), Vec::new(), Vec::new());
         for f in library {
-            walk(f, &mut manifests, &mut lua);
+            walk(f, &mut manifests, &mut lua, &mut sql);
         }
         let mut roots: Vec<PathBuf> = manifests
             .iter()
@@ -488,11 +505,12 @@ impl Workspace {
         roots.dedup();
         manifests.retain(|m| m.parent().is_some_and(|r| roots.iter().any(|k| k == r)));
         lua.retain(|p| roots.iter().any(|r| p.starts_with(r)));
-        ws.add(manifests, lua);
+        sql.retain(|p| roots.iter().any(|r| p.starts_with(r)));
+        ws.add(manifests, lua, sql);
         ws
     }
 
-    fn add(&mut self, manifests: Vec<PathBuf>, lua: Vec<PathBuf>) {
+    fn add(&mut self, manifests: Vec<PathBuf>, lua: Vec<PathBuf>, sql: Vec<PathBuf>) {
         let first_new = self.resources.len();
         // Resources: when two manifests nest, the deepest folder owns a file.
         let parsed: Vec<(PathBuf, Manifest, ts::TsIndex)> = manifests
@@ -550,7 +568,8 @@ impl Workspace {
         }
         let ids: Vec<usize> = (first_new..self.resources.len()).filter(|&id| !self.nested(id)).collect();
         let streams: Vec<(usize, StreamHits)> = ids
-            .into_par_iter()
+            .par_iter()
+            .copied()
             .map(|id| {
                 let mut out = Vec::new();
                 stream_walk(&self.resources[id].root.join("stream"), "stream", &mut out);
@@ -562,6 +581,7 @@ impl Workspace {
                 self.stream.entry(stem).or_default().push(StreamFile { resource, ty, rel: rel.into() });
             }
         }
+        self.read_item_files(&ids, &sql);
     }
 
     /// Reads every resource's `stream/` folder again (the MCP server, which has
@@ -665,10 +685,14 @@ impl Workspace {
     }
 
     fn insert(&mut self, path: &Path, s: Summary) {
-        let Summary { globals, uses, escrow, loader, api, locale } = s;
+        let Summary { globals, uses, escrow, loader, api, locale, items } = s;
         let k = key(path);
-        if let Some(old) = self.files.remove(&k) {
+        let old = self.files.remove(&k);
+        if let Some(old) = &old {
             self.forget(&k, &old.api);
+        }
+        if old.map_or(items != items::Facts::default(), |o| o.items != items) {
+            self.item_index = Default::default();
         }
         for n in api.classes.iter().map(|c| &c.name).chain(api.class_binds.iter().map(|(_, c)| c)) {
             let files = self.classes.entry(n.clone()).or_default();
@@ -715,7 +739,7 @@ impl Workspace {
             side = r.manifest.side(&rel);
         }
         self.files
-            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, locale });
+            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, locale, items });
     }
 
     /// A deleted file; `true` when other files' diagnostics may change. A deleted
@@ -731,6 +755,9 @@ impl Workspace {
         let k = key(path);
         let Some(e) = self.files.remove(&k) else { return false };
         self.forget(&k, &e.api);
+        if e.items != items::Facts::default() {
+            self.item_index = Default::default();
+        }
         if let Some(id) = e.resource {
             self.resources[id].files.retain(|f| *f != k);
         }
@@ -818,9 +845,9 @@ impl Workspace {
                 break;
             }
             if d.join("fxmanifest.lua").is_file() || d.join("__resource.lua").is_file() {
-                let (mut manifests, mut lua) = (Vec::new(), Vec::new());
-                walk(d, &mut manifests, &mut lua);
-                self.add(manifests, lua);
+                let (mut manifests, mut lua, mut sql) = (Vec::new(), Vec::new(), Vec::new());
+                walk(d, &mut manifests, &mut lua, &mut sql);
+                self.add(manifests, lua, sql);
                 break;
             }
             dir = d.parent();
@@ -870,9 +897,9 @@ impl Workspace {
                 }
                 None => {
                     // A new resource: rescan its folder.
-                    let (mut manifests, mut lua) = (Vec::new(), Vec::new());
-                    walk(dir, &mut manifests, &mut lua);
-                    self.add(manifests, lua);
+                    let (mut manifests, mut lua, mut sql) = (Vec::new(), Vec::new(), Vec::new());
+                    walk(dir, &mut manifests, &mut lua, &mut sql);
+                    self.add(manifests, lua, sql);
                 }
             }
             self.insert(path, summarize(text));
@@ -888,6 +915,7 @@ impl Workspace {
                     || e.escrow != s.escrow
                     || !e.api.same_shape(&s.api)
                     || e.locale != s.locale
+                    || e.items != s.items
             });
         self.insert(path, s);
         changed

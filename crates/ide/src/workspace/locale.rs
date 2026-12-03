@@ -87,17 +87,17 @@ impl Facts {
 }
 
 /// The text of a quoted string literal without escapes, else `None`.
-fn literal_string(text: &str, n: &SyntaxNode) -> Option<String> {
+pub(super) fn literal_string(text: &str, n: &SyntaxNode) -> Option<String> {
     let t = n.first_token().filter(|t| n.kind() == LITERAL_EXPR && t.kind() == STRING)?;
     crate::util::unquote(&text[t.text_range()]).filter(|v| !v.contains('\\')).map(str::to_string)
 }
 
-fn is_name(text: &str, n: &SyntaxNode, name: &str) -> bool {
+pub(super) fn is_name(text: &str, n: &SyntaxNode, name: &str) -> bool {
     n.kind() == NAME_EXPR && &text[n.text_range()] == name
 }
 
 /// `a.b` / `a['b']`: the base and the key (`None` for a computed key).
-fn index(text: &str, n: &SyntaxNode) -> Option<(SyntaxNode, Option<String>)> {
+pub(super) fn index(text: &str, n: &SyntaxNode) -> Option<(SyntaxNode, Option<String>)> {
     if n.kind() != INDEX_EXPR {
         return None;
     }
@@ -110,7 +110,7 @@ fn index(text: &str, n: &SyntaxNode) -> Option<(SyntaxNode, Option<String>)> {
 }
 
 /// The expression a field gives its key.
-fn field_value(field: &SyntaxNode) -> Option<SyntaxNode> {
+pub(super) fn field_value(field: &SyntaxNode) -> Option<SyntaxNode> {
     match field.kind() {
         FIELD_NAMED | FIELD_SET => field.children().next(),
         FIELD_INDEXED => field.children().nth(1),
@@ -175,7 +175,7 @@ fn add_lang(by: &mut ByLang, lang: Option<String>, keys: Vec<String>) {
 }
 
 /// The targets and values of an assignment, side by side.
-fn assignment(n: &SyntaxNode) -> Option<(Vec<SyntaxNode>, Vec<SyntaxNode>)> {
+pub(super) fn assignment(n: &SyntaxNode) -> Option<(Vec<SyntaxNode>, Vec<SyntaxNode>)> {
     let targets = n.children().find(|c| c.kind() == VAR_LIST)?.children().collect();
     let values = n.children().find(|c| c.kind() == EXPR_LIST).map(|l| l.children().collect()).unwrap_or_default();
     Some((targets, values))

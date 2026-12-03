@@ -169,6 +169,7 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("qb/missing-locale", Some(Severity::Warning)),
     ("fivem/missing-translation", Some(Severity::Warning)),
     ("fivem/incomplete-translation", Some(Severity::Warning)),
+    ("fivem/unknown-item", Some(Severity::Warning)),
     // Exports, NUI and frameworks
     ("fivem/unknown-export", Some(Severity::Warning)),
     ("fivem/unknown-anim-clip", Some(Severity::Warning)),
