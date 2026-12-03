@@ -645,6 +645,28 @@ error ("invalid UTF-8 code").
     `amb@prop_human_bum_bin@idle_b`, which only has `idle_d`). Gate with page
     damage (`assets_gate`, every 3rd resource): 269,555 damaged copies, 0
     panics, 3.7 min.
+    Models widened (2026-12-04): the model positions are the 112 GTA V and
+    CFX natives whose model parameter the native library types
+    `integer | string` (was 12), plus the ESX, QBCore, ox_lib and
+    tgiann-core spawn helpers; backticks count like `joaat`; a hash in a
+    table field named like a model is checked. Only completed and hovered: a
+    plain string in such a field (on the five corpora 20,675 `model = '...'`
+    fields, many not game models), a `GetEntityModel` comparison and the
+    natives that ask (`IsVehicleModel`, `IsPedModel`, `IsModelValid`, ...):
+    a HUD asking `IsVehicleModel(v, `windsurf`)` is correct on a server
+    without that addon, and the first run flagged exactly that (5 of 7
+    findings). A number in a model position hovers as the model with that
+    hash. Short names (up to four letters) allow one edit, not two (`gtr` was
+    offered `fcr`). The asset lints, hover and completion are off in RedM
+    resources (they were not gated before). On corpora A-E: 2 new findings,
+    `tampa5` and `bimx` in a rental config that spawns them on a server
+    without those models; check times unchanged (base and new back to back).
+    A config of 1,000 unknown names alone takes 0.27 s (0.07 s without the
+    rule): the "did you mean" scan uses a bounded distance (heap for names
+    over 128 letters; game dict names reach 102), a character-set filter and
+    the game's names indexed by length (7.5 s with the old full distance).
+    `.ytyp` archetype names and `vehicles.meta` `modelName` were not added:
+    no finding on the corpora depends on them.
   - 8d. Asset facts and stream audit: `ydr` / `yft` / `ydd` (polygons,
     vertices, LODs, embedded textures), `ytd` (texture names, sizes, formats)
     in hover; `stream/*` rules (oversized `ytd`, the same stream file in two

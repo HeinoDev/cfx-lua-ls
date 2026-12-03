@@ -68,10 +68,11 @@ means 5.4.
 ## `cfx.gameAssets`
 
 On by default. Model and animation names in native arguments
-(`RequestModel`, `CreateObject`, `RequestAnimDict`, `TaskPlayAnim`, ...)
-complete from GTA V's own names and the workspace's stream files, hover
-says where a name comes from (the game, or which resource streams it, and a
-clip's length), and `fivem/unknown-model`, `fivem/unknown-anim-dict` and
+(`RequestModel`, `CreateObject`, `RequestAnimDict`, `TaskPlayAnim`, ...),
+models in spawn helpers, in ``GetEntityModel(e) == `x``` and in config fields
+named like a model complete from GTA V's own names and the workspace's stream
+files, hover says where a name comes from (the game, or which resource streams
+it, a clip's length, the model a number hashes to), and `fivem/unknown-model`, `fivem/unknown-anim-dict` and
 `fivem/unknown-anim-clip` check them. `"cfx.gameAssets": false` turns all of
 it off.
 

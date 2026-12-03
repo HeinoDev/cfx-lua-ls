@@ -8,6 +8,7 @@
 
 mod locale;
 mod query;
+#[cfg(test)]
 pub(crate) use query::distance;
 mod ts;
 

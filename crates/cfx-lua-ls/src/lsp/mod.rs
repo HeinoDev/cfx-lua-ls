@@ -451,7 +451,7 @@ impl Server<'_> {
 
     fn hover(&self, p: &lsp_types::TextDocumentPositionParams) -> Option<lsp_types::Hover> {
         let (doc, offset) = self.at(p)?;
-        if self.diagnostics.lint.game_assets
+        if self.game_assets(&p.text_document.uri)
             && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
             && let Some(markdown) = self.asset_hover(&a)
         {
@@ -482,8 +482,9 @@ impl Server<'_> {
         if let Some(ev) = cfx_lua_ide::event_at(doc.parse.as_ref()?, &doc.text, offset) {
             return Some(self.event_completion(doc, &ev, offset));
         }
-        if self.diagnostics.lint.game_assets
+        if self.game_assets(&p.text_document.uri)
             && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
+            && a.hash.is_none()
         {
             return Some(self.asset_completion(doc, &a, offset));
         }

@@ -132,10 +132,13 @@ The full list, with what each rule flags and where it comes from, is in
 **Names checked against the game.** Inside `RequestModel`, `CreateObject`,
 `RequestAnimDict`, `TaskPlayAnim` and the other natives that take one, model
 and animation names complete from GTA V's own lists and the workspace's stream
-files. Hover says where a name comes from (the game, or the resource that
-streams it) and what a dictionary holds; a clip its dictionary does not have is
-a warning with a "did you mean". On by default;
-`"cfx.gameAssets": false` turns it off.
+files. Models are also read in backticks and `joaat('x')`, in the ESX, QBCore,
+ox_lib and tgiann-core spawn helpers, compared with `GetEntityModel`, and in
+config fields such as ``{ model = `adder` }``. Hover says where a name comes
+from (the game, or the resource that streams it), what a dictionary holds, and
+which model a number like `-1216765807` is; a clip its dictionary does not
+have is a warning with a "did you mean", a model one letter or two off a known
+one a hint. On by default; `"cfx.gameAssets": false` turns it off.
 
 ![Hovering an animation dictionary shows it comes from GTA V with 3 clips; the clip idle_e is flagged with "did you mean idle_a", and completion lists idle_a, idle_b and idle_c](docs/images/asset-names.gif)
 

@@ -1,18 +1,20 @@
-//! Model and animation names in string arguments of the natives that take them
-//! (`RequestModel('prop_x')`, `TaskPlayAnim(ped, 'dict', 'clip', ...)`).
+//! Model and animation names given to the natives that take them
+//! (`RequestModel('prop_x')`, `TaskPlayAnim(ped, 'dict', 'clip', ...)`), to the
+//! framework helpers that spawn models, compared with `GetEntityModel(e)` and
+//! written in table fields named like a model (``{ model = `adder` }``).
 //!
-//! Only literal arguments at known positions count. A bare `joaat('x')` is not a
-//! model (weapons, components and sounds are hashed the same way); inside a model
-//! argument (`CreateObject(joaat('x'), ...)`) it is.
+//! Only literals at known positions count. A bare `joaat('x')` or `` `x` `` is
+//! not a model (weapons, components and sounds are hashed the same way); inside
+//! a model position it is.
 
 use crate::selection::token_at;
 use crate::workspace::Workspace;
 use crate::{Parse, TextRange, TextSize};
 use cfx_lua_assets::AssetType;
-use cfx_lua_assets::game::game;
+use cfx_lua_assets::game::{game, joaat};
 use cfx_lua_syntax::SyntaxKind::*;
 use cfx_lua_syntax::{SyntaxNode, SyntaxToken};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::SystemTime;
@@ -24,34 +26,160 @@ pub enum AssetRole {
     Clip,
 }
 
-/// A model, dict or clip name written as a string argument.
+/// A model, dict or clip name written as a literal.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AssetAt {
     pub role: AssetRole,
-    /// As written, between the quotes.
+    /// As written: between the quotes or backticks, or the number.
     pub name: String,
-    /// Between the quotes (to the end of an unterminated string).
+    /// Between the quotes (to the end of an unterminated string), or the number.
     pub content: TextRange,
     /// For a clip: the dict argument of the same call, when it is a literal.
     pub dict: Option<String>,
+    /// The lints check it. Not a plain string in a table field (`model = 'iphone'`
+    /// may name a phone or a display name) nor a number.
+    pub checked: bool,
+    /// A number in a model position, read as a hash.
+    pub hash: Option<u32>,
 }
 
 use AssetRole::{Clip, Dict, Model};
 
 /// Calls and the arguments (0-based) that name a model, dict or clip.
 const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
-    ("RequestModel", &[(0, Model)]),
-    ("HasModelLoaded", &[(0, Model)]),
-    ("IsModelValid", &[(0, Model)]),
-    ("IsModelInCdimage", &[(0, Model)]),
-    ("IsModelAPed", &[(0, Model)]),
-    ("IsModelAVehicle", &[(0, Model)]),
-    ("SetModelAsNoLongerNeeded", &[(0, Model)]),
+    // GTA V and CFX natives with a model parameter typed `integer | string` in
+    // the native library.
+    ("AddDoorToSystem", &[(1, Model)]),
+    ("AddModelToCreatorBudget", &[(0, Model)]),
+    ("AddScriptToRandomPed", &[(1, Model)]),
+    ("CanSetEnterStateForRegisteredEntity", &[(1, Model)]),
+    ("CanSetExitStateForRegisteredEntity", &[(1, Model)]),
+    ("CreateAmbientPickup", &[(6, Model)]),
+    ("CreateForcedObject", &[(4, Model)]),
+    ("CreateModelHide", &[(4, Model)]),
+    ("CreateModelHideExcludingScriptObjects", &[(4, Model)]),
+    ("CreateModelSwap", &[(4, Model), (5, Model)]),
+    ("CreateMoneyPickups", &[(5, Model)]),
+    ("CreateNonNetworkedPortablePickup", &[(5, Model)]),
     ("CreateObject", &[(0, Model)]),
     ("CreateObjectNoOffset", &[(0, Model)]),
-    ("CreateVehicle", &[(0, Model)]),
     ("CreatePed", &[(1, Model)]),
+    ("CreatePedInsideVehicle", &[(2, Model)]),
+    ("CreatePickup", &[(7, Model)]),
+    ("CreatePickupRotate", &[(11, Model)]),
+    ("CreatePortablePickup", &[(5, Model)]),
+    ("CreateScriptVehicleGenerator", &[(6, Model)]),
+    ("CreateVehicle", &[(0, Model)]),
+    ("CreateVehicleServerSetter", &[(0, Model)]),
+    ("DoesCutsceneEntityExist", &[(1, Model)]),
+    ("DoorControl", &[(0, Model)]),
+    ("DoorSystemFindExistingDoor", &[(3, Model)]),
+    ("GetBoatVehicleModelAgility", &[(0, Model)]),
+    ("GetClosestObjectOfType", &[(4, Model)]),
+    ("GetClosestVehicle", &[(4, Model)]),
+    ("GetCoordsAndRotationOfClosestObjectOfType", &[(4, Model)]),
+    ("GetDisplayNameFromVehicleModel", &[(0, Model)]),
+    ("GetEntityIndexOfCutsceneEntity", &[(1, Model)]),
+    ("GetEntityIndexOfRegisteredEntity", &[(1, Model)]),
+    ("GetEntityPickup", &[(1, Model)]),
+    ("GetIsVehicleElectric", &[(0, Model)]),
+    ("GetMakeNameFromVehicleModel", &[(0, Model)]),
+    ("GetModelDimensions", &[(0, Model)]),
+    ("GetPedModelHealthConfig", &[(0, Model)]),
+    ("GetPedModelPersonality", &[(0, Model)]),
+    ("GetRandomVehicleInSphere", &[(4, Model)]),
+    ("GetVehicleClassFromName", &[(0, Model)]),
+    ("GetVehicleDrivetrainType", &[(0, Model)]),
+    ("GetVehicleModelAcceleration", &[(0, Model)]),
+    ("GetVehicleModelEstimatedAgility", &[(0, Model)]),
+    ("GetVehicleModelEstimatedMaxSpeed", &[(0, Model)]),
+    ("GetVehicleModelMaxBraking", &[(0, Model)]),
+    ("GetVehicleModelMaxBrakingMaxMods", &[(0, Model)]),
+    ("GetVehicleModelMaxKnots", &[(0, Model)]),
+    ("GetVehicleModelMaxTraction", &[(0, Model)]),
+    ("GetVehicleModelNumberOfSeats", &[(0, Model)]),
+    ("GetVehicleModelValue", &[(0, Model)]),
+    ("HasClosestObjectOfTypeBeenBroken", &[(4, Model)]),
+    ("HasClosestObjectOfTypeBeenCompletelyDestroyed", &[(4, Model)]),
+    ("HasCollisionForModelLoaded", &[(0, Model)]),
+    ("HasModelLoaded", &[(0, Model)]),
+    ("IsEntityTouchingModel", &[(1, Model)]),
+    ("IsModelAPed", &[(0, Model)]),
+    ("IsModelAVehicle", &[(0, Model)]),
+    ("IsModelInCdimage", &[(0, Model)]),
+    ("IsModelValid", &[(0, Model)]),
+    ("IsNamedRendertargetLinked", &[(0, Model)]),
+    ("IsPedInModel", &[(1, Model)]),
+    ("IsPedModel", &[(1, Model)]),
+    ("IsSpecialAbilityUnlocked", &[(0, Model)]),
+    ("IsThisModelABicycle", &[(0, Model)]),
+    ("IsThisModelABike", &[(0, Model)]),
+    ("IsThisModelABoat", &[(0, Model)]),
+    ("IsThisModelACar", &[(0, Model)]),
+    ("IsThisModelAHeli", &[(0, Model)]),
+    ("IsThisModelAJetski", &[(0, Model)]),
+    ("IsThisModelAPlane", &[(0, Model)]),
+    ("IsThisModelAQuadbike", &[(0, Model)]),
+    ("IsThisModelATrain", &[(0, Model)]),
+    ("IsThisModelAnAmphibiousCar", &[(0, Model)]),
+    ("IsThisModelAnAmphibiousQuadbike", &[(0, Model)]),
+    ("IsVehicleModel", &[(1, Model)]),
+    ("LinkNamedRendertarget", &[(0, Model)]),
+    ("NetworkAddMapEntityToSynchronisedScene", &[(1, Model)]),
+    ("NetworkEarnFromImportExport", &[(1, Model)]),
+    ("NetworkSpentPayVehicleInsurancePremium", &[(1, Model)]),
+    ("PlaySynchronizedMapEntityAnim", &[(4, Model)]),
+    ("PlaystatsPegasaircraft", &[(0, Model)]),
+    ("PreloadVehicleAudioBank", &[(0, Model)]),
+    ("RegisterEntityForCutscene", &[(3, Model)]),
+    ("RegisterObjectScriptBrain", &[(1, Model)]),
+    ("RemoveModelFromCreatorBudget", &[(0, Model)]),
+    ("RemoveModelHide", &[(4, Model)]),
+    ("RemoveModelSwap", &[(4, Model), (5, Model)]),
+    ("RequestCollisionForModel", &[(0, Model)]),
+    ("RequestMenuPedModel", &[(0, Model)]),
+    ("RequestModel", &[(0, Model)]),
+    ("ResetPedModelPersonality", &[(0, Model)]),
+    ("SetCutscenePedComponentVariation", &[(4, Model)]),
+    ("SetCutscenePedComponentVariationFromPed", &[(2, Model)]),
+    ("SetCutscenePedPropVariation", &[(4, Model)]),
+    ("SetLocalPlayerCanUsePickupsWithThisModel", &[(0, Model)]),
+    ("SetMaxNumPortablePickupsCarriedByPlayer", &[(0, Model)]),
+    ("SetModelAsNoLongerNeeded", &[(0, Model)]),
+    ("SetModelHeadlightConfiguration", &[(0, Model)]),
+    ("SetPedModelHealthConfig", &[(0, Model)]),
+    ("SetPedModelIsSuppressed", &[(0, Model)]),
+    ("SetPedModelPersonality", &[(0, Model)]),
+    ("SetPlayerModel", &[(1, Model)]),
+    ("SetPlayerParachuteModelOverride", &[(1, Model)]),
+    ("SetPlayerParachutePackModelOverride", &[(1, Model)]),
+    ("SetPlayerReserveParachuteModelOverride", &[(1, Model)]),
+    ("SetTextureVariationOfClosestObjectOfType", &[(4, Model)]),
+    ("SetVehicleModelIsSuppressed", &[(0, Model)]),
+    ("SetVehicleParachuteModel", &[(1, Model)]),
+    ("SpecialAbilityLock", &[(0, Model)]),
+    ("SpecialAbilityUnlock", &[(0, Model)]),
+    ("TaskVehicleDriveToCoord", &[(7, Model)]),
+    ("WouldEntityBeOccluded", &[(0, Model)]),
+    // Framework helpers.
     ("lib.requestModel", &[(0, Model)]),
+    ("ESX.Game.SpawnObject", &[(0, Model)]),
+    ("ESX.Game.SpawnLocalObject", &[(0, Model)]),
+    ("ESX.Game.SpawnVehicle", &[(0, Model)]),
+    ("ESX.Game.SpawnLocalVehicle", &[(0, Model)]),
+    ("ESX.OneSync.SpawnVehicle", &[(0, Model)]),
+    ("ESX.OneSync.SpawnObject", &[(0, Model)]),
+    ("ESX.OneSync.SpawnPed", &[(0, Model)]),
+    ("ESX.OneSync.SpawnPedInVehicle", &[(0, Model)]),
+    // `(model, cb, ...)` on the client, `(source, model, ...)` on the server.
+    ("QBCore.Functions.SpawnVehicle", &[(0, Model), (1, Model)]),
+    ("QBCore.Functions.CreateVehicle", &[(1, Model)]),
+    ("QBCore.Functions.CreateAutomobile", &[(1, Model)]),
+    ("QBCore.Functions.LoadModel", &[(0, Model)]),
+    ("tgiCore.RequestModel", &[(0, Model)]),
+    ("tgiCore.spawnVehicle", &[(0, Model)]),
+    ("tgiCore.GetVehicleModelStats", &[(0, Model)]),
+    // Animations.
     ("RequestAnimDict", &[(0, Dict)]),
     ("HasAnimDictLoaded", &[(0, Dict)]),
     ("RemoveAnimDict", &[(0, Dict)]),
@@ -72,17 +200,56 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("PlaySynchronizedEntityAnim", &[(2, Clip), (3, Dict)]),
 ];
 
-/// Calls that hash their string: a model when they are a model argument.
+/// Natives that ask whether an entity is a model or whether a model exists:
+/// correct code even when the model is not on the server (an optional addon),
+/// so completed and hovered, not checked. So is a `GetEntityModel` comparison.
+const ASKING: &[&str] =
+    &["IsVehicleModel", "IsPedModel", "IsPedInModel", "IsEntityTouchingModel", "IsModelValid", "IsModelInCdimage"];
+
+/// Calls that hash their string: a model when they are in a model position.
 const HASHERS: &[&str] = &["joaat", "GetHashKey"];
 
-/// The text of a short string literal and the range between its quotes.
+/// Table fields whose value is a model: `model` and `...Model` (any case),
+/// `vehicle`, `prop`, `ped`, `object`.
+fn model_key(key: &str) -> bool {
+    let k = key.to_ascii_lowercase();
+    k.ends_with("model") || matches!(k.as_str(), "vehicle" | "prop" | "ped" | "object")
+}
+
+/// How a name is written.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Form {
+    /// `'adder'`
+    Plain,
+    /// `` `adder` ``, `joaat('adder')`
+    Hashed,
+    /// `0x...`, `-1234`
+    Number,
+}
+
+/// The text of a short string or a backtick hash and the range between its
+/// quotes, with whether it is closed.
 fn string_content(t: &SyntaxToken) -> Option<(TextRange, bool)> {
     let s = t.text();
-    let quote = s.chars().next().filter(|q| matches!(q, '\'' | '"'))?;
+    let quote = s.chars().next().filter(|q| matches!(q, '\'' | '"' | '`'))?;
     let r = t.text_range();
     let closed = s.len() >= 2 && s.ends_with(quote);
     let end = if closed { r.end() - TextSize::from(1) } else { r.end() };
     Some((TextRange::new(r.start() + TextSize::from(1), end), closed))
+}
+
+/// A number literal as a hash: decimal (negative ones wrap) or hex.
+fn number_hash(s: &str) -> Option<u32> {
+    let (neg, digits) = match s.strip_prefix('-') {
+        Some(d) => (true, d.trim_start()),
+        None => (false, s),
+    };
+    let v = match digits.strip_prefix("0x").or_else(|| digits.strip_prefix("0X")) {
+        Some(hex) => i64::from_str_radix(hex, 16).ok()?,
+        None => digits.parse::<i64>().ok()?,
+    };
+    let v = if neg { -v } else { v };
+    (i64::from(i32::MIN)..=i64::from(u32::MAX)).contains(&v).then_some(v as u32)
 }
 
 /// The call an argument node belongs to, its callee text and its position.
@@ -98,57 +265,118 @@ fn roles(callee: &str) -> Option<&'static [(usize, AssetRole)]> {
     CALLS.iter().find(|(n, _)| *n == callee).map(|(_, r)| *r)
 }
 
-/// What the string token `t` names, if it is such an argument.
+/// What the token `t` (a string, backtick hash or number) names, if it is such
+/// a literal.
 fn classify(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
-    let (content, _) = string_content(t)?;
-    let lit = t.parent().filter(|p| p.kind() == LITERAL_EXPR)?;
-    let (mut call, mut callee, mut index) = call_of(&lit, text)?;
-    let mut hashed = false;
-    if HASHERS.contains(&callee) {
-        if index != 0 {
+    let (mut content, mut form) = match t.kind() {
+        STRING => (string_content(t)?.0, Form::Plain),
+        HASH_STRING => (string_content(t)?.0, Form::Hashed),
+        NUMBER => (t.text_range(), Form::Number),
+        _ => return None,
+    };
+    let mut expr = t.parent().filter(|p| p.kind() == LITERAL_EXPR)?;
+    let mut at_call = call_of(&expr, text);
+    if form == Form::Plain
+        && let Some((call, callee, index)) = &at_call
+        && HASHERS.contains(callee)
+    {
+        if *index != 0 {
             return None;
         }
-        (call, callee, index) = call_of(&call, text)?;
-        hashed = true;
+        expr = call.clone();
+        at_call = call_of(&expr, text);
+        form = Form::Hashed;
     }
-    let table = roles(callee)?;
-    let role = table.iter().find(|(i, _)| *i == index).map(|(_, r)| *r)?;
-    if hashed && role != Model {
-        return None;
+    if form == Form::Number
+        && let Some(minus) =
+            expr.parent().filter(|p| p.kind() == UNARY_EXPR && p.first_token().is_some_and(|o| o.kind() == MINUS))
+    {
+        content = minus.text_range();
+        expr = minus;
+        at_call = call_of(&expr, text);
     }
-    let dict_literal = || {
-        let at = table.iter().find(|(_, r)| *r == Dict).map(|(i, _)| *i)?;
-        let args = call.children().find(|c| c.kind() == ARG_LIST)?;
-        let arg = args.children().nth(at).filter(|a| a.kind() == LITERAL_EXPR)?;
-        let tok = arg.first_token().filter(|t| t.kind() == STRING)?;
-        let (r, closed) = string_content(&tok)?;
-        closed.then(|| text[r].to_string())
+    let hash = match form {
+        Form::Number => Some(number_hash(&text[content])?),
+        _ => None,
     };
-    let dict = if role == Clip { dict_literal() } else { None };
-    Some(AssetAt { role, name: text[content].to_string(), content, dict })
+    let at =
+        |role, dict, checked| Some(AssetAt { role, name: text[content].to_string(), content, dict, checked, hash });
+    if let Some((call, callee, index)) = at_call {
+        let table = roles(callee)?;
+        let role = table.iter().find(|(i, _)| *i == index).map(|(_, r)| *r)?;
+        if form != Form::Plain && role != Model {
+            return None;
+        }
+        let dict_literal = || {
+            let at = table.iter().find(|(_, r)| *r == Dict).map(|(i, _)| *i)?;
+            let args = call.children().find(|c| c.kind() == ARG_LIST)?;
+            let arg = args.children().nth(at).filter(|a| a.kind() == LITERAL_EXPR)?;
+            let tok = arg.first_token().filter(|t| t.kind() == STRING)?;
+            let (r, closed) = string_content(&tok)?;
+            closed.then(|| text[r].to_string())
+        };
+        let dict = if role == Clip { dict_literal() } else { None };
+        return at(role, dict, form != Form::Number && !ASKING.contains(&callee));
+    }
+    let parent = expr.parent()?;
+    match parent.kind() {
+        // ``GetEntityModel(e) == `adder` ``: asks, so not checked; a plain string
+        // there is never equal, so it is not taken for a model.
+        BINARY_EXPR if form != Form::Plain => {
+            parent.children_with_tokens().filter_map(|e| e.into_token()).find(|o| matches!(o.kind(), EQ2 | NEQ))?;
+            let other = parent.children().find(|c| *c != expr)?;
+            let callee = other.first_child().filter(|c| other.kind() == CALL_EXPR && c.kind() == NAME_EXPR)?;
+            (&text[callee.text_range()] == "GetEntityModel").then_some(())?;
+            at(Model, None, false)
+        }
+        FIELD_NAMED => {
+            let key = parent.first_token().filter(|k| k.kind() == NAME)?;
+            model_key(key.text()).then_some(())?;
+            at(Model, None, form == Form::Hashed)
+        }
+        _ => None,
+    }
 }
 
 /// The model, dict or clip name being typed or pointed at.
 pub fn asset_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
     let root = parse.syntax();
     let at = token_at(&root, offset);
-    let t = [at.clone().left_biased(), at.right_biased()]
-        .into_iter()
-        .flatten()
-        .find(|t| t.kind() == STRING && t.text_range().start() < offset && offset <= t.text_range().end())?;
+    let t = [at.clone().left_biased(), at.right_biased()].into_iter().flatten().find(|t| {
+        matches!(t.kind(), STRING | HASH_STRING | NUMBER)
+            && t.text_range().start() < offset
+            && offset <= t.text_range().end()
+    })?;
     let a = classify(&t, text)?;
     (offset <= a.content.end()).then_some(a)
 }
 
-/// Every closed model, dict and clip name a file passes to those natives.
+/// Every closed model, dict and clip name a file writes in those positions.
 pub fn asset_args(parse: &Parse, text: &str) -> Vec<AssetAt> {
     parse
         .syntax()
         .descendants_with_tokens()
         .filter_map(|e| e.into_token())
-        .filter(|t| t.kind() == STRING && string_content(t).is_some_and(|(_, closed)| closed))
+        .filter(|t| match t.kind() {
+            STRING | HASH_STRING => string_content(t).is_some_and(|(_, closed)| closed),
+            NUMBER => true,
+            _ => false,
+        })
         .filter_map(|t| classify(&t, text))
         .collect()
+}
+
+/// Game models and the workspace's streamed models whose hash is `hash`.
+pub fn models_by_hash(ws: &Workspace, hash: u32) -> Vec<String> {
+    static GAME: OnceLock<HashMap<u32, &'static str>> = OnceLock::new();
+    let by_hash = GAME.get_or_init(|| game().models().map(|m| (joaat(m), m)).collect());
+    let mut out: Vec<String> = by_hash.get(&hash).map(|m| m.to_string()).into_iter().collect();
+    for (n, _) in ws.stream_names(false) {
+        if joaat(n) == hash && !out.iter().any(|o| o == n) {
+            out.push(n.to_string());
+        }
+    }
+    out
 }
 
 /// A dict's clips, as far as they could be read.
@@ -249,13 +477,85 @@ pub fn drawable_summary(d: &cfx_lua_assets::drawable::Drawable) -> String {
     out
 }
 
-/// The closest name within 2 edits, for "did you mean".
+/// The edit distance of `a` and `b` (bytes, `b` lower case) when it is at
+/// most `k`. Stops at the first row past `k`: a scan of the game's 120,000
+/// model names for every unknown name of a long config must stay cheap.
+fn within(a: &[u8], b: &[u8], k: usize) -> Option<usize> {
+    if a.len().abs_diff(b.len()) > k {
+        return None;
+    }
+    // On the stack up to 128 letters (game dict names reach 102).
+    let mut stack = [0usize; 129];
+    let mut heap = Vec::new();
+    let row: &mut [usize] = if b.len() < stack.len() {
+        &mut stack[..=b.len()]
+    } else {
+        heap.resize(b.len() + 1, 0);
+        &mut heap
+    };
+    for (j, r) in row.iter_mut().enumerate() {
+        *r = j;
+    }
+    for (i, &ca) in a.iter().enumerate() {
+        let mut prev = row[0];
+        row[0] = i + 1;
+        let mut best = row[0];
+        for j in 1..=b.len() {
+            let cur = row[j];
+            row[j] = (prev + usize::from(ca.to_ascii_lowercase() != b[j - 1])).min(row[j] + 1).min(row[j - 1] + 1);
+            prev = cur;
+            best = best.min(row[j]);
+        }
+        if best > k {
+            return None;
+        }
+    }
+    (row[b.len()] <= k).then_some(row[b.len()])
+}
+
+/// The game's model names within 2 letters of `len` long (the most a "did you
+/// mean" accepts), from an index by length built on first use.
+fn game_models_near<'a>(len: usize) -> impl Iterator<Item = &'a str> {
+    static BY_LEN: OnceLock<Vec<Vec<&'static str>>> = OnceLock::new();
+    let by_len = BY_LEN.get_or_init(|| {
+        let mut v: Vec<Vec<&'static str>> = Vec::new();
+        for m in game().models() {
+            if v.len() <= m.len() {
+                v.resize(m.len() + 1, Vec::new());
+            }
+            v[m.len()].push(m);
+        }
+        v
+    });
+    by_len[len.saturating_sub(2).min(by_len.len())..(len + 3).min(by_len.len())]
+        .iter()
+        .flatten()
+        .map(|m| -> &'a str { m })
+}
+
+/// The closest name within 2 edits (1 for a name of up to 4 letters, which
+/// two edits turn into almost any other), for "did you mean".
 fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>) -> Option<&'a str> {
     let lower = name.to_ascii_lowercase();
+    let budget = if lower.len() <= 4 { 1 } else { 2 };
+    // Which characters a name has: one edit adds or removes at most two, so a
+    // name with more differences is skipped before the distance is computed.
+    let chars = |s: &[u8]| {
+        s.iter().fold(0u64, |m, &b| {
+            m | 1
+                << match b {
+                    b'a'..=b'z' => b - b'a',
+                    b'0'..=b'9' => 26 + b - b'0',
+                    _ => 36 + b % 28,
+                }
+        })
+    };
+    let mine = chars(lower.as_bytes());
     candidates
-        .filter(|c| c.len().abs_diff(lower.len()) <= 2)
-        .map(|c| (crate::workspace::distance(&lower, c), c))
-        .filter(|(d, _)| *d <= 2)
+        .filter(|c| {
+            c.len().abs_diff(lower.len()) <= budget && (chars(c.as_bytes()) ^ mine).count_ones() as usize <= 2 * budget
+        })
+        .filter_map(|c| Some((within(lower.as_bytes(), c.as_bytes(), budget)?, c)))
         .min()
         .map(|(_, c)| c)
 }
@@ -266,8 +566,12 @@ fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>) -> Option<
 /// resource outside the workspace.
 pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn FnMut(&'static str, TextRange, String)) {
     let g = game();
+    // A config lists the same names many times: each is looked up once.
+    let mut known_models: HashSet<String> = HashSet::new();
+    let mut model_hints: HashMap<String, Option<String>> = HashMap::new();
+    let mut stream_models: Option<Vec<(&str, usize)>> = None;
     for a in asset_args(parse, text) {
-        if a.name.is_empty() {
+        if a.name.is_empty() || !a.checked {
             continue;
         }
         match a.role {
@@ -293,11 +597,20 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
                 push("fivem/unknown-anim-clip", a.content, format!("`{dict}` ({from}) has no clip `{}`.{hint}", a.name));
             }
             Model => {
-                if g.has_model(&a.name) || ws.stream_files(&a.name).iter().any(|(_, _, ty)| *ty != AssetType::Ycd) {
+                let lower = a.name.to_ascii_lowercase();
+                if known_models.contains(&lower) {
                     continue;
                 }
-                let stream = ws.stream_names(false);
-                if let Some(c) = closest(&a.name, stream.iter().map(|(n, _)| *n).chain(g.models())) {
+                if g.has_model(&lower) || ws.stream_files(&lower).iter().any(|(_, _, ty)| *ty != AssetType::Ycd) {
+                    known_models.insert(lower);
+                    continue;
+                }
+                let hint = model_hints.entry(lower).or_insert_with_key(|lower| {
+                    let stream = stream_models.get_or_insert_with(|| ws.stream_names(false));
+                    closest(&a.name, stream.iter().map(|(n, _)| *n).chain(game_models_near(lower.len())))
+                        .map(str::to_string)
+                });
+                if let Some(c) = hint {
                     push("fivem/unknown-model", a.content, format!("No GTA V model or stream file of the workspace is called `{}`. Did you mean `{c}`?", a.name));
                 }
             }
@@ -330,6 +643,7 @@ mod tests {
             all(src),
             vec![
                 (Model, "prop_a".into(), None),
+                (Model, "x".into(), None),
                 (Model, "a_m_y_x".into(), None),
                 (Dict, "amb@a".into(), None),
                 (Clip, "idle".into(), Some("amb@a".into())),
@@ -347,6 +661,102 @@ mod tests {
         assert!(all("local h = joaat('weapon_pistol')").is_empty());
         assert!(all("TaskPlayAnim(ped, joaat('d'), 'c')").iter().all(|(r, _, _)| *r == Clip));
         assert!(all("GiveWeaponToPed(ped, joaat('weapon_pistol'), 1)").is_empty());
+    }
+
+    #[test]
+    fn backticks_only_in_model_positions() {
+        assert_eq!(all("CreateVehicle(`adder`, 0, 0, 0)"), vec![(Model, "adder".into(), None)]);
+        assert_eq!(all("IsVehicleModel(veh, `bmx`)"), vec![(Model, "bmx".into(), None)]);
+        assert_eq!(all("CreateModelSwap(0, 0, 0, 5.0, `a`, `b`, false)").len(), 2);
+        assert!(all("local h = `weapon_pistol`").is_empty());
+        assert!(all("TaskPlayAnim(ped, `d`, 'c')").iter().all(|(r, _, _)| *r == Clip));
+    }
+
+    #[test]
+    fn helpers_comparisons_and_fields() {
+        assert_eq!(all("ESX.Game.SpawnVehicle('adder', c, h)"), vec![(Model, "adder".into(), None)]);
+        assert_eq!(all("QBCore.Functions.SpawnVehicle(src, 'adder', c)"), vec![(Model, "adder".into(), None)]);
+        assert_eq!(all("if GetEntityModel(v) == `flatbed` then end"), vec![(Model, "flatbed".into(), None)]);
+        // Asking whether an entity is a model is correct for a model the
+        // server lacks: completed and hovered, not checked.
+        let src =
+            "if GetEntityModel(v) == `x` or IsVehicleModel(v, `y`) or IsModelValid('z') then CreateVehicle('w') end";
+        let p = crate::parse(src);
+        let checked: Vec<(String, bool)> = asset_args(&p, src).into_iter().map(|a| (a.name, a.checked)).collect();
+        assert_eq!(checked, [("x".into(), false), ("y".into(), false), ("z".into(), false), ("w".into(), true)]);
+        assert_eq!(all("if joaat('bus') ~= GetEntityModel(v) then end"), vec![(Model, "bus".into(), None)]);
+        // Never equal: not taken for a model.
+        assert!(all("if GetEntityModel(v) == 'adder' then end").is_empty());
+        assert!(all("if GetEntityModel(v) > `adder` then end").is_empty());
+        assert_eq!(
+            all("local t = { model = `adder`, propModel = joaat('prop_a'), weapon = `weapon_pistol` }").len(),
+            2
+        );
+        let p = crate::parse("local t = { model = 'iphone', vehicle = `adder` }");
+        let checked: Vec<(String, bool)> = asset_args(&p, "local t = { model = 'iphone', vehicle = `adder` }")
+            .into_iter()
+            .map(|a| (a.name, a.checked))
+            .collect();
+        assert_eq!(checked, [("iphone".to_string(), false), ("adder".to_string(), true)]);
+    }
+
+    #[test]
+    fn numbers_are_hashes() {
+        let src = "CreateObject(-1234, 0)\nCreateObject(0x7B, 0)\nRequestModel(123)\nlocal t = { model = 5 }\nGetAnimDuration(5, 'c')";
+        let p = crate::parse(src);
+        let got: Vec<(String, Option<u32>, bool)> =
+            asset_args(&p, src).into_iter().filter(|a| a.role == Model).map(|a| (a.name, a.hash, a.checked)).collect();
+        assert_eq!(
+            got,
+            [
+                ("-1234".to_string(), Some(-1234i32 as u32), false),
+                ("0x7B".to_string(), Some(0x7b), false),
+                ("123".to_string(), Some(123), false),
+                ("5".to_string(), Some(5), false)
+            ]
+        );
+        assert_eq!(number_hash("4294967295"), Some(u32::MAX));
+        assert_eq!(number_hash("4294967296"), None);
+        assert_eq!(number_hash("1.5"), None);
+    }
+
+    const LONG: &str =
+        "anim@scripted@heist@ig25_beach@male@exit_to_beach_enter_from_the_heist_island_long_clip_name_xx";
+    const LONG2: &str =
+        "anim@scripted@heist@ig25_beach@male@exit_to_beach_enter_from_the_heist_island_long_clip_name_x";
+
+    #[test]
+    fn bounded_distance_matches_full_distance() {
+        let words = [
+            "adder",
+            "adderr",
+            "flatbed",
+            "flatbed3",
+            "tampa",
+            "tampa5",
+            "bmx",
+            "bimx",
+            "gtr",
+            "fcr",
+            "prop_cs_burgr_01",
+            "prop_cs_burger_01",
+            "",
+            "a",
+            LONG,
+            LONG2,
+        ];
+        for a in words {
+            for b in words {
+                let d = crate::workspace::distance(a, b);
+                for k in 0..=3 {
+                    assert_eq!(within(a.as_bytes(), b.as_bytes(), k), (d <= k).then_some(d), "{a} {b} {k}");
+                }
+            }
+        }
+        assert_eq!(closest("gtr", ["fcr", "gt"].into_iter()), Some("gt"));
+        assert_eq!(closest("ADDERR", ["adder"].into_iter()), Some("adder"));
+        let long = "x".repeat(200);
+        assert_eq!(within(long.as_bytes(), (long.clone() + "y").as_bytes(), 2), Some(1));
     }
 
     #[test]

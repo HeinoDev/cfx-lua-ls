@@ -993,3 +993,90 @@ fn game_asset_names_checked() {
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn model_names_in_backticks_comparisons_and_fields() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-model-lint-{}", std::process::id()));
+    let res = root.join("app");
+    std::fs::create_dir_all(res.join("stream")).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'\n").unwrap();
+    std::fs::write(res.join("stream/my_addon_car.yft"), b"RSC7").unwrap();
+    let redm = root.join("redm");
+    std::fs::create_dir_all(&redm).unwrap();
+    std::fs::write(redm.join("fxmanifest.lua"), "game 'rdr3'\nclient_script 'client.lua'\n").unwrap();
+    std::fs::write(root.join(".luarc.json"), "{ \"cfx.gameAssets\": true }").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("client.lua"));
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = [
+        "CreateVehicle(`adderr`, 0, 0, 0, 0, true, false)",
+        "if GetEntityModel(v) == joaat('flatbedd') then end",
+        "local cars = { { model = `my_addon_carr` }, { model = 'my_addon_carr' } }",
+        "ESX.Game.SpawnVehicle('adderr', c, h)",
+        "IsVehicleModel(v, `adderr`)",
+        "CreateVehicle(`my_addon_car`, 0, 0, 0, 0, true, false)",
+        "CreateObject(-1216765807, 0, 0, 0)",
+        "RequestModel(`my_add",
+    ]
+    .join("\n");
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
+    let d = c.diagnostics();
+    let found: Vec<(u64, String)> = d["diagnostics"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|x| x["code"] == "fivem/unknown-model")
+        .map(|x| (x["range"]["start"]["line"].as_u64().unwrap(), x["message"].as_str().unwrap().to_string()))
+        .collect();
+    let lines: Vec<u64> = found.iter().map(|(l, _)| *l).collect();
+    // Not reported: the comparison and `IsVehicleModel` (asking about a model
+    // the server lacks is correct code), the plain string field (it may name a
+    // phone) and the existing stream model.
+    assert_eq!(lines, [0, 2, 3], "{found:?}");
+    assert!(found[0].1.contains("Did you mean `adder`?"), "{}", found[0].1);
+    assert!(found[1].1.contains("Did you mean `my_addon_car`?"), "{}", found[1].1);
+    let mut request = |method: &str, line: u64, character: u64| {
+        c.request(
+            method,
+            json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }),
+        )
+    };
+    let labels = |r: &serde_json::Value| -> Vec<String> {
+        r["items"]
+            .as_array()
+            .map(|a| a.iter().map(|i| i["label"].as_str().unwrap().to_string()).collect())
+            .unwrap_or_default()
+    };
+    // A number in a model position names the model with that hash.
+    let h = request("textDocument/hover", 6, 16);
+    assert!(h["contents"]["value"].as_str().unwrap().contains("`adder`"), "{h}");
+    // An unknown plain string in a field says nothing; a stream model says where it is.
+    let h = request("textDocument/hover", 2, 66);
+    assert!(h.is_null() || !h["contents"]["value"].as_str().unwrap_or("").contains("not in GTA V"), "{h}");
+    let h = request("textDocument/hover", 5, 18);
+    assert!(h["contents"]["value"].as_str().unwrap().contains("stream file of `app`"), "{h}");
+    // Completion in a closed backtick, in one being typed, and in a plain field.
+    assert!(labels(&request("textDocument/completion", 0, 16)).contains(&"adder".to_string()));
+    assert!(labels(&request("textDocument/completion", 7, 20)).contains(&"my_addon_car".to_string()));
+    assert!(labels(&request("textDocument/completion", 2, 60)).contains(&"my_addon_car".to_string()));
+    // A RedM resource is not checked against GTA V's names.
+    let redm_file = to_uri(&redm.join("client.lua"));
+    let redm_text = "CreateVehicle(`adderr`, 0, 0, 0, 0, true, false)\n";
+    c.notify(
+        "textDocument/didOpen",
+        json!({ "textDocument": { "uri": redm_file, "languageId": "lua", "version": 1, "text": redm_text } }),
+    );
+    let d = loop {
+        let d = c.diagnostics();
+        if d["uri"] == redm_file {
+            break d;
+        }
+    };
+    assert!(d["diagnostics"].as_array().unwrap().iter().all(|x| x["code"] != "fivem/unknown-model"), "{d}");
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}

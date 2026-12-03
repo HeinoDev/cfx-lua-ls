@@ -189,7 +189,7 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ),
     (
         "fivem/unknown-model",
-        "A literal model name (`RequestModel`, `CreateObject`, `CreatePed`, ...; inside `joaat` / `GetHashKey` only in such an argument) that is neither a GTA V model nor a stream file of the workspace, reported only when a name within two edits exists (a typo): the model may come from a resource outside the workspace. Off with `\"cfx.gameAssets\": false`.",
+        "A model name that is neither a GTA V model nor a stream file of the workspace, reported only when a name within two edits exists (one for names of up to four letters), since the model may come from a resource outside the workspace. Checked: a string, `` `x` `` or `joaat('x')` / `GetHashKey('x')` in the model argument of a native (`RequestModel`, `CreateVehicle`, `IsVehicleModel`, `GetClosestObjectOfType`, ...) or of a spawn helper (`ESX.Game.SpawnVehicle`, `QBCore.Functions.SpawnVehicle`, `lib.requestModel`, `tgiCore.spawnVehicle`, ...); a hash in a table field named `model`, `...Model`, `vehicle`, `prop`, `ped` or `object`. Only completed and hovered: a plain string in such a field (it may name a phone or a display name), a `GetEntityModel(e)` comparison and the natives that ask whether an entity is a model or a model exists (`IsVehicleModel`, `IsModelValid`, ...), since asking about a model the server lacks is correct code. Not in RedM resources. Off with `\"cfx.gameAssets\": false`.",
     ),
     (
         "fivem/unknown-anim-dict",

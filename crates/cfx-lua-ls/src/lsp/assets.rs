@@ -11,6 +11,13 @@ use cfx_lua_ide::lint::Severity;
 const MAX: usize = 300;
 
 impl Server<'_> {
+    /// GTA V's model and animation names apply to the file: on in the
+    /// settings and not a RedM resource.
+    pub(super) fn game_assets(&self, uri: &lsp_types::Uri) -> bool {
+        self.diagnostics.lint.game_assets
+            && super::format::file_path(uri).is_none_or(|p| self.ws.info(&p).game != cfx_lua_ide::library::Game::Rdr3)
+    }
+
     pub(super) fn asset_completion(&self, doc: &Document, a: &AssetAt, offset: cfx_lua_ide::TextSize) -> lsp_types::CompletionResponse {
         let typed = doc.text[usize::from(a.content.start())..usize::from(offset)].to_ascii_lowercase();
         let matches = |n: &str| n.contains(&typed);
@@ -95,6 +102,19 @@ impl Server<'_> {
                 lines.push(format!("- stream file of `{resource}`: `{file}`{about}"));
             }
         };
+        if let Some(hash) = a.hash {
+            // A number: the names with that hash.
+            let names = cfx_lua_ide::assets::models_by_hash(&self.ws, hash);
+            if names.is_empty() {
+                return g
+                    .has_model_hash(hash)
+                    .then(|| format!("model hash `{hash:#010x}`\n\n- GTA V model (its name is not known)"));
+            }
+            for n in &names {
+                lines.push(format!("- `{n}`"));
+            }
+            return Some(format!("model hash `{hash:#010x}`\n\n{}", lines.join("\n")));
+        }
         let title = match a.role {
             AssetRole::Model => {
                 if g.has_model(name) {
@@ -127,6 +147,10 @@ impl Server<'_> {
             }
         };
         if lines.is_empty() {
+            // A plain string in a `model = '...'` field may name something else.
+            if !a.checked {
+                return None;
+            }
             lines.push("- not in GTA V's list nor in a stream folder of the workspace".into());
         }
         Some(format!("{title} `{name}`\n\n{}", lines.join("\n")))

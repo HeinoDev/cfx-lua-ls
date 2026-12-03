@@ -35,9 +35,11 @@ QBCore, Qbox and ESX. Written in Rust.
   (`Lua.hint.enable`, off by default, on in the screenshots) and type checks.
 - **Formatter.** EmmyLuaCodeStyle's style, from `.editorconfig`.
 - **GTA V model and animation names.** In `RequestModel`, `TaskPlayAnim` and
-  the other natives that take one, names complete from the game's own lists
-  and your stream files, hover says where a name comes from, and a clip its
-  dictionary does not have is flagged with a "did you mean".
+  the other natives that take one, in spawn helpers, model comparisons and
+  config fields like ``{ model = `adder` }``, names complete from the game's
+  own lists and your stream files, hover says where a name (or a hash number)
+  comes from, and a clip its dictionary does not have or a mistyped model is
+  flagged with a "did you mean".
 - **Asset viewer.** `.ydr`, `.yft`, `.ydd`, `.ytd` and `.ycd` files open with
   a click: models with their LODs and textures, texture dictionaries, and
   animation clips played on the freemode ped.

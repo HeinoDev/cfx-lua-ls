@@ -1566,7 +1566,8 @@ impl Workspace {
         let deprecated_msg = |name: &str, advice: &str| {
             if advice.is_empty() { format!("`{name}` is deprecated.") } else { format!("`{name}` is deprecated: {advice}") }
         };
-        if config.game_assets {
+        // GTA V's names: not for a RedM resource.
+        if config.game_assets && self.info(path).game != crate::library::Game::Rdr3 {
             crate::assets::lints(self, parse, text, &mut |code, range, message| push(code, range, message, None));
         }
         let mut arities = ArityCx { known: HashMap::new(), written: HashSet::new() };
