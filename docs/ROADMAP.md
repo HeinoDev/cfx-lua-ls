@@ -84,7 +84,10 @@ error ("invalid UTF-8 code").
     LuaCATS `@tag`, parameter and local declarations (`<const>`, `<close>`,
     function values), fields, methods, `goto` / labels. Uses of locals, globals and
     library globals wait for name resolution (phase 4); `` `hash` `` colours as a
-    string. Tokens over several lines go out one piece per line. Corpus: 4.3
+    string. `true`, `false` and `nil` get no token (LuaLS sends them only with
+    `Lua.semantic.keyword`, off by default): as `keyword` they took VS Code's
+    control-keyword colour, purple in Dark+ like `if`; the grammar's
+    `constant.language` colour stays (2026-12-04). Tokens over several lines go out one piece per line. Corpus: 4.3
     million tokens, ordered and disjoint; the largest file (800 KB) answers in
     54 ms through the server.
   - Done: VS Code extension in `editors/vscode` (vscode-languageclient 9, esbuild):

@@ -113,7 +113,10 @@ fn classify(t: &SyntaxToken, out: &mut Vec<HighlightToken>) {
     let range = t.text_range();
     let kind = t.kind();
     match kind {
-        TRUE_KW | FALSE_KW | NIL_KW => push(range, TokenType::Keyword, modifier::READONLY),
+        // No token, as in LuaLS without `Lua.semantic.keyword`: the editor's grammar
+        // colours them as constants. A `keyword` token takes the control-keyword
+        // colour in VS Code (purple in Dark+), the same as `if` and `end`.
+        TRUE_KW | FALSE_KW | NIL_KW => {}
         AND_KW | OR_KW | NOT_KW => push(range, TokenType::Operator, 0),
         LOCAL_KW => push(range, TokenType::Keyword, modifier::DECLARATION),
         _ if kind.is_keyword() => push(range, TokenType::Keyword, 0),
@@ -353,7 +356,7 @@ mod tests {
         let t = "local x = not true and 1 + 2.5 or nil";
         assert_eq!(of(t, "local"), [(TokenType::Keyword, DECLARATION)]);
         assert_eq!(of(t, "not"), [(TokenType::Operator, 0)]);
-        assert_eq!(of(t, "true"), [(TokenType::Keyword, READONLY)]);
+        assert!(of(t, "true").is_empty() && of(t, "nil").is_empty());
         assert_eq!(of(t, "1"), [(TokenType::Number, STATIC)]);
         assert_eq!(of(t, "2.5"), [(TokenType::Number, 0)]);
         assert_eq!(of(t, "+"), [(TokenType::Operator, 0)]);
