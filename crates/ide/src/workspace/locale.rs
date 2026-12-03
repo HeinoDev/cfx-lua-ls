@@ -20,11 +20,18 @@ use std::collections::{HashMap, HashSet};
 /// the text does not show.
 type Keys = Option<Vec<String>>;
 
+/// The same keys by language; `None` when a language name is computed.
+type ByLang = Option<Vec<(String, Vec<String>)>>;
+
+/// Each language of a resource with its keys, sorted by language.
+pub(super) type LangKeys = Vec<(String, HashSet<String>)>;
+
 /// What one file adds to its resource's translations.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Facts {
     /// `Locales[<lang>] = { ... }` keys.
     esx: Keys,
+    esx_by_lang: ByLang,
     /// The table the file returns at its top level (an ESX `locales/*.lua`):
     /// `Some(None)` when it returns something else.
     returned: Option<Keys>,
@@ -34,6 +41,7 @@ pub(super) struct Facts {
     /// `<x>.langs.<lang>` keys, and whether it writes such a table.
     langs: Keys,
     langs_found: bool,
+    langs_by_lang: ByLang,
     /// Global functions: name, the side of an `if IsDuplicityVersion()` branch
     /// around it (`None`: the file's), and whether it passes its first
     /// parameter to `t` as the key.
@@ -44,11 +52,13 @@ impl Default for Facts {
     fn default() -> Facts {
         Facts {
             esx: Some(Vec::new()),
+            esx_by_lang: Some(Vec::new()),
             returned: None,
             qb: Some(Vec::new()),
             qb_new: false,
             langs: Some(Vec::new()),
             langs_found: false,
+            langs_by_lang: Some(Vec::new()),
             functions: Vec::new(),
         }
     }
@@ -58,7 +68,7 @@ impl Facts {
     pub(super) fn read(text: &str, root: &SyntaxNode) -> Facts {
         let mut f = Facts::default();
         if text.contains("Locales") {
-            f.esx = esx_keys(text, root);
+            f.esx = esx_keys(text, root, &mut f.esx_by_lang);
         }
         if text.contains("return") {
             f.returned = returned_keys(text, root);
@@ -67,7 +77,7 @@ impl Facts {
             f.qb = qb_keys(text, root, &mut f.qb_new);
         }
         if text.contains("langs") {
-            f.langs = lang_keys(text, root, &mut f.langs_found);
+            f.langs = lang_keys(text, root, &mut f.langs_found, &mut f.langs_by_lang);
         }
         if text.contains("function") {
             t_wrappers(text, root, &mut f.functions);
@@ -156,6 +166,14 @@ fn table_keys(
     Some(())
 }
 
+/// Adds a language's keys to `by`; a computed language name turns it to `None`.
+fn add_lang(by: &mut ByLang, lang: Option<String>, keys: Vec<String>) {
+    match (by.as_mut(), lang) {
+        (Some(list), Some(lang)) => list.push((lang, keys)),
+        _ => *by = None,
+    }
+}
+
 /// The targets and values of an assignment, side by side.
 fn assignment(n: &SyntaxNode) -> Option<(Vec<SyntaxNode>, Vec<SyntaxNode>)> {
     let targets = n.children().find(|c| c.kind() == VAR_LIST)?.children().collect();
@@ -173,8 +191,8 @@ fn rooted_at(text: &str, n: &SyntaxNode, name: &str) -> bool {
     is_name(text, &cur, name)
 }
 
-/// ESX: the keys of `Locales[<lang>] = { ... }`.
-fn esx_keys(text: &str, root: &SyntaxNode) -> Keys {
+/// ESX: the keys of `Locales[<lang>] = { ... }`, also by language in `by`.
+fn esx_keys(text: &str, root: &SyntaxNode, by: &mut ByLang) -> Keys {
     let mut out = Vec::new();
     for n in root.descendants() {
         match n.kind() {
@@ -185,15 +203,18 @@ fn esx_keys(text: &str, root: &SyntaxNode) -> Keys {
                     if is_name(text, t, "Locales") {
                         return None;
                     }
-                    let Some((base, _)) = index(text, t) else { continue };
+                    let Some((base, lang)) = index(text, t) else { continue };
                     if is_name(text, &base, "Locales") {
+                        let mut keys = Vec::new();
                         table_keys(
                             text,
                             values.get(i).filter(|v| v.kind() == TABLE_EXPR)?,
                             Nesting::Top,
                             None,
-                            &mut out,
+                            &mut keys,
                         )?;
+                        out.extend(keys.iter().cloned());
+                        add_lang(by, lang, keys);
                     } else if rooted_at(text, t, "Locales") {
                         return None;
                     }
@@ -299,7 +320,7 @@ fn qb_keys(text: &str, root: &SyntaxNode, found: &mut bool) -> Keys {
 
 /// `<x>.langs.<lang> = { ... }`, `<x>.langs = { <lang> = { ... } }` and
 /// `<x>.langs.<lang>.<key> = v`; `found` when the file writes one.
-fn lang_keys(text: &str, root: &SyntaxNode, found: &mut bool) -> Keys {
+fn lang_keys(text: &str, root: &SyntaxNode, found: &mut bool, by: &mut ByLang) -> Keys {
     let mut out = Vec::new();
     let is_langs = |n: &SyntaxNode| index(text, n).is_some_and(|(_, k)| k.as_deref() == Some("langs"));
     for n in root.descendants().filter(|n| n.kind() == ASSIGN_STAT) {
@@ -310,20 +331,28 @@ fn lang_keys(text: &str, root: &SyntaxNode, found: &mut bool) -> Keys {
             if key.as_deref() == Some("langs") {
                 *found = true;
                 for field in value?.children() {
+                    let mut keys = Vec::new();
                     table_keys(
                         text,
                         &field_value(&field).filter(|v| v.kind() == TABLE_EXPR)?,
                         Nesting::Both,
                         None,
-                        &mut out,
+                        &mut keys,
                     )?;
+                    out.extend(keys.iter().cloned());
+                    let lang = field.children_with_tokens().find(|e| e.kind() == NAME).map(|e| e.to_string());
+                    add_lang(by, lang, keys);
                 }
             } else if is_langs(&base) {
                 *found = true;
-                table_keys(text, value?, Nesting::Both, None, &mut out)?;
-            } else if index(text, &base).is_some_and(|(b, _)| is_langs(&b)) {
+                let mut keys = Vec::new();
+                table_keys(text, value?, Nesting::Both, None, &mut keys)?;
+                out.extend(keys.iter().cloned());
+                add_lang(by, key, keys);
+            } else if let Some((_, lang)) = index(text, &base).filter(|(b, _)| is_langs(b)) {
                 *found = true;
-                out.push(key?);
+                out.push(key.clone()?);
+                add_lang(by, lang, vec![key?]);
             }
         }
     }
@@ -393,6 +422,9 @@ fn overlap(a: FileSide, b: FileSide) -> bool {
 /// The keys of a resource's own `t` and the functions that pass a key to it.
 pub(super) struct OwnLang {
     pub keys: HashSet<String>,
+    /// The keys of each language, when there are two or more and every
+    /// language's name is written out; else empty.
+    pub by_lang: LangKeys,
     /// Global functions passing their first parameter to `t`, by the side they
     /// run on.
     wrappers: Vec<(String, FileSide)>,
@@ -408,6 +440,26 @@ impl OwnLang {
                     && (matches!(s, FileSide::Shared | FileSide::Unknown) || (side != FileSide::Shared && *s == side))
             })
     }
+}
+
+/// Merges the languages of a resource's files; empty with fewer than two
+/// languages or when a file computes a language's name.
+fn merge_langs<'a>(lists: impl Iterator<Item = &'a ByLang>) -> LangKeys {
+    let mut by: HashMap<String, HashSet<String>> = HashMap::new();
+    for list in lists {
+        let Some(list) = list else { return Vec::new() };
+        for (lang, keys) in list {
+            by.entry(lang.clone()).or_default().extend(keys.iter().cloned());
+        }
+    }
+    let mut out: LangKeys = by.into_iter().collect();
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    if out.len() < 2 { Vec::new() } else { out }
+}
+
+/// The languages of `by_lang` that lack `key` (a key some language has).
+pub(super) fn lacking<'a>(by_lang: &'a [(String, HashSet<String>)], key: &str) -> Vec<&'a str> {
+    by_lang.iter().filter(|(_, keys)| !keys.contains(key)).map(|(l, _)| l.as_str()).collect()
 }
 
 impl Workspace {
@@ -426,8 +478,11 @@ impl Workspace {
     }
 
     /// Every ESX translation key of the resource, when it loads
-    /// `@es_extended/locale.lua` and does not define the functions itself.
-    pub(super) fn esx_locale_keys(&self, id: usize) -> Option<HashSet<String>> {
+    /// `@es_extended/locale.lua` and does not define the functions itself, and
+    /// the keys of each language (empty with fewer than two, or when a
+    /// language's name is computed). A `locales/<lang>.lua` that returns a
+    /// table is that language.
+    pub(super) fn esx_locale_keys(&self, id: usize) -> Option<(HashSet<String>, LangKeys)> {
         if !self.loads(id, "@es_extended/locale.lua")
             || ["_U", "_", "Translate", "TranslateCap"].iter().any(|n| self.defines(id, n))
         {
@@ -442,7 +497,20 @@ impl Workspace {
                 keys.extend(returned.clone()?);
             }
         }
-        (!keys.is_empty()).then_some(keys)
+        let lists: Vec<ByLang> = self
+            .entries(id)
+            .map(|e| {
+                let mut list = e.locale.esx_by_lang.clone()?;
+                if e.rel.to_lowercase().starts_with("locales/")
+                    && let Some(Some(returned)) = &e.locale.returned
+                {
+                    let file = e.rel.rsplit('/').next().unwrap_or_default();
+                    list.push((file.rsplit_once('.').map_or(file, |(s, _)| s).to_string(), returned.clone()));
+                }
+                Some(list)
+            })
+            .collect();
+        (!keys.is_empty()).then(|| (keys, merge_langs(lists.iter())))
     }
 
     /// Every qb-core phrase key of the resource, when it loads
@@ -483,6 +551,7 @@ impl Workspace {
             })
             .map(|(n, s, _)| (n.to_string(), *s))
             .collect();
-        Some(OwnLang { keys, wrappers })
+        let by_lang = merge_langs(self.entries(id).map(|e| &e.locale.langs_by_lang));
+        Some(OwnLang { keys, by_lang, wrappers })
     }
 }

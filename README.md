@@ -108,7 +108,7 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**136 rules.** Every LuaLS diagnostic, plus 73 of its own, reported as you type:
+**138 rules.** Every LuaLS diagnostic, plus 75 of its own, reported as you type:
 
 ![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 

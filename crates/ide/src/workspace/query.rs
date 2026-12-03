@@ -1573,7 +1573,7 @@ impl Workspace {
         let mut arities = ArityCx { known: HashMap::new(), written: HashSet::new() };
         let mut locale_keys: Option<Option<HashSet<String>>> = None;
         let mut translations: Option<Option<usize>> = None;
-        let mut esx_keys: Option<Option<HashSet<String>>> = None;
+        let mut esx_keys: Option<Option<(HashSet<String>, super::locale::LangKeys)>> = None;
         let mut qb_keys: Option<Option<HashSet<String>>> = None;
         let mut own_lang: Option<Option<super::locale::OwnLang>> = None;
         let mut ai_lib: Option<Option<(usize, String)>> = None;
@@ -1633,12 +1633,28 @@ impl Workspace {
                     .skip_while(|t| t.kind() != COLON)
                     .find(|t| t.kind() == NAME)
                     .map(|t| t.text().to_string());
+                // A key some languages have and others lack.
+                let lacking = |by_lang: &[(String, HashSet<String>)], code: &'static str, shows: &str| {
+                    let langs = super::locale::lacking(by_lang, key);
+                    (!langs.is_empty()).then(|| {
+                        let named = langs.iter().take(4).map(|l| format!("`{l}`")).collect::<Vec<_>>().join(", ");
+                        let more = if langs.len() > 4 { format!(" and {} more", langs.len() - 4) } else { String::new() };
+                        let first = langs[0];
+                        let shows = shows.replace("<lang>", first);
+                        (code, format!("`{key}` is missing from {named}{more}; other languages of the resource have it. With `{first}` chosen it shows as {shows}."))
+                    })
+                };
                 let found = match (n.kind(), method.as_deref()) {
                     (CALL_EXPR, _) if matches!(name, "_U" | "_" | "Translate" | "TranslateCap") => esx_keys
                         .get_or_insert_with(|| self.esx_locale_keys(id))
                         .as_ref()
-                        .filter(|keys| !keys.contains(key))
-                        .map(|_| ("esx/missing-locale", format!("No locale file of the resource has `{key}`: ESX shows `Translation [<lang>][{key}] does not exist`."))),
+                        .and_then(|(keys, by_lang)| {
+                            if keys.contains(key) {
+                                lacking(by_lang, "esx/incomplete-locale", &format!("`Translation [<lang>][{key}] does not exist`"))
+                            } else {
+                                Some(("esx/missing-locale", format!("No locale file of the resource has `{key}`: ESX shows `Translation [<lang>][{key}] does not exist`.")))
+                            }
+                        }),
                     (METHOD_CALL_EXPR, Some("t")) if name == "Lang" => qb_keys
                         .get_or_insert_with(|| self.qb_locale_keys(id))
                         .as_ref()
@@ -1647,8 +1663,14 @@ impl Workspace {
                     (CALL_EXPR, _) => own_lang
                         .get_or_insert_with(|| self.own_lang(id))
                         .as_ref()
-                        .filter(|own| own.takes_key(name, cx.side) && !own.keys.contains(key))
-                        .map(|_| ("fivem/missing-translation", format!("No language table of the resource (`<config>.langs.<lang>`) has `{key}`."))),
+                        .filter(|own| own.takes_key(name, cx.side))
+                        .and_then(|own| {
+                            if own.keys.contains(key) {
+                                lacking(&own.by_lang, "fivem/incomplete-translation", &format!("`[{key}] Missing translation`"))
+                            } else {
+                                Some(("fivem/missing-translation", format!("No language table of the resource (`<config>.langs.<lang>`) has `{key}`.")))
+                            }
+                        }),
                     _ => None,
                 };
                 if let Some((code, message)) = found {
@@ -3029,6 +3051,12 @@ mod tests {
         assert_eq!(hits(&ws, "qb/c.lua", "qb/missing-locale"), ["'error'", "'nope'"]);
         assert_eq!(hits(&ws, "own/c.lua", "fivem/missing-translation"), ["'NOPE'", "'company.nope'", "'MISSING'"]);
         assert_eq!(hits(&ws, "own/s.lua", "fivem/missing-translation"), ["'NOPE_S'"]);
+        // A key one language has and another lacks, where the code asks for it.
+        assert_eq!(
+            hits(&ws, "own/c.lua", "fivem/incomplete-translation"),
+            ["'HELLO'", "'ONLY_TR'", "'company'", "'company.noMoney'", "'HELLO'"]
+        );
+        assert_eq!(hits(&ws, "esx/c.lua", "esx/incomplete-locale"), ["'hello'", "'bye'", "'only_de'"]);
         // A key added in the editor (a file that writes no global): other files' diagnostics change.
         let de = "Lang:extend({ success = { done = 'Fertig' }, nope = 'Nein' })\n";
         assert!(ws.update(&root.join("qb/locales/de.lua"), de));

@@ -295,6 +295,8 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ("ox/missing-locale", "`locale('key')` with a key none of the resource's `locales/*.json` files has: ox_lib returns the key itself."),
     ("esx/missing-locale", "`_U('key')` / `TranslateCap('key')` with a key none of the resource's ESX locale tables has: ESX shows `Translation [<lang>][key] does not exist`."),
     ("qb/missing-locale", "`Lang:t('key')` with a key none of the resource's `Locale:new` phrases has: qb-core prints a warning and returns the key itself."),
+    ("esx/incomplete-locale", "`_U('key')` with a key one ESX locale of the resource has and another lacks: with that language ESX shows `Translation [<lang>][key] does not exist`. Only keys the code asks for count."),
+    ("fivem/incomplete-translation", "`t('key')` with a key one `<config>.langs.<lang>` table of the resource has and another lacks: with that language the player sees `[key] Missing translation`. Only keys the code asks for count."),
     ("fivem/missing-translation", "`t('key')` (the resource's own translation function, or a function passing its first parameter to it) with a key none of the resource's `<config>.langs.<lang>` tables has."),
     ("ox/cache-playerid", "ox_lib keeps the local player id in `cache.playerId`."),
     ("ox/cache-serverid", "ox_lib keeps the local player's server id in `cache.serverId`."),

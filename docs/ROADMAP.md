@@ -799,6 +799,19 @@ error ("invalid UTF-8 code").
   run time (`_U('x_' .. n)`), tables written with a computed key (the rule
   turns off for that resource), and a translation function another resource
   exports.
+- Keys one language lacks (2026-12-04): `fivem/incomplete-translation`
+  (warning) and `esx/incomplete-locale` (hint) at the call, when the key is in
+  some language of the resource and not in another. A first version compared
+  each language table with the union of all languages and reported on the
+  table: 318 ESX findings, most of them keys left in some locales that no code
+  asks for any more (`esx_identity`'s `create_a_character` flagged in every
+  language). Asking only for keys the code uses removed that noise. On the
+  five corpora: 14 in one tgiann script whose `en.lua` lacks every key added
+  after its first version (all confirmed by grep), 376 ESX hints in the
+  official addons (`esx_property`'s `fr.lua` has no `height`, and so on;
+  checked by hand on several). qb-core is left out: its `Lang:t` falls back to
+  the fallback locale. The empty `en.lua` of tgiann-support (fixed on
+  2026-12-04) is the case this was made for.
 
 ## Design decisions
 
