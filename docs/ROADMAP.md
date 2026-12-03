@@ -762,10 +762,15 @@ error ("invalid UTF-8 code").
   `<config>.langs.<lang>` tables, plus functions passing their first
   parameter to it, by side) are done. Each file's keys are read once with its
   summary, so a check costs nothing measurable (corpus A 4.1 s before and
-  after). On the five test corpora: 36 findings, every one a key no language
-  file has (ESX addons' own bugs, and keys missing from tgiann language
-  files); 357 `Lang:t` calls in six qbcore-framework resources gave none, and
-  a key planted there was found. Still not checked, on purpose: keys built at
+  after). On the five test corpora: 20 findings (17 places; the ESX addons
+  are in two corpora), every one a key no language file has: the ESX addons'
+  own bugs, keys missing from tgiann language files, and in an old
+  tgiann-core `company.noMoney` (only `noMoneyCompany` exists) and
+  `company.removeCommandParamDesc` (it is under `company.command`). The `_U`
+  users of the other corpora define `_U` themselves (rcore, gksphone), so the
+  rule stays off there. 357 `Lang:t` calls in six qbcore-framework resources
+  gave none, and a key planted there was found. A language file edited in the
+  editor re-checks the open files. Still not checked, on purpose: keys built at
   run time (`_U('x_' .. n)`), tables written with a computed key (the rule
   turns off for that resource), and a translation function another resource
   exports.

@@ -881,7 +881,13 @@ impl Workspace {
         let changed = self
             .files
             .get(&key(path))
-            .is_none_or(|e| e.globals != s.globals || e.uses != s.uses || e.escrow != s.escrow || !e.api.same_shape(&s.api));
+            .is_none_or(|e| {
+                e.globals != s.globals
+                    || e.uses != s.uses
+                    || e.escrow != s.escrow
+                    || !e.api.same_shape(&s.api)
+                    || e.locale != s.locale
+            });
         self.insert(path, s);
         changed
     }

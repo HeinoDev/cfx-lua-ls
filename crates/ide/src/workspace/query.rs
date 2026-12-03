@@ -3022,12 +3022,16 @@ mod tests {
             "print(t('HELLO'), t('ONLY_TR'), t('NOPE'), t('company'), t('company.noMoney'), t('company.nope'))\nNotify('MISSING', 'error')\nNotify('HELLO')\n",
         );
         write(&root, "own/s.lua", "print(t('NOPE_S'))\nNotify('a string, not a key', 'MISSING')\n");
-        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let mut ws = Workspace::scan(std::slice::from_ref(&root));
         assert_eq!(hits(&ws, "esx/c.lua", "esx/missing-locale"), ["'nope'", "'nope2'"]);
         assert!(hits(&ws, "esx2/c.lua", "esx/missing-locale").is_empty());
         assert_eq!(hits(&ws, "qb/c.lua", "qb/missing-locale"), ["'error'", "'nope'"]);
         assert_eq!(hits(&ws, "own/c.lua", "fivem/missing-translation"), ["'NOPE'", "'company.nope'", "'MISSING'"]);
         assert_eq!(hits(&ws, "own/s.lua", "fivem/missing-translation"), ["'NOPE_S'"]);
+        // A key added in the editor (a file that writes no global): other files' diagnostics change.
+        let de = "Lang:extend({ success = { done = 'Fertig' }, nope = 'Nein' })\n";
+        assert!(ws.update(&root.join("qb/locales/de.lua"), de));
+        assert_eq!(hits(&ws, "qb/c.lua", "qb/missing-locale"), ["'error'"]);
         std::fs::remove_dir_all(&root).unwrap();
     }
 
