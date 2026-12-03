@@ -14,11 +14,12 @@ QBCore, Qbox and ESX. Written in Rust.
 - **Light.** Checking 586 files takes about 85 MB where lua-language-server
   takes a gigabyte, and runs about 25 times faster
   ([numbers](https://github.com/TGIANN/cfx-lua-ls#speed-and-memory)).
-- **133 rules.** Every LuaLS diagnostic, plus 70 of its own: code that breaks on
+- **136 rules.** Every LuaLS diagnostic, plus 73 of its own: code that breaks on
   Lua 5.5 (FiveM for GTA V Enhanced), client values passed
   unchecked into money and item calls, values joined into SQL text, unknown
   exports, events fired with the wrong arguments, natives on the wrong side,
-  ox_lib's `cache` values, performance traps
+  ox_lib's `cache` values, translation keys no language file has,
+  performance traps
   ([full list](https://github.com/TGIANN/cfx-lua-ls/blob/main/docs/RULES.md)).
 - **ox_lib aware.** `lib.` completes ox_lib's modules for the file's side;
   `PlayerPedId()` becomes `cache.ped` in one key.

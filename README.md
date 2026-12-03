@@ -108,7 +108,7 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**133 rules.** Every LuaLS diagnostic, plus 70 of its own, reported as you type:
+**136 rules.** Every LuaLS diagnostic, plus 73 of its own, reported as you type:
 
 ![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 
@@ -118,7 +118,8 @@ off by default, on in the screenshots), and type checks
 | FiveM API | `fivem/unknown-export`, `fivem/wrong-side-native`, `fivem/event-argument-count`, `fivem/manifest-missing-file` |
 | game assets | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict` |
 | Lua 5.5 (GTA V Enhanced) | `fivem/lua55-global-name`, `fivem/lua55-for-variable`, `fivem/lua55-nil-error` |
-| ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/missing-locale`, ... |
+| ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/callback`, ... |
+| translations | `ox/missing-locale`, `esx/missing-locale`, `qb/missing-locale`, `fivem/missing-translation` |
 | ai-lib | `ai/wrong-side`, `ai/cache-ped`, `ai/cache-vehicle`, ... |
 | performance | `perf/concat-in-loop`, `perf/closure-in-loop`, `perf/table-insert-append`, ... |
 | frameworks | `qb/core-object-event`, `esx/shared-object-event`, and the frameworks' own `---@deprecated` notes |

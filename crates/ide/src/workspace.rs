@@ -6,6 +6,7 @@
 //! both) and through the manifest's `@resource/file.lua` imports. Closed files keep
 //! only this summary, never a tree.
 
+mod locale;
 mod query;
 pub(crate) use query::distance;
 mod ts;
@@ -113,6 +114,7 @@ struct FileEntry {
     uses: HashSet<String>,
     escrow: bool,
     api: FileApi,
+    locale: locale::Facts,
 }
 
 #[derive(Debug)]
@@ -420,11 +422,19 @@ struct Summary {
     /// Loads Lua code at run time (`load`, `require`, `lib.load`, `lib.require`):
     /// files its manifest does not list may still run.
     loader: bool,
+    locale: locale::Facts,
 }
 
 fn summarize(text: &str) -> Summary {
     if is_escrow(text) {
-        return Summary { globals: HashSet::new(), uses: HashSet::new(), escrow: true, loader: false, api: FileApi::default() };
+        return Summary {
+            globals: HashSet::new(),
+            uses: HashSet::new(),
+            escrow: true,
+            loader: false,
+            api: FileApi::default(),
+            locale: locale::Facts::default(),
+        };
     }
     let parse = crate::parse(text);
     let names = crate::names(&parse, text);
@@ -434,7 +444,15 @@ fn summarize(text: &str) -> Summary {
         || text.contains("lib.load(")
         || text.contains("lib.require(");
     let api = crate::api::file_api(&parse, text, &names);
-    Summary { globals: global_writes(&parse, text, &names).into_iter().collect(), uses, escrow: false, loader, api }
+    let locale = locale::Facts::read(text, &parse.syntax());
+    Summary {
+        globals: global_writes(&parse, text, &names).into_iter().collect(),
+        uses,
+        escrow: false,
+        loader,
+        api,
+        locale,
+    }
 }
 
 impl Workspace {
@@ -646,7 +664,7 @@ impl Workspace {
     }
 
     fn insert(&mut self, path: &Path, s: Summary) {
-        let Summary { globals, uses, escrow, loader, api } = s;
+        let Summary { globals, uses, escrow, loader, api, locale } = s;
         let k = key(path);
         if let Some(old) = self.files.remove(&k) {
             self.forget(&k, &old.api);
@@ -695,7 +713,8 @@ impl Workspace {
             }
             side = r.manifest.side(&rel);
         }
-        self.files.insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api });
+        self.files
+            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, locale });
     }
 
     /// A deleted file; `true` when other files' diagnostics may change. A deleted

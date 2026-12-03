@@ -755,10 +755,20 @@ error ("invalid UTF-8 code").
 
 ## Open gaps
 
-- `ox/missing-locale` reads only ox_lib's `locale('key')` against `locales/*.json`;
-  ESX `_U` / `TranslateCap` with Lua locale tables, QBCore `Lang:t` and a
-  resource's own language tables (`config.langs[config.lang].key`) are not
-  checked.
+- Translation keys: `ox/missing-locale` (ox_lib JSON), `esx/missing-locale`
+  (`Locales['en'] = {...}` and `locales/*.lua` files that return a table),
+  `qb/missing-locale` (`Locale:new` / `Lang:extend` phrases, nested keys
+  joined with `.`) and `fivem/missing-translation` (a resource's own `t` over
+  `<config>.langs.<lang>` tables, plus functions passing their first
+  parameter to it, by side) are done. Each file's keys are read once with its
+  summary, so a check costs nothing measurable (corpus A 4.1 s before and
+  after). On the five test corpora: 36 findings, every one a key no language
+  file has (ESX addons' own bugs, and keys missing from tgiann language
+  files); 357 `Lang:t` calls in six qbcore-framework resources gave none, and
+  a key planted there was found. Still not checked, on purpose: keys built at
+  run time (`_U('x_' .. n)`), tables written with a computed key (the rule
+  turns off for that resource), and a translation function another resource
+  exports.
 
 ## Design decisions
 

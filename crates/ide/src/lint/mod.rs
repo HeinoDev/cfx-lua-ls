@@ -164,6 +164,9 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/sandbox-setlocale", Some(Severity::Warning)),
     ("security/sql-concatenation", Some(Severity::Warning)),
     ("ox/missing-locale", Some(Severity::Warning)),
+    ("esx/missing-locale", Some(Severity::Warning)),
+    ("qb/missing-locale", Some(Severity::Warning)),
+    ("fivem/missing-translation", Some(Severity::Warning)),
     // Exports, NUI and frameworks
     ("fivem/unknown-export", Some(Severity::Warning)),
     ("fivem/unknown-anim-clip", Some(Severity::Warning)),

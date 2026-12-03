@@ -1571,6 +1571,10 @@ impl Workspace {
         }
         let mut arities = ArityCx { known: HashMap::new(), written: HashSet::new() };
         let mut locale_keys: Option<Option<HashSet<String>>> = None;
+        let mut translations: Option<Option<usize>> = None;
+        let mut esx_keys: Option<Option<HashSet<String>>> = None;
+        let mut qb_keys: Option<Option<HashSet<String>>> = None;
+        let mut own_lang: Option<Option<super::locale::OwnLang>> = None;
         let mut ai_lib: Option<Option<(usize, String)>> = None;
         arities.written = names
             .refs
@@ -1609,6 +1613,45 @@ impl Workspace {
             if matches!(n.kind(), CALL_EXPR | METHOD_CALL_EXPR) {
                 for (code, range, message) in self.arity_lints(&q, &cx, text, names, &n, &mut arities) {
                     push(code, range, message, None);
+                }
+            }
+            // ESX `_U('key')`, qb-core `Lang:t('key')` and the resource's own `t('key')`.
+            if matches!(n.kind(), CALL_EXPR | METHOD_CALL_EXPR)
+                && let Some(callee) = n.first_child().filter(|c| c.kind() == NAME_EXPR)
+                && callee.first_token().is_some_and(|t| api::is_global(names, t.text_range()))
+                && let Some(first) = n.children().find(|c| c.kind() == ARG_LIST).and_then(|a| a.children().next())
+                && first.kind() == LITERAL_EXPR
+                && let Some(key) = crate::util::unquote(text[first.text_range()].trim()).filter(|k| !k.contains('\\'))
+                && let Some(id) = translations.get_or_insert_with(|| self.locale_resource(&cx))
+            {
+                let id = *id;
+                let name = &text[callee.text_range()];
+                let method = n
+                    .children_with_tokens()
+                    .filter_map(|e| e.into_token())
+                    .skip_while(|t| t.kind() != COLON)
+                    .find(|t| t.kind() == NAME)
+                    .map(|t| t.text().to_string());
+                let found = match (n.kind(), method.as_deref()) {
+                    (CALL_EXPR, _) if matches!(name, "_U" | "_" | "Translate" | "TranslateCap") => esx_keys
+                        .get_or_insert_with(|| self.esx_locale_keys(id))
+                        .as_ref()
+                        .filter(|keys| !keys.contains(key))
+                        .map(|_| ("esx/missing-locale", format!("No locale file of the resource has `{key}`: ESX shows `Translation [<lang>][{key}] does not exist`."))),
+                    (METHOD_CALL_EXPR, Some("t")) if name == "Lang" => qb_keys
+                        .get_or_insert_with(|| self.qb_locale_keys(id))
+                        .as_ref()
+                        .filter(|keys| !keys.contains(key))
+                        .map(|_| ("qb/missing-locale", format!("No `Locale:new` phrases of the resource have `{key}`: `Lang:t` prints a warning and returns the key itself."))),
+                    (CALL_EXPR, _) => own_lang
+                        .get_or_insert_with(|| self.own_lang(id))
+                        .as_ref()
+                        .filter(|own| own.takes_key(name, cx.side) && !own.keys.contains(key))
+                        .map(|_| ("fivem/missing-translation", format!("No language table of the resource (`<config>.langs.<lang>`) has `{key}`."))),
+                    _ => None,
+                };
+                if let Some((code, message)) = found {
+                    push(code, first.text_range(), message, None);
                 }
             }
             match n.kind() {
@@ -2360,6 +2403,23 @@ impl Workspace {
         None
     }
 
+    /// The resource of a file the missing-locale rules look at: listed by its
+    /// manifest, not escrow, and not imported by another resource
+    /// (`@res/file.lua`), where the loading resource's files would count.
+    fn locale_resource(&self, cx: &Cx) -> Option<usize> {
+        let id = cx.res?;
+        let r = &self.resources[id];
+        if r.escrow || r.manifest.dynamic || matches!(cx.side, FileSide::Unknown) {
+            return None;
+        }
+        let rel = &self.files.get(cx.file.as_str())?.rel;
+        let import = format!("@{}/{}", r.name, rel).to_lowercase();
+        if self.resources.iter().any(|o| o.manifest.entries.iter().any(|e| e.value.to_lowercase() == import)) {
+            return None;
+        }
+        Some(id)
+    }
+
     /// Every key of the resource's ox_lib locale files (`locales/*.json`,
     /// nested objects flattened with `.` as ox_lib does), or `None` when the
     /// resource does not load ox_lib, defines its own `locale`, adds keys at
@@ -2368,14 +2428,8 @@ impl Workspace {
     /// resource imports (`@res/file.lua`): elsewhere `locale` reads the loading
     /// resource's files.
     fn locale_keys(&self, cx: &Cx) -> Option<HashSet<String>> {
-        let r = &self.resources[cx.res?];
-        let ox = r.manifest.entries.iter().any(|e| e.value.eq_ignore_ascii_case("@ox_lib/init.lua"));
-        if !ox || r.escrow || r.manifest.dynamic || matches!(cx.side, FileSide::Unknown) {
-            return None;
-        }
-        let rel = &self.files.get(cx.file.as_str())?.rel;
-        let import = format!("@{}/{}", r.name, rel).to_lowercase();
-        if self.resources.iter().any(|o| o.manifest.entries.iter().any(|e| e.value.to_lowercase() == import)) {
+        let r = &self.resources[self.locale_resource(cx)?];
+        if !r.manifest.entries.iter().any(|e| e.value.eq_ignore_ascii_case("@ox_lib/init.lua")) {
             return None;
         }
         let manifest = ["fxmanifest.lua", "__resource.lua"].iter().find_map(|m| std::fs::read_to_string(r.root.join(m)).ok())?;
@@ -2886,6 +2940,94 @@ mod tests {
         assert_eq!(hits("app/c.lua"), ["'nope'", "'menu'"]);
         assert!(hits("app/lib.lua").is_empty());
         assert!(hits("app/module.lua").is_empty());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn translation_keys_of_esx_qb_and_own_tables() {
+        let root = std::env::temp_dir().join(format!("cfx-translate-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let hits = |ws: &Workspace, file: &str, code: &str| {
+            let text = std::fs::read_to_string(root.join(file)).unwrap();
+            let p = crate::parse(&text);
+            let n = crate::names(&p, &text);
+            crate::workspace::lint_file(ws, &root.join(file), &p, &text, &n, &crate::lint::LintConfig::default())
+                .into_iter()
+                .filter(|l| l.code == code)
+                .map(|l| text[l.range].to_string())
+                .collect::<Vec<_>>()
+        };
+        // ESX: `Locales[...]` in a listed file and a table a `locales/` file returns.
+        write(&root, "es_extended/fxmanifest.lua", "shared_script 'locale.lua'\n");
+        write(&root, "es_extended/locale.lua", "Locales = {}\nfunction _U(s) return s end\n");
+        write(
+            &root,
+            "esx/fxmanifest.lua",
+            "shared_scripts { '@es_extended/locale.lua', 'locales/en.lua' }\nclient_script 'c.lua'\n",
+        );
+        write(&root, "esx/locales/en.lua", "Locales['en'] = { ['hello'] = 'Hi', bye = 'Bye' }\n");
+        write(&root, "esx/locales/de.lua", "return { only_de = 'Nur' }\n");
+        write(
+            &root,
+            "esx/c.lua",
+            "print(_U('hello'), _U('bye'), TranslateCap('only_de'), _U('nope'), _('nope2'), _U(k))\n",
+        );
+        // A computed key: no rule for the resource.
+        write(
+            &root,
+            "esx2/fxmanifest.lua",
+            "shared_scripts { '@es_extended/locale.lua', 'locales/en.lua' }\nclient_script 'c.lua'\n",
+        );
+        write(&root, "esx2/locales/en.lua", "Locales['en'] = { [Config.Key] = 'x' }\n");
+        write(&root, "esx2/c.lua", "print(_U('nope'))\n");
+        // qb-core: nested phrases through a local, every language.
+        write(&root, "qb-core/fxmanifest.lua", "shared_script 'shared/locale.lua'\n");
+        write(&root, "qb-core/shared/locale.lua", "Locale = {}\n");
+        write(
+            &root,
+            "qb/fxmanifest.lua",
+            "shared_scripts { '@qb-core/shared/locale.lua', 'locales/*.lua' }\nclient_script 'c.lua'\n",
+        );
+        write(
+            &root,
+            "qb/locales/en.lua",
+            "local Translations = { error = { no_money = 'No money' }, info = 'Info' }\nLang = Lang or Locale:new({ phrases = Translations, warnOnMissing = true })\n",
+        );
+        write(&root, "qb/locales/de.lua", "Lang:extend({ success = { done = 'Fertig' } })\n");
+        write(
+            &root,
+            "qb/c.lua",
+            "print(Lang:t('error.no_money'), Lang:t('info'), Lang:t('success.done'), Lang:t('error'), Lang:t('nope'))\n",
+        );
+        // The resource's own `t` and a wrapper that only passes the key on the client.
+        write(
+            &root,
+            "own/fxmanifest.lua",
+            "shared_scripts { 'languages/*.lua', 'shared/lang.lua' }\nclient_script 'c.lua'\nserver_script 's.lua'\n",
+        );
+        write(
+            &root,
+            "own/languages/en.lua",
+            "config.langs.en = { HELLO = 'Hi', company = { noMoney = 'No money' } }\n",
+        );
+        write(&root, "own/languages/tr.lua", "config.langs['tr'] = { ONLY_TR = 'Selam' }\n");
+        write(
+            &root,
+            "own/shared/lang.lua",
+            "function t(msg, ...) return config.langs[config.lang][msg] end\nif not IsDuplicityVersion() then\n  function Notify(msg, kind) notif(t(msg), kind) end\nelse\n  function Notify(src, ...) TriggerClientEvent('n', src, ...) end\nend\n",
+        );
+        write(
+            &root,
+            "own/c.lua",
+            "print(t('HELLO'), t('ONLY_TR'), t('NOPE'), t('company'), t('company.noMoney'), t('company.nope'))\nNotify('MISSING', 'error')\nNotify('HELLO')\n",
+        );
+        write(&root, "own/s.lua", "print(t('NOPE_S'))\nNotify('a string, not a key', 'MISSING')\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        assert_eq!(hits(&ws, "esx/c.lua", "esx/missing-locale"), ["'nope'", "'nope2'"]);
+        assert!(hits(&ws, "esx2/c.lua", "esx/missing-locale").is_empty());
+        assert_eq!(hits(&ws, "qb/c.lua", "qb/missing-locale"), ["'error'", "'nope'"]);
+        assert_eq!(hits(&ws, "own/c.lua", "fivem/missing-translation"), ["'NOPE'", "'company.nope'", "'MISSING'"]);
+        assert_eq!(hits(&ws, "own/s.lua", "fivem/missing-translation"), ["'NOPE_S'"]);
         std::fs::remove_dir_all(&root).unwrap();
     }
 
