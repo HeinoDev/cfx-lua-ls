@@ -46,7 +46,8 @@ QBCore, Qbox and ESX. Written in Rust.
   animation clips played on the freemode ped.
 - **Stream folder audit.** **CfxLua: Check Stream Folders** lists files the
   game cannot load, files over FiveM's 16 MiB warning with their largest
-  textures, and file names streamed twice.
+  textures, file names streamed twice, and vehicles a `vehicles.meta` defines
+  with no model.
 
 ![Hovering PlayerPedId() shows the cache.ped suggestion and the native's docs; Ctrl+. offers "Use cache.ped" and applies it](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/quick-fix.gif)
 

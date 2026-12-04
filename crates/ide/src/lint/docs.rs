@@ -215,7 +215,7 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
         "qb/unchecked-player",
         "A QBCore / Qbox player from `Functions.GetPlayer`, `GetPlayerByCitizenId` or the qbx_core exports, used before a nil check: both return `nil` for a player who is not loaded or has left.",
     ),
-    ("fivem/manifest-missing-file", "A script or `ui_page` in fxmanifest.lua that does not exist in the resource."),
+    ("fivem/manifest-missing-file", "A script, `ui_page` or `data_file` path (for the types that name a file: vehicles, handling, carcols, layouts, weapons, peds, text) in fxmanifest.lua that does not exist in the resource."),
     (
         "fivem/manifest-path-case",
         "A manifest path whose file exists with a different letter case: found on Windows, missing on a Linux server.",

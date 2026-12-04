@@ -828,6 +828,22 @@ error ("invalid UTF-8 code").
   read: store scripts whose items were never added to the inventory, two typos
   with the right "did you mean" (`kirmizi_kkart`, `hackv22`), and a fuel and a
   weapons script missing their items in a qb-core list. Check times unchanged.
+- Addon vehicles (2026-12-04): `data_file` paths are manifest entries now, so
+  `fivem/manifest-missing-file` and `fivem/manifest-no-match` check them as
+  you type, but only for the types whose path names a file of the resource.
+  A first measurement over every type gave 400 to 850 "missing" files per
+  corpus: `DLC_ITYP_REQUEST` names a streamed `.ytyp` wherever it is,
+  `AUDIO_WAVEPACK` a folder, the audio `.dat` types a `.dat151.rel` file. With
+  the path types only: 8, 122, 13 findings, all real (layout and carcols files
+  a pack lists and never shipped; 115 of the 122 in ten subpacks of one
+  styling pack). The stream audit gained `stream/vehicle-without-model`: a
+  `vehicles.meta` its resource lists defines a vehicle whose model is neither a
+  streamed `.yft` nor a GTA V model (2, 2, 2 files: police packs whose models
+  were left out, and a pack copy dropped inside another resource whose
+  `stream/` folder is not at the resource root). Left out: a `.yft` that no
+  `vehicles.meta` names (modkit parts are `.yft` files named only in
+  `carcols.meta`), and whether a data file is also in `files` (none of the
+  five corpora missed one).
 
 ## Design decisions
 

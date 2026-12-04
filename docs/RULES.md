@@ -174,9 +174,9 @@ Each manifest's literal entries checked against the resource folder on disk
 
 | id | flags | level | fix |
 |---|---|---|---|
-| `fivem/manifest-missing-file` | a script or `ui_page` that does not exist | E | |
+| `fivem/manifest-missing-file` | a script, `ui_page` or `data_file` path that does not exist. Data files are looked up only for the types whose path names a file of the resource (`VEHICLE_METADATA_FILE`, `HANDLING_FILE`, `CARCOLS_FILE`, `VEHICLE_VARIATION_FILE`, `VEHICLE_LAYOUTS_FILE`, `DLC_TEXT_FILE`, the weapon and ped metadata files, ...): `DLC_ITYP_REQUEST` names a streamed `.ytyp`, `AUDIO_WAVEPACK` a folder, the audio `.dat` types a file with another extension | E | |
 | `fivem/manifest-path-case` | the file exists with another letter case (works on Windows, not on a Linux server) | W | |
-| `fivem/manifest-no-match` | a glob, or a `files` entry, matching no file | W | |
+| `fivem/manifest-no-match` | a glob, or a `files` entry, matching no file (a `data_file` glob such as `data/**/carcols.meta` too) | W | |
 | `fivem/manifest-missing-import` | `@res/file` where `res` is in the workspace and has no such file | E | |
 
 ## FiveM sandbox
@@ -280,6 +280,7 @@ The table is `RULES` in `crates/ide/src/stream_audit.rs`.
 | `stream/unreadable` | A file the game cannot load: empty, an XML export, inflated pages without the `RSC7` header (an extracted copy), binary data saved as text (`EF BF BD` in place of bytes), a version GTA V Legacy does not have, broken or cut compressed data | E |
 | `stream/oversized` | More than 16 MiB of physical (graphics pages) or virtual (system pages) memory, the sizes FiveM's "Oversized assets can and WILL lead to streaming issues" warning prints (equal on all 274 files of corpus A it warned about and that are still the same); the textures, their total and the three largest are listed | W |
 | `stream/duplicate` | The same file name (with extension) streamed from two places, once per name: warning when the sizes differ (the game keeps one, such as two maps replacing the same `ymap` / `ybn`), information when every copy has the same size (players download each) | W / I |
+| `stream/vehicle-without-model` | A `vehicles.meta` that a `VEHICLE_METADATA_FILE` data file of its resource names (`CVehicleModelInfo__InitDataList`) defines a vehicle whose `modelName` is neither a `.yft` in a stream folder of the workspace nor a GTA V model: spawning it gives nothing. One finding per file, naming the vehicles | W |
 
 ## Syntax messages
 

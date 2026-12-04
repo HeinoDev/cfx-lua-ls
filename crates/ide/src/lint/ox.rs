@@ -35,6 +35,11 @@ fn is_self_ped(l: &Linter, expr: &SyntaxNode) -> bool {
     }
 }
 
+/// The operand of a length operator: `#expr`.
+fn is_counted(expr: &SyntaxNode) -> bool {
+    expr.parent().is_some_and(|p| p.kind() == UNARY_EXPR && p.first_token().is_some_and(|t| t.kind() == HASH))
+}
+
 pub(super) fn node(l: &mut Linter, n: &SyntaxNode) {
     if !l.ctx.ox_lib {
         return;
@@ -96,7 +101,8 @@ fn call(l: &mut Linter, call: &SyntaxNode) {
             "GetCurrentResourceName" if args.is_empty() => {
                 l.push_fix("ox/cache-resource", r, "ox_lib keeps the resource name in `cache.resource`.", replace("cache.resource"));
             }
-            "GetGamePool" if client => {
+            // `#GetGamePool(...)` only counts the pool; the ox_lib helpers search it
+            "GetGamePool" if client && !is_counted(call) => {
                 let pool = args.first().map(|a| l.src(a.text_range()).trim_matches(['\'', '"', ' ']).to_string());
                 let what = match pool.as_deref() {
                     Some("CVehicle") => Some("lib.getClosestVehicle` / `lib.getNearbyVehicles"),

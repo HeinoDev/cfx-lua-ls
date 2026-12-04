@@ -165,8 +165,8 @@ read.
 **Stream folder audit.** **CfxLua: Check Stream Folders** in the editor (or
 `cfx-lua-ls stream`, or the MCP `stream_audit` tool) checks every resource's
 `stream/` folder: files the game cannot load, files over FiveM's 16 MiB memory
-warning with their largest textures, and the same file name streamed from two
-resources.
+warning with their largest textures, the same file name streamed from two
+resources, and vehicles a `vehicles.meta` defines with no model to spawn.
 
 ![Check Stream Folders lists two texture dictionaries over 16 MiB with their largest textures, and a file streamed by two resources, in the Problems panel](docs/images/asset-stream.gif)
 

@@ -33,6 +33,8 @@ pub struct Manifest {
     /// resource exports by name (the old way; `exports('name', fn)` is the new).
     pub client_exports: Vec<String>,
     pub server_exports: Vec<String>,
+    /// `data_file 'TYPE' 'path'`: type and path.
+    pub data_files: Vec<(String, String)>,
     /// `provide 'name'`: the resource answers for another resource's name
     /// (qbx_core provides `qb-core`).
     pub provides: Vec<String>,
@@ -50,7 +52,28 @@ pub enum EntryKind {
     Shared,
     Files,
     UiPage,
+    /// The path of a `data_file` whose type names a file of the resource.
+    DataFile,
 }
+
+/// `data_file` types whose path is a file (or a glob) of the resource. Others
+/// name something else: `DLC_ITYP_REQUEST` a streamed `.ytyp` by name,
+/// `AUDIO_WAVEPACK` a folder, the audio `.dat` types a file with another
+/// extension.
+const DATA_FILE_PATHS: &[&str] = &[
+    "VEHICLE_METADATA_FILE",
+    "HANDLING_FILE",
+    "CARCOLS_FILE",
+    "VEHICLE_VARIATION_FILE",
+    "VEHICLE_LAYOUTS_FILE",
+    "DLC_TEXT_FILE",
+    "WEAPONINFO_FILE",
+    "WEAPON_METADATA_FILE",
+    "WEAPON_ANIMATIONS_FILE",
+    "PED_METADATA_FILE",
+    "CONTENT_UNLOCKING_META_FILE",
+    "CARCONTENTUNLOCKS_FILE",
+];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Entry {
@@ -73,6 +96,7 @@ fn list_of(directive: &str) -> Option<u8> {
         "server_export" | "server_exports" => Some(7),
         "provide" => Some(8),
         "ui_page" => Some(9),
+        "data_file" => Some(10),
         _ => None,
     }
 }
@@ -99,6 +123,15 @@ impl Manifest {
             }
             if list <= 2 && dynamic {
                 m.dynamic = true;
+            }
+            if list == 10 {
+                if let [(ty, _), (path, range)] = values.as_slice() {
+                    if DATA_FILE_PATHS.contains(&ty.as_str()) {
+                        m.entries.push(Entry { kind: EntryKind::DataFile, value: path.clone(), range: *range });
+                    }
+                    m.data_files.push((ty.clone(), path.clone()));
+                }
+                continue;
             }
             let kind = match list {
                 0 => Some(EntryKind::Client),

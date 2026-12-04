@@ -43,7 +43,7 @@ pub struct Report {
     pub findings: Vec<Finding>,
 }
 
-pub const RULES: [(&str, Severity, &str); 3] = [
+pub const RULES: [(&str, Severity, &str); 4] = [
     (
         "stream/unreadable",
         Severity::Error,
@@ -58,6 +58,11 @@ pub const RULES: [(&str, Severity, &str); 3] = [
         "stream/duplicate",
         Severity::Warning,
         "The same file name streamed from two places with different content: the game keeps one of them, so the other resource gets a model, collision, map or texture it did not ship. Copies of the same size are reported as information (players download the file twice).",
+    ),
+    (
+        "stream/vehicle-without-model",
+        Severity::Warning,
+        "A `vehicles.meta` (a `VEHICLE_METADATA_FILE` data file) defines a vehicle whose model is neither a `.yft` in a stream folder of the workspace nor a GTA V model: spawning it gives nothing. Usually a pack whose models were left out or renamed.",
     ),
 ];
 
@@ -241,6 +246,113 @@ pub fn audit(ws: &Workspace) -> Report {
         };
         report.findings.push(Finding { code: "stream/duplicate", severity, path: path.clone(), resource: resource.to_string(), message });
     }
+    vehicles_without_model(ws, &files, &mut report);
     report.findings.sort_by(|a, b| (a.severity, &a.path).cmp(&(b.severity, &b.path)));
     report
+}
+
+/// The `<modelName>`s of a `vehicles.meta` (its `InitDatas` items).
+fn meta_models(text: &str) -> Vec<&str> {
+    if !text.contains("CVehicleModelInfo__InitDataList") {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let mut rest = text;
+    while let Some(i) = rest.find("<modelName>") {
+        rest = &rest[i + "<modelName>".len()..];
+        let Some(end) = rest.find('<') else { break };
+        let name = rest[..end].trim();
+        if !name.is_empty() {
+            out.push(name);
+        }
+        rest = &rest[end..];
+    }
+    out
+}
+
+/// Vehicles a `vehicles.meta` defines with no model to spawn.
+fn vehicles_without_model(ws: &Workspace, files: &[(PathBuf, AssetType, &str)], report: &mut Report) {
+    let models: std::collections::HashSet<String> = files
+        .iter()
+        .filter(|(_, ty, _)| *ty == AssetType::Yft)
+        .filter_map(|(p, ..)| Some(p.file_stem()?.to_string_lossy().to_ascii_lowercase()))
+        .collect();
+    let game = cfx_lua_assets::game::game();
+    for (resource, root, data_files) in ws.resource_data_files() {
+        let metas: Vec<&str> = data_files
+            .iter()
+            .filter(|(ty, _)| ty == "VEHICLE_METADATA_FILE")
+            .map(|(_, p)| p.trim_start_matches("./"))
+            .collect();
+        if metas.is_empty() {
+            continue;
+        }
+        let listed = crate::workspace::resource_files(root);
+        let mut read: Vec<&String> =
+            listed.iter().filter(|f| metas.iter().any(|m| crate::manifest::glob(m, f))).collect();
+        read.dedup();
+        for rel in read {
+            let path = root.join(rel);
+            let Ok(text) = std::fs::read_to_string(&path) else { continue };
+            let mut missing: Vec<&str> = meta_models(&text)
+                .into_iter()
+                .filter(|m| {
+                    let lower = m.to_ascii_lowercase();
+                    !models.contains(&lower) && !game.has_model(&lower)
+                })
+                .collect();
+            missing.dedup();
+            if missing.is_empty() {
+                continue;
+            }
+            let named = missing.iter().take(5).map(|m| format!("`{m}`")).collect::<Vec<_>>().join(", ");
+            let more = if missing.len() > 5 { format!(" and {} more", missing.len() - 5) } else { String::new() };
+            report.findings.push(Finding {
+                code: "stream/vehicle-without-model",
+                severity: Severity::Warning,
+                path,
+                resource: resource.to_string(),
+                message: format!(
+                    "Defines {named}{more} with nothing to spawn: no stream folder of the workspace has a `.yft` of that name and GTA V has no such model."
+                ),
+            });
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vehicles_need_a_model() {
+        let root = std::env::temp_dir().join(format!("cfx-stream-vehicles-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let write = |rel: &str, text: &str| {
+            let p = root.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, text).unwrap();
+        };
+        write("cars/fxmanifest.lua", "data_file 'VEHICLE_METADATA_FILE' 'data/**/vehicles.meta'");
+        let item = |m: &str| format!("<Item><modelName>{m}</modelName></Item>");
+        let meta = format!(
+            "<CVehicleModelInfo__InitDataList><InitDatas>{}{}{}</InitDatas></CVehicleModelInfo__InitDataList>",
+            item("mycar"),
+            item("adder"),
+            item("ghostcar")
+        );
+        write("cars/data/a/vehicles.meta", &meta);
+        write("cars/stream/mycar.yft", "RSC7");
+        // A meta no data file names is not read.
+        write("other/fxmanifest.lua", "");
+        write("other/vehicles.meta", &meta);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let report = audit(&ws);
+        let found: Vec<&Finding> =
+            report.findings.iter().filter(|f| f.code == "stream/vehicle-without-model").collect();
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].message.contains("`ghostcar`") && !found[0].message.contains("adder"), "{}", found[0].message);
+        assert!(found[0].path.ends_with("data/a/vehicles.meta"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }

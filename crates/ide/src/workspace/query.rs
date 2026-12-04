@@ -3407,8 +3407,9 @@ local r = s:rep(7)
         let _ = std::fs::remove_dir_all(&root);
         write(&root, "lib/fxmanifest.lua", "shared_script 'init.lua'\n");
         write(&root, "lib/init.lua", "X = 1\n");
-        let manifest = "client_scripts { 'client/main.lua', 'client/Gone.lua', 'client/*.lua' }\nserver_script 'Server/main.lua'\nshared_scripts { '@lib/init.lua', '@lib/missing.lua', '@elsewhere/a.lua' }\nfiles { 'html/*.png', 'html/index.html', 'node_modules/pkg/index.js', 'node_modules/**/*.js', 'node_modules/gone.js' }\nui_page 'https://example.com/'\n";
+        let manifest = "client_scripts { 'client/main.lua', 'client/Gone.lua', 'client/*.lua' }\nserver_script 'Server/main.lua'\nshared_scripts { '@lib/init.lua', '@lib/missing.lua', '@elsewhere/a.lua' }\nfiles { 'html/*.png', 'html/index.html', 'node_modules/pkg/index.js', 'node_modules/**/*.js', 'node_modules/gone.js' }\nui_page 'https://example.com/'\ndata_file 'VEHICLE_METADATA_FILE' 'data/vehicles.meta'\ndata_file 'HANDLING_FILE' 'data/handling.meta'\ndata_file 'CARCOLS_FILE' 'data/**/carcols.meta'\ndata_file 'DLC_ITYP_REQUEST' 'stream/props.ytyp'\ndata_file 'AUDIO_WAVEPACK' 'audio/sfx'\n";
         write(&root, "app/fxmanifest.lua", manifest);
+        write(&root, "app/data/vehicles.meta", "<CVehicleModelInfo__InitDataList />\n");
         write(&root, "app/client/main.lua", "print(X)\n");
         write(&root, "app/server/main.lua", "print(X)\n");
         write(&root, "app/html/index.html", "<p></p>\n");
@@ -3429,6 +3430,10 @@ local r = s:rep(7)
                 ("fivem/manifest-missing-import", "'@lib/missing.lua'"),
                 ("fivem/manifest-no-match", "'html/*.png'"),
                 ("fivem/manifest-missing-file", "'node_modules/gone.js'"),
+                // Data files whose type names a file; a `.ytyp` request names a
+                // streamed file and a wave pack a folder, so those are not looked up.
+                ("fivem/manifest-missing-file", "'data/handling.meta'"),
+                ("fivem/manifest-no-match", "'data/**/carcols.meta'"),
             ]
         );
         std::fs::remove_dir_all(&root).unwrap();

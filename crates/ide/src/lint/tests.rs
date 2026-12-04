@@ -238,6 +238,7 @@ DisplayHelpTextThisFrame('x', false)
 QBCore.Functions.Progressbar('a', 'b', 1000)
 for _, v in ipairs(GetGamePool('CVehicle')) do print(v) end
 local players = GetGamePool('CPlayer')
+local pedCount = #GetGamePool('CPed')
 ESX.Game.GetClosestPlayer()
 RegisterKeyMapping('cmd', 'desc', 'keyboard', 'e')
 if IsControlJustPressed(0, 38) then print(1) end
@@ -245,7 +246,7 @@ CreateThread(function() while true do if IsControlJustPressed(0, 38) then print(
 TriggerEvent('chat:addSuggestion', '/cmd', 'help')
 TriggerEvent('other:event')
 local h = StartShapeTestLosProbe(0, 0, 0, 1, 1, 1, -1, 0, 4)
-print(w, other, players, h)
+print(w, other, players, pedCount, h)
 ";
     let f = run(text, &client_ox());
     assert_eq!(only(&f, "ox/cache-weapon"), ["GetSelectedPedWeapon(PlayerPedId())"]);

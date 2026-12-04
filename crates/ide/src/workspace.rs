@@ -664,6 +664,14 @@ impl Workspace {
     /// Name and folder of every resource FiveM can start: not one inside
     /// another resource's folder (the server does not look there, so its
     /// `stream/` is not streamed either).
+    /// Each resource (nested ones aside) with its `data_file` entries.
+    pub fn resource_data_files(&self) -> impl Iterator<Item = (&str, &Path, &[(String, String)])> {
+        (0..self.resources.len()).filter(|&id| !self.nested(id)).map(|id| {
+            let r = &self.resources[id];
+            (r.name.as_str(), r.root.as_path(), r.manifest.data_files.as_slice())
+        })
+    }
+
     pub fn resource_roots(&self) -> impl Iterator<Item = (&str, &Path)> {
         (0..self.resources.len()).filter(|&id| !self.nested(id)).map(|id| (self.resources[id].name.as_str(), self.resources[id].root.as_path()))
     }
@@ -1237,7 +1245,7 @@ const MANIFEST_RULES: &[&str] = &[
 ];
 
 /// The files under a resource folder, relative with `/`, in their real case.
-fn resource_files(root: &Path) -> Vec<String> {
+pub(crate) fn resource_files(root: &Path) -> Vec<String> {
     const MAX: usize = 50_000;
     fn go(dir: &Path, rel: &str, out: &mut Vec<String>) {
         let Ok(entries) = std::fs::read_dir(dir) else { return };
