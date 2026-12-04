@@ -140,7 +140,7 @@
     "vscode:prepublish": "npm run typecheck && esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node20 --minify"
   },
   "dependencies": {
-    "vscode-languageclient": "11.0.1"
+    "vscode-languageclient": "12.0.0"
   },
   "devDependencies": {
     "@types/node": "20.19.43",
