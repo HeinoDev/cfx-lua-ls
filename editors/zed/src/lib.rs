@@ -1,5 +1,6 @@
 use std::fs;
 
+use zed_extension_api::settings::LspSettings;
 use zed_extension_api::{
     self as zed, Architecture, DownloadedFileType, GithubReleaseOptions, LanguageServerId,
     LanguageServerInstallationStatus, Os, Result,
@@ -75,6 +76,24 @@ impl zed::Extension for CfxLuaLsExtension {
         };
 
         Ok(zed::Command { command, args: vec!["lsp".to_string()], env: Vec::new() })
+    }
+
+    // `lsp.cfx-lua-ls.initialization_options` / `settings` from Zed's settings;
+    // the settings reach the server as `workspace/didChangeConfiguration`.
+    fn language_server_initialization_options(
+        &mut self,
+        language_server_id: &LanguageServerId,
+        worktree: &zed::Worktree,
+    ) -> Result<Option<zed::serde_json::Value>> {
+        Ok(LspSettings::for_worktree(language_server_id.as_ref(), worktree).ok().and_then(|s| s.initialization_options))
+    }
+
+    fn language_server_workspace_configuration(
+        &mut self,
+        language_server_id: &LanguageServerId,
+        worktree: &zed::Worktree,
+    ) -> Result<Option<zed::serde_json::Value>> {
+        Ok(LspSettings::for_worktree(language_server_id.as_ref(), worktree).ok().and_then(|s| s.settings))
     }
 }
 
