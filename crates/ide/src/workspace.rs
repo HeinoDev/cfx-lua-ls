@@ -7,6 +7,7 @@
 //! only this summary, never a tree.
 
 mod items;
+mod load_order;
 mod locale;
 mod query;
 #[cfg(test)]
@@ -119,6 +120,7 @@ struct FileEntry {
     api: FileApi,
     locale: locale::Facts,
     items: items::Facts,
+    load: load_order::Facts,
 }
 
 #[derive(Debug)]
@@ -305,6 +307,9 @@ pub struct Workspace {
     /// Weapon names of the resources' weapon data files, read on first use;
     /// reset when a manifest or a `.meta` file changes.
     weapon_names: std::sync::OnceLock<std::sync::Arc<HashSet<String>>>,
+    /// `fivem/load-order` results per (resource, server side), built on first use;
+    /// reset when a file or a manifest changes.
+    load_order: std::sync::Mutex<HashMap<(usize, bool), std::sync::Arc<load_order::Results>>>,
 }
 
 /// A `.ydr`, `.yft` or `.ycd` file a resource streams.
@@ -442,6 +447,7 @@ struct Summary {
     loader: bool,
     locale: locale::Facts,
     items: items::Facts,
+    load: load_order::Facts,
 }
 
 fn summarize(text: &str) -> Summary {
@@ -454,6 +460,7 @@ fn summarize(text: &str) -> Summary {
             api: FileApi::default(),
             locale: locale::Facts::default(),
             items: items::Facts::default(),
+            load: load_order::Facts::default(),
         };
     }
     let parse = crate::parse(text);
@@ -466,6 +473,7 @@ fn summarize(text: &str) -> Summary {
     let api = crate::api::file_api(&parse, text, &names);
     let locale = locale::Facts::read(text, &parse.syntax());
     let items = items::Facts::read(text, &parse.syntax());
+    let load = load_order::Facts::read(&parse.syntax(), text, &names);
     Summary {
         globals: global_writes(&parse, text, &names).into_iter().collect(),
         uses,
@@ -474,6 +482,7 @@ fn summarize(text: &str) -> Summary {
         api,
         locale,
         items,
+        load,
     }
 }
 
@@ -697,7 +706,8 @@ impl Workspace {
     }
 
     fn insert(&mut self, path: &Path, s: Summary) {
-        let Summary { globals, uses, escrow, loader, api, locale, items } = s;
+        let Summary { globals, uses, escrow, loader, api, locale, items, load } = s;
+        self.load_order = Default::default();
         let k = key(path);
         let old = self.files.remove(&k);
         if let Some(old) = &old {
@@ -751,7 +761,7 @@ impl Workspace {
             side = r.manifest.side(&rel);
         }
         self.files
-            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, locale, items });
+            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, locale, items, load });
     }
 
     /// A deleted file; `true` when other files' diagnostics may change. A deleted
@@ -766,6 +776,7 @@ impl Workspace {
         }
         let k = key(path);
         let Some(e) = self.files.remove(&k) else { return false };
+        self.load_order = Default::default();
         self.forget(&k, &e.api);
         if e.items != items::Facts::default() {
             self.item_index = Default::default();
@@ -897,6 +908,7 @@ impl Workspace {
             let parse = crate::parse(text);
             let manifest = Manifest::parse(&parse, text);
             self.weapon_names = Default::default();
+            self.load_order = Default::default();
             match self.by_root.get(&key(dir)) {
                 Some(&id) => {
                     let r = &mut self.resources[id];
@@ -929,6 +941,7 @@ impl Workspace {
                     || !e.api.same_shape(&s.api)
                     || e.locale != s.locale
                     || e.items != s.items
+                    || e.load != s.load
             });
         self.insert(path, s);
         changed
@@ -1126,15 +1139,42 @@ impl Workspace {
                     .iter()
                     .find(|(f, _)| *f == lower)
                     .map(|(_, names)| names.iter().map(|n| n.to_string()).collect());
-                match (known, self.import_globals(p)) {
+                let found = match (known, self.import_globals(p)) {
                     (Some(mut k), Some(w)) => {
                         k.extend(w);
                         Some(k)
                     }
                     (k, w) => k.or(w),
+                };
+                let startup = self.ox_startup_globals(p);
+                match found {
+                    Some(mut k) => {
+                        k.extend(startup);
+                        Some(k)
+                    }
+                    None if !startup.is_empty() => Some(startup),
+                    None => None,
                 }
             })
             .collect()
+    }
+
+    /// The globals the module v2 files ox_lib's `init.lua` requires at start define (`Class`), for the
+    /// workspace's copy of the resource an `@res/init.lua` entry names; empty for any other entry.
+    fn ox_startup_globals(&self, entry: &str) -> HashSet<String> {
+        let mut out = HashSet::new();
+        let Some((res, file)) = entry[1..].split_once('/') else { return out };
+        let Some(&id) = self.by_name.get(&res.to_lowercase()) else { return out };
+        if !file.eq_ignore_ascii_case("init.lua") {
+            return out;
+        }
+        let rr = &self.resources[id];
+        for path in ox_startup_module_paths(&rr.root) {
+            if let Some(e) = self.files.get(&key(&rr.root.join(path))).filter(|e| !e.escrow) {
+                out.extend(e.globals.iter().cloned());
+            }
+        }
+        out
     }
 
     /// The globals of the workspace's copy of an `@res/file` entry; `None` when it
@@ -1250,6 +1290,21 @@ const MANIFEST_RULES: &[&str] = &[
 ];
 
 /// The files under a resource folder, relative with `/`, in their real case.
+/// The files ox_lib's `require.lua` loads at start in every resource that loads `init.lua` (`require 'Ox.Class'`
+/// -> `modules/Class.lua`), read from the resource's own `require.lua`; empty when it has none.
+pub(crate) fn ox_startup_module_paths(root: &Path) -> Vec<String> {
+    let Ok(text) = std::fs::read_to_string(root.join("require.lua")) else { return Vec::new() };
+    let mut out = Vec::new();
+    for line in text.lines().map(str::trim).filter(|l| !l.starts_with("--")) {
+        let Some(rest) = line.strip_prefix("require") else { continue };
+        let rest = rest.trim_start().trim_start_matches('(').trim_start();
+        let Some(quote) = rest.chars().next().filter(|c| *c == '\'' || *c == '"') else { continue };
+        let Some(name) = rest[1..].split(quote).next().and_then(|n| n.strip_prefix("Ox.")) else { continue };
+        out.push(format!("modules/{}.lua", name.replace('.', "/")));
+    }
+    out
+}
+
 pub(crate) fn resource_files(root: &Path) -> Vec<String> {
     const MAX: usize = 50_000;
     fn go(dir: &Path, rel: &str, out: &mut Vec<String>) {
@@ -1395,7 +1450,8 @@ pub fn lint_file(
         }
         return lints;
     }
-    let extra = ws.api_lints(path, parse, text, names, &overlay, config);
+    let mut extra = ws.api_lints(path, parse, text, names, &overlay, config);
+    extra.extend(ws.load_order_lints(path).into_iter().filter_map(|(range, message)| crate::lint::make("fivem/load-order", range, message, None, config)));
     if !extra.is_empty() {
         lints.extend(crate::lint::suppress(parse, text, extra));
         lints.sort_by_key(|d| (d.range.start(), d.range.end()));
@@ -1411,6 +1467,69 @@ mod tests {
         let p = dir.join(rel);
         std::fs::create_dir_all(p.parent().unwrap()).unwrap();
         std::fs::write(p, text).unwrap();
+    }
+
+    #[test]
+    fn load_order_reports_globals_defined_later() {
+        let root = std::env::temp_dir().join(format!("cfx-ws-order-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(
+            &root,
+            "app/fxmanifest.lua",
+            "shared_scripts { 'fields.lua', 'tabs/*.lua', 'main.lua' }\nclient_script 'client.lua'\nserver_scripts { 'server/b.lua', 'server/a.lua' }\n",
+        );
+        // fields.lua: a helper that, through a local function, reads `t`.
+        write(&root, "app/fields.lua", "Fields = {}\nlocal A = Fields\nlocal function unit(k) return t(k) end\nfunction A.number(k) return { unit = unit(k) } end\nfunction A.later() return t('x') end\n");
+        // A tab file calls it while loading: `t` (main.lua) is not there yet.
+        write(&root, "app/tabs/one.lua", "local A = Fields\nTabs = Tabs or {}\nTabs.one = { A.number('k') }\nCreateThread(function() print(t('y')) end)\nif Main then Main.go() end\n");
+        write(&root, "app/main.lua", "function t(k) return k end\nMain = {}\n");
+        write(&root, "app/client.lua", "print(t('ok'), A_LATER)\n");
+        // server/b.lua loads before server/a.lua (manifest order, not names).
+        write(&root, "app/server/b.lua", "ServerA.run()\nEarly()\nfunction Early() end\n");
+        write(&root, "app/server/a.lua", "ServerA = { run = function() end }\nlocal function load() Save() end\nfunction Save() end\nload()\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let at = |rel: &str| {
+            let path = root.join(rel);
+            let text = std::fs::read_to_string(&path).unwrap();
+            ws.load_order_lints(&path).into_iter().map(|(r, m)| (text[r].to_string(), m)).collect::<Vec<_>>()
+        };
+        let fields = at("app/fields.lua");
+        // Reported once, at the read inside the local function, naming the tab file; `A.later` is never called.
+        assert_eq!(fields.len(), 1, "{fields:?}");
+        assert_eq!(fields[0].0, "t");
+        assert!(fields[0].1.contains("tabs/one.lua") && fields[0].1.contains("Fields.number") && fields[0].1.contains("main.lua"), "{}", fields[0].1);
+        // Guarded, run later, or defined earlier in the file: silent.
+        assert!(at("app/tabs/one.lua").is_empty(), "{:?}", at("app/tabs/one.lua"));
+        assert!(at("app/client.lua").is_empty());
+        let b: Vec<String> = at("app/server/b.lua").into_iter().map(|(n, _)| n).collect();
+        assert_eq!(b, ["ServerA", "Early"]);
+        // A local function runs when it is called, not where it is written.
+        assert!(at("app/server/a.lua").is_empty(), "{:?}", at("app/server/a.lua"));
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn ox_lib_startup_modules_define_globals() {
+        let root = std::env::temp_dir().join(format!("cfx-ws-ox-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "ox_lib/fxmanifest.lua", "shared_script 'init.lua'\nfiles { 'init.lua', 'require.lua', 'imports/**', 'modules/*.lua' }\n");
+        write(&root, "ox_lib/init.lua", "lib = {}\nload(LoadResourceFile('ox_lib', 'require.lua'), '@@ox_lib/require.lua')()\n");
+        write(&root, "ox_lib/imports/array/shared.lua", "lib.array = Class('Array')\n");
+        write(&root, "ox_lib/require.lua", "-- require 'Ox.Commented'\nrequire 'Ox.Class'\nreturn require\n");
+        write(&root, "ox_lib/modules/Class.lua", "local function Class(name) return {} end\n_ENV.Class = Class\nreturn Class\n");
+        write(&root, "ox_lib/modules/Other.lua", "Other = 1\n");
+        write(&root, "app/fxmanifest.lua", "shared_script '@ox_lib/init.lua'\nclient_script 'client.lua'\n");
+        write(&root, "app/client.lua", "local Thing = Class('Thing')\nprint(Thing, Other)\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let client = root.join("app/client.lua");
+        assert!(ws.defined_elsewhere(&client, "Class"));
+        // Only what require.lua requires at start: modules/Other.lua is not loaded.
+        assert!(!ws.defined_elsewhere(&client, "Other"));
+        // An ox_lib without the module (before 3.43): Class stays undefined.
+        write(&root, "ox_lib/require.lua", "return require\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        assert!(!ws.defined_elsewhere(&client, "Class"));
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

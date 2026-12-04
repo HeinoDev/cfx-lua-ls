@@ -356,7 +356,23 @@ impl<'a> Q<'a> {
                 }
             }
         }
+        if let Some(ox) = self.ox_modules(&out) {
+            out.extend(self.ox_startup_modules(ox));
+        }
         out
+    }
+
+    /// The module v2 files ox_lib's `init.lua` runs in every resource that loads it: its `require.lua` does
+    /// `require 'Ox.Class'`, which defines the global `Class` (ox_lib 3.43). Read from `require.lua` itself, so a
+    /// module ox_lib adds there later comes with it.
+    fn ox_startup_modules(&self, ox: usize) -> Vec<&'a str> {
+        let r = &self.ws.resources[ox];
+        let names = crate::workspace::ox_startup_module_paths(&r.root);
+        r.files
+            .iter()
+            .filter(|f| self.entry(f).is_some_and(|e| names.iter().any(|n| e.rel.eq_ignore_ascii_case(n))))
+            .map(String::as_str)
+            .collect()
     }
 
     /// ox_lib loads `lib.<name>` from `imports/<name>/<side>.lua` on first use.

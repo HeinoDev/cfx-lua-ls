@@ -157,6 +157,7 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/unsigned-hash", Some(Severity::Warning)),
     ("fivem/source-after-wait", Some(Severity::Warning)),
     ("fivem/unchecked-net-arg", Some(Severity::Warning)),
+    ("fivem/load-order", Some(Severity::Error)),
     ("fivem/sandbox-blocked", Some(Severity::Error)),
     ("fivem/sandbox-path", Some(Severity::Error)),
     ("fivem/sandbox-write", Some(Severity::Warning)),
