@@ -2782,6 +2782,19 @@ mod tests {
         std::fs::write(&json, r#"{ "records": { "bread": {}, "breadd": {} } }"#).unwrap();
         assert!(ws.update_item_file(&json, true));
         assert_eq!(hits(&ws, "shop/s.lua"), ["nope", "nope2", "phonee"]);
+        // Typing in a locale file keeps the index; an item list edit rebuilds it.
+        let before = ws.item_index().unwrap();
+        let locale = root.join("shop/locales/en.lua");
+        ws.update(&locale, "Locales['en'] = { hello = 'Hello' }
+");
+        ws.update(&locale, "Locales['en'] = { hello = 'Hello', bye = 'Bye' }
+");
+        assert!(std::sync::Arc::ptr_eq(&before, &ws.item_index().unwrap()));
+        ws.update(&root.join("qb-core/shared/items.lua"), "QBShared = {}
+QBShared.Items = { ['phonee'] = {} }
+");
+        assert!(!std::sync::Arc::ptr_eq(&before, &ws.item_index().unwrap()));
+        assert_eq!(hits(&ws, "shop/s.lua"), ["nope", "nope2", "phone"]);
         // A list with a computed key turns the rule off.
         write(&root, "ox_inventory/data/items.lua", "local k = 'x'\nreturn { [k] = { label = 'X' } }\n");
         let ws = Workspace::scan(std::slice::from_ref(&root));

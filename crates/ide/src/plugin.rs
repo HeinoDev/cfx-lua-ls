@@ -131,6 +131,11 @@ pub(crate) trait Plugin: Send + Sync {
     /// of fact, each of its own type.
     fn file_facts(&self, _text: &str, _root: &cfx_lua_syntax::SyntaxNode, _out: &mut Vec<Box<dyn FileFacts>>) {}
 
+    /// Like [`Plugin::file_facts`], for what a file says about the system's
+    /// item lists (read back by [`Plugin::item_lists`]): kept apart, so the
+    /// workspace's item index is rebuilt only when these change.
+    fn item_facts(&self, _text: &str, _root: &cfx_lua_syntax::SyntaxNode, _out: &mut Vec<Box<dyn FileFacts>>) {}
+
     /// The item lists the system reads from the workspace's files
     /// (`QBShared.Items`, an inventory's data files), from its file facts.
     fn item_lists<'a>(&self, _ws: &'a crate::workspace::Workspace, _out: &mut crate::workspace::items::ItemLists<'a>) {}
@@ -225,28 +230,47 @@ impl<T: std::any::Any + Send + Sync + std::fmt::Debug + std::panic::RefUnwindSaf
 }
 
 /// The built-in plugins' facts of a file, in the order of
-/// [`crate::plugins::ALL`].
+/// [`crate::plugins::ALL`]: [`Plugin::file_facts`], and apart from them
+/// [`Plugin::item_facts`].
 #[derive(Debug, Clone, Default)]
-pub(crate) struct PluginFacts(Vec<std::sync::Arc<dyn FileFacts>>);
+pub(crate) struct PluginFacts {
+    facts: Vec<std::sync::Arc<dyn FileFacts>>,
+    items: Vec<std::sync::Arc<dyn FileFacts>>,
+}
+
+fn same(a: &[std::sync::Arc<dyn FileFacts>], b: &[std::sync::Arc<dyn FileFacts>]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| a.same(&**b))
+}
 
 impl PartialEq for PluginFacts {
     fn eq(&self, other: &Self) -> bool {
-        self.0.len() == other.0.len() && self.0.iter().zip(&other.0).all(|(a, b)| a.same(&**b))
+        same(&self.facts, &other.facts) && same(&self.items, &other.items)
     }
 }
 
 impl PluginFacts {
     pub(crate) fn read(text: &str, root: &cfx_lua_syntax::SyntaxNode) -> PluginFacts {
-        let mut out = Vec::new();
+        let (mut facts, mut items) = (Vec::new(), Vec::new());
         for p in crate::plugins::ALL {
-            p.file_facts(text, root, &mut out);
+            p.file_facts(text, root, &mut facts);
+            p.item_facts(text, root, &mut items);
         }
-        PluginFacts(out.into_iter().map(std::sync::Arc::from).collect())
+        let arc = |v: Vec<Box<dyn FileFacts>>| v.into_iter().map(std::sync::Arc::from).collect();
+        PluginFacts { facts: arc(facts), items: arc(items) }
     }
 
     /// The facts of type `T` (each plugin has its own type).
     pub(crate) fn get<T: 'static>(&self) -> Option<&T> {
-        self.0.iter().find_map(|f| f.as_any().downcast_ref::<T>())
+        self.facts.iter().chain(&self.items).find_map(|f| f.as_any().downcast_ref::<T>())
+    }
+
+    /// Whether the item facts are the same as `other`'s.
+    pub(crate) fn same_items(&self, other: &PluginFacts) -> bool {
+        same(&self.items, &other.items)
+    }
+
+    pub(crate) fn has_items(&self) -> bool {
+        !self.items.is_empty()
     }
 }
 

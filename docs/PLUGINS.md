@@ -105,7 +105,8 @@ documented examples it allows, so a new system's names belong in its plugin
 | `file_facts` | What the plugin reads from a file's text once per edit, one value per kind of fact. Other hooks read them back with `Workspace::resource_file_facts::<T>()`; a change resets what depends on them. |
 | `file_lints` | Rules over a whole file that need the workspace (other files, exports, locale keys). |
 | `translation` | The lint for a translation call's key (`_U('key')`, `Lang:t('key')`). |
-| `item_lists` | The item lists the system keeps in Lua files (`QBShared.Items`, ox_inventory's returned tables), from its file facts, and names registered at run time. |
+| `item_facts` | Like `file_facts`, for what a file says about the system's item lists; kept apart, so the item index is rebuilt only when these change. |
+| `item_lists` | The item lists the system keeps in Lua files (`QBShared.Items`, ox_inventory's returned tables), from its item facts, and names registered at run time. |
 | `item_methods` | The player object's methods that take an item name (`addInventoryItem`): a resource that defines one itself calls its own, not the framework's. |
 | `item_files`, `read_item_file` | Non-Lua files of a resource that are the system's own item list (tgiann-inventory's JSON), and how to read them. |
 | `loads_code`, `sql_query` | Whether a file calls the system's code loader, and the query argument of a call that runs SQL (`security/sql-concatenation`). |

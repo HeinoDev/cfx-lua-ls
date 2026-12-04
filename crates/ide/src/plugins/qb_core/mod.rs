@@ -31,6 +31,9 @@ impl Plugin for QbCore {
         if let Some(f) = locale::Facts::read(text, root) {
             out.push(Box::new(f));
         }
+    }
+
+    fn item_facts(&self, text: &str, root: &cfx_lua_syntax::SyntaxNode, out: &mut Vec<Box<dyn crate::plugin::FileFacts>>) {
         if let Some(f) = items::Facts::read(text, root) {
             out.push(Box::new(f));
         }
