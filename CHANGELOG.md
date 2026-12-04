@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.12.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.11.0...v1.12.0) (2026-12-04)
+
+
+### New Features
+
+* **plugins:** JSON plugins name item list files (itemLists: a JSON key path, a returned or assigned Lua table), read from the workspace and, for Lua, as you type ([88942d0](https://github.com/TGIANN/cfx-lua-ls/commit/88942d0887b9ddc492fb3a285e302218d20437ae))
+
+
+### Bug Fixes
+
+* **plugins:** an empty itemLists table turns the item check off; a rescan after a manifest change keeps the JSON plugins ([a1fb31a](https://github.com/TGIANN/cfx-lua-ls/commit/a1fb31a7becc1af304558c9cdb9d002852aa05cf))
+
+
+### Performance
+
+* **plugins:** item facts kept apart (item_facts hook), so the item index is rebuilt only when an item list changes, not on every locale edit ([ece40b9](https://github.com/TGIANN/cfx-lua-ls/commit/ece40b9b0eb7c704cf26012350ae11f0dc27cb11))
+
 ## [1.11.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.10.0...v1.11.0) (2026-12-04)
 
 
