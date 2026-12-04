@@ -211,7 +211,9 @@ impl Server<'_> {
             if kind == RefKind::Control {
                 return Some(format!("control `{name}`\n\n- no control has this index\n- {docs}"));
             }
-            return a.checked.then(|| format!("{} `{name}`\n\n- not in the FiveM docs' list\n- {docs}", kind.noun()));
+            // The name is the file's own text: only a plain one goes into markdown.
+            let plain = name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_');
+            return (a.checked && plain).then(|| format!("{} `{name}`\n\n- not in the FiveM docs' list\n- {docs}", kind.noun()));
         };
         let cols: Vec<&str> = row.split('\t').collect();
         let col = |i: usize| cols.get(i).copied().filter(|c| !c.is_empty());
