@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.9.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.8.0...v1.9.0) (2026-12-04)
+
+
+### New Features
+
+* **lint:** fivem/load-order, a global still nil when a file's top-level code runs ([09cc182](https://github.com/TGIANN/cfx-lua-ls/commit/09cc1825b3697d35d1c1b58d35d66c81af820004))
+
+
+### Bug Fixes
+
+* **lint:** perf/runtime-load skips file loaders (chunk named [@path](https://github.com/path) or read with LoadResourceFile) ([9d1ce11](https://github.com/TGIANN/cfx-lua-ls/commit/9d1ce1178eb98a37311b23e54d0a177fe5b54139))
+* **lsp:** load-order facts compared by names and order, so an edit that only moves code does not re-lint every open file ([19b26c0](https://github.com/TGIANN/cfx-lua-ls/commit/19b26c08ad8ac2c93c20d19da7164e04843c8ca7))
+
 ## [1.8.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.7.0...v1.8.0) (2026-12-04)
 
 
