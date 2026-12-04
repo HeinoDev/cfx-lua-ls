@@ -82,9 +82,18 @@ fn runtime_load(l: &mut Linter, call: &SyntaxNode) {
     if !matches!(p.as_str(), "load" | "loadstring") {
         return;
     }
-    let first = Linter::args(call).into_iter().next();
-    let literal = first.as_ref().is_some_and(|a| a.kind() == LITERAL_EXPR);
-    if first.is_some() && !literal {
+    let args = Linter::args(call);
+    let first = args.first();
+    let literal = first.is_some_and(|a| a.kind() == LITERAL_EXPR);
+    // Loading a file (a module or data loader) has no function to call instead: the chunk is named as a file
+    // (`@path`, Lua's convention) or its source is read with `LoadResourceFile` right there.
+    let text = |a: &SyntaxNode| l.src(a.text_range()).trim_start_matches(|c: char| c == '(' || c.is_whitespace()).to_string();
+    let file_chunk = args.get(1).is_some_and(|a| {
+        let t = text(a);
+        t.starts_with("\"@") || t.starts_with("'@") || t.starts_with("[[@")
+    });
+    let read_here = first.is_some_and(|a| text(a).starts_with("LoadResourceFile("));
+    if first.is_some() && !literal && !file_chunk && !read_here {
         l.push(
             "perf/runtime-load",
             call.text_range(),

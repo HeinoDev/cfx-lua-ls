@@ -317,6 +317,13 @@ fn perf_and_style() {
     assert!(has(&f, "style/string-key-access", "[\"name\"]"));
     assert!(only(&codes("local e = exports[\"qb_core\"]\nprint(e)\n"), "style/string-key-access").is_empty());
     assert!(has(&f, "perf/runtime-load", "load(code)"));
+    let f = codes("local a = load(code, ('@%s/x.lua'):format(r), 't', {})
+local b = load(code, '@@res/y.lua')
+local c = load(LoadResourceFile('res', 'z.lua'))
+local d = load(code, 'name')
+print(a, b, c, d)
+");
+    assert_eq!(only(&f, "perf/runtime-load"), ["load(code, 'name')"]);
     let f = codes("local function f(a)\n  if a > 1 then return true else return false end\nend\nprint(f)\n");
     assert_eq!(only(&f, "style/redundant-boolean-return").len(), 1);
     let f = codes("local my_value = 1\nlocal MAX <const> = 3\nlocal limit <const> = 5\nlocal GetEntityCoords <const> = GetEntityCoords\nlocal HTTP_OK = 200\nprint(my_value, MAX, limit, GetEntityCoords, HTTP_OK)\n");
