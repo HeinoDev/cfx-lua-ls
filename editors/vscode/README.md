@@ -14,7 +14,7 @@ QBCore, Qbox and ESX. Written in Rust.
 - **Light.** Checking 586 files takes about 85 MB where lua-language-server
   takes a gigabyte, and runs about 25 times faster
   ([numbers](https://github.com/TGIANN/cfx-lua-ls#speed-and-memory)).
-- **140 rules.** Every LuaLS diagnostic, plus 77 of its own: code that breaks on
+- **143 rules.** Every LuaLS diagnostic, plus 80 of its own: code that breaks on
   Lua 5.5 (FiveM for GTA V Enhanced), client values passed
   unchecked into money and item calls, values joined into SQL text, unknown
   exports, events fired with the wrong arguments, natives on the wrong side,
@@ -41,6 +41,11 @@ QBCore, Qbox and ESX. Written in Rust.
   own lists and your stream files, hover says where a name (or a hash number)
   comes from, and a clip its dictionary does not have or a mistyped model is
   flagged with a "did you mean".
+- **Weapons and game references.** Weapon and component names complete with
+  their in-game labels; control numbers and `~INPUT_X~` codes show their key,
+  blip sprites, markers and vehicle colours their picture, and HUD colours,
+  radio stations, zones, key mappings and `data_file` types what they are,
+  from [the FiveM docs' game references](https://docs.fivem.net/docs/game-references/).
 - **Asset viewer.** `.ydr`, `.yft`, `.ydd`, `.ytd` and `.ycd` files open with
   a click: models with their LODs and textures, texture dictionaries, and
   animation clips played on the freemode ped.
@@ -54,6 +59,8 @@ QBCore, Qbox and ESX. Written in Rust.
 ![Typing lib. lists ox_lib's modules, lib.callback. its functions, and lib.callback.await( shows the parameters and offers the workspace's event names](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/completion.gif)
 
 ![Passing the client's price into exports.ox_inventory:AddItem is flagged as you type](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/security.gif)
+
+![Hovering IsControlJustPressed's 38 shows INPUT_PICKUP on E; SetBlipSprite's 280 shows the blip's picture; ~INPUT_CONTEXT~ in a help text shows its key; completion inside SetBlipColour lists the colours by name](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/game-refs.gif)
 
 ![Hovering an animation dictionary shows it comes from GTA V with 3 clips; the clip idle_e is flagged with "did you mean idle_a", and completion lists idle_a, idle_b and idle_c](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/asset-names.gif)
 

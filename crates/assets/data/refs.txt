@@ -182,7 +182,7 @@ COMPONENT_AT_PI_RAIL	Mounted Scope
 COMPONENT_AT_PI_RAIL_02	Mounted Scope
 COMPONENT_AT_PI_SUPP	Suppressor
 COMPONENT_AT_PI_SUPP_02	Suppressor
-COMPONENT_AT_RAILCOVER_01	N/A
+COMPONENT_AT_RAILCOVER_01
 COMPONENT_AT_SB_BARREL_01	Default Barrel
 COMPONENT_AT_SB_BARREL_02	Heavy Barrel
 COMPONENT_AT_SCOPE_LARGE	Scope
@@ -243,7 +243,7 @@ COMPONENT_BULLPUPRIFLE_MK2_CLIP_FMJ	Full Metal Jacket Rounds
 COMPONENT_BULLPUPRIFLE_MK2_CLIP_INCENDIARY	Incendiary Rounds
 COMPONENT_BULLPUPRIFLE_MK2_CLIP_TRACER	Tracer Rounds
 COMPONENT_BULLPUPRIFLE_VARMOD_LOW	Gilded Gun Metal Finish
-COMPONENT_BULLPUPSHOTGUN_CLIP_01	N/A
+COMPONENT_BULLPUPSHOTGUN_CLIP_01
 COMPONENT_CARBINERIFLE_CLIP_01	Default Clip
 COMPONENT_CARBINERIFLE_CLIP_02	Extended Clip
 COMPONENT_CARBINERIFLE_CLIP_03	Box Magazine
@@ -301,14 +301,14 @@ COMPONENT_COMPACTLAUNCHER_CLIP_01	Default Clip
 COMPONENT_COMPACTRIFLE_CLIP_01	Default Clip
 COMPONENT_COMPACTRIFLE_CLIP_02	Extended Clip
 COMPONENT_COMPACTRIFLE_CLIP_03	Drum Magazine
-COMPONENT_DBSHOTGUN_CLIP_01	N/A
+COMPONENT_DBSHOTGUN_CLIP_01
 COMPONENT_DOUBLEACTION_CLIP_01	Default Clip
 COMPONENT_EMPLAUNCHER_CLIP_01	Default Clip
 COMPONENT_FIREWORK_CLIP_01	Default Clip
-COMPONENT_FLAREGUN_CLIP_01	N/A
+COMPONENT_FLAREGUN_CLIP_01
 COMPONENT_FLASHLIGHT_LIGHT	Flashlight
 COMPONENT_GADGETPISTOL_CLIP_01	Default Clip
-COMPONENT_GRENADELAUNCHER_CLIP_01	N/A
+COMPONENT_GRENADELAUNCHER_CLIP_01
 COMPONENT_GUSENBERG_CLIP_01	Default Clip
 COMPONENT_GUSENBERG_CLIP_02	Extended Clip
 COMPONENT_HEAVYPISTOL_CLIP_01	Default Clip
@@ -339,7 +339,7 @@ COMPONENT_HEAVYSNIPER_MK2_CLIP_ARMORPIERCING	Armor Piercing Rounds
 COMPONENT_HEAVYSNIPER_MK2_CLIP_EXPLOSIVE	Explosive Rounds
 COMPONENT_HEAVYSNIPER_MK2_CLIP_FMJ	Full Metal Jacket Rounds
 COMPONENT_HEAVYSNIPER_MK2_CLIP_INCENDIARY	Incendiary Rounds
-COMPONENT_HOMINGLAUNCHER_CLIP_01	N/A
+COMPONENT_HOMINGLAUNCHER_CLIP_01
 COMPONENT_KNIFE_VARMOD_XM3	Eyes
 COMPONENT_KNIFE_VARMOD_XM3_01	Spatter
 COMPONENT_KNIFE_VARMOD_XM3_02	Flames
@@ -396,7 +396,7 @@ COMPONENT_MICROSMG_VARMOD_XM3	Dildodude Camo
 COMPONENT_MILITARYRIFLE_CLIP_01	Default Clip
 COMPONENT_MILITARYRIFLE_CLIP_02	Extended Clip
 COMPONENT_MILITARYRIFLE_SIGHT_01	Iron Sights
-COMPONENT_MINIGUN_CLIP_01	N/A
+COMPONENT_MINIGUN_CLIP_01
 COMPONENT_MINISMG_CLIP_01	Default Clip
 COMPONENT_MINISMG_CLIP_02	Extended Clip
 COMPONENT_MUSKET_CLIP_01	Default Clip
@@ -438,7 +438,7 @@ COMPONENT_PISTOL_MK2_CLIP_INCENDIARY	Incendiary Rounds
 COMPONENT_PISTOL_MK2_CLIP_TRACER	Tracer Rounds
 COMPONENT_PISTOL_VARMOD_LUXE	Yusuf Amir Luxury Finish
 COMPONENT_PRECISIONRIFLE_CLIP_01	Default Clip
-COMPONENT_PUMPSHOTGUN_CLIP_01	N/A
+COMPONENT_PUMPSHOTGUN_CLIP_01
 COMPONENT_PUMPSHOTGUN_MK2_CAMO	Digital Camo
 COMPONENT_PUMPSHOTGUN_MK2_CAMO_02	Brushstroke Camo
 COMPONENT_PUMPSHOTGUN_MK2_CAMO_03	Woodland Camo
@@ -479,9 +479,9 @@ COMPONENT_REVOLVER_MK2_CLIP_INCENDIARY	Incendiary Rounds
 COMPONENT_REVOLVER_MK2_CLIP_TRACER	Tracer Rounds
 COMPONENT_REVOLVER_VARMOD_BOSS	VIP Variant
 COMPONENT_REVOLVER_VARMOD_GOON	Bodyguard Variant
-COMPONENT_RPG_CLIP_01	N/A
+COMPONENT_RPG_CLIP_01
 COMPONENT_RPG_VARMOD_TVR	Uncle T Finish
-COMPONENT_SAWNOFFSHOTGUN_CLIP_01	N/A
+COMPONENT_SAWNOFFSHOTGUN_CLIP_01
 COMPONENT_SAWNOFFSHOTGUN_VARMOD_LUXE	Gilded Gun Metal Finish
 COMPONENT_SMG_CLIP_01	Default Clip
 COMPONENT_SMG_CLIP_02	Extended Clip
@@ -569,3 +569,2862 @@ COMPONENT_TECPISTOL_CLIP_01	Default Clip
 COMPONENT_TECPISTOL_CLIP_02	Extended Clip
 COMPONENT_VINTAGEPISTOL_CLIP_01	Default Clip
 COMPONENT_VINTAGEPISTOL_CLIP_02	Extended Clip
+[controls]
+0	INPUT_NEXT_CAMERA	V	BACK
+1	INPUT_LOOK_LR	MOUSE RIGHT	RIGHT STICK
+10	INPUT_SCRIPTED_FLY_ZUP	PAGEUP	LT
+100	INPUT_VEH_SELECT_PREV_WEAPON	[	(NONE)
+101	INPUT_VEH_ROOF	H	DPAD RIGHT
+102	INPUT_VEH_JUMP	SPACEBAR	RB
+103	INPUT_VEH_GRAPPLING_HOOK	E	DPAD RIGHT
+104	INPUT_VEH_SHUFFLE	H	DPAD RIGHT
+105	INPUT_VEH_DROP_PROJECTILE	X	A
+106	INPUT_VEH_MOUSE_CONTROL_OVERRIDE	LEFT MOUSE BUTTON	(NONE)
+107	INPUT_VEH_FLY_ROLL_LR	NUMPAD 6	LEFT STICK
+108	INPUT_VEH_FLY_ROLL_LEFT_ONLY	NUMPAD 4	LEFT STICK
+109	INPUT_VEH_FLY_ROLL_RIGHT_ONLY	NUMPAD 6	LEFT STICK
+11	INPUT_SCRIPTED_FLY_ZDOWN	PAGEDOWN	RT
+110	INPUT_VEH_FLY_PITCH_UD	NUMPAD 5	LEFT STICK
+111	INPUT_VEH_FLY_PITCH_UP_ONLY	NUMPAD 8	LEFT STICK
+112	INPUT_VEH_FLY_PITCH_DOWN_ONLY	NUMPAD 5	LEFT STICK
+113	INPUT_VEH_FLY_UNDERCARRIAGE	G	L3
+114	INPUT_VEH_FLY_ATTACK	RIGHT MOUSE BUTTON	A
+115	INPUT_VEH_FLY_SELECT_NEXT_WEAPON	SCROLLWHEEL UP	DPAD LEFT
+116	INPUT_VEH_FLY_SELECT_PREV_WEAPON	[	(NONE)
+117	INPUT_VEH_FLY_SELECT_TARGET_LEFT	NUMPAD 7	LB
+118	INPUT_VEH_FLY_SELECT_TARGET_RIGHT	NUMPAD 9	RB
+119	INPUT_VEH_FLY_VERTICAL_FLIGHT_MODE	E	DPAD RIGHT
+12	INPUT_WEAPON_WHEEL_UD	MOUSE DOWN	RIGHT STICK
+120	INPUT_VEH_FLY_DUCK	X	A
+121	INPUT_VEH_FLY_ATTACK_CAMERA	INSERT	R3
+122	INPUT_VEH_FLY_MOUSE_CONTROL_OVERRIDE	LEFT MOUSE BUTTON	(NONE)
+123	INPUT_VEH_SUB_TURN_LR	NUMPAD 6	LEFT STICK
+124	INPUT_VEH_SUB_TURN_LEFT_ONLY	NUMPAD 4	LEFT STICK
+125	INPUT_VEH_SUB_TURN_RIGHT_ONLY	NUMPAD 6	LEFT STICK
+126	INPUT_VEH_SUB_PITCH_UD	NUMPAD 5	LEFT STICK
+127	INPUT_VEH_SUB_PITCH_UP_ONLY	NUMPAD 8	LEFT STICK
+128	INPUT_VEH_SUB_PITCH_DOWN_ONLY	NUMPAD 5	LEFT STICK
+129	INPUT_VEH_SUB_THROTTLE_UP	W	RT
+13	INPUT_WEAPON_WHEEL_LR	MOUSE RIGHT	RIGHT STICK
+130	INPUT_VEH_SUB_THROTTLE_DOWN	S	LT
+131	INPUT_VEH_SUB_ASCEND	LEFT SHIFT	X
+132	INPUT_VEH_SUB_DESCEND	LEFT CTRL	A
+133	INPUT_VEH_SUB_TURN_HARD_LEFT	A	LB
+134	INPUT_VEH_SUB_TURN_HARD_RIGHT	D	RB
+135	INPUT_VEH_SUB_MOUSE_CONTROL_OVERRIDE	LEFT MOUSE BUTTON	(NONE)
+136	INPUT_VEH_PUSHBIKE_PEDAL	W	A
+137	INPUT_VEH_PUSHBIKE_SPRINT	CAPSLOCK	A
+138	INPUT_VEH_PUSHBIKE_FRONT_BRAKE	Q	LT
+139	INPUT_VEH_PUSHBIKE_REAR_BRAKE	S	RT
+14	INPUT_WEAPON_WHEEL_NEXT	SCROLLWHEEL DOWN	DPAD RIGHT
+140	INPUT_MELEE_ATTACK_LIGHT	R	B
+141	INPUT_MELEE_ATTACK_HEAVY	Q	A
+142	INPUT_MELEE_ATTACK_ALTERNATE	LEFT MOUSE BUTTON	RT
+143	INPUT_MELEE_BLOCK	SPACEBAR	X
+144	INPUT_PARACHUTE_DEPLOY	F / LEFT MOUSE BUTTON	Y
+145	INPUT_PARACHUTE_DETACH	F	Y
+146	INPUT_PARACHUTE_TURN_LR	D	LEFT STICK
+147	INPUT_PARACHUTE_TURN_LEFT_ONLY	A	LEFT STICK
+148	INPUT_PARACHUTE_TURN_RIGHT_ONLY	D	LEFT STICK
+149	INPUT_PARACHUTE_PITCH_UD	S	LEFT STICK
+15	INPUT_WEAPON_WHEEL_PREV	SCROLLWHEEL UP	DPAD LEFT
+150	INPUT_PARACHUTE_PITCH_UP_ONLY	W	LEFT STICK
+151	INPUT_PARACHUTE_PITCH_DOWN_ONLY	S	LEFT STICK
+152	INPUT_PARACHUTE_BRAKE_LEFT	Q	LB
+153	INPUT_PARACHUTE_BRAKE_RIGHT	E	RB
+154	INPUT_PARACHUTE_SMOKE	X	A
+155	INPUT_PARACHUTE_PRECISION_LANDING	LEFT SHIFT	(NONE)
+156	INPUT_MAP	(NONE)	(NONE)
+157	INPUT_SELECT_WEAPON_UNARMED	1	(NONE)
+158	INPUT_SELECT_WEAPON_MELEE	2	(NONE)
+159	INPUT_SELECT_WEAPON_HANDGUN	6	(NONE)
+16	INPUT_SELECT_NEXT_WEAPON	SCROLLWHEEL DOWN	(NONE)
+160	INPUT_SELECT_WEAPON_SHOTGUN	3	(NONE)
+161	INPUT_SELECT_WEAPON_SMG	7	(NONE)
+162	INPUT_SELECT_WEAPON_AUTO_RIFLE	8	(NONE)
+163	INPUT_SELECT_WEAPON_SNIPER	9	(NONE)
+164	INPUT_SELECT_WEAPON_HEAVY	4	(NONE)
+165	INPUT_SELECT_WEAPON_SPECIAL	5	(NONE)
+166	INPUT_SELECT_CHARACTER_MICHAEL	F5	(NONE)
+167	INPUT_SELECT_CHARACTER_FRANKLIN	F6	(NONE)
+168	INPUT_SELECT_CHARACTER_TREVOR	F7	(NONE)
+169	INPUT_SELECT_CHARACTER_MULTIPLAYER	F8 (CONSOLE)	(NONE)
+17	INPUT_SELECT_PREV_WEAPON	SCROLLWHEEL UP	(NONE)
+170	INPUT_SAVE_REPLAY_CLIP	F3	B
+171	INPUT_SPECIAL_ABILITY_PC	CAPSLOCK	(NONE)
+172	INPUT_CELLPHONE_UP	ARROW UP	DPAD UP
+173	INPUT_CELLPHONE_DOWN	ARROW DOWN	DPAD DOWN
+174	INPUT_CELLPHONE_LEFT	ARROW LEFT	DPAD LEFT
+175	INPUT_CELLPHONE_RIGHT	ARROW RIGHT	DPAD RIGHT
+176	INPUT_CELLPHONE_SELECT	ENTER / LEFT MOUSE BUTTON	A
+177	INPUT_CELLPHONE_CANCEL	BACKSPACE / ESC / RIGHT MOUSE BUTTON	B
+178	INPUT_CELLPHONE_OPTION	DELETE	Y
+179	INPUT_CELLPHONE_EXTRA_OPTION	SPACEBAR	X
+18	INPUT_SKIP_CUTSCENE	ENTER / LEFT MOUSE BUTTON / SPACEBAR	A
+180	INPUT_CELLPHONE_SCROLL_FORWARD	SCROLLWHEEL DOWN	(NONE)
+181	INPUT_CELLPHONE_SCROLL_BACKWARD	SCROLLWHEEL UP	(NONE)
+182	INPUT_CELLPHONE_CAMERA_FOCUS_LOCK	L	RT
+183	INPUT_CELLPHONE_CAMERA_GRID	G	RB
+184	INPUT_CELLPHONE_CAMERA_SELFIE	E	R3
+185	INPUT_CELLPHONE_CAMERA_DOF	F	LB
+186	INPUT_CELLPHONE_CAMERA_EXPRESSION	X	L3
+187	INPUT_FRONTEND_DOWN	ARROW DOWN	DPAD DOWN
+188	INPUT_FRONTEND_UP	ARROW UP	DPAD UP
+189	INPUT_FRONTEND_LEFT	ARROW LEFT	DPAD LEFT
+19	INPUT_CHARACTER_WHEEL	LEFT ALT	DPAD DOWN
+190	INPUT_FRONTEND_RIGHT	ARROW RIGHT	DPAD RIGHT
+191	INPUT_FRONTEND_RDOWN	ENTER	A
+192	INPUT_FRONTEND_RUP	TAB	Y
+193	INPUT_FRONTEND_RLEFT	(NONE)	X
+194	INPUT_FRONTEND_RRIGHT	BACKSPACE	B
+195	INPUT_FRONTEND_AXIS_X	D	LEFT STICK
+196	INPUT_FRONTEND_AXIS_Y	S	LEFT STICK
+197	INPUT_FRONTEND_RIGHT_AXIS_X	]	RIGHT STICK
+198	INPUT_FRONTEND_RIGHT_AXIS_Y	SCROLLWHEEL DOWN	RIGHT STICK
+199	INPUT_FRONTEND_PAUSE	P	START
+2	INPUT_LOOK_UD	MOUSE DOWN	RIGHT STICK
+20	INPUT_MULTIPLAYER_INFO	Z	DPAD DOWN
+200	INPUT_FRONTEND_PAUSE_ALTERNATE	ESC	(NONE)
+201	INPUT_FRONTEND_ACCEPT	ENTER / NUMPAD ENTER	A
+202	INPUT_FRONTEND_CANCEL	BACKSPACE / ESC	B
+203	INPUT_FRONTEND_X	SPACEBAR	X
+204	INPUT_FRONTEND_Y	TAB	Y
+205	INPUT_FRONTEND_LB	Q	LB
+206	INPUT_FRONTEND_RB	E	RB
+207	INPUT_FRONTEND_LT	PAGE DOWN	LT
+208	INPUT_FRONTEND_RT	PAGE UP	RT
+209	INPUT_FRONTEND_LS	LEFT SHIFT	L3
+21	INPUT_SPRINT	LEFT SHIFT	A
+210	INPUT_FRONTEND_RS	LEFT CONTROL	R3
+211	INPUT_FRONTEND_LEADERBOARD	TAB	RB
+212	INPUT_FRONTEND_SOCIAL_CLUB	HOME	BACK
+213	INPUT_FRONTEND_SOCIAL_CLUB_SECONDARY	HOME	RB
+214	INPUT_FRONTEND_DELETE	DELETE	X
+215	INPUT_FRONTEND_ENDSCREEN_ACCEPT	ENTER	A
+216	INPUT_FRONTEND_ENDSCREEN_EXPAND	SPACEBAR	X
+217	INPUT_FRONTEND_SELECT	CAPSLOCK	BACK
+218	INPUT_SCRIPT_LEFT_AXIS_X	D	LEFT STICK
+219	INPUT_SCRIPT_LEFT_AXIS_Y	S	LEFT STICK
+22	INPUT_JUMP	SPACEBAR	X
+220	INPUT_SCRIPT_RIGHT_AXIS_X	MOUSE RIGHT	RIGHT STICK
+221	INPUT_SCRIPT_RIGHT_AXIS_Y	MOUSE DOWN	RIGHT STICK
+222	INPUT_SCRIPT_RUP	RIGHT MOUSE BUTTON	Y
+223	INPUT_SCRIPT_RDOWN	LEFT MOUSE BUTTON	A
+224	INPUT_SCRIPT_RLEFT	LEFT CTRL	X
+225	INPUT_SCRIPT_RRIGHT	RIGHT MOUSE BUTTON	B
+226	INPUT_SCRIPT_LB	(NONE)	LB
+227	INPUT_SCRIPT_RB	(NONE)	RB
+228	INPUT_SCRIPT_LT	(NONE)	LT
+229	INPUT_SCRIPT_RT	LEFT MOUSE BUTTON	RT
+23	INPUT_ENTER	F	Y
+230	INPUT_SCRIPT_LS	(NONE)	L3
+231	INPUT_SCRIPT_RS	(NONE)	R3
+232	INPUT_SCRIPT_PAD_UP	W	DPAD UP
+233	INPUT_SCRIPT_PAD_DOWN	S	DPAD DOWN
+234	INPUT_SCRIPT_PAD_LEFT	A	DPAD LEFT
+235	INPUT_SCRIPT_PAD_RIGHT	D	DPAD RIGHT
+236	INPUT_SCRIPT_SELECT	V	BACK
+237	INPUT_CURSOR_ACCEPT	LEFT MOUSE BUTTON	(NONE)
+238	INPUT_CURSOR_CANCEL	RIGHT MOUSE BUTTON	(NONE)
+239	INPUT_CURSOR_X	(NONE)	(NONE)
+24	INPUT_ATTACK	LEFT MOUSE BUTTON	RT
+240	INPUT_CURSOR_Y	(NONE)	(NONE)
+241	INPUT_CURSOR_SCROLL_UP	SCROLLWHEEL UP	(NONE)
+242	INPUT_CURSOR_SCROLL_DOWN	SCROLLWHEEL DOWN	(NONE)
+243	INPUT_ENTER_CHEAT_CODE	~ /	(NONE)
+244	INPUT_INTERACTION_MENU	M	BACK
+245	INPUT_MP_TEXT_CHAT_ALL	T	(NONE)
+246	INPUT_MP_TEXT_CHAT_TEAM	Y	(NONE)
+247	INPUT_MP_TEXT_CHAT_FRIENDS	(NONE)	(NONE)
+248	INPUT_MP_TEXT_CHAT_CREW	(NONE)	(NONE)
+249	INPUT_PUSH_TO_TALK	N	(NONE)
+25	INPUT_AIM	RIGHT MOUSE BUTTON	LT
+250	INPUT_CREATOR_LS	R	L3
+251	INPUT_CREATOR_RS	F	R3
+252	INPUT_CREATOR_LT	X	LT
+253	INPUT_CREATOR_RT	C	RT
+254	INPUT_CREATOR_MENU_TOGGLE	LEFT SHIFT	(NONE)
+255	INPUT_CREATOR_ACCEPT	SPACEBAR	A
+256	INPUT_CREATOR_DELETE	DELETE	X
+257	INPUT_ATTACK2	LEFT MOUSE BUTTON	RT
+258	INPUT_RAPPEL_JUMP	(NONE)	A
+259	INPUT_RAPPEL_LONG_JUMP	(NONE)	X
+26	INPUT_LOOK_BEHIND	C	R3
+260	INPUT_RAPPEL_SMASH_WINDOW	(NONE)	RT
+261	INPUT_PREV_WEAPON	SCROLLWHEEL UP	DPAD LEFT
+262	INPUT_NEXT_WEAPON	SCROLLWHEEL DOWN	DPAD RIGHT
+263	INPUT_MELEE_ATTACK1	R	B
+264	INPUT_MELEE_ATTACK2	Q	A
+265	INPUT_WHISTLE	(NONE)	(NONE)
+266	INPUT_MOVE_LEFT	D	LEFT STICK
+267	INPUT_MOVE_RIGHT	D	LEFT STICK
+268	INPUT_MOVE_UP	S	LEFT STICK
+269	INPUT_MOVE_DOWN	S	LEFT STICK
+27	INPUT_PHONE	ARROW UP / SCROLLWHEEL BUTTON (PRESS)	DPAD UP
+270	INPUT_LOOK_LEFT	MOUSE RIGHT	RIGHT STICK
+271	INPUT_LOOK_RIGHT	MOUSE RIGHT	RIGHT STICK
+272	INPUT_LOOK_UP	MOUSE DOWN	RIGHT STICK
+273	INPUT_LOOK_DOWN	MOUSE DOWN	RIGHT STICK
+274	INPUT_SNIPER_ZOOM_IN	[	RIGHT STICK
+275	INPUT_SNIPER_ZOOM_OUT	[	RIGHT STICK
+276	INPUT_SNIPER_ZOOM_IN_ALTERNATE	[	LEFT STICK
+277	INPUT_SNIPER_ZOOM_OUT_ALTERNATE	[	LEFT STICK
+278	INPUT_VEH_MOVE_LEFT	D	LEFT STICK
+279	INPUT_VEH_MOVE_RIGHT	D	LEFT STICK
+28	INPUT_SPECIAL_ABILITY	(NONE)	L3
+280	INPUT_VEH_MOVE_UP	LEFT CTRL	LEFT STICK
+281	INPUT_VEH_MOVE_DOWN	LEFT CTRL	LEFT STICK
+282	INPUT_VEH_GUN_LEFT	MOUSE RIGHT	RIGHT STICK
+283	INPUT_VEH_GUN_RIGHT	MOUSE RIGHT	RIGHT STICK
+284	INPUT_VEH_GUN_UP	MOUSE RIGHT	RIGHT STICK
+285	INPUT_VEH_GUN_DOWN	MOUSE RIGHT	RIGHT STICK
+286	INPUT_VEH_LOOK_LEFT	MOUSE RIGHT	RIGHT STICK
+287	INPUT_VEH_LOOK_RIGHT	MOUSE RIGHT	RIGHT STICK
+288	INPUT_REPLAY_START_STOP_RECORDING	F1	A
+289	INPUT_REPLAY_START_STOP_RECORDING_SECONDARY	F2	X
+29	INPUT_SPECIAL_ABILITY_SECONDARY	B	R3
+290	INPUT_SCALED_LOOK_LR	MOUSE RIGHT	RIGHT STICK
+291	INPUT_SCALED_LOOK_UD	MOUSE DOWN	RIGHT STICK
+292	INPUT_SCALED_LOOK_UP_ONLY	(NONE)	RIGHT STICK
+293	INPUT_SCALED_LOOK_DOWN_ONLY	(NONE)	RIGHT STICK
+294	INPUT_SCALED_LOOK_LEFT_ONLY	(NONE)	RIGHT STICK
+295	INPUT_SCALED_LOOK_RIGHT_ONLY	(NONE)	RIGHT STICK
+296	INPUT_REPLAY_MARKER_DELETE	DELETE	X
+297	INPUT_REPLAY_CLIP_DELETE	DELETE	Y
+298	INPUT_REPLAY_PAUSE	SPACEBAR	A
+299	INPUT_REPLAY_REWIND	ARROW DOWN	LB
+3	INPUT_LOOK_UP_ONLY	(NONE)	RIGHT STICK
+30	INPUT_MOVE_LR	D	LEFT STICK
+300	INPUT_REPLAY_FFWD	ARROW UP	RB
+301	INPUT_REPLAY_NEWMARKER	M	A
+302	INPUT_REPLAY_RECORD	S	(NONE)
+303	INPUT_REPLAY_SCREENSHOT	U	DPAD UP
+304	INPUT_REPLAY_HIDEHUD	H	R3
+305	INPUT_REPLAY_STARTPOINT	B	(NONE)
+306	INPUT_REPLAY_ENDPOINT	N	(NONE)
+307	INPUT_REPLAY_ADVANCE	ARROW RIGHT	DPAD RIGHT
+308	INPUT_REPLAY_BACK	ARROW LEFT	DPAD LEFT
+309	INPUT_REPLAY_TOOLS	T	DPAD DOWN
+31	INPUT_MOVE_UD	S	LEFT STICK
+310	INPUT_REPLAY_RESTART	R	BACK
+311	INPUT_REPLAY_SHOWHOTKEY	K	DPAD DOWN
+312	INPUT_REPLAY_CYCLEMARKERLEFT	[	DPAD LEFT
+313	INPUT_REPLAY_CYCLEMARKERRIGHT	]	DPAD RIGHT
+314	INPUT_REPLAY_FOVINCREASE	NUMPAD +	RB
+315	INPUT_REPLAY_FOVDECREASE	NUMPAD -	LB
+316	INPUT_REPLAY_CAMERAUP	PAGE UP	(NONE)
+317	INPUT_REPLAY_CAMERADOWN	PAGE DOWN	(NONE)
+318	INPUT_REPLAY_SAVE	F5	START
+319	INPUT_REPLAY_TOGGLETIME	C	(NONE)
+32	INPUT_MOVE_UP_ONLY	W	LEFT STICK
+320	INPUT_REPLAY_TOGGLETIPS	V	(NONE)
+321	INPUT_REPLAY_PREVIEW	SPACEBAR	(NONE)
+322	INPUT_REPLAY_TOGGLE_TIMELINE	ESC	(NONE)
+323	INPUT_REPLAY_TIMELINE_PICKUP_CLIP	X	(NONE)
+324	INPUT_REPLAY_TIMELINE_DUPLICATE_CLIP	C	(NONE)
+325	INPUT_REPLAY_TIMELINE_PLACE_CLIP	V	(NONE)
+326	INPUT_REPLAY_CTRL	LEFT CTRL	(NONE)
+327	INPUT_REPLAY_TIMELINE_SAVE	F5	(NONE)
+328	INPUT_REPLAY_PREVIEW_AUDIO	SPACEBAR	RT
+329	INPUT_VEH_DRIVE_LOOK	LEFT MOUSE BUTTON	(NONE)
+33	INPUT_MOVE_DOWN_ONLY	S	LEFT STICK
+330	INPUT_VEH_DRIVE_LOOK2	RIGHT MOUSE BUTTON	(NONE)
+331	INPUT_VEH_FLY_ATTACK2	RIGHT MOUSE BUTTON	(NONE)
+332	INPUT_RADIO_WHEEL_UD	MOUSE DOWN	RIGHT STICK
+333	INPUT_RADIO_WHEEL_LR	MOUSE RIGHT	RIGHT STICK
+334	INPUT_VEH_SLOWMO_UD	SCROLLWHEEL DOWN	LEFT STICK
+335	INPUT_VEH_SLOWMO_UP_ONLY	SCROLLWHEEL UP	LEFT STICK
+336	INPUT_VEH_SLOWMO_DOWN_ONLY	SCROLLWHEEL DOWN	LEFT STICK
+337	INPUT_VEH_HYDRAULICS_CONTROL_TOGGLE	X	A
+338	INPUT_VEH_HYDRAULICS_CONTROL_LEFT	A	LEFT STICK
+339	INPUT_VEH_HYDRAULICS_CONTROL_RIGHT	D	LEFT STICK
+34	INPUT_MOVE_LEFT_ONLY	A	LEFT STICK
+340	INPUT_VEH_HYDRAULICS_CONTROL_UP	LEFT SHIFT	LEFT STICK
+341	INPUT_VEH_HYDRAULICS_CONTROL_DOWN	LEFT CTRL	LEFT STICK
+342	INPUT_VEH_HYDRAULICS_CONTROL_UD	D	LEFT STICK
+343	INPUT_VEH_HYDRAULICS_CONTROL_LR	LEFT CTRL	LEFT STICK
+344	INPUT_SWITCH_VISOR	F11	DPAD RIGHT
+345	INPUT_VEH_MELEE_HOLD	X	A
+346	INPUT_VEH_MELEE_LEFT	LEFT MOUSE BUTTON	LB
+347	INPUT_VEH_MELEE_RIGHT	RIGHT MOUSE BUTTON	RB
+348	INPUT_MAP_POI	SCROLLWHEEL BUTTON (PRESS)	Y
+349	INPUT_REPLAY_SNAPMATIC_PHOTO	TAB	X
+35	INPUT_MOVE_RIGHT_ONLY	D	LEFT STICK
+350	INPUT_VEH_CAR_JUMP	E	L3
+351	INPUT_VEH_ROCKET_BOOST	E	L3
+352	INPUT_VEH_FLY_BOOST	LEFT SHIFT	L3
+353	INPUT_VEH_PARACHUTE	SPACEBAR	A
+354	INPUT_VEH_BIKE_WINGS	X	A
+355	INPUT_VEH_FLY_BOMB_BAY	E	DPAD RIGHT
+356	INPUT_VEH_FLY_COUNTER	E	DPAD RIGHT
+357	INPUT_VEH_TRANSFORM	X	A
+358	INPUT_QUAD_LOCO_REVERSE		RB
+359	INPUT_RESPAWN_FASTER		
+36	INPUT_DUCK	LEFT CTRL	L3
+360	INPUT_HUDMARKER_SELECT		
+37	INPUT_SELECT_WEAPON	TAB	LB
+38	INPUT_PICKUP	E	LB
+39	INPUT_SNIPER_ZOOM	[	LEFT STICK
+4	INPUT_LOOK_DOWN_ONLY	MOUSE DOWN	RIGHT STICK
+40	INPUT_SNIPER_ZOOM_IN_ONLY	]	LEFT STICK
+41	INPUT_SNIPER_ZOOM_OUT_ONLY	[	LEFT STICK
+42	INPUT_SNIPER_ZOOM_IN_SECONDARY	]	DPAD UP
+43	INPUT_SNIPER_ZOOM_OUT_SECONDARY	[	DPAD DOWN
+44	INPUT_COVER	Q	RB
+45	INPUT_RELOAD	R	B
+46	INPUT_TALK	E	DPAD RIGHT
+47	INPUT_DETONATE	G	DPAD LEFT
+48	INPUT_HUD_SPECIAL	Z	DPAD DOWN
+49	INPUT_ARREST	F	Y
+5	INPUT_LOOK_LEFT_ONLY	(NONE)	RIGHT STICK
+50	INPUT_ACCURATE_AIM	SCROLLWHEEL DOWN	R3
+51	INPUT_CONTEXT	E	DPAD RIGHT
+52	INPUT_CONTEXT_SECONDARY	Q	DPAD LEFT
+53	INPUT_WEAPON_SPECIAL	(NONE)	Y
+54	INPUT_WEAPON_SPECIAL_TWO	E	DPAD RIGHT
+55	INPUT_DIVE	SPACEBAR	RB
+56	INPUT_DROP_WEAPON	F9	Y
+57	INPUT_DROP_AMMO	F10	B
+58	INPUT_THROW_GRENADE	G	DPAD LEFT
+59	INPUT_VEH_MOVE_LR	D	LEFT STICK
+6	INPUT_LOOK_RIGHT_ONLY	MOUSE RIGHT	RIGHT STICK
+60	INPUT_VEH_MOVE_UD	LEFT CTRL	LEFT STICK
+61	INPUT_VEH_MOVE_UP_ONLY	LEFT SHIFT	LEFT STICK
+62	INPUT_VEH_MOVE_DOWN_ONLY	LEFT CTRL	LEFT STICK
+63	INPUT_VEH_MOVE_LEFT_ONLY	A	LEFT STICK
+64	INPUT_VEH_MOVE_RIGHT_ONLY	D	LEFT STICK
+65	INPUT_VEH_SPECIAL	(NONE)	(NONE)
+66	INPUT_VEH_GUN_LR	MOUSE RIGHT	RIGHT STICK
+67	INPUT_VEH_GUN_UD	MOUSE DOWN	RIGHT STICK
+68	INPUT_VEH_AIM	RIGHT MOUSE BUTTON	LB
+69	INPUT_VEH_ATTACK	LEFT MOUSE BUTTON	RB
+7	INPUT_CINEMATIC_SLOWMO	(NONE)	R3
+70	INPUT_VEH_ATTACK2	RIGHT MOUSE BUTTON	A
+71	INPUT_VEH_ACCELERATE	W	RT
+72	INPUT_VEH_BRAKE	S	LT
+73	INPUT_VEH_DUCK	X	A
+74	INPUT_VEH_HEADLIGHT	H	DPAD RIGHT
+75	INPUT_VEH_EXIT	F	Y
+76	INPUT_VEH_HANDBRAKE	SPACEBAR	RB
+77	INPUT_VEH_HOTWIRE_LEFT	W	LT
+78	INPUT_VEH_HOTWIRE_RIGHT	S	RT
+79	INPUT_VEH_LOOK_BEHIND	C	R3
+8	INPUT_SCRIPTED_FLY_UD	S	LEFT STICK
+80	INPUT_VEH_CIN_CAM	R	B
+81	INPUT_VEH_NEXT_RADIO	.	(NONE)
+82	INPUT_VEH_PREV_RADIO	,	(NONE)
+83	INPUT_VEH_NEXT_RADIO_TRACK	=	(NONE)
+84	INPUT_VEH_PREV_RADIO_TRACK	-	(NONE)
+85	INPUT_VEH_RADIO_WHEEL	Q	DPAD LEFT
+86	INPUT_VEH_HORN	E	L3
+87	INPUT_VEH_FLY_THROTTLE_UP	W	RT
+88	INPUT_VEH_FLY_THROTTLE_DOWN	S	LT
+89	INPUT_VEH_FLY_YAW_LEFT	A	LB
+9	INPUT_SCRIPTED_FLY_LR	D	LEFT STICK
+90	INPUT_VEH_FLY_YAW_RIGHT	D	RB
+91	INPUT_VEH_PASSENGER_AIM	RIGHT MOUSE BUTTON	LT
+92	INPUT_VEH_PASSENGER_ATTACK	LEFT MOUSE BUTTON	RT
+93	INPUT_VEH_SPECIAL_ABILITY_FRANKLIN	(NONE)	R3
+94	INPUT_VEH_STUNT_UD	(NONE)	(NONE)
+95	INPUT_VEH_CINEMATIC_UD	MOUSE DOWN	RIGHT STICK
+96	INPUT_VEH_CINEMATIC_UP_ONLY	NUMPAD- / SCROLLWHEEL UP	(NONE)
+97	INPUT_VEH_CINEMATIC_DOWN_ONLY	NUMPAD+ / SCROLLWHEEL DOWN	(NONE)
+98	INPUT_VEH_CINEMATIC_LR	MOUSE RIGHT	RIGHT STICK
+99	INPUT_VEH_SELECT_NEXT_WEAPON	SCROLLWHEEL UP	X
+[blips]
+0	radar_higher	radar_higher.gif
+1	radar_level	radar_level.png
+10	radar_radius_outline_blip	radar_radius_outline_blip.png
+100	radar_car_wash	radar_car_wash.png
+101	radar_cluckin_bell	radar_cluckin_bell.png
+102	radar_comedy_club	radar_comedy_club.png
+103	radar_darts	radar_darts.png
+104	radar_docks_heist	radar_docks_heist.png
+105	radar_fbi_heist	radar_fbi_heist.png
+106	radar_fbi_officers_strand	radar_fbi_officers_strand.png
+107	radar_finale_bank_heist	radar_finale_bank_heist.png
+108	radar_financier_strand	radar_financier_strand.png
+109	radar_golf	radar_golf.png
+11	radar_weapon_higher	radar_weapon_higher.gif
+110	radar_gun_shop	radar_gun_shop.png
+111	radar_internet_cafe	radar_internet_cafe.png
+112	radar_michael_family_exile	radar_michael_family_exile.png
+113	radar_nice_house_heist	radar_nice_house_heist.png
+114	radar_random_female	radar_random_female.png
+115	radar_random_male	radar_random_male.png
+116	radar_repo	radar_repo.png
+117	radar_restaurant	radar_restaurant.png
+118	radar_rural_bank_heist	radar_rural_bank_heist.png
+119	radar_shooting_range	radar_shooting_range.png
+12	radar_weapon_lower	radar_weapon_lower.gif
+120	radar_solomon_strand	radar_solomon_strand.png
+121	radar_strip_club	radar_strip_club.png
+122	radar_tennis	radar_tennis.png
+123	radar_trevor_family_exile	radar_trevor_family_exile.png
+124	radar_michael_trevor_family	radar_michael_trevor_family.png
+125	radar_vehicle_spawn	radar_vehicle_spawn.png
+126	radar_triathlon	radar_triathlon.png
+127	radar_off_road_racing	radar_off_road_racing.png
+128	radar_gang_cops	radar_gang_cops.png
+129	radar_gang_mexicans	radar_gang_mexicans.png
+13	radar_higher_ai	radar_higher_ai.gif
+130	radar_gang_bikers	radar_gang_bikers.png
+131	radar_gang_families	radar_gang_families.png
+132	radar_gang_professionals	radar_gang_professionals.png
+133	radar_snitch_red	radar_snitch_red.png
+134	radar_crim_cuff_keys	radar_crim_cuff_keys.png
+135	radar_cinema	radar_cinema.png
+136	radar_music_venue	radar_music_venue.png
+137	radar_police_station_blue	radar_police_station_blue.png
+138	radar_airport	radar_airport.png
+139	radar_crim_saved_vehicle	radar_crim_saved_vehicle.png
+14	radar_lower_ai	radar_lower_ai.gif
+140	radar_weed_stash	radar_weed_stash.png
+141	radar_hunting	radar_hunting.png
+142	radar_pool	radar_pool.png
+143	radar_objective_blue	radar_objective_blue.png
+144	radar_objective_green	radar_objective_green.png
+145	radar_objective_red	radar_objective_red.png
+146	radar_objective_yellow	radar_objective_yellow.png
+147	radar_arms_dealing	radar_arms_dealing.png
+148	radar_mp_friend	radar_mp_friend.png
+149	radar_celebrity_theft	radar_celebrity_theft.png
+15	radar_police_heli_spin	radar_police_heli_spin.gif
+150	radar_weapon_assault_rifle	radar_weapon_assault_rifle.png
+151	radar_weapon_bat	radar_weapon_bat.png
+152	radar_weapon_grenade	radar_weapon_grenade.png
+153	radar_weapon_health	radar_weapon_health.png
+154	radar_weapon_knife	radar_weapon_knife.png
+155	radar_weapon_molotov	radar_weapon_molotov.png
+156	radar_weapon_pistol	radar_weapon_pistol.png
+157	radar_weapon_rocket	radar_weapon_rocket.png
+158	radar_weapon_shotgun	radar_weapon_shotgun.png
+159	radar_weapon_smg	radar_weapon_smg.png
+16	radar_police_plane_move	radar_police_plane_move.png
+160	radar_weapon_sniper	radar_weapon_sniper.png
+161	radar_mp_noise	radar_mp_noise.gif
+162	radar_poi	radar_poi.png
+163	radar_passive	radar_passive.png
+164	radar_usingmenu	radar_usingmenu.png
+165	radar_friend_franklin_p	radar_friend_franklin_p.png
+166	radar_friend_franklin_x	radar_friend_franklin_x.png
+167	radar_friend_michael_p	radar_friend_michael_p.png
+168	radar_friend_michael_x	radar_friend_michael_x.png
+169	radar_friend_trevor_p	radar_friend_trevor_p.png
+17	radar_numbered_1	radar_numbered_1.png
+170	radar_friend_trevor_x	radar_friend_trevor_x.png
+171	radar_gang_cops_partner	radar_gang_cops_partner.png
+172	radar_friend_lamar	radar_friend_lamar.png
+173	radar_weapon_minigun	radar_weapon_minigun.png
+174	radar_weapon_grenadeLauncher	radar_weapon_grenadeLauncher.png
+175	radar_weapon_armour	radar_weapon_armour.png
+176	radar_property_takeover	radar_property_takeover.png
+177	radar_gang_mexicans_highlight	radar_gang_mexicans_highlight.png
+178	radar_gang_bikers_highlight	radar_gang_bikers_highlight.png
+179	radar_triathlon_cycling	radar_triathlon_cycling.png
+18	radar_numbered_2	radar_numbered_2.png
+180	radar_triathlon_swimming	radar_triathlon_swimming.png
+181	radar_property_takeover_bikers	radar_property_takeover_bikers.png
+182	radar_property_takeover_cops	radar_property_takeover_cops.png
+183	radar_property_takeover_vagos	radar_property_takeover_vagos.png
+184	radar_camera	radar_camera.png
+185	radar_centre_red	radar_centre_red.png
+186	radar_handcuff_keys_bikers	radar_handcuff_keys_bikers.png
+187	radar_handcuff_keys_vagos	radar_handcuff_keys_vagos.png
+188	radar_handcuffs_closed_bikers	radar_handcuffs_closed_bikers.png
+189	radar_handcuffs_closed_vagos	radar_handcuffs_closed_vagos.png
+19	radar_numbered_3	radar_numbered_3.png
+190	radar_handcuffs_open_bikers	radar_handcuffs_open_bikers.png
+191	radar_handcuffs_open_vagos	radar_handcuffs_open_vagos.png
+192	radar_camera_badger	radar_camera_badger.png
+193	radar_camera_facade	radar_camera_facade.png
+194	radar_camera_ifruit	radar_camera_ifruit.png
+195	radar_crim_arrest_bikers	radar_crim_arrest_bikers.png
+196	radar_crim_arrest_vagos	radar_crim_arrest_vagos.png
+197	radar_yoga	radar_yoga.png
+198	radar_taxi	radar_taxi.png
+199	radar_numbered_11	radar_numbered_11.png
+2	radar_lower	radar_lower.gif
+20	radar_numbered_4	radar_numbered_4.png
+200	radar_numbered_12	radar_numbered_12.png
+201	radar_numbered_13	radar_numbered_13.png
+202	radar_numbered_14	radar_numbered_14.png
+203	radar_numbered_15	radar_numbered_15.png
+204	radar_numbered_16	radar_numbered_16.png
+205	radar_shrink	radar_shrink.png
+206	radar_epsilon	radar_epsilon.png
+207	radar_financier_strand_grey	radar_financier_strand_grey.png
+208	radar_trevor_family_grey	radar_trevor_family_grey.png
+209	radar_trevor_family_red	radar_trevor_family_red.png
+21	radar_numbered_5	radar_numbered_5.png
+210	radar_franklin_family_grey	radar_franklin_family_grey.png
+211	radar_franklin_family_blue	radar_franklin_family_blue.png
+212	radar_franklin_a	radar_franklin_a.png
+213	radar_franklin_b	radar_franklin_b.png
+214	radar_franklin_c	radar_franklin_c.png
+215	radar_numbered_red_1	radar_numbered_red_1.png
+216	radar_numbered_red_2	radar_numbered_red_2.png
+217	radar_numbered_red_3	radar_numbered_red_3.png
+218	radar_numbered_red_4	radar_numbered_red_4.png
+219	radar_numbered_red_5	radar_numbered_red_5.png
+22	radar_numbered_6	radar_numbered_6.png
+220	radar_numbered_red_6	radar_numbered_red_6.png
+221	radar_numbered_red_7	radar_numbered_red_7.png
+222	radar_numbered_red_8	radar_numbered_red_8.png
+223	radar_numbered_red_9	radar_numbered_red_9.png
+224	radar_numbered_red_10	radar_numbered_red_10.png
+225	radar_gang_vehicle	radar_gang_vehicle.png
+226	radar_gang_vehicle_bikers	radar_gang_vehicle_bikers.png
+227	radar_gang_vehicle_cops	radar_gang_vehicle_cops.png
+228	radar_gang_vehicle_vagos	radar_gang_vehicle_vagos.png
+229	radar_guncar	radar_guncar.png
+23	radar_numbered_7	radar_numbered_7.png
+230	radar_driving_bikers	radar_driving_bikers.png
+231	radar_driving_cops	radar_driving_cops.png
+232	radar_driving_vagos	radar_driving_vagos.png
+233	radar_gang_cops_highlight	radar_gang_cops_highlight.png
+234	radar_shield_bikers	radar_shield_bikers.png
+235	radar_shield_cops	radar_shield_cops.png
+236	radar_shield_vagos	radar_shield_vagos.png
+237	radar_custody_bikers	radar_custody_bikers.png
+238	radar_custody_vagos	radar_custody_vagos.png
+239	radar_gang_wanted_bikers	radar_gang_wanted_bikers.png
+24	radar_numbered_8	radar_numbered_8.png
+240	radar_gang_wanted_bikers_1	radar_gang_wanted_bikers_1.png
+241	radar_gang_wanted_bikers_2	radar_gang_wanted_bikers_2.png
+242	radar_gang_wanted_bikers_3	radar_gang_wanted_bikers_3.png
+243	radar_gang_wanted_bikers_4	radar_gang_wanted_bikers_4.png
+244	radar_gang_wanted_bikers_5	radar_gang_wanted_bikers_5.png
+245	radar_gang_wanted_vagos	radar_gang_wanted_vagos.png
+246	radar_gang_wanted_vagos_1	radar_gang_wanted_vagos_1.png
+247	radar_gang_wanted_vagos_2	radar_gang_wanted_vagos_2.png
+248	radar_gang_wanted_vagos_3	radar_gang_wanted_vagos_3.png
+249	radar_gang_wanted_vagos_4	radar_gang_wanted_vagos_4.png
+25	radar_numbered_9	radar_numbered_9.png
+250	radar_gang_wanted_vagos_5	radar_gang_wanted_vagos_5.png
+251	radar_arms_dealing_air	radar_arms_dealing_air.png
+252	radar_playerstate_arrested	radar_playerstate_arrested.png
+253	radar_playerstate_custody	radar_playerstate_custody.png
+254	radar_playerstate_driving	radar_playerstate_driving.png
+255	radar_playerstate_keyholder	radar_playerstate_keyholder.png
+256	radar_playerstate_partner	radar_playerstate_partner.png
+257	radar_gang_wanted_1	radar_gang_wanted_1.png
+258	radar_gang_wanted_2	radar_gang_wanted_2.png
+259	radar_gang_wanted_3	radar_gang_wanted_3.png
+26	radar_numbered_10	radar_numbered_10.png
+260	radar_gang_wanted_4	radar_gang_wanted_4.png
+261	radar_gang_wanted_5	radar_gang_wanted_5.png
+262	radar_ztype	radar_ztype.png
+263	radar_stinger	radar_stinger.png
+264	radar_packer	radar_packer.png
+265	radar_monroe	radar_monroe.png
+266	radar_fairground	radar_fairground.png
+267	radar_property	radar_property.png
+268	radar_gang_highlight	radar_gang_highlight.png
+269	radar_altruist	radar_altruist.png
+27	radar_mp_crew	radar_mp_crew.png
+270	radar_ai	radar_ai.png
+271	radar_on_mission	radar_on_mission.png
+272	radar_cash_pickup	radar_cash_pickup.png
+273	radar_chop	radar_chop.png
+274	radar_dead	radar_dead.png
+275	radar_territory_locked	radar_territory_locked.png
+276	radar_cash_lost	radar_cash_lost.png
+277	radar_cash_vagos	radar_cash_vagos.png
+278	radar_cash_cops	radar_cash_cops.png
+279	radar_hooker	radar_hooker.png
+28	radar_mp_friendlies	radar_mp_friendlies.png
+280	radar_friend	radar_friend.png
+281	radar_mission_2to4	radar_mission_2to4.png
+282	radar_mission_2to8	radar_mission_2to8.png
+283	radar_mission_2to12	radar_mission_2to12.png
+284	radar_mission_2to16	radar_mission_2to16.png
+285	radar_custody_dropoff	radar_custody_dropoff.png
+286	radar_onmission_cops	radar_onmission_cops.png
+287	radar_onmission_lost	radar_onmission_lost.png
+288	radar_onmission_vagos	radar_onmission_vagos.png
+289	radar_crim_carsteal_cops	radar_crim_carsteal_cops.png
+29	radar_empty	radar_empty.png
+290	radar_crim_carsteal_bikers	radar_crim_carsteal_bikers.png
+291	radar_crim_carsteal_vagos	radar_crim_carsteal_vagos.png
+292	radar_band_strand	radar_band_strand.png
+293	radar_simeon_family	radar_simeon_family.png
+294	radar_mission_1	radar_mission_1.png
+295	radar_mission_2	radar_mission_2.png
+296	radar_friend_darts	radar_friend_darts.png
+297	radar_friend_comedyclub	radar_friend_comedyclub.png
+298	radar_friend_cinema	radar_friend_cinema.png
+299	radar_friend_tennis	radar_friend_tennis.png
+3	radar_police_ped	radar_police_ped.gif
+30	radar_empty	radar_empty.png
+300	radar_friend_stripclub	radar_friend_stripclub.png
+301	radar_friend_livemusic	radar_friend_livemusic.png
+302	radar_friend_golf	radar_friend_golf.png
+303	radar_bounty_hit	radar_bounty_hit.png
+304	radar_ugc_mission	radar_ugc_mission.png
+305	radar_horde	radar_horde.png
+306	radar_cratedrop	radar_cratedrop.png
+307	radar_plane_drop	radar_plane_drop.png
+308	radar_sub	radar_sub.png
+309	radar_race	radar_race.png
+31	radar_empty	radar_empty.png
+310	radar_deathmatch	radar_deathmatch.png
+311	radar_arm_wrestling	radar_arm_wrestling.png
+312	radar_mission_1to2	radar_mission_1to2.png
+313	radar_shootingrange_gunshop	radar_shootingrange_gunshop.png
+314	radar_race_air	radar_race_air.png
+315	radar_race_land	radar_race_land.png
+316	radar_race_sea	radar_race_sea.png
+317	radar_tow	radar_tow.png
+318	radar_garbage	radar_garbage.png
+319	radar_drill	radar_drill.png
+32	radar_script_objective	radar_script_objective.png
+320	radar_spikes	radar_spikes.png
+321	radar_firetruck	radar_firetruck.png
+322	radar_minigun2	radar_minigun2.png
+323	radar_bugstar	radar_bugstar.png
+324	radar_submarine	radar_submarine.png
+325	radar_chinook	radar_chinook.png
+326	radar_getaway_car	radar_getaway_car.png
+327	radar_mission_bikers_1	radar_mission_bikers_1.png
+328	radar_mission_bikers_1to2	radar_mission_bikers_1to2.png
+329	radar_mission_bikers_2	radar_mission_bikers_2.png
+33	radar_empty	radar_empty.png
+330	radar_mission_bikers_2to4	radar_mission_bikers_2to4.png
+331	radar_mission_bikers_2to8	radar_mission_bikers_2to8.png
+332	radar_mission_bikers_2to12	radar_mission_bikers_2to12.png
+333	radar_mission_bikers_2to16	radar_mission_bikers_2to16.png
+334	radar_mission_cops_1	radar_mission_cops_1.png
+335	radar_mission_cops_1to2	radar_mission_cops_1to2.png
+336	radar_mission_cops_2	radar_mission_cops_2.png
+337	radar_mission_cops_2to4	radar_mission_cops_2to4.png
+338	radar_mission_cops_2to8	radar_mission_cops_2to8.png
+339	radar_mission_cops_2to12	radar_mission_cops_2to12.png
+34	radar_empty	radar_empty.png
+340	radar_mission_cops_2to16	radar_mission_cops_2to16.png
+341	radar_mission_vagos_1	radar_mission_vagos_1.png
+342	radar_mission_vagos_1to2	radar_mission_vagos_1to2.png
+343	radar_mission_vagos_2	radar_mission_vagos_2.png
+344	radar_mission_vagos_2to4	radar_mission_vagos_2to4.png
+345	radar_mission_vagos_2to8	radar_mission_vagos_2to8.png
+346	radar_mission_vagos_2to12	radar_mission_vagos_2to12.png
+347	radar_mission_vagos_2to16	radar_mission_vagos_2to16.png
+348	radar_gang_bike	radar_gang_bike.png
+349	radar_gas_grenade	radar_gas_grenade.png
+35	radar_station	radar_station.png
+350	radar_property_for_sale	radar_property_for_sale.png
+351	radar_gang_attack_package	radar_gang_attack_package.png
+352	radar_martin_madrazzo	radar_martin_madrazzo.png
+353	radar_enemy_heli_spin	radar_enemy_heli_spin.gif
+354	radar_boost	radar_boost.png
+355	radar_devin	radar_devin.png
+356	radar_dock	radar_dock.png
+357	radar_garage	radar_garage.png
+358	radar_golf_flag	radar_golf_flag.png
+359	radar_hangar	radar_hangar.png
+36	radar_cable_car	radar_cable_car.png
+360	radar_helipad	radar_helipad.png
+361	radar_jerry_can	radar_jerry_can.png
+362	radar_mask	radar_mask.png
+363	radar_heist_prep	radar_heist_prep.png
+364	radar_incapacitated	radar_incapacitated.png
+365	radar_spawn_point_pickup	radar_spawn_point_pickup.png
+366	radar_boilersuit	radar_boilersuit.png
+367	radar_completed	radar_completed.png
+368	radar_rockets	radar_rockets.png
+369	radar_garage_for_sale	radar_garage_for_sale.png
+37	radar_activities	radar_activities.png
+370	radar_helipad_for_sale	radar_helipad_for_sale.png
+371	radar_dock_for_sale	radar_dock_for_sale.png
+372	radar_hangar_for_sale	radar_hangar_for_sale.png
+373	radar_placeholder_6	radar_placeholder_6.png
+374	radar_business	radar_business.png
+375	radar_business_for_sale	radar_business_for_sale.png
+376	radar_race_bike	radar_race_bike.png
+377	radar_parachute	radar_parachute.png
+378	radar_team_deathmatch	radar_team_deathmatch.png
+379	radar_race_foot	radar_race_foot.png
+38	radar_raceflag	radar_raceflag.png
+380	radar_vehicle_deathmatch	radar_vehicle_deathmatch.png
+381	radar_barry	radar_barry.png
+382	radar_dom	radar_dom.png
+383	radar_maryann	radar_maryann.png
+384	radar_cletus	radar_cletus.png
+385	radar_josh	radar_josh.png
+386	radar_minute	radar_minute.png
+387	radar_omega	radar_omega.png
+388	radar_tonya	radar_tonya.png
+389	radar_paparazzo	radar_paparazzo.png
+39	radar_fire	radar_fire.png
+390	radar_aim	radar_aim.png
+391	radar_cratedrop_background	radar_cratedrop_background.png
+392	radar_green_and_net_player1	radar_green_and_net_player1.png
+393	radar_green_and_net_player2	radar_green_and_net_player2.png
+394	radar_green_and_net_player3	radar_green_and_net_player3.png
+395	radar_green_and_friendly	radar_green_and_friendly.png
+396	radar_net_player1_and_net_player2	radar_net_player1_and_net_player2.png
+397	radar_net_player1_and_net_player3	radar_net_player1_and_net_player3.png
+398	radar_creator	radar_creator.png
+399	radar_creator_direction	radar_creator_direction.png
+4	radar_wanted_radius	radar_wanted_radius.png
+40	radar_safehouse	radar_safehouse.png
+400	radar_abigail	radar_abigail.png
+401	radar_blimp	radar_blimp.png
+402	radar_repair	radar_repair.png
+403	radar_testosterone	radar_testosterone.png
+404	radar_dinghy	radar_dinghy.png
+405	radar_fanatic	radar_fanatic.png
+406	radar_invisible	radar_invisible.png
+407	radar_info_icon	radar_info_icon.png
+408	radar_capture_the_flag	radar_capture_the_flag.png
+409	radar_last_team_standing	radar_last_team_standing.png
+41	radar_police	radar_police.gif
+410	radar_boat	radar_boat.png
+411	radar_capture_the_flag_base	radar_capture_the_flag_base.png
+412	radar_mp_crew	radar_mp_crew.png
+413	radar_capture_the_flag_outline	radar_capture_the_flag_outline.png
+414	radar_capture_the_flag_base_nobag	radar_capture_the_flag_base_nobag.png
+415	radar_weapon_jerrycan	radar_weapon_jerrycan.png
+416	radar_rp	radar_rp.png
+417	radar_level_inside	radar_level_inside.png
+418	radar_bounty_hit_inside	radar_bounty_hit_inside.png
+419	radar_capture_the_usaflag	radar_capture_the_usaflag.png
+42	radar_police_chase	radar_police_chase.gif
+420	radar_capture_the_usaflag_outline	radar_capture_the_usaflag_outline.png
+421	radar_tank	radar_tank.png
+422	radar_player_heli	radar_player_heli.gif
+423	radar_player_plane	radar_player_plane.png
+424	radar_player_jet	radar_player_jet.png
+425	radar_centre_stroke	radar_centre_stroke.png
+426	radar_player_guncar	radar_player_guncar.png
+427	radar_player_boat	radar_player_boat.png
+428	radar_mp_heist	radar_mp_heist.png
+429	radar_temp_1	radar_temp_1.png
+43	radar_police_heli	radar_police_heli.png
+430	radar_temp_2	radar_temp_2.png
+431	radar_temp_3	radar_temp_3.png
+432	radar_temp_4	radar_temp_4.png
+433	radar_temp_5	radar_temp_5.png
+434	radar_temp_6	radar_temp_6.png
+435	radar_race_stunt	radar_race_stunt.png
+436	radar_hot_property	radar_hot_property.png
+437	radar_urbanwarfare_versus	radar_urbanwarfare_versus.png
+438	radar_king_of_the_castle	radar_king_of_the_castle.png
+439	radar_player_king	radar_player_king.png
+44	radar_bomb_a	radar_bomb_a.png
+440	radar_dead_drop	radar_dead_drop.png
+441	radar_penned_in	radar_penned_in.png
+442	radar_beast	radar_beast.png
+443	radar_edge_pointer	radar_edge_pointer.png
+444	radar_edge_crosstheline	radar_edge_crosstheline.png
+445	radar_mp_lamar	radar_mp_lamar.png
+446	radar_bennys	radar_bennys.png
+447	radar_corner_number_1	radar_corner_number_1.png
+448	radar_corner_number_2	radar_corner_number_2.png
+449	radar_corner_number_3	radar_corner_number_3.png
+45	radar_bomb_b	radar_bomb_b.png
+450	radar_corner_number_4	radar_corner_number_4.png
+451	radar_corner_number_5	radar_corner_number_5.png
+452	radar_corner_number_6	radar_corner_number_6.png
+453	radar_corner_number_7	radar_corner_number_7.png
+454	radar_corner_number_8	radar_corner_number_8.png
+455	radar_yacht	radar_yacht.png
+456	radar_finders_keepers	radar_finders_keepers.png
+457	radar_assault_package	radar_assault_package.png
+458	radar_hunt_the_boss	radar_hunt_the_boss.png
+459	radar_sightseer	radar_sightseer.png
+46	radar_bomb_c	radar_bomb_c.png
+460	radar_turreted_limo	radar_turreted_limo.png
+461	radar_belly_of_the_beast	radar_belly_of_the_beast.png
+462	radar_yacht_location	radar_yacht_location.png
+463	radar_pickup_beast	radar_pickup_beast.png
+464	radar_pickup_zoned	radar_pickup_zoned.png
+465	radar_pickup_random	radar_pickup_random.png
+466	radar_pickup_slow_time	radar_pickup_slow_time.png
+467	radar_pickup_swap	radar_pickup_swap.png
+468	radar_pickup_thermal	radar_pickup_thermal.png
+469	radar_pickup_weed	radar_pickup_weed.png
+47	radar_snitch	radar_snitch.png
+470	radar_weapon_railgun	radar_weapon_railgun.png
+471	radar_seashark	radar_seashark.png
+472	radar_pickup_hidden	radar_pickup_hidden.png
+473	radar_warehouse	radar_warehouse.png
+474	radar_warehouse_for_sale	radar_warehouse_for_sale.png
+475	radar_office	radar_office.png
+476	radar_office_for_sale	radar_office_for_sale.png
+477	radar_truck	radar_truck.png
+478	radar_contraband	radar_contraband.png
+479	radar_trailer	radar_trailer.png
+48	radar_planning_locations	radar_planning_locations.png
+480	radar_vip	radar_vip.png
+481	radar_cargobob	radar_cargobob.png
+482	radar_area_outline_blip	radar_area_outline_blip.png
+483	radar_pickup_accelerator	radar_pickup_accelerator.png
+484	radar_pickup_ghost	radar_pickup_ghost.png
+485	radar_pickup_detonator	radar_pickup_detonator.png
+486	radar_pickup_bomb	radar_pickup_bomb.png
+487	radar_pickup_armoured	radar_pickup_armoured.png
+488	radar_stunt	radar_stunt.png
+489	radar_weapon_lives	radar_weapon_lives.png
+49	radar_crim_arrest	radar_crim_arrest.png
+490	radar_stunt_premium	radar_stunt_premium.png
+491	radar_adversary	radar_adversary.png
+492	radar_biker_clubhouse	radar_biker_clubhouse.png
+493	radar_biker_caged_in	radar_biker_caged_in.png
+494	radar_biker_turf_war	radar_biker_turf_war.png
+495	radar_biker_joust	radar_biker_joust.png
+496	radar_production_weed	radar_production_weed.png
+497	radar_production_crack	radar_production_crack.png
+498	radar_production_fake_id	radar_production_fake_id.png
+499	radar_production_meth	radar_production_meth.png
+5	radar_area_blip	radar_area_blip.png
+50	radar_crim_carsteal	radar_crim_carsteal.png
+500	radar_production_money	radar_production_money.png
+501	radar_package	radar_package.png
+502	radar_capture_1	radar_capture_1.png
+503	radar_capture_2	radar_capture_2.png
+504	radar_capture_3	radar_capture_3.png
+505	radar_capture_4	radar_capture_4.png
+506	radar_capture_5	radar_capture_5.png
+507	radar_capture_6	radar_capture_6.png
+508	radar_capture_7	radar_capture_7.png
+509	radar_capture_8	radar_capture_8.png
+51	radar_crim_drugs	radar_crim_drugs.png
+510	radar_capture_9	radar_capture_9.png
+511	radar_capture_10	radar_capture_10.png
+512	radar_quad	radar_quad.png
+513	radar_bus	radar_bus.png
+514	radar_drugs_package	radar_drugs_package.png
+515	radar_pickup_jump	radar_pickup_jump.png
+516	radar_adversary_4	radar_adversary_4.png
+517	radar_adversary_8	radar_adversary_8.png
+518	radar_adversary_10	radar_adversary_10.png
+519	radar_adversary_12	radar_adversary_12.png
+52	radar_crim_holdups	radar_crim_holdups.png
+520	radar_adversary_16	radar_adversary_16.png
+521	radar_laptop	radar_laptop.png
+522	radar_pickup_deadline	radar_pickup_deadline.png
+523	radar_sports_car	radar_sports_car.png
+524	radar_warehouse_vehicle	radar_warehouse_vehicle.png
+525	radar_reg_papers	radar_reg_papers.png
+526	radar_police_station_dropoff	radar_police_station_dropoff.png
+527	radar_junkyard	radar_junkyard.png
+528	radar_ex_vech_1	radar_ex_vech_1.png
+529	radar_ex_vech_2	radar_ex_vech_2.png
+53	radar_crim_pimping	radar_crim_pimping.png
+530	radar_ex_vech_3	radar_ex_vech_3.png
+531	radar_ex_vech_4	radar_ex_vech_4.png
+532	radar_ex_vech_5	radar_ex_vech_5.png
+533	radar_ex_vech_6	radar_ex_vech_6.png
+534	radar_ex_vech_7	radar_ex_vech_7.png
+535	radar_target_a	radar_target_a.png
+536	radar_target_b	radar_target_b.png
+537	radar_target_c	radar_target_c.png
+538	radar_target_d	radar_target_d.png
+539	radar_target_e	radar_target_e.png
+54	radar_crim_player	radar_crim_player.png
+540	radar_target_f	radar_target_f.png
+541	radar_target_g	radar_target_g.png
+542	radar_target_h	radar_target_h.png
+543	radar_jugg	radar_jugg.png
+544	radar_pickup_repair	radar_pickup_repair.png
+545	radar_steeringwheel	radar_steeringwheel.png
+546	radar_trophy	radar_trophy.png
+547	radar_pickup_rocket_boost	radar_pickup_rocket_boost.png
+548	radar_pickup_homing_rocket	radar_pickup_homing_rocket.png
+549	radar_pickup_machinegun	radar_pickup_machinegun.png
+55	radar_fence	radar_fence.png
+550	radar_pickup_parachute	radar_pickup_parachute.png
+551	radar_pickup_time_5	radar_pickup_time_5.png
+552	radar_pickup_time_10	radar_pickup_time_10.png
+553	radar_pickup_time_15	radar_pickup_time_15.png
+554	radar_pickup_time_20	radar_pickup_time_20.png
+555	radar_pickup_time_30	radar_pickup_time_30.png
+556	radar_supplies	radar_supplies.png
+557	radar_property_bunker	radar_property_bunker.png
+558	radar_gr_wvm_1	radar_gr_wvm_1.png
+559	radar_gr_wvm_2	radar_gr_wvm_2.png
+56	radar_cop_patrol	radar_cop_patrol.png
+560	radar_gr_wvm_3	radar_gr_wvm_3.png
+561	radar_gr_wvm_4	radar_gr_wvm_4.png
+562	radar_gr_wvm_5	radar_gr_wvm_5.png
+563	radar_gr_wvm_6	radar_gr_wvm_6.png
+564	radar_gr_covert_ops	radar_gr_covert_ops.png
+565	radar_adversary_bunker	radar_adversary_bunker.png
+566	radar_gr_moc_upgrade	radar_gr_moc_upgrade.png
+567	radar_gr_w_upgrade	radar_gr_w_upgrade.png
+568	radar_sm_cargo	radar_sm_cargo.png
+569	radar_sm_hangar	radar_sm_hangar.png
+57	radar_cop_player	radar_cop_player.png
+570	radar_tf_checkpoint	radar_tf_checkpoint.png
+571	radar_race_tf	radar_race_tf.png
+572	radar_sm_wp1	radar_sm_wp1.png
+573	radar_sm_wp2	radar_sm_wp2.png
+574	radar_sm_wp3	radar_sm_wp3.png
+575	radar_sm_wp4	radar_sm_wp4.png
+576	radar_sm_wp5	radar_sm_wp5.png
+577	radar_sm_wp6	radar_sm_wp6.png
+578	radar_sm_wp7	radar_sm_wp7.png
+579	radar_sm_wp8	radar_sm_wp8.png
+58	radar_crim_wanted	radar_crim_wanted.png
+580	radar_sm_wp9	radar_sm_wp9.png
+581	radar_sm_wp10	radar_sm_wp10.png
+582	radar_sm_wp11	radar_sm_wp11.png
+583	radar_sm_wp12	radar_sm_wp12.png
+584	radar_sm_wp13	radar_sm_wp13.png
+585	radar_sm_wp14	radar_sm_wp14.png
+586	radar_nhp_bag	radar_nhp_bag.png
+587	radar_nhp_chest	radar_nhp_chest.png
+588	radar_nhp_orbit	radar_nhp_orbit.png
+589	radar_nhp_veh1	radar_nhp_veh1.png
+59	radar_heist	radar_heist.png
+590	radar_nhp_base	radar_nhp_base.png
+591	radar_nhp_overlay	radar_nhp_overlay.png
+592	radar_nhp_turret	radar_nhp_turret.png
+593	radar_nhp_mg_firewall	radar_nhp_mg_firewall.png
+594	radar_nhp_mg_node	radar_nhp_mg_node.png
+595	radar_nhp_wp1	radar_nhp_wp1.png
+596	radar_nhp_wp2	radar_nhp_wp2.png
+597	radar_nhp_wp3	radar_nhp_wp3.png
+598	radar_nhp_wp4	radar_nhp_wp4.png
+599	radar_nhp_wp5	radar_nhp_wp5.png
+6	radar_centre	radar_centre.png
+60	radar_police_station	radar_police_station.png
+600	radar_nhp_wp6	radar_nhp_wp6.png
+601	radar_nhp_wp7	radar_nhp_wp7.png
+602	radar_nhp_wp8	radar_nhp_wp8.png
+603	radar_nhp_wp9	radar_nhp_wp9.png
+604	radar_nhp_cctv	radar_nhp_cctv.png
+605	radar_nhp_starterpack	radar_nhp_starterpack.png
+606	radar_nhp_turret_console	radar_nhp_turret_console.png
+607	radar_nhp_mg_mir_rotate	radar_nhp_mg_mir_rotate.png
+608	radar_nhp_mg_mir_static	radar_nhp_mg_mir_static.png
+609	radar_nhp_mg_proxy	radar_nhp_mg_proxy.png
+61	radar_hospital	radar_hospital.png
+610	radar_acsr_race_target	radar_acsr_race_target.png
+611	radar_acsr_race_hotring	radar_acsr_race_hotring.png
+612	radar_acsr_wp1	radar_acsr_wp1.png
+613	radar_acsr_wp2	radar_acsr_wp2.png
+614	radar_bat_club_property	radar_bat_club_property.png
+615	radar_bat_cargo	radar_bat_cargo.png
+616	radar_bat_truck	radar_bat_truck.png
+617	radar_bat_hack_jewel	radar_bat_hack_jewel.png
+618	radar_bat_hack_gold	radar_bat_hack_gold.png
+619	radar_bat_keypad	radar_bat_keypad.png
+62	radar_assassins_mark	radar_assassins_mark.png
+620	radar_bat_hack_target	radar_bat_hack_target.png
+621	radar_pickup_dtb_health	radar_pickup_dtb_health.png
+622	radar_pickup_dtb_blast_increase	radar_pickup_dtb_blast_increase.png
+623	radar_pickup_dtb_blast_decrease	radar_pickup_dtb_blast_decrease.png
+624	radar_pickup_dtb_bomb_increase	radar_pickup_dtb_bomb_increase.png
+625	radar_pickup_dtb_bomb_decrease	radar_pickup_dtb_bomb_decrease.png
+626	radar_bat_rival_club	radar_bat_rival_club.png
+627	radar_bat_drone	radar_bat_drone.png
+628	radar_bat_cash_reg	radar_bat_cash_reg.png
+629	radar_cctv	radar_cctv.png
+63	radar_elevator	radar_elevator.png
+630	radar_bat_assassinate	radar_bat_assassinate.png
+631	radar_bat_pbus	radar_bat_pbus.png
+632	radar_bat_wp1	radar_bat_wp1.png
+633	radar_bat_wp2	radar_bat_wp2.png
+634	radar_bat_wp3	radar_bat_wp3.png
+635	radar_bat_wp4	radar_bat_wp4.png
+636	radar_bat_wp5	radar_bat_wp5.png
+637	radar_bat_wp6	radar_bat_wp6.png
+638	radar_blimp_2	radar_blimp_2.png
+639	radar_oppressor_2	radar_oppressor_2.png
+64	radar_helicopter	radar_helicopter.png
+640	radar_bat_wp7	radar_bat_wp7.png
+641	radar_arena_series	radar_arena_series.png
+642	radar_arena_premium	radar_arena_premium.png
+643	radar_arena_workshop	radar_arena_workshop.png
+644	radar_race_wars	radar_race_wars.png
+645	radar_arena_turret	radar_arena_turret.png
+646	radar_arena_rc_car	radar_arena_rc_car.png
+647	radar_arena_rc_workshop	radar_arena_rc_workshop.png
+648	radar_arena_trap_fire	radar_arena_trap_fire.png
+649	radar_arena_trap_flip	radar_arena_trap_flip.png
+65	radar_joyriders	radar_joyriders.png
+650	radar_arena_trap_sea	radar_arena_trap_sea.png
+651	radar_arena_trap_turn	radar_arena_trap_turn.png
+652	radar_arena_trap_pit	radar_arena_trap_pit.png
+653	radar_arena_trap_mine	radar_arena_trap_mine.png
+654	radar_arena_trap_bomb	radar_arena_trap_bomb.png
+655	radar_arena_trap_wall	radar_arena_trap_wall.png
+656	radar_arena_trap_brd	radar_arena_trap_brd.png
+657	radar_arena_trap_sbrd	radar_arena_trap_sbrd.png
+658	radar_arena_bruiser	radar_arena_bruiser.png
+659	radar_arena_brutus	radar_arena_brutus.png
+66	radar_random_character	radar_random_character.png
+660	radar_arena_cerberus	radar_arena_cerberus.png
+661	radar_arena_deathbike	radar_arena_deathbike.png
+662	radar_arena_dominator	radar_arena_dominator.png
+663	radar_arena_impaler	radar_arena_impaler.png
+664	radar_arena_imperator	radar_arena_imperator.png
+665	radar_arena_issi	radar_arena_issi.png
+666	radar_arena_sasquatch	radar_arena_sasquatch.png
+667	radar_arena_scarab	radar_arena_scarab.png
+668	radar_arena_slamvan	radar_arena_slamvan.png
+669	radar_arena_zr380	radar_arena_zr380.png
+67	radar_security_van	radar_security_van.png
+670	radar_ap	radar_ap.png
+671	radar_comic_store	radar_comic_store.png
+672	radar_cop_car	radar_cop_car.png
+673	radar_rc_time_trials	radar_rc_time_trials.png
+674	radar_king_of_the_hill	radar_king_of_the_hill.png
+675	radar_king_of_the_hill_teams	radar_king_of_the_hill_teams.png
+676	radar_rucksack	radar_rucksack.png
+677	radar_shipping_container	radar_shipping_container.png
+678	radar_agatha	radar_agatha.png
+679	radar_casino	radar_casino.png
+68	radar_tow_truck	radar_tow_truck.png
+680	radar_casino_table_games	radar_casino_table_games.png
+681	radar_casino_wheel	radar_casino_wheel.png
+682	radar_casino_concierge	radar_casino_concierge.png
+683	radar_casino_chips	radar_casino_chips.png
+684	radar_casino_horse_racing	radar_casino_horse_racing.png
+685	radar_adversary_featured	radar_adversary_featured.png
+686	radar_roulette_1	radar_roulette_1.png
+687	radar_roulette_2	radar_roulette_2.png
+688	radar_roulette_3	radar_roulette_3.png
+689	radar_roulette_4	radar_roulette_4.png
+69	radar_drive_thru	radar_drive_thru.png
+690	radar_roulette_5	radar_roulette_5.png
+691	radar_roulette_6	radar_roulette_6.png
+692	radar_roulette_7	radar_roulette_7.png
+693	radar_roulette_8	radar_roulette_8.png
+694	radar_roulette_9	radar_roulette_9.png
+695	radar_roulette_10	radar_roulette_10.png
+696	radar_roulette_11	radar_roulette_11.png
+697	radar_roulette_12	radar_roulette_12.png
+698	radar_roulette_13	radar_roulette_13.png
+699	radar_roulette_14	radar_roulette_14.png
+7	radar_north	radar_north.png
+70	radar_illegal_parking	radar_illegal_parking.png
+700	radar_roulette_15	radar_roulette_15.png
+701	radar_roulette_16	radar_roulette_16.png
+702	radar_roulette_17	radar_roulette_17.png
+703	radar_roulette_18	radar_roulette_18.png
+704	radar_roulette_19	radar_roulette_19.png
+705	radar_roulette_20	radar_roulette_20.png
+706	radar_roulette_21	radar_roulette_21.png
+707	radar_roulette_22	radar_roulette_22.png
+708	radar_roulette_23	radar_roulette_23.png
+709	radar_roulette_24	radar_roulette_24.png
+71	radar_barber	radar_barber.png
+710	radar_roulette_25	radar_roulette_25.png
+711	radar_roulette_26	radar_roulette_26.png
+712	radar_roulette_27	radar_roulette_27.png
+713	radar_roulette_28	radar_roulette_28.png
+714	radar_roulette_29	radar_roulette_29.png
+715	radar_roulette_30	radar_roulette_30.png
+716	radar_roulette_31	radar_roulette_31.png
+717	radar_roulette_32	radar_roulette_32.png
+718	radar_roulette_33	radar_roulette_33.png
+719	radar_roulette_34	radar_roulette_34.png
+72	radar_car_mod_shop	radar_car_mod_shop.png
+720	radar_roulette_35	radar_roulette_35.png
+721	radar_roulette_36	radar_roulette_36.png
+722	radar_roulette_0	radar_roulette_0.png
+723	radar_roulette_00	radar_roulette_00.png
+724	radar_limo	radar_limo.png
+725	radar_weapon_alien	radar_weapon_alien.png
+726	radar_race_open_wheel	radar_race_open_wheel.png
+727	radar_rappel	radar_rappel.png
+728	radar_swap_car	radar_swap_car.png
+729	radar_scuba_gear	radar_scuba_gear.png
+73	radar_clothes_store	radar_clothes_store.png
+730	radar_cpanel_1	radar_cpanel_1.png
+731	radar_cpanel_2	radar_cpanel_2.png
+732	radar_cpanel_3	radar_cpanel_3.png
+733	radar_cpanel_4	radar_cpanel_4.png
+734	radar_snow_truck	radar_snow_truck.png
+735	radar_buggy_1	radar_buggy_1.png
+736	radar_buggy_2	radar_buggy_2.png
+737	radar_zhaba	radar_zhaba.png
+738	radar_gerald	radar_gerald.png
+739	radar_ron	radar_ron.png
+74	radar_gym	radar_gym.png
+740	radar_arcade	radar_arcade.png
+741	radar_drone_controls	radar_drone_controls.png
+742	radar_rc_tank	radar_rc_tank.png
+743	radar_stairs	radar_stairs.png
+744	radar_camera_2	radar_camera_2.png
+745	radar_winky	radar_winky.png
+746	radar_mini_sub	radar_mini_sub.png
+747	radar_kart_retro	radar_kart_retro.png
+748	radar_kart_modern	radar_kart_modern.png
+749	radar_military_quad	radar_military_quad.png
+75	radar_tattoo	radar_tattoo.png
+750	radar_military_truck	radar_military_truck.png
+751	radar_ship_wheel	radar_ship_wheel.png
+752	radar_ufo	radar_ufo.png
+753	radar_seasparrow2	radar_seasparrow2.png
+754	radar_dinghy2	radar_dinghy2.png
+755	radar_patrol_boat	radar_patrol_boat.png
+756	radar_retro_sports_car	radar_retro_sports_car.png
+757	radar_squadee	radar_squadee.png
+758	radar_folding_wing_jet	radar_folding_wing_jet.png
+759	radar_valkyrie2	radar_valkyrie2.png
+76	radar_armenian_family	radar_armenian_family.png
+760	radar_sub2	radar_sub2.png
+761	radar_bolt_cutters	radar_bolt_cutters.png
+762	radar_rappel_gear	radar_rappel_gear.png
+763	radar_keycard	radar_keycard.png
+764	radar_password	radar_password.png
+765	radar_island_heist_prep	radar_island_heist_prep.png
+766	radar_island_party	radar_island_party.png
+767	radar_control_tower	radar_control_tower.png
+768	radar_underwater_gate	radar_underwater_gate.png
+769	radar_power_switch	radar_power_switch.png
+77	radar_lester_family	radar_lester_family.png
+770	radar_compound_gate	radar_compound_gate.png
+771	radar_rappel_point	radar_rappel_point.png
+772	radar_keypad	radar_keypad.png
+773	radar_sub_controls	radar_sub_controls.png
+774	radar_sub_periscope	radar_sub_periscope.png
+775	radar_sub_missile	radar_sub_missile.png
+776	radar_painting	radar_painting.png
+777	radar_car_meet	radar_car_meet.png
+778	radar_car_test_area	radar_car_test_area.png
+779	radar_auto_shop_property	radar_auto_shop_property.png
+78	radar_michael_family	radar_michael_family.png
+780	radar_docks_export	radar_docks_export.png
+781	radar_prize_car	radar_prize_car.png
+782	radar_test_car	radar_test_car.png
+783	radar_car_robbery_board	radar_car_robbery_board.png
+784	radar_car_robbery_prep	radar_car_robbery_prep.png
+785	radar_street_race_series	radar_street_race_series.png
+786	radar_pursuit_series	radar_pursuit_series.png
+787	radar_car_meet_organiser	radar_car_meet_organiser.png
+788	radar_securoserv	radar_securoserv.png
+789	radar_bounty_collectibles	radar_bounty_collectibles.png
+79	radar_trevor_family	radar_trevor_family.png
+790	radar_movie_collectibles	radar_movie_collectibles.png
+791	radar_trailer_ramp	radar_trailer_ramp.png
+792	radar_race_organiser	radar_race_organiser.png
+793	radar_chalkboard_list	radar_chalkboard_list.png
+794	radar_export_vehicle	radar_export_vehicle.png
+795	radar_train	radar_train.png
+796	radar_heist_diamond	radar_heist_diamond.png
+797	radar_heist_doomsday	radar_heist_doomsday.png
+798	radar_heist_island	radar_heist_island.png
+799	radar_slamvan2	radar_slamvan2.png
+8	radar_waypoint	radar_waypoint.png
+80	radar_jewelry_heist	radar_jewelry_heist.png
+800	radar_crusader	radar_crusader.png
+801	radar_construction_outfit	radar_construction_outfit.png
+802	radar_overlay_jammed	radar_overlay_jammed.png
+803	radar_heist_island_unavailable	radar_heist_island_unavailable.png
+804	radar_heist_diamond_unavailable	radar_heist_diamond_unavailable.png
+805	radar_heist_doomsday_unavailable	radar_heist_doomsday_unavailable.png
+806	radar_placeholder_7	radar_placeholder_7.png
+807	radar_placeholder_8	radar_placeholder_8.png
+808	radar_placeholder_9	radar_placeholder_9.png
+809	radar_featured_series	radar_featured_series.png
+81	radar_drag_race	radar_drag_race.png
+810	radar_vehicle_for_sale	radar_vehicle_for_sale.png
+811	radar_van_keys	radar_van_keys.png
+812	radar_suv_service	radar_suv_service.png
+813	radar_security_contract	radar_security_contract.png
+814	radar_safe	radar_safe.png
+815	radar_ped_r	radar_ped_r.png
+816	radar_ped_e	radar_ped_e.png
+817	radar_payphone	radar_payphone.png
+818	radar_patriot3	radar_patriot3.png
+819	radar_music_studio	radar_music_studio.png
+82	radar_drag_race_finish	radar_drag_race_finish.png
+820	radar_jubilee	radar_jubilee.png
+821	radar_granger2	radar_granger2.png
+822	radar_explosive_charge	radar_explosive_charge.png
+823	radar_deity	radar_deity.png
+824	radar_d_champion	radar_d_champion.png
+825	radar_buffalo4	radar_buffalo4.png
+826	radar_agency	radar_agency.png
+827	radar_biker_bar	radar_biker_bar.png
+828	radar_simeon_overlay	radar_simeon_overlay.png
+829	radar_junk_skydive	radar_junk_skydive.png
+83	radar_car_carrier	radar_car_carrier.png
+830	radar_luxury_car_showroom	radar_luxury_car_showroom.png
+831	radar_car_showroom	radar_car_showroom.png
+832	radar_car_showroom_simeon	radar_car_showroom_simeon.png
+833	radar_flaming_skull	radar_flaming_skull.png
+834	radar_weapon_ammo	radar_weapon_ammo.png
+835	radar_community_series	radar_community_series.png
+836	radar_cayo_series	radar_cayo_series.png
+837	radar_clubhouse_contract	radar_clubhouse_contract.png
+838	radar_agent_ulp	radar_agent_ulp.png
+839	radar_acid	radar_acid.png
+84	radar_rampage	radar_rampage.png
+840	radar_acid_lab	radar_acid_lab.png
+841	radar_dax_overlay	radar_dax_overlay.png
+842	radar_dead_drop_package	radar_dead_drop_package.png
+843	radar_downtown_cab	radar_downtown_cab.png
+844	radar_gun_van	radar_gun_van.png
+845	radar_stash_house	radar_stash_house.png
+846	radar_tractor	radar_tractor.png
+847	radar_warehouse_juggalo	radar_warehouse_juggalo.png
+848	radar_warehouse_juggalo_dax	radar_warehouse_juggalo_dax.png
+849	radar_weapon_crowbar	radar_weapon_crowbar.png
+85	radar_vinewood_tours	radar_vinewood_tours.png
+850	radar_duffel_bag	radar_duffel_bag.png
+851	radar_oil_tanker	radar_oil_tanker.png
+852	radar_acid_lab_tent	radar_acid_lab_tent.png
+853	radar_van_burrito	radar_van_burrito.png
+854	radar_acid_boost	radar_acid_boost.png
+855	radar_ped_gang_leader	radar_ped_gang_leader.png
+856	radar_multistorey_garage	radar_multistorey_garage.png
+857	radar_seized_asset_sales	radar_seized_asset_sales.png
+858	radar_cayo_attrition	radar_cayo_attrition.png
+859	radar_bicycle	radar_bicycle.png
+86	radar_lamar_family	radar_lamar_family.png
+860	radar_bicycle_trial	radar_bicycle_trial.png
+861	radar_raiju	radar_raiju.png
+862	radar_conada2	radar_conada2.png
+863	radar_overlay_ready_for_sell	radar_overlay_ready_for_sell.png
+864	radar_overlay_missing_supplies	radar_overlay_missing_supplies.png
+865	radar_streamer216	radar_streamer216.png
+866	radar_signal_jammer	radar_signal_jammer.png
+867	radar_salvage_yard	radar_salvage_yard.png
+868	radar_robbery_prep_equipment	radar_robbery_prep_equipment.png
+869	radar_robbery_prep_overlay	radar_robbery_prep_overlay.png
+87	radar_taco_van	radar_taco_van.png
+870	radar_yusuf	radar_yusuf.png
+871	radar_vincent	radar_vincent.png
+872	radar_vinewood_garage	radar_vinewood_garage.png
+873	radar_lstb	radar_lstb.png
+874	radar_cctv_workstation	radar_cctv_workstation.png
+875	radar_hacking_device	radar_hacking_device.png
+876	radar_race_drag	radar_race_drag.png
+877	radar_race_drift	radar_race_drift.png
+878	radar_casino_prep	radar_casino_prep.png
+879	radar_planning_wall	radar_planning_wall.png
+88	radar_franklin_family	radar_franklin_family.png
+880	radar_weapon_crate	radar_weapon_crate.png
+881	radar_weapon_snowball	radar_weapon_snowball.png
+882	radar_train_signals_green	radar_train_signals_green.png
+883	radar_train_signals_red	radar_train_signals_red.png
+884	radar_office_transporter	radar_office_transporter.png
+885	radar_yankton_survival	radar_yankton_survival.png
+886	radar_daily_bounty	radar_daily_bounty.png
+887	radar_bounty_target	radar_bounty_target.png
+888	radar_filming_schedule	radar_filming_schedule.png
+889	radar_pizza_this	radar_pizza_this.png
+89	radar_chinese_strand	radar_chinese_strand.png
+890	radar_aircraft_carrier	radar_aircraft_carrier.png
+891	radar_weapon_emp	radar_weapon_emp.png
+892	radar_maude_eccles	radar_maude_eccles.png
+893	radar_bail_bonds_office	radar_bail_bonds_office.png
+894	radar_weapon_emp_mine	radar_weapon_emp_mine.png
+895	radar_zombie_disease	radar_zombie_disease.png
+896	radar_zombie_proximity	radar_zombie_proximity.png
+897	radar_zombie_fire	radar_zombie_fire.png
+898	radar_animal_possessed	radar_animal_possessed.png
+899	radar_mobile_phone	radar_mobile_phone.png
+9	radar_radius_blip	radar_radius_blip.png
+90	radar_flight_school	radar_flight_school.png
+900	radar_garment_factory	radar_garment_factory.png
+901	radar_garment_factory_for_sale	radar_garment_factory_for_sale.png
+902	radar_garment_factory_equipment	radar_garment_factory_equipment.png
+903	radar_field_hangar	radar_field_hangar.png
+904	radar_field_hangar_for_sale	radar_field_hangar_for_sale.png
+905	radar_cargobob_ch53	radar_cargobob_ch53.png
+906	radar_chopper_lift_ammo	radar_chopper_lift_ammo.png
+907	radar_chopper_lift_armor	radar_chopper_lift_armor.png
+908	radar_chopper_lift_explosives	radar_chopper_lift_explosives.png
+909	radar_chopper_lift_upgrade	radar_chopper_lift_upgrade.png
+91	radar_eye_sky	radar_eye_sky.png
+910	radar_chopper_lift_weapon	radar_chopper_lift_weapon.png
+911	radar_cargo_ship	radar_cargo_ship.png
+912	radar_submarine_missile	radar_submarine_missile.png
+913	radar_propeller_engine	radar_propeller_engine.png
+914	radar_shark	radar_shark.png
+915	radar_fast_travel	radar_fast_travel.png
+916	radar_plane_duster2	radar_plane_duster2.png
+917	radar_plane_titan2	radar_plane_titan2.png
+918	radar_collectible	radar_collectible.png
+919	radar_field_hangar_discount	radar_field_hangar_discount.png
+92	radar_air_hockey	radar_air_hockey.png
+920	radar_garment_factory_discount	radar_garment_factory_discount.png
+921	radar_weapon_gusenberg_sweeper	radar_weapon_gusenberg_sweeper.png
+922	radar_weapon_tear_gas	radar_weapon_tear_gas.png
+923	radar_dog	radar_dog.png
+924	radar_bobcat_security	radar_bobcat_security.png
+925	radar_smoke_shop	radar_smoke_shop.png
+926	radar_smoke_shop_for_sale	radar_smoke_shop_for_sale.png
+927	radar_smoke_shop_attention	radar_smoke_shop_attention.png
+928	radar_helitours	radar_helitours.png
+929	radar_helitours_for_sale	radar_helitours_for_sale.png
+93	radar_bar	radar_bar.png
+930	radar_helitours_attention	radar_helitours_attention.png
+931	radar_car_wash_business	radar_car_wash_business.png
+932	radar_car_wash_business_for_sale	radar_car_wash_business_for_sale.png
+933	radar_car_wash_business_attention	radar_car_wash_business_attention.png
+934	radar_attention	radar_attention.png
+935	radar_alarm	radar_alarm.png
+936	radar_helitours_discount	radar_helitours_discount.png
+937	radar_smoke_shop_discount	radar_smoke_shop_discount.png
+938	radar_car_wash_business_discount	radar_car_wash_business_discount.png
+939	radar_real_estate	radar_real_estate.png
+94	radar_base_jump	radar_base_jump.png
+940	radar_medical_courier	radar_medical_courier.png
+941	radar_gruppe_sechs	radar_gruppe_sechs.png
+942	radar_fire_station	radar_fire_station.png
+943	radar_fire_truck	radar_fire_truck.png
+944	radar_alpha_mail	radar_alpha_mail.png
+945	radar_ls_meteor	radar_ls_meteor.png
+946	radar_four20_survival	radar_four20_survival.png
+947	radar_community_mission_series	radar_community_mission_series.png
+948	radar_property_mansion	radar_property_mansion.png
+949	radar_ai_keypad	radar_ai_keypad.png
+95	radar_basketball	radar_basketball.png
+950	radar_taxi_self_drive	radar_taxi_self_drive.png
+951	radar_train_subway	radar_train_subway.png
+952	radar_trashbag	radar_trashbag.png
+953	radar_mission_creator	radar_mission_creator.png
+954	radar_cat	radar_cat.png
+955	radar_mansion_ai_m	radar_mansion_ai_m.png
+956	radar_mansion_ai_f	radar_mansion_ai_f.png
+957	radar_mansion_ai_gang	radar_mansion_ai_gang.png
+958	radar_heist_art_unavailable	radar_heist_art_unavailable.png
+959	radar_heist_art	radar_heist_art.png
+96	radar_biolab_heist	radar_biolab_heist.png
+960	radar_property_mansion_art_heist	radar_property_mansion_art_heist.png
+961	radar_art_heist_prep	radar_art_heist_prep.png
+962	radar_manhole_key	radar_manhole_key.png
+963	radar_buyers_request	radar_buyers_request.png
+964	radar_armored_caracara	radar_armored_caracara.png
+965	radar_witness	radar_witness.png
+97	radar_bowling	radar_bowling.png
+98	radar_burger_shot	radar_burger_shot.png
+99	radar_cabaret_club	radar_cabaret_club.png
+[blip-colors]
+0	White	#fefefe
+1	Red	#e03232
+10	Light Brown	#b18f83
+11	Light Green	#8dcea7
+12	Light Blue	#70a8ae
+13	Light Purple	#d3d1e7
+14	Dark Purple	#8f7e98
+15	Cyan	#6ac4bf
+16	Light Yellow	#d5c398
+17	Orange	#ea8e50
+18	Light Blue	#97cae9
+19	Dark Pink	#b26287
+2	Green	#71cb71
+20	Dark Yellow	#8f8d79
+21	Dark Orange	#a6755e
+22	Light Gray	#afa8a8
+23	Light Pink	#e78d9a
+24	Lemon Green	#bbd65b
+25	Forest Green	#0c7b56
+26	Electric Blue	#7ac3fe
+27	Bright Purple	#ab3ce6
+28	Dark Yellow	#cda80c
+29	Dark Blue	#4561ab
+3	Blue	#5db6e5
+30	Dark Cyan	#29a5b8
+31	Light Brown	#b89b7b
+32	Light Blue	#c8e0fe
+33	Light Yellow	#f0f096
+34	Light Pink	#ed8ca1
+35	Light Red	#f98a8a
+36	Beige	#fbeea5
+37	White	#fefefe
+38	Blue	#2c6db8
+39	Light Gray	#9a9a9a
+4	White	#fefefe
+40	Dark Gray	#4c4c4c
+41	Pink Red	#f29d9d
+42	Blue	#6cb7d6
+43	Light Green	#afedae
+44	Light Orange	#ffa75f
+45	White	#f1f1f1
+46	Gold	#ecf029
+47	Orange	#ff9a18
+48	Brilliant Rose	#f644a5
+49	Red	#e03a3a
+5	Yellow	#eec64e
+50	Medium Purple	#8a6de3
+51	Salmon	#ff8b5c
+52	Dark Green	#416c41
+53	Blizzard Blue	#b3ddf3
+54	Oracle Blue	#3a6479
+55	Silver	#a0a0a0
+56	Brown	#847232
+57	Blue	#65b9e7
+58	East Bay	#4b4175
+59	Red	#e13b3b
+6	Light Red	#c25050
+60	Yellow Orange	#f0cb58
+61	Mulberry Pink	#cd3f98
+62	Alto Gray	#cfcfcf
+63	Jelly Bean Blue	#276a9f
+64	Dark Orange	#d87b1b
+65	Mamba	#8e8393
+66	Yellow Orange	#f0cb57
+67	Blue	#65b9e7
+68	Blue	#65b9e7
+69	Green	#79cd79
+7	Violet	#9c6eaf
+70	Yellow Orange	#efca57
+71	Yellow Orange	#efca57
+72	Transparent Black	#3d3d3d
+73	Yellow Orange	#efca57
+74	Blue	#65b9e7
+75	Red	#e03232
+76	Deep red	#782323
+77	Blue	#65b9e7
+78	Oracle Blue	#3a6479
+79	Transparent Red	#e03232
+8	Pink	#fe7ac3
+80	Transparent Blue	#65b9e7
+81	Orange	#f2a40c
+82	Light Green	#a4ccaa
+83	Purple	#a854f2
+84	Blue	#65b9e7
+85	Transparent Black	#3d3d3d
+9	Light Orange	#f59d79
+[markers]
+0	MarkerTypeUpsideDownCone	0.png
+1	MarkerTypeVerticalCylinder	1.png
+10	MarkerTypeNumber0	10.png
+11	MarkerTypeNumber1	11.png
+12	MarkerTypeNumber2	12.png
+13	MarkerTypeNumber3	13.png
+14	MarkerTypeNumber4	14.png
+15	MarkerTypeNumber5	15.png
+16	MarkerTypeNumber6	16.png
+17	MarkerTypeNumber7	17.png
+18	MarkerTypeNumber8	18.png
+19	MarkerTypeNumber9	19.png
+2	MarkerTypeThickChevronUp	2.png
+20	MarkerTypeChevronUpx1	20.png
+21	MarkerTypeChevronUpx2	21.png
+22	MarkerTypeChevronUpx3	22.png
+23	MarkerTypeHorizontalCircleFat	23.png
+24	MarkerTypeReplayIcon	24.png
+25	MarkerTypeHorizontalCircleSkinny	25.png
+26	MarkerTypeHorizontalCircleSkinny_Arrow	26.png
+27	MarkerTypeHorizontalSplitArrowCircle	27.png
+28	MarkerTypeDebugSphere	28.png
+29	MarkerTypeDollarSign	29.png
+3	MarkerTypeThinChevronUp	3.png
+30	MarkerTypeHorizontalBars	30.png
+31	MarkerTypeWolfHead	31.png
+32	MarkerTypeQuestionMark	32.png
+33	MarkerTypePlaneSymbol	33.png
+34	MarkerTypeHelicopterSymbol	34.png
+35	MarkerTypeBoatSymbol	35.png
+36	MarkerTypeCarSymbol	36.png
+37	MarkerTypeMotorcycleSymbol	37.png
+38	MarkerTypeBikeSymbol	38.png
+39	MarkerTypeTruckSymbol	39.png
+4	MarkerTypeCheckeredFlagRect	4.png
+40	MarkerTypeParachuteSymbol	40.png
+41	?	41.png
+42	MarkerTypeSawbladeSymbol	42.png
+43	?	43.png
+5	MarkerTypeCheckeredFlagCircle	5.png
+6	MarkerTypeVerticleCircle	6.png
+7	MarkerTypePlaneModel	7.png
+8	MarkerTypeLostMCTransparent	8.png
+9	MarkerTypeLostMC	9.png
+[checkpoints]
+0		0.png
+1		1.png
+10		10.png
+100		44-100.png
+101		44-101.png
+102		44-102.png
+103		44-103.png
+104		44-104.png
+105		44-105.png
+106		44-106.png
+107		44-107.png
+108		44-108.png
+109		44-109.png
+11		11.png
+110		44-110.png
+111		44-111.png
+112		44-112.png
+113		44-113.png
+114		44-114.png
+115		44-115.png
+116		44-116.png
+117		44-117.png
+118		44-118.png
+119		44-119.png
+12		12.png
+120		44-120.png
+121		44-121.png
+122		44-122.png
+123		44-123.png
+124		44-124.png
+125		44-125.png
+126		44-126.png
+127		44-127.png
+128		44-128.png
+129		44-129.png
+13		13.png
+130		44-130.png
+131		44-131.png
+132		44-132.png
+133		44-133.png
+134		44-134.png
+135		44-135.png
+136		44-136.png
+137		44-137.png
+138		44-138.png
+139		44-139.png
+14		14.png
+140		44-140.png
+141		44-141.png
+142		44-142.png
+143		44-143.png
+144		44-144.png
+145		44-145.png
+146		44-146.png
+147		44-147.png
+148		44-148.png
+149		44-149.png
+15		15.png
+150		44-150.png
+151		44-151.png
+152		44-152.png
+153		44-153.png
+154		44-154.png
+155		44-155.png
+156		44-156.png
+157		44-157.png
+158		44-158.png
+159		44-159.png
+16		16.png
+160		44-160.png
+161		44-161.png
+162		44-162.png
+163		44-163.png
+164		44-164.png
+165		44-165.png
+166		44-166.png
+167		44-167.png
+168		44-168.png
+169		44-169.png
+17		17.png
+170		44-170.png
+171		44-171.png
+172		44-172.png
+173		44-173.png
+174		44-174.png
+175		44-175.png
+176		44-176.png
+177		44-177.png
+178		44-178.png
+179		44-179.png
+18		18.png
+180		44-180.png
+181		44-181.png
+182		44-182.png
+183		44-183.png
+184		44-184.png
+185		44-185.png
+186		44-186.png
+187		44-187.png
+188		44-188.png
+189		44-189.png
+19		19.png
+2		2.png
+20		20.png
+21		21.png
+22		22.png
+23		23.png
+24		24.png
+25		25.png
+26		26.png
+27		27.png
+28		28.png
+29		29.png
+3		3.png
+30		30.png
+31		31.png
+32		32.png
+33		33.png
+34		34.png
+35		35.png
+36		36.png
+37		37.png
+38		38.png
+39		39.png
+4		4.png
+40		40.png
+41		unused.png
+42		42.png
+43		unused.png
+44		44-44.png
+45		44-45.png
+46		44-46.png
+47		47.png
+48		48.png
+49		49.png
+5		5.png
+50		44-50.png
+51		44-51.png
+52		44-52.png
+53		44-53.png
+54		44-54.png
+55		44-55.png
+56		44-56.png
+57		44-57.png
+58		44-58.png
+59		44-59.png
+6		6.png
+60		44-60.png
+61		44-61.png
+62		44-62.png
+63		44-63.png
+64		44-64.png
+65		44-65.png
+66		44-66.png
+67		44-67.png
+68		44-68.png
+69		44-69.png
+7		7.png
+70		44-70.png
+71		44-71.png
+72		44-72.png
+73		44-73.png
+74		44-74.png
+75		44-75.png
+76		44-76.png
+77		44-77.png
+78		44-78.png
+79		44-79.png
+8		8.png
+80		44-80.png
+81		44-81.png
+82		44-82.png
+83		44-83.png
+84		44-84.png
+85		44-85.png
+86		44-86.png
+87		44-87.png
+88		44-88.png
+89		44-89.png
+9		9.png
+90		44-90.png
+91		44-91.png
+92		44-92.png
+93		44-93.png
+94		44-94.png
+95		44-95.png
+96		44-96.png
+97		44-97.png
+98		44-98.png
+99		44-99.png
+[hud-colors]
+0	HUD_COLOUR_PURE_WHITE	#ffffff	rgba(255, 255, 255, 255)
+1	HUD_COLOUR_WHITE	#f0f0f0	rgba(240, 240, 240, 255)
+10	HUD_COLOUR_BLUELIGHT	#aedbf2	rgba(174, 219, 242, 255)
+100	HUD_COLOUR_NET_PLAYER26_DARK	#5d623e	rgba(93, 98, 62, 255)
+101	HUD_COLOUR_NET_PLAYER27_DARK	#64707f	rgba(100, 112, 127, 255)
+102	HUD_COLOUR_NET_PLAYER28_DARK	#78784b	rgba(120, 120, 75, 255)
+103	HUD_COLOUR_NET_PLAYER29_DARK	#984c5d	rgba(152, 76, 93, 255)
+104	HUD_COLOUR_NET_PLAYER30_DARK	#7c4545	rgba(124, 69, 69, 255)
+105	HUD_COLOUR_NET_PLAYER31_DARK	#0a2b32	rgba(10, 43, 50, 255)
+106	HUD_COLOUR_NET_PLAYER32_DARK	#5f5f0a	rgba(95, 95, 10, 255)
+107	HUD_COLOUR_BRONZE	#b48261	rgba(180, 130, 97, 255)
+108	HUD_COLOUR_SILVER	#9699a1	rgba(150, 153, 161, 255)
+109	HUD_COLOUR_GOLD	#d6b563	rgba(214, 181, 99, 255)
+11	HUD_COLOUR_BLUEDARK	#2f5c73	rgba(47, 92, 115, 255)
+110	HUD_COLOUR_PLATINUM	#a6ddbe	rgba(166, 221, 190, 255)
+111	HUD_COLOUR_GANG1	#1d6499	rgba(29, 100, 153, 255)
+112	HUD_COLOUR_GANG2	#d6740f	rgba(214, 116, 15, 255)
+113	HUD_COLOUR_GANG3	#877d8e	rgba(135, 125, 142, 255)
+114	HUD_COLOUR_GANG4	#e577b9	rgba(229, 119, 185, 255)
+115	HUD_COLOUR_SAME_CREW	#fcefa6	rgba(252, 239, 166, 255)
+116	HUD_COLOUR_FREEMODE	#2d6eb9	rgba(45, 110, 185, 255)
+117	HUD_COLOUR_PAUSE_BG	#000000	rgba(0, 0, 0, 186)
+118	HUD_COLOUR_FRIENDLY	#5db6e5	rgba(93, 182, 229, 255)
+119	HUD_COLOUR_ENEMY	#c25050	rgba(194, 80, 80, 255)
+12	HUD_COLOUR_YELLOW	#f0c850	rgba(240, 200, 80, 255)
+123	HUD_COLOUR_FREEMODE_DARK	#16375c	rgba(22, 55, 92, 255)
+124	HUD_COLOUR_INACTIVE_MISSION	#9a9a9a	rgba(154, 154, 154, 255)
+125	HUD_COLOUR_DAMAGE	#c25050	rgba(194, 80, 80, 255)
+126	HUD_COLOUR_PINKLIGHT	#fc73c9	rgba(252, 115, 201, 255)
+127	HUD_COLOUR_PM_MITEM_HIGHLIGHT	#fcb131	rgba(252, 177, 49, 255)
+128	HUD_COLOUR_SCRIPT_VARIABLE	#000000	rgba(0, 0, 0, 255)
+129	HUD_COLOUR_YOGA	#6df7cc	rgba(109, 247, 204, 255)
+13	HUD_COLOUR_YELLOWLIGHT	#feeba9	rgba(254, 235, 169, 255)
+130	HUD_COLOUR_TENNIS	#f16522	rgba(241, 101, 34, 255)
+131	HUD_COLOUR_GOLF	#d6bd61	rgba(214, 189, 97, 255)
+135	HUD_COLOUR_SOCIAL_CLUB	#ea991c	rgba(234, 153, 28, 255)
+136	HUD_COLOUR_PLATFORM_BLUE	#0b377b	rgba(11, 55, 123, 255)
+137	HUD_COLOUR_PLATFORM_GREEN	#92c83e	rgba(146, 200, 62, 255)
+138	HUD_COLOUR_PLATFORM_GREY	#ea991c	rgba(234, 153, 28, 255)
+139	HUD_COLOUR_FACEBOOK_BLUE	#425994	rgba(66, 89, 148, 255)
+14	HUD_COLOUR_YELLOWDARK	#7e6b29	rgba(126, 107, 41, 255)
+140	HUD_COLOUR_INGAME_BG	#000000	rgba(0, 0, 0, 186)
+142	HUD_COLOUR_WAYPOINT	#a44cf2	rgba(164, 76, 242, 255)
+143	HUD_COLOUR_MICHAEL	#65b4d4	rgba(101, 180, 212, 255)
+144	HUD_COLOUR_FRANKLIN	#abedab	rgba(171, 237, 171, 255)
+145	HUD_COLOUR_TREVOR	#ffa357	rgba(255, 163, 87, 255)
+147	HUD_COLOUR_GOLF_P2	#ebef1e	rgba(235, 239, 30, 255)
+148	HUD_COLOUR_GOLF_P3	#ff950e	rgba(255, 149, 14, 255)
+149	HUD_COLOUR_GOLF_P4	#f63ca1	rgba(246, 60, 161, 255)
+15	HUD_COLOUR_ORANGE	#ff8555	rgba(255, 133, 85, 255)
+150	HUD_COLOUR_WAYPOINTLIGHT	#d2a6f9	rgba(210, 166, 249, 255)
+151	HUD_COLOUR_WAYPOINTDARK	#522679	rgba(82, 38, 121, 255)
+152	HUD_COLOUR_PANEL_LIGHT	#000000	rgba(0, 0, 0, 77)
+153	HUD_COLOUR_MICHAEL_DARK	#486774	rgba(72, 103, 116, 255)
+154	HUD_COLOUR_FRANKLIN_DARK	#557655	rgba(85, 118, 85, 255)
+155	HUD_COLOUR_TREVOR_DARK	#7f512b	rgba(127, 81, 43, 255)
+157	HUD_COLOUR_PAUSEMAP_TINT	#000000	rgba(0, 0, 0, 215)
+158	HUD_COLOUR_PAUSE_DESELECT	#646464	rgba(100, 100, 100, 127)
+16	HUD_COLOUR_ORANGELIGHT	#ffc2aa	rgba(255, 194, 170, 255)
+160	HUD_COLOUR_PM_WEAPONS_LOCKED	#f0f0f0	rgba(240, 240, 240, 191)
+163	HUD_COLOUR_PAUSEMAP_TINT_HALF	#000000	rgba(0, 0, 0, 215)
+164	HUD_COLOUR_NORTH_BLUE_OFFICIAL	#004785	rgba(0, 71, 133, 255)
+165	HUD_COLOUR_SCRIPT_VARIABLE_2	#000000	rgba(0, 0, 0, 255)
+166	HUD_COLOUR_H	#217625	rgba(33, 118, 37, 255)
+167	HUD_COLOUR_HDARK	#256628	rgba(37, 102, 40, 255)
+168	HUD_COLOUR_T	#ea991c	rgba(234, 153, 28, 255)
+169	HUD_COLOUR_TDARK	#e18c08	rgba(225, 140, 8, 255)
+17	HUD_COLOUR_ORANGEDARK	#7f422a	rgba(127, 66, 42, 255)
+170	HUD_COLOUR_HSHARD	#142800	rgba(20, 40, 0, 255)
+171	HUD_COLOUR_CONTROLLER_MICHAEL	#30ffff	rgba(48, 255, 255, 255)
+172	HUD_COLOUR_CONTROLLER_FRANKLIN	#30ff00	rgba(48, 255, 0, 255)
+173	HUD_COLOUR_CONTROLLER_TREVOR	#b05000	rgba(176, 80, 0, 255)
+174	HUD_COLOUR_CONTROLLER_CHOP	#7f0000	rgba(127, 0, 0, 255)
+175	HUD_COLOUR_VIDEO_EDITOR_VIDEO	#35a6e0	rgba(53, 166, 224, 255)
+176	HUD_COLOUR_VIDEO_EDITOR_AUDIO	#a24f9d	rgba(162, 79, 157, 255)
+177	HUD_COLOUR_VIDEO_EDITOR_TEXT	#68c08d	rgba(104, 192, 141, 255)
+178	HUD_COLOUR_HB_BLUE	#1d6499	rgba(29, 100, 153, 255)
+179	HUD_COLOUR_HB_YELLOW	#ea991c	rgba(234, 153, 28, 255)
+18	HUD_COLOUR_GREEN	#72cc72	rgba(114, 204, 114, 255)
+180	HUD_COLOUR_VIDEO_EDITOR_SCORE	#f0a001	rgba(240, 160, 1, 255)
+181	HUD_COLOUR_VIDEO_EDITOR_AUDIO_FADEOUT	#3b2239	rgba(59, 34, 57, 255)
+182	HUD_COLOUR_VIDEO_EDITOR_TEXT_FADEOUT	#294435	rgba(41, 68, 53, 255)
+183	HUD_COLOUR_VIDEO_EDITOR_SCORE_FADEOUT	#523a0a	rgba(82, 58, 10, 255)
+184	HUD_COLOUR_HEIST_BACKGROUND	#256628	rgba(37, 102, 40, 186)
+186	HUD_COLOUR_VIDEO_EDITOR_AMBIENT_FADEOUT	#504622	rgba(80, 70, 34, 255)
+19	HUD_COLOUR_GREENLIGHT	#b9e6b9	rgba(185, 230, 185, 255)
+192	HUD_COLOUR_G1	#f79f7b	rgba(247, 159, 123, 255)
+193	HUD_COLOUR_G2	#e286bb	rgba(226, 134, 187, 255)
+194	HUD_COLOUR_G3	#efee97	rgba(239, 238, 151, 255)
+195	HUD_COLOUR_G4	#71a9af	rgba(113, 169, 175, 255)
+196	HUD_COLOUR_G5	#a08cc1	rgba(160, 140, 193, 255)
+197	HUD_COLOUR_G6	#8dcea7	rgba(141, 206, 167, 255)
+198	HUD_COLOUR_G7	#b5d6ea	rgba(181, 214, 234, 255)
+199	HUD_COLOUR_G8	#b29084	rgba(178, 144, 132, 255)
+2	HUD_COLOUR_BLACK	#000000	rgba(0, 0, 0, 255)
+20	HUD_COLOUR_GREENDARK	#396639	rgba(57, 102, 57, 255)
+200	HUD_COLOUR_G9	#008472	rgba(0, 132, 114, 255)
+201	HUD_COLOUR_G10	#d85575	rgba(216, 85, 117, 255)
+202	HUD_COLOUR_G11	#1e6498	rgba(30, 100, 152, 255)
+203	HUD_COLOUR_G12	#2bb575	rgba(43, 181, 117, 255)
+204	HUD_COLOUR_G13	#e98d4f	rgba(233, 141, 79, 255)
+205	HUD_COLOUR_G14	#89d2d7	rgba(137, 210, 215, 255)
+206	HUD_COLOUR_G15	#867d8d	rgba(134, 125, 141, 255)
+207	HUD_COLOUR_ADVERSARY	#6d2221	rgba(109, 34, 33, 255)
+208	HUD_COLOUR_DEGEN_RED	#ff0000	rgba(255, 0, 0, 255)
+209	HUD_COLOUR_DEGEN_YELLOW	#ffff00	rgba(255, 255, 0, 255)
+21	HUD_COLOUR_PURPLE	#8466e2	rgba(132, 102, 226, 255)
+210	HUD_COLOUR_DEGEN_GREEN	#00ff00	rgba(0, 255, 0, 255)
+211	HUD_COLOUR_DEGEN_CYAN	#00ffff	rgba(0, 255, 255, 255)
+212	HUD_COLOUR_DEGEN_BLUE	#0000ff	rgba(0, 0, 255, 255)
+213	HUD_COLOUR_DEGEN_MAGENTA	#ff00ff	rgba(255, 0, 255, 255)
+214	HUD_COLOUR_STUNT_1	#2688ea	rgba(38, 136, 234, 255)
+216	HUD_COLOUR_SPECIAL_RACE_SERIES	#9ab236	rgba(154, 178, 54, 255)
+217	HUD_COLOUR_SPECIAL_RACE_SERIES_DARK	#5d6b2d	rgba(93, 107, 45, 255)
+218	HUD_COLOUR_CS	#cea90d	rgba(206, 169, 13, 255)
+219	HUD_COLOUR_CS_DARK	#675406	rgba(103, 84, 6, 255)
+22	HUD_COLOUR_PURPLELIGHT	#c0b3ef	rgba(192, 179, 239, 255)
+220	HUD_COLOUR_TECH_GREEN	#009797	rgba(0, 151, 151, 255)
+221	HUD_COLOUR_TECH_GREEN_DARK	#057771	rgba(5, 119, 113, 255)
+222	HUD_COLOUR_TECH_RED	#970000	rgba(151, 0, 0, 255)
+223	HUD_COLOUR_TECH_GREEN_VERY_DARK	#002828	rgba(0, 40, 40, 255)
+224	HUD_COLOUR_PLACEHOLDER_01	#ffffff	rgba(255, 255, 255, 255)
+225	HUD_COLOUR_PLACEHOLDER_02	#ffffff	rgba(255, 255, 255, 255)
+226	HUD_COLOUR_PLACEHOLDER_03	#ffffff	rgba(255, 255, 255, 255)
+227	HUD_COLOUR_PLACEHOLDER_04	#ffffff	rgba(255, 255, 255, 255)
+228	HUD_COLOUR_PLACEHOLDER_05	#ffffff	rgba(255, 255, 255, 255)
+229	HUD_COLOUR_PLACEHOLDER_06	#ffffff	rgba(255, 255, 255, 255)
+23	HUD_COLOUR_PURPLEDARK	#43396f	rgba(67, 57, 111, 255)
+230	HUD_COLOUR_PLACEHOLDER_07	#ffffff	rgba(255, 255, 255, 255)
+231	HUD_COLOUR_PLACEHOLDER_08	#ffffff	rgba(255, 255, 255, 255)
+232	HUD_COLOUR_PLACEHOLDER_09	#ffffff	rgba(255, 255, 255, 255)
+233	HUD_COLOUR_PLACEHOLDER_10	#ffffff	rgba(255, 255, 255, 255)
+234	HUD_COLOUR_JUNK_ENERGY	#1dedc3	rgba(29, 237, 195, 255)
+24	HUD_COLOUR_PINK	#cb3694	rgba(203, 54, 148, 255)
+25	HUD_COLOUR_RADAR_HEALTH	#359a47	rgba(53, 154, 71, 255)
+27	HUD_COLOUR_RADAR_DAMAGE	#eb2427	rgba(235, 36, 39, 255)
+28	HUD_COLOUR_NET_PLAYER1	#c25050	rgba(194, 80, 80, 255)
+29	HUD_COLOUR_NET_PLAYER2	#9c6eaf	rgba(156, 110, 175, 255)
+3	HUD_COLOUR_GREY	#9b9b9b	rgba(155, 155, 155, 255)
+30	HUD_COLOUR_NET_PLAYER3	#ff7bc4	rgba(255, 123, 196, 255)
+31	HUD_COLOUR_NET_PLAYER4	#f79f7b	rgba(247, 159, 123, 255)
+32	HUD_COLOUR_NET_PLAYER5	#b29084	rgba(178, 144, 132, 255)
+33	HUD_COLOUR_NET_PLAYER6	#8dcea7	rgba(141, 206, 167, 255)
+34	HUD_COLOUR_NET_PLAYER7	#71a9af	rgba(113, 169, 175, 255)
+35	HUD_COLOUR_NET_PLAYER8	#d3d1e7	rgba(211, 209, 231, 255)
+36	HUD_COLOUR_NET_PLAYER9	#907f99	rgba(144, 127, 153, 255)
+37	HUD_COLOUR_NET_PLAYER10	#6ac4bf	rgba(106, 196, 191, 255)
+38	HUD_COLOUR_NET_PLAYER11	#d6c499	rgba(214, 196, 153, 255)
+39	HUD_COLOUR_NET_PLAYER12	#ea8e50	rgba(234, 142, 80, 255)
+4	HUD_COLOUR_GREYLIGHT	#cdcdcd	rgba(205, 205, 205, 255)
+40	HUD_COLOUR_NET_PLAYER13	#98cbea	rgba(152, 203, 234, 255)
+41	HUD_COLOUR_NET_PLAYER14	#b26287	rgba(178, 98, 135, 255)
+42	HUD_COLOUR_NET_PLAYER15	#908e7a	rgba(144, 142, 122, 255)
+43	HUD_COLOUR_NET_PLAYER16	#a6755e	rgba(166, 117, 94, 255)
+44	HUD_COLOUR_NET_PLAYER17	#afa8a8	rgba(175, 168, 168, 255)
+45	HUD_COLOUR_NET_PLAYER18	#e88e9b	rgba(232, 142, 155, 255)
+46	HUD_COLOUR_NET_PLAYER19	#bbd65b	rgba(187, 214, 91, 255)
+47	HUD_COLOUR_NET_PLAYER20	#0c7b56	rgba(12, 123, 86, 255)
+48	HUD_COLOUR_NET_PLAYER21	#7bc4ff	rgba(123, 196, 255, 255)
+49	HUD_COLOUR_NET_PLAYER22	#ab3ce6	rgba(171, 60, 230, 255)
+5	HUD_COLOUR_GREYDARK	#4d4d4d	rgba(77, 77, 77, 255)
+50	HUD_COLOUR_NET_PLAYER23	#cea90d	rgba(206, 169, 13, 255)
+51	HUD_COLOUR_NET_PLAYER24	#4763ad	rgba(71, 99, 173, 255)
+52	HUD_COLOUR_NET_PLAYER25	#2aa6b9	rgba(42, 166, 185, 255)
+53	HUD_COLOUR_NET_PLAYER26	#ba9d7d	rgba(186, 157, 125, 255)
+54	HUD_COLOUR_NET_PLAYER27	#c9e1ff	rgba(201, 225, 255, 255)
+55	HUD_COLOUR_NET_PLAYER28	#f0f096	rgba(240, 240, 150, 255)
+56	HUD_COLOUR_NET_PLAYER29	#ed8ca1	rgba(237, 140, 161, 255)
+57	HUD_COLOUR_NET_PLAYER30	#f98a8a	rgba(249, 138, 138, 255)
+58	HUD_COLOUR_NET_PLAYER31	#fcefa6	rgba(252, 239, 166, 255)
+59	HUD_COLOUR_NET_PLAYER32	#f0f0f0	rgba(240, 240, 240, 255)
+6	HUD_COLOUR_RED	#e03232	rgba(224, 50, 50, 255)
+60	HUD_COLOUR_SIMPLEBLIP_DEFAULT	#9fc9a6	rgba(159, 201, 166, 255)
+61	HUD_COLOUR_MENU_BLUE	#8c8c8c	rgba(140, 140, 140, 255)
+63	HUD_COLOUR_MENU_BLUE_EXTRA_DARK	#282828	rgba(40, 40, 40, 255)
+64	HUD_COLOUR_MENU_YELLOW	#f0a000	rgba(240, 160, 0, 255)
+67	HUD_COLOUR_MENU_GREY	#8c8c8c	rgba(140, 140, 140, 255)
+68	HUD_COLOUR_MENU_GREY_DARK	#3c3c3c	rgba(60, 60, 60, 255)
+69	HUD_COLOUR_MENU_HIGHLIGHT	#1e1e1e	rgba(30, 30, 30, 255)
+7	HUD_COLOUR_REDLIGHT	#f09999	rgba(240, 153, 153, 255)
+70	HUD_COLOUR_MENU_STANDARD	#8c8c8c	rgba(140, 140, 140, 255)
+71	HUD_COLOUR_MENU_DIMMED	#4b4b4b	rgba(75, 75, 75, 255)
+72	HUD_COLOUR_MENU_EXTRA_DIMMED	#323232	rgba(50, 50, 50, 255)
+73	HUD_COLOUR_BRIEF_TITLE	#5f5f5f	rgba(95, 95, 95, 255)
+74	HUD_COLOUR_MID_GREY_MP	#646464	rgba(100, 100, 100, 255)
+75	HUD_COLOUR_NET_PLAYER1_DARK	#5d2727	rgba(93, 39, 39, 255)
+76	HUD_COLOUR_NET_PLAYER2_DARK	#4d3759	rgba(77, 55, 89, 255)
+77	HUD_COLOUR_NET_PLAYER3_DARK	#7c3e63	rgba(124, 62, 99, 255)
+78	HUD_COLOUR_NET_PLAYER4_DARK	#785050	rgba(120, 80, 80, 255)
+79	HUD_COLOUR_NET_PLAYER5_DARK	#574842	rgba(87, 72, 66, 255)
+8	HUD_COLOUR_REDDARK	#701919	rgba(112, 25, 25, 255)
+80	HUD_COLOUR_NET_PLAYER6_DARK	#4a6753	rgba(74, 103, 83, 255)
+81	HUD_COLOUR_NET_PLAYER7_DARK	#3c5558	rgba(60, 85, 88, 255)
+82	HUD_COLOUR_NET_PLAYER8_DARK	#696940	rgba(105, 105, 64, 255)
+83	HUD_COLOUR_NET_PLAYER9_DARK	#483f4c	rgba(72, 63, 76, 255)
+84	HUD_COLOUR_NET_PLAYER10_DARK	#35625f	rgba(53, 98, 95, 255)
+85	HUD_COLOUR_NET_PLAYER11_DARK	#6b624c	rgba(107, 98, 76, 255)
+86	HUD_COLOUR_NET_PLAYER12_DARK	#754728	rgba(117, 71, 40, 255)
+87	HUD_COLOUR_NET_PLAYER13_DARK	#4c6575	rgba(76, 101, 117, 255)
+88	HUD_COLOUR_NET_PLAYER14_DARK	#41232f	rgba(65, 35, 47, 255)
+89	HUD_COLOUR_NET_PLAYER15_DARK	#48473d	rgba(72, 71, 61, 255)
+9	HUD_COLOUR_BLUE	#5db6e5	rgba(93, 182, 229, 255)
+90	HUD_COLOUR_NET_PLAYER16_DARK	#553a2f	rgba(85, 58, 47, 255)
+91	HUD_COLOUR_NET_PLAYER17_DARK	#575454	rgba(87, 84, 84, 255)
+92	HUD_COLOUR_NET_PLAYER18_DARK	#74474d	rgba(116, 71, 77, 255)
+93	HUD_COLOUR_NET_PLAYER19_DARK	#5d6b2d	rgba(93, 107, 45, 255)
+94	HUD_COLOUR_NET_PLAYER20_DARK	#063d2b	rgba(6, 61, 43, 255)
+95	HUD_COLOUR_NET_PLAYER21_DARK	#3d627f	rgba(61, 98, 127, 255)
+96	HUD_COLOUR_NET_PLAYER22_DARK	#551e73	rgba(85, 30, 115, 255)
+97	HUD_COLOUR_NET_PLAYER23_DARK	#675406	rgba(103, 84, 6, 255)
+98	HUD_COLOUR_NET_PLAYER24_DARK	#233156	rgba(35, 49, 86, 255)
+99	HUD_COLOUR_NET_PLAYER25_DARK	#15535c	rgba(21, 83, 92, 255)
+[vehicle-colors]
+0	Black	0.webp
+1	Graphite	1.webp
+10	Cast Iron Silver	10.webp
+100	Moss Brown	100.webp
+101	Bison Brown	101.webp
+102	Woodbeech Brown	102.webp
+103	Beechwood Brown	103.webp
+104	Sienna Brown	104.webp
+105	Sandy Brown	105.webp
+106	Bleached Brown	106.webp
+107	Cream	107.webp
+108	Unnamed	108.webp
+109	Unnamed	109.webp
+11	Anthracite Black	11.webp
+110	Unnamed	110.webp
+111	Ice White	111.webp
+112	Frost White	112.webp
+113	Unnamed	113.webp
+114	Unnamed	114.webp
+115	Unnamed	115.webp
+116	Unnamed	116.webp
+117	Brushed Steel	117.webp
+118	Brushed Black Steel	118.webp
+119	Brushed Aluminum	119.webp
+12	Black	12.webp
+120	Unnamed	120.webp
+121	Unnamed	121.webp
+122	Unnamed	122.webp
+123	Unnamed	123.webp
+124	Unnamed	124.webp
+125	Unnamed	125.webp
+126	Unnamed	126.webp
+127	Unnamed	127.webp
+128	Green	128.webp
+129	Unnamed	129.webp
+13	Gray	13.webp
+130	Unnamed	130.webp
+131	Ice White	131.webp
+132	Unnamed	132.webp
+134	Unnamed	134.webp
+135	Hot Pink	135.webp
+136	Salmon Pink	136.webp
+137	Pfsiter Pink	137.webp
+138	Bright Orange	138.webp
+139	Unnamed	139.webp
+14	Light Gray	14.webp
+140	Unnamed	140.webp
+141	Midnight Blue	141.webp
+142	Midnight Purple	142.webp
+143	Wine Red	143.webp
+145	Bright Purple	145.webp
+146	Unnamed	146.webp
+147	Carbon Black	147.webp
+148	Schafter Purple	148.webp
+149	Midnight Purple	149.webp
+15	Unnamed	15.webp
+150	Lava Red	150.webp
+151	Frost Green	151.webp
+152	Olive Darb	152.webp
+153	Unnamed	153.webp
+154	Desert Tan	154.webp
+155	Dark Earth	155.webp
+156	Unnamed	156.webp
+157	Unnamed	157.webp
+158	Pure Gold	158.webp
+159	Brushed Gold	159.webp
+16	Unnamed	16.webp
+160	Unnamed	160.webp
+17	Unnamed	17.webp
+18	Unnamed	18.webp
+19	Unnamed	19.webp
+2	Black Steel	2.webp
+20	Unnamed	20.webp
+21	Unnamed	21.webp
+22	Unnamed	22.webp
+23	Unnamed	23.webp
+24	Unnamed	24.webp
+25	Unnamed	25.webp
+26	Unnamed	26.webp
+27	Red	27.webp
+28	Torino Red	28.webp
+29	Formula Red	29.webp
+3	Dark Steel	3.webp
+30	Blaze Red	30.webp
+31	Grace Red	31.webp
+32	Garnet Red	32.webp
+33	Sunset Red	33.webp
+34	Cabernet Red	34.webp
+35	Candy Red	35.webp
+36	Sunrise Orange	36.webp
+37	Unnamed	37.webp
+38	Orange	38.webp
+39	Red	39.webp
+4	Silver	4.webp
+40	Dark Red	40.webp
+41	Orange	41.webp
+42	Yellow	42.webp
+43	Unnamed	43.webp
+44	Unnamed	44.webp
+45	Unnamed	45.webp
+46	Unnamed	46.webp
+47	Unnamed	47.webp
+48	Unnamed	48.webp
+49	Dark Green	49.webp
+5	Bluish Silver	5.webp
+50	Racing Green	50.webp
+51	Sea Green	51.webp
+52	Olive Green	52.webp
+53	Bright Green	53.webp
+54	Gasoline Green	54.webp
+55	Lime Green	55.webp
+56	Unnamed	56.webp
+57	Unnamed	57.webp
+58	Unnamed	58.webp
+59	Unnamed	59.webp
+6	Rolled Steel	6.webp
+60	Unnamed	60.webp
+61	Galaxy Blue	61.webp
+62	Dark Blue	62.webp
+63	Saxon Blue	63.webp
+64	Blue	64.webp
+65	Mariner Blue	65.webp
+66	Harbor Blue	66.webp
+67	Diamond Blue	67.webp
+68	Surf Blue	68.webp
+69	Nautical Blue	69.webp
+7	Shadow Silver	7.webp
+70	Ultra Blue	70.webp
+71	Schafter Purple	71.webp
+72	Spinnaker Purple	72.webp
+73	Racing Blue	73.webp
+74	Light Blue	74.webp
+75	Unnamed	75.webp
+76	Unnamed	76.webp
+77	Unnamed	77.webp
+78	Unnamed	78.webp
+79	Unnamed	79.webp
+8	Stone Silver	8.webp
+80	Unnamed	80.webp
+81	Unnamed	81.webp
+82	Dark Blue	82.webp
+83	Blue	83.webp
+84	Midnight Blue	84.webp
+85	Unnamed	85.webp
+86	Unnamed	86.webp
+87	Unnamed	87.webp
+88	Yellow	88.webp
+89	Race Yellow	89.webp
+9	Midnight Silver	9.webp
+90	Bronze	90.webp
+91	Dew Yellow	91.webp
+92	Lime Green	92.webp
+93	Unnamed	93.webp
+94	Feltzer Brown	94.webp
+95	Creeen Brown	95.webp
+96	Chocolate Brown	96.webp
+97	Maple Brown	97.webp
+98	Saddle Brown	98.webp
+99	Straw Brown	99.webp
+[gamer-tags]
+0	GAMER_NAME
+1	CREW_TAG
+10	MP_TAGGED
+11	GAMER_NAME_NEARBY
+12	ARROW
+13	MP_PACKAGES
+14	INV_IF_PED_FOLLOWING
+15	RANK_TEXT
+16	MP_TYPING
+17	MP_BAG_LARGE
+18	MP_TAG_ARROW
+19	MP_GANG_CEO
+2	healthArmour
+20	MP_GANG_BIKER
+21	BIKER_ARROW
+22	MC_ROLE_PRESIDENT
+23	MC_ROLE_VICE_PRESIDENT
+24	MC_ROLE_ROAD_CAPTAIN
+25	MC_ROLE_SARGEANT
+26	MC_ROLE_ENFORCER
+27	MC_ROLE_PROSPECT
+28	MP_TRANSMITTER
+29	MP_BOMB
+3	BIG_TEXT
+4	AUDIO_ICON
+5	MP_USING_MENU
+6	MP_PASSIVE_MODE
+7	WANTED_STARS
+8	MP_DRIVER
+9	MP_CO_DRIVER
+[profile-settings]
+0	Gamepad	Targeting Mode
+1	Gamepad	Inverted Look
+12	Gamepad	Third Person Control Type
+13	Gamepad	Third Person Aiming Sensitivity
+14	Gamepad	Third Person Look-Around Sensitivity
+15	Keyboard / Mouse	Invert Mouse Look
+17	Gamepad	Allow Movement When Zoomed
+19	Gamepad	Sprint Mode (available in build 2944)
+2	Gamepad	Vibration
+20	Gamepad	First person control type
+202	Display	Safezone Size
+203	Display	Subtitles
+204	Display	Radar
+205	Display	HUD
+206	Display	Language
+207	Display	GPS Route
+21	Keyboard / Mouse	Invert Mouse Flying
+212	Display	Safezone Size
+213	Display	Brightness
+22	Keyboard / Mouse	Invert Mouse Submarine
+220	Camera	Vehicle Camera Height
+221	Display	Expanded Radar
+222	Display	Player Overhead Display
+223	Gamepad	Switch Handbrake With Duck / Hydraulics
+225	Gamepad	Driveby Control Type
+226	Display	Screen Kill Effects
+227	Display	Measurement System
+228	Display	Language
+229	Keyboard / Mouse	First Person Aim Type
+23	Keyboard / Mouse	Auto-Center Mouse In Cars
+230	Camera	Allow Independent Camera Modes
+231	Camera	First Person On Foot Field of View
+232	Gamepad	First Person Look-Around Sensitivity
+233	Gamepad	First Person Aiming Sensitivity
+234	Camera	First Person Ragdoll
+235	Camera	First Person Combat Roll
+236	Camera	First Person Head Bobbing
+237	Camera	First Person Third Person Cover
+238	Gamepad	First Person Aim / Look Deadzone
+239	Gamepad	First Person Aim / Look Acceleration
+24	Keyboard / Mouse	Auto Center Mouse On Bikes
+240	Gamepad	Third Person Aim / Look Deadzone
+241	Gamepad	Third Person Aim / Look Acceleration
+242	Camera	First Person Auto Level Camera
+243	Camera	First Person Vehicle Hood
+244	Camera	First Person Vehicle Auto-Center
+245	Camera	First Person Driveby Camera Relative to Vehicle
+25	Keyboard / Mouse	Auto-Center Mouse In Aircraft
+26	Keyboard / Mouse	Mouse Flying Control Type
+300	Audio	SFX Volume
+305	Audio	Output
+306	Audio	Music Volume
+308	Audio	Dialogue Boost
+316	Audio	Self Radio Mode
+317	Audio	Auto-Scan for Music
+318	Audio	Mute Audio On Focus Loss
+412	Display	Weapon Target
+415	Display	Simple Reticule Size
+710	Graphics	Ignore Suggested Limits
+720	Voice Chat	Voice Chat Enabled
+721	Voice Chat	Output Device
+722	Voice Chat	Voice Chat Volume
+723	Voice Chat	Microphone Enabled
+724	Voice Chat	Input Device
+725	Voice Chat	Voice Chat Mode
+726	Voice Chat	Microphone Volume
+727	Voice Chat	Microphone Sensitivity
+728	Voice Chat	SFX Volume during Voice Chat
+729	Voice Chat	Music Volume during Voice Chat
+750	Keyboard / Mouse	Mouse Input Method
+751	Keyboard / Mouse	Default Mouse Submarine Control
+752	Keyboard / Mouse	Default Mouse Driving Control
+753	Keyboard / Mouse	Default Mouse Flying Control
+754	Keyboard / Mouse	Mouse Look Sensitivity
+755	Keyboard / Mouse	Mouse Driving Sensitivity
+756	Keyboard / Mouse	Mouse Plane Sensitivity
+757	Keyboard / Mouse	Mouse Heli Sensitivity
+758	Keyboard / Mouse	Toggle Aim
+760	Keyboard / Mouse	Mouse Submarine Sensitivity
+761	Keyboard / Mouse	Mouse Smoothing Scale
+762	Keyboard / Mouse	Fine Aiming Control
+[radio-stations]
+RADIO_01_CLASS_ROCK	Los Santos Rock Radio	15
+RADIO_02_POP	Non-Stop-Pop FM	16
+RADIO_03_HIPHOP_NEW	Radio Los Santos	17
+RADIO_04_PUNK	Channel X	18
+RADIO_05_TALK_01	West Coast Talk Radio	19
+RADIO_06_COUNTRY	Rebel Radio	20
+RADIO_07_DANCE_01	Soulwax FM	21
+RADIO_08_MEXICAN	East Los FM	22
+RADIO_09_HIPHOP_OLD	West Coast Classics	23
+RADIO_11_TALK_02	Blaine County Radio	24
+RADIO_12_REGGAE	Blue Ark	3
+RADIO_13_JAZZ	Worldwide FM	4
+RADIO_14_DANCE_02	FlyLo FM	5
+RADIO_15_MOTOWN	The Lowdown 91.1	6
+RADIO_16_SILVERLAKE	Radio Mirror Park	8
+RADIO_17_FUNK	Space 103.2	10
+RADIO_18_90S_ROCK	Vinewood Boulevard Radio	11
+RADIO_19_USER	Self Radio	26
+RADIO_20_THELAB	The Lab	7
+RADIO_21_DLC_XM17	Blonded Los Santos 97.8 FM	12
+RADIO_22_DLC_BATTLE_MIX1_CLUB	NULL	46
+RADIO_22_DLC_BATTLE_MIX1_RADIO	Los Santos Underground Radio	13
+RADIO_23_DLC_BATTLE_MIX2_CLUB	NULL	55
+RADIO_23_DLC_XM19_RADIO	iFruit Radio	14
+RADIO_24_DLC_BATTLE_MIX3_CLUB	NULL	60
+RADIO_25_DLC_BATTLE_MIX4_CLUB	NULL	57
+RADIO_26_DLC_BATTLE_CLUB_WARMUP	NULL	61
+RADIO_27_DLC_PRHEI4	Still Slipping Los Santos	25
+RADIO_30_DLC_HEI4_MIX1_REVERB	NULL	49
+RADIO_31_DLC_HEI4_KM_CLUB	NULL	50
+RADIO_32_DLC_HEI4_MM_CLUB	NULL	51
+RADIO_33_DLC_HEI4_PT_CLUB	NULL	52
+RADIO_34_DLC_HEI4_KULT	Kult FM	9
+RADIO_35_DLC_HEI4_MLR	The Music Locker	2
+RADIO_36_AUDIOPLAYER	Media Player	0
+RADIO_37_MOTOMAMI	MOTOMAMI Los Santos	1
+[zones]
+AIRP	Los Santos International Airport
+ALAMO	Alamo Sea
+ALTA	Alta
+ARMYB	Fort Zancudo
+BANHAMC	Banham Canyon Dr
+BANNING	Banning
+BAYTRE	Baytree Canyon
+BEACH	Vespucci Beach
+BHAMCA	Banham Canyon
+BRADP	Braddock Pass
+BRADT	Braddock Tunnel
+BURTON	Burton
+CALAFB	Calafia Bridge
+CANNY	Raton Canyon
+CCREAK	Cassidy Creek
+CHAMH	Chamberlain Hills
+CHIL	Vinewood Hills
+CHU	Chumash
+CMSW	Chiliad Mountain State Wilderness
+CYPRE	Cypress Flats
+DAVIS	Davis
+DELBE	Del Perro Beach
+DELPE	Del Perro
+DELSOL	La Puerta
+DESRT	Grand Senora Desert
+DOWNT	Downtown
+DTVINE	Downtown Vinewood
+EAST_V	East Vinewood
+EBURO	El Burro Heights
+ELGORL	El Gordo Lighthouse
+ELYSIAN	Elysian Island
+GALFISH	Galilee
+GALLI	Galileo Park
+GOLF	GWC and Golfing Society
+GRAPES	Grapeseed
+GREATC	Great Chaparral
+HARMO	Harmony
+HAWICK	Hawick
+HORS	Vinewood Racetrack
+HUMLAB	Humane Labs and Research
+ISHEIST	Cayo Perico Island
+JAIL	Bolingbroke Penitentiary
+KOREAT	Little Seoul
+LACT	Land Act Reservoir
+LAGO	Lago Zancudo
+LDAM	Land Act Dam
+LEGSQU	Legion Square
+LMESA	La Mesa
+LOSPUER	La Puerta
+MIRR	Mirror Park
+MORN	Morningwood
+MOVIE	Richards Majestic
+MTCHIL	Mount Chiliad
+MTGORDO	Mount Gordo
+MTJOSE	Mount Josiah
+MURRI	Murrieta Heights
+NCHU	North Chumash
+NOOSE	N.O.O.S.E
+OBSERV	Galileo Observatory
+OCEANA	Pacific Ocean
+PALCOV	Paleto Cove
+PALETO	Paleto Bay
+PALFOR	Paleto Forest
+PALHIGH	Palomino Highlands
+PALMPOW	Palmer-Taylor Power Station
+PBLUFF	Pacific Bluffs
+PBOX	Pillbox Hill
+PROCOB	Procopio Beach
+PROL	Prologue / North Yankton
+RANCHO	Rancho
+RGLEN	Richman Glen
+RICHM	Richman
+ROCKF	Rockford Hills
+RTRAK	Redwood Lights Track
+SANCHIA	San Chianski Mountain Range
+SANDY	Sandy Shores
+SKID	Mission Row
+SLAB	Stab City
+STAD	Maze Bank Arena
+STRAW	Strawberry
+TATAMO	Tataviam Mountains
+TERMINA	Terminal
+TEXTI	Textile City
+TONGVAH	Tongva Hills
+TONGVAV	Tongva Valley
+VCANA	Vespucci Canals
+VESP	Vespucci
+VINE	Vinewood
+WINDF	Ron Alternates Wind Farm
+WVINE	West Vinewood
+ZANCUDO	Zancudo River
+ZP_ORT	Port of South Los Santos
+ZQ_UAR	Davis Quartz
+[data-files]
+ACTION_TABLE_DEFINITIONS		
+ALTERNATE_VARIATIONS_FILE		
+AMBIENT_PED_MODEL_SET_FILE		
+AMBIENT_PROP_MODEL_SET_FILE		
+AMBIENT_VEHICLE_MODEL_SET_FILE		
+AMB_PROCEDURAL_BLOOD_FILE		
+AUDIO_CURVEDATA		
+AUDIO_DYNAMIXDATA		
+AUDIO_GAMEDATA		
+AUDIO_SOUNDDATA		
+AUDIO_SPEECHDATA		
+AUDIO_SYNTHDATA		
+AUDIO_WAVEPACK	Folder containing wave packs	
+CARCOLS_FILE	Vehicle model variation data	CVehicleModelInfoVarGlobal
+CLIP_SETS_FILE		
+COMBAT_BEHAVIOUR_OVERRIDE_FILE		
+CONDITIONAL_ANIMS_FILE		
+CONTENT_UNLOCKING_META_FILE		
+DLC_ITYP_REQUEST	Equivalent of PERMANENT_ITYP_FILE	
+DLC_POP_GROUPS	Population groups	CPopGroupList
+DLC_SCRIPT_METAFILE		
+DLC_WEAPON_PICKUPS		
+DRIVER_RULES_STD_FILE		
+EVENTS_OVERRIDE_FILE	Ped event metadata	CEventDataManager
+EXPLOSIONFX_FILE		
+EXPLOSION_INFO_FILE		CExplosionInfoManager
+EXPRESSION_SETS_FILE		
+EXTRA_FOLDER_MOUNT_DATA		
+EXTRA_TITLE_UPDATE_DATA		
+FACIAL_CLIPSET_GROUPS_FILE		
+FIVEM_LOVES_YOU_1F764C843460150		
+FIVEM_LOVES_YOU_447B37BE29496FA0		
+FIVEM_LOVES_YOU_9605D14551590909		
+GTXD_PARENTING_DATA	TXD parent/child relationships for maps	CMapParentTxds
+HANDLING_FILE	Handling data XML	CHandlingDataMgr
+INTERIOR_PROXY_ORDER_FILE		
+LEVEL_STREAMING_FILE		
+LOADOUTS_FILE		CPedInventoryLoadOutManager
+MOVE_NETWORK_DEFS		fwMoveNetworkDefs
+MP_STATS_DISPLAY_LIST_FILE		
+MP_STATS_UI_LIST_FILE		
+NM_TUNING_FILE		
+OVERLAY_INFO_FILE		
+PEDSTREAM_FILE		
+PED_BOUNDS_FILE		
+PED_BRAWLING_STYLE_FILE		
+PED_COMPONENT_SETS_FILE		
+PED_DAMAGE_APPEND_FILE		
+PED_DAMAGE_OVERRIDE_FILE		
+PED_FIRST_PERSON_ALTERNATE_DATA		
+PED_FIRST_PERSON_ASSET_DATA		
+PED_METADATA_FILE		
+PED_OVERLAY_FILE		
+PED_PERCEPTION_FILE		
+PED_PERSONALITY_FILE		
+PED_TASK_DATA_FILE		
+POPSCHED_FILE	Population scheduling data override	
+PTFXASSETINFO_FILE		
+PTXCLIPREGIONS_FILE		
+SCALEFORM_DLC_FILE		
+SCALEFORM_PREALLOC_FILE		
+SCENARIO_INFO_FILE		
+SCENARIO_POINTS_FILE		
+SCENARIO_POINTS_OVERRIDE_FILE		
+SCENARIO_POINTS_OVERRIDE_PSO_FILE	Scenario Points Manifest	CScenarioPointManifest
+SCENARIO_POINTS_PSO_FILE		
+SCRIPTFX_FILE		
+SCRIPT_BRAIN_FILE		
+SHOP_PED_APPAREL_META_FILE		
+SP_STATS_DISPLAY_LIST_FILE		
+SP_STATS_UI_LIST_FILE		
+STREAMING_REQUEST_LISTS_FILE		
+TATTOO_SHOP_DLC_FILE		
+TEXTFILE_METAFILE		
+TIMECYCLEMOD_FILE	Timecycle Mod	
+TRAINCONFIGS_FILE	Train config	
+TRAINTRACK_FILE	Train tracks	
+VEHICLEEXTRAS_FILE		
+VEHICLE_LAYOUTS_FILE		
+VEHICLE_METADATA_FILE		
+VEHICLE_SHOP_DLC_FILE		
+VEHICLE_VARIATION_FILE		
+VFXVEHICLEINFO_FILE		
+WEAPONCOMPONENTSINFO_FILE		
+WEAPONINFO_FILE		
+WEAPONINFO_FILE_PATCH		
+WEAPON_ANIMATIONS_FILE		
+WEAPON_METADATA_FILE		
+WEAPON_SHOP_INFO_METADATA_FILE		
+ZONEBIND_FILE		CPopZoneData
+[text-colors]
+b	HUD_COLOUR_BLUE
+c	HUD_COLOUR_MENU_GREY
+d	HUD_COLOUR_BLUEDARK
+f	HUD_COLOUR_FRIENDLY
+g	HUD_COLOUR_GREEN
+l	HUD_COLOUR_BLACK
+m	HUD_COLOUR_MID_GREY_MP
+o	HUD_COLOUR_ORANGE
+p	HUD_COLOUR_PURPLE
+q	HUD_COLOUR_PINK
+r	HUD_COLOUR_RED
+t	HUD_COLOUR_MENU_GREY
+w	HUD_COLOUR_WHITE
+y	HUD_COLOUR_YELLOW
+[key-mappers]
+DIGITALBUTTON_AXIS
+GAME_CONTROLLED
+JOYSTICK_AXIS
+JOYSTICK_AXIS_NEGATIVE
+JOYSTICK_AXIS_POSITIVE
+JOYSTICK_BUTTON
+JOYSTICK_IAXIS
+JOYSTICK_POV
+JOYSTICK_POV_AXIS
+KEYBOARD
+MKB_AXIS
+MOUSE_ABSOLUTEAXIS
+MOUSE_BUTTON
+MOUSE_BUTTONANY
+MOUSE_CENTEREDAXIS
+MOUSE_NORMALIZED
+MOUSE_RELATIVEAXIS
+MOUSE_SCALEDAXIS
+MOUSE_WHEEL
+PAD_ANALOGBUTTON
+PAD_AXIS
+PAD_DEBUGBUTTON
+PAD_DIGITALBUTTON
+PAD_DIGITALBUTTONANY
+TOUCHPAD_ABSOLUTE_AXIS
+TOUCHPAD_CENTERED_AXIS
+[keys:DIGITALBUTTON_AXIS]
+[keys:GAME_CONTROLLED]
+[keys:JOYSTICK_AXIS]
+IOM_JOYSTICK_AXIS1	hardware dependent
+IOM_JOYSTICK_AXIS2	hardware dependent
+IOM_JOYSTICK_AXIS3	hardware dependent
+IOM_JOYSTICK_AXIS4	hardware dependent
+IOM_JOYSTICK_AXIS5	hardware dependent
+IOM_JOYSTICK_AXIS6	hardware dependent
+IOM_JOYSTICK_AXIS7	hardware dependent
+IOM_JOYSTICK_AXIS8	hardware dependent
+[keys:JOYSTICK_AXIS_NEGATIVE]
+IOM_JOYSTICK_AXIS1	hardware dependent
+IOM_JOYSTICK_AXIS2	hardware dependent
+IOM_JOYSTICK_AXIS3	hardware dependent
+IOM_JOYSTICK_AXIS4	hardware dependent
+IOM_JOYSTICK_AXIS5	hardware dependent
+IOM_JOYSTICK_AXIS6	hardware dependent
+IOM_JOYSTICK_AXIS7	hardware dependent
+IOM_JOYSTICK_AXIS8	hardware dependent
+[keys:JOYSTICK_AXIS_POSITIVE]
+IOM_JOYSTICK_AXIS1	hardware dependent
+IOM_JOYSTICK_AXIS2	hardware dependent
+IOM_JOYSTICK_AXIS3	hardware dependent
+IOM_JOYSTICK_AXIS4	hardware dependent
+IOM_JOYSTICK_AXIS5	hardware dependent
+IOM_JOYSTICK_AXIS6	hardware dependent
+IOM_JOYSTICK_AXIS7	hardware dependent
+IOM_JOYSTICK_AXIS8	hardware dependent
+[keys:JOYSTICK_BUTTON]
+IOM_JOYSTICK_BUTTON1	hardware dependent
+IOM_JOYSTICK_BUTTON10	hardware dependent
+IOM_JOYSTICK_BUTTON11	hardware dependent
+IOM_JOYSTICK_BUTTON12	hardware dependent
+IOM_JOYSTICK_BUTTON13	hardware dependent
+IOM_JOYSTICK_BUTTON14	hardware dependent
+IOM_JOYSTICK_BUTTON15	hardware dependent
+IOM_JOYSTICK_BUTTON16	hardware dependent
+IOM_JOYSTICK_BUTTON17	hardware dependent
+IOM_JOYSTICK_BUTTON18	hardware dependent
+IOM_JOYSTICK_BUTTON19	hardware dependent
+IOM_JOYSTICK_BUTTON2	hardware dependent
+IOM_JOYSTICK_BUTTON20	hardware dependent
+IOM_JOYSTICK_BUTTON21	hardware dependent
+IOM_JOYSTICK_BUTTON22	hardware dependent
+IOM_JOYSTICK_BUTTON23	hardware dependent
+IOM_JOYSTICK_BUTTON24	hardware dependent
+IOM_JOYSTICK_BUTTON25	hardware dependent
+IOM_JOYSTICK_BUTTON26	hardware dependent
+IOM_JOYSTICK_BUTTON27	hardware dependent
+IOM_JOYSTICK_BUTTON28	hardware dependent
+IOM_JOYSTICK_BUTTON29	hardware dependent
+IOM_JOYSTICK_BUTTON3	hardware dependent
+IOM_JOYSTICK_BUTTON30	hardware dependent
+IOM_JOYSTICK_BUTTON31	hardware dependent
+IOM_JOYSTICK_BUTTON32	hardware dependent
+IOM_JOYSTICK_BUTTON4	hardware dependent
+IOM_JOYSTICK_BUTTON5	hardware dependent
+IOM_JOYSTICK_BUTTON6	hardware dependent
+IOM_JOYSTICK_BUTTON7	hardware dependent
+IOM_JOYSTICK_BUTTON8	hardware dependent
+IOM_JOYSTICK_BUTTON9	hardware dependent
+[keys:JOYSTICK_IAXIS]
+IOM_JOYSTICK_AXIS1	hardware dependent
+IOM_JOYSTICK_AXIS2	hardware dependent
+IOM_JOYSTICK_AXIS3	hardware dependent
+IOM_JOYSTICK_AXIS4	hardware dependent
+IOM_JOYSTICK_AXIS5	hardware dependent
+IOM_JOYSTICK_AXIS6	hardware dependent
+IOM_JOYSTICK_AXIS7	hardware dependent
+IOM_JOYSTICK_AXIS8	hardware dependent
+[keys:JOYSTICK_POV]
+IOM_POV1_DOWN	hardware dependent
+IOM_POV1_LEFT	hardware dependent
+IOM_POV1_RIGHT	hardware dependent
+IOM_POV1_UP	hardware dependent
+IOM_POV2_DOWN	hardware dependent
+IOM_POV2_LEFT	hardware dependent
+IOM_POV2_RIGHT	hardware dependent
+IOM_POV2_UP	hardware dependent
+IOM_POV3_DOWN	hardware dependent
+IOM_POV3_LEFT	hardware dependent
+IOM_POV3_RIGHT	hardware dependent
+IOM_POV3_UP	hardware dependent
+IOM_POV4_DOWN	hardware dependent
+IOM_POV4_LEFT	hardware dependent
+IOM_POV4_RIGHT	hardware dependent
+IOM_POV4_UP	hardware dependent
+[keys:JOYSTICK_POV_AXIS]
+IOM_POV1_DOWN	hardware dependent
+IOM_POV1_LEFT	hardware dependent
+IOM_POV1_RIGHT	hardware dependent
+IOM_POV1_UP	hardware dependent
+IOM_POV2_DOWN	hardware dependent
+IOM_POV2_LEFT	hardware dependent
+IOM_POV2_RIGHT	hardware dependent
+IOM_POV2_UP	hardware dependent
+IOM_POV3_DOWN	hardware dependent
+IOM_POV3_LEFT	hardware dependent
+IOM_POV3_RIGHT	hardware dependent
+IOM_POV3_UP	hardware dependent
+IOM_POV4_DOWN	hardware dependent
+IOM_POV4_LEFT	hardware dependent
+IOM_POV4_RIGHT	hardware dependent
+IOM_POV4_UP	hardware dependent
+[keys:KEYBOARD]
+0	0
+1	1
+2	2
+3	3
+4	4
+5	5
+6	6
+7	7
+8	8
+9	9
+A	A
+ADD	Numpad Plus
+APOSTROPHE	'
+APPS	Context Menu Key
+B	B
+BACK	Backspace
+BACKSLASH
+C	C
+CAPITAL	Caps Lock
+CHATPAD_GREEN_SHIFT	Xbox Chatpad Green Button
+CHATPAD_ORANGE_SHIFT	Xbox Chatpad Orange Button
+COMMA	,
+D	D
+DECIMAL	Numpad Decimal
+DELETE	Delete
+DIVIDE	Numpad Slash
+DOWN	Down Arrow
+E	E
+END	End
+EQUALS	=
+ESCAPE	Escape
+F	F
+F1	F1
+F10	F10
+F11	F11
+F12	F12
+F13	F13
+F14	F14
+F15	F15
+F16	F16
+F17	F17
+F18	F18
+F19	F19
+F2	F2
+F20	F20
+F21	F21
+F22	F22
+F23	F23
+F24	F24
+F3	F3
+F4	F4
+F5	F5
+F6	F6
+F7	F7
+F8	F8
+F9	F9
+G	G
+GRAVE
+H	H
+HOME	Home
+I	I
+INSERT	Insert
+J	J
+K	K
+L	L
+LBRACKET	[
+LCONTROL	Left Control
+LEFT	Left Arrow
+LMENU	Left Alt
+LSHIFT	Left Shift
+LWIN	Left OS/Windows Key
+M	M
+MINUS	-
+MULTIPLY	Numpad Multiply
+N	N
+NEXT	Page Down
+NUMLOCK	Num Lock
+NUMPAD0	Numpad 0
+NUMPAD1	Numpad 1
+NUMPAD2	Numpad 2
+NUMPAD3	Numpad 3
+NUMPAD4	Numpad 4
+NUMPAD5	Numpad 5
+NUMPAD6	Numpad 6
+NUMPAD7	Numpad 7
+NUMPAD8	Numpad 8
+NUMPAD9	Numpad 9
+NUMPADENTER	Numpad Enter
+NUMPADEQUALS	Numpad Equals
+O	O
+OEM_1	;
+OEM_102	The "angle bracket key" or the backslash key on an RT 102-key keyboard
+OEM_2	/
+OEM_3
+OEM_4	[
+OEM_5
+OEM_6	]
+OEM_7	'
+P	P
+PAGEDOWN	Page Down
+PAGEUP	Page Up
+PAUSE	Pause Break
+PERIOD	.
+PLUS	+
+PRIOR	Page Up
+Q	Q
+R	R
+RAGE_EXTRA1	unknown
+RAGE_EXTRA2	unknown
+RAGE_EXTRA3	unknown
+RAGE_EXTRA4	unknown
+RBRACKET	]
+RCONTROL	Right Control
+RETURN	Enter
+RIGHT	Right Arrow
+RMENU	Right Alt
+RSHIFT	Right Shift
+RWIN	Right OS/Windows Key
+S	S
+SCROLL	Scroll Lock
+SEMICOLON	;
+SLASH	/
+SNAPSHOT	Print Screen
+SPACE	Space bar
+SUBTRACT	Numpad Subtract
+SYSRQ	Print Screen
+T	T
+TAB	Tab
+U	U
+UP	Up Arrow
+V	V
+W	W
+X	X
+Y	Y
+Z	Z
+[keys:MKB_AXIS]
+[keys:MOUSE_ABSOLUTEAXIS]
+BASIC_MOUSE_AXIS_MAX	unknown
+IOM_AXIS_WHEEL	Mouse Wheel Axis
+IOM_AXIS_WHEEL_DELTA	Mouse Wheel Axis Delta
+IOM_AXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative
+IOM_AXIS_X	Mouse X Axis
+IOM_AXIS_X_LEFT	Mouse X Axis (Left Only)
+IOM_AXIS_X_RIGHT	Mouse X Axis (Right Only)
+IOM_AXIS_Y	Mouse Y Axis
+IOM_AXIS_Y_DOWN	Mouse Y Axis (Down Only)
+IOM_AXIS_Y_UP	Mouse Y Axis (Up Only)
+IOM_IAXIS_WHEEL	Mouse Wheel Axis (Inverted)
+IOM_IAXIS_WHEEL_DELTA	Mouse Wheel Axis Delta (Inverted)
+IOM_IAXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative (Inverted)
+IOM_IAXIS_X	Mouse X Axis (Inverted)
+IOM_IAXIS_Y	Mouse Y Axis (Inverted)
+MOUSE_AXIS_MAX	unknown
+[keys:MOUSE_BUTTON]
+IOM_WHEEL_DOWN	Mouse Wheel Down
+IOM_WHEEL_UP	Mouse Wheel Up
+MOUSE_EXTRABTN1	Mouse Button 3
+MOUSE_EXTRABTN2	Mouse Button 4
+MOUSE_EXTRABTN3	Mouse Button 5
+MOUSE_EXTRABTN4	Mouse Button 6
+MOUSE_EXTRABTN5	Mouse Button 7
+MOUSE_LEFT	Mouse Button 0 (Left Click)
+MOUSE_MIDDLE	Mouse Button 2 (Middle Click)
+MOUSE_RIGHT	Mouse Button 1 (Right Click)
+[keys:MOUSE_BUTTONANY]
+IOM_WHEEL_DOWN	Mouse Wheel Down
+IOM_WHEEL_UP	Mouse Wheel Up
+MOUSE_EXTRABTN1	Mouse Button 3
+MOUSE_EXTRABTN2	Mouse Button 4
+MOUSE_EXTRABTN3	Mouse Button 5
+MOUSE_EXTRABTN4	Mouse Button 6
+MOUSE_EXTRABTN5	Mouse Button 7
+MOUSE_LEFT	Mouse Button 0 (Left Click)
+MOUSE_MIDDLE	Mouse Button 2 (Middle Click)
+MOUSE_RIGHT	Mouse Button 1 (Right Click)
+[keys:MOUSE_CENTEREDAXIS]
+BASIC_MOUSE_AXIS_MAX	unknown
+IOM_AXIS_WHEEL	Mouse Wheel Axis
+IOM_AXIS_WHEEL_DELTA	Mouse Wheel Axis Delta
+IOM_AXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative
+IOM_AXIS_X	Mouse X Axis
+IOM_AXIS_X_LEFT	Mouse X Axis (Left Only)
+IOM_AXIS_X_RIGHT	Mouse X Axis (Right Only)
+IOM_AXIS_Y	Mouse Y Axis
+IOM_AXIS_Y_DOWN	Mouse Y Axis (Down Only)
+IOM_AXIS_Y_UP	Mouse Y Axis (Up Only)
+IOM_IAXIS_WHEEL	Mouse Wheel Axis (Inverted)
+IOM_IAXIS_WHEEL_DELTA	Mouse Wheel Axis Delta (Inverted)
+IOM_IAXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative (Inverted)
+IOM_IAXIS_X	Mouse X Axis (Inverted)
+IOM_IAXIS_Y	Mouse Y Axis (Inverted)
+MOUSE_AXIS_MAX	unknown
+[keys:MOUSE_NORMALIZED]
+BASIC_MOUSE_AXIS_MAX	unknown
+IOM_AXIS_WHEEL	Mouse Wheel Axis
+IOM_AXIS_WHEEL_DELTA	Mouse Wheel Axis Delta
+IOM_AXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative
+IOM_AXIS_X	Mouse X Axis
+IOM_AXIS_X_LEFT	Mouse X Axis (Left Only)
+IOM_AXIS_X_RIGHT	Mouse X Axis (Right Only)
+IOM_AXIS_Y	Mouse Y Axis
+IOM_AXIS_Y_DOWN	Mouse Y Axis (Down Only)
+IOM_AXIS_Y_UP	Mouse Y Axis (Up Only)
+IOM_IAXIS_WHEEL	Mouse Wheel Axis (Inverted)
+IOM_IAXIS_WHEEL_DELTA	Mouse Wheel Axis Delta (Inverted)
+IOM_IAXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative (Inverted)
+IOM_IAXIS_X	Mouse X Axis (Inverted)
+IOM_IAXIS_Y	Mouse Y Axis (Inverted)
+MOUSE_AXIS_MAX	unknown
+[keys:MOUSE_RELATIVEAXIS]
+BASIC_MOUSE_AXIS_MAX	unknown
+IOM_AXIS_WHEEL	Mouse Wheel Axis
+IOM_AXIS_WHEEL_DELTA	Mouse Wheel Axis Delta
+IOM_AXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative
+IOM_AXIS_X	Mouse X Axis
+IOM_AXIS_X_LEFT	Mouse X Axis (Left Only)
+IOM_AXIS_X_RIGHT	Mouse X Axis (Right Only)
+IOM_AXIS_Y	Mouse Y Axis
+IOM_AXIS_Y_DOWN	Mouse Y Axis (Down Only)
+IOM_AXIS_Y_UP	Mouse Y Axis (Up Only)
+IOM_IAXIS_WHEEL	Mouse Wheel Axis (Inverted)
+IOM_IAXIS_WHEEL_DELTA	Mouse Wheel Axis Delta (Inverted)
+IOM_IAXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative (Inverted)
+IOM_IAXIS_X	Mouse X Axis (Inverted)
+IOM_IAXIS_Y	Mouse Y Axis (Inverted)
+MOUSE_AXIS_MAX	unknown
+[keys:MOUSE_SCALEDAXIS]
+BASIC_MOUSE_AXIS_MAX	unknown
+IOM_AXIS_WHEEL	Mouse Wheel Axis
+IOM_AXIS_WHEEL_DELTA	Mouse Wheel Axis Delta
+IOM_AXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative
+IOM_AXIS_X	Mouse X Axis
+IOM_AXIS_X_LEFT	Mouse X Axis (Left Only)
+IOM_AXIS_X_RIGHT	Mouse X Axis (Right Only)
+IOM_AXIS_Y	Mouse Y Axis
+IOM_AXIS_Y_DOWN	Mouse Y Axis (Down Only)
+IOM_AXIS_Y_UP	Mouse Y Axis (Up Only)
+IOM_IAXIS_WHEEL	Mouse Wheel Axis (Inverted)
+IOM_IAXIS_WHEEL_DELTA	Mouse Wheel Axis Delta (Inverted)
+IOM_IAXIS_WHEEL_RELATIVE	Mouse Wheel Axis Relative (Inverted)
+IOM_IAXIS_X	Mouse X Axis (Inverted)
+IOM_IAXIS_Y	Mouse Y Axis (Inverted)
+MOUSE_AXIS_MAX	unknown
+[keys:MOUSE_WHEEL]
+IOM_WHEEL_DOWN	Mouse Wheel Down
+IOM_WHEEL_UP	Mouse Wheel Up
+[keys:PAD_ANALOGBUTTON]
+L1_INDEX	Left Shoulder Button
+L2_INDEX	Left Trigger (considered "pressed" half way through the travel of the trigger)
+L3_INDEX	Left Stick Press
+LDOWN_INDEX	D-pad Down
+LLEFT_INDEX	D-pad Left
+LRIGHT_INDEX	D-pad Right
+LUP_INDEX	D-pad Up
+R1_INDEX	Right Shoulder Button
+R2_INDEX	Right Trigger (considered "pressed" half way through the travel of the trigger)
+R3_INDEX	Right Stick Press
+RDOWN_INDEX	A / Cross
+RLEFT_INDEX	X / Square
+RRIGHT_INDEX	B / Circle
+RUP_INDEX	Y / Triangle
+SELECT_INDEX	Change View / Share
+START_INDEX	Menu / Options
+TOUCH_INDEX	Touchpad (?)
+[keys:PAD_AXIS]
+IOM_AXIS_DPADX	unknown
+IOM_AXIS_DPADY	unknown
+IOM_AXIS_LDL	unknown
+IOM_AXIS_LDOWN	unknown
+IOM_AXIS_LDR	unknown
+IOM_AXIS_LLEFT	unknown
+IOM_AXIS_LRIGHT	unknown
+IOM_AXIS_LUL	unknown
+IOM_AXIS_LUP	unknown
+IOM_AXIS_LUR	unknown
+IOM_AXIS_LX	unknown
+IOM_AXIS_LX_LEFT	unknown
+IOM_AXIS_LX_RIGHT	unknown
+IOM_AXIS_LY	unknown
+IOM_AXIS_LY_DOWN	unknown
+IOM_AXIS_LY_UP	unknown
+IOM_AXIS_RDL	unknown
+IOM_AXIS_RDOWN	unknown
+IOM_AXIS_RDR	unknown
+IOM_AXIS_RLEFT	unknown
+IOM_AXIS_RRIGHT	unknown
+IOM_AXIS_RUL	unknown
+IOM_AXIS_RUP	unknown
+IOM_AXIS_RUR	unknown
+IOM_AXIS_RX	unknown
+IOM_AXIS_RX_LEFT	unknown
+IOM_AXIS_RX_RIGHT	unknown
+IOM_AXIS_RY	unknown
+IOM_AXIS_RY_DOWN	unknown
+IOM_AXIS_RY_UP	unknown
+[keys:PAD_DEBUGBUTTON]
+L1	Left Shoulder Button
+L2	Left Trigger
+L3	Left Stick Press
+LDOWN	D-pad Down
+LLEFT	D-pad Left
+LRIGHT	D-pad Right
+LUP	D-pad Up
+R1	Right Shoulder Button
+R2	Right Trigger
+R3	Right Stick Press
+RDOWN	A / Cross
+RLEFT	X / Square
+RRIGHT	B / Circle
+RUP	Y / Triangle
+SELECT	Change View / Share
+START	Menu / Options
+TOUCH	Touchpad (?)
+[keys:PAD_DIGITALBUTTON]
+L1_INDEX	Left Shoulder Button
+L2_INDEX	Left Trigger (considered "pressed" half way through the travel of the trigger)
+L3_INDEX	Left Stick Press
+LDOWN_INDEX	D-pad Down
+LLEFT_INDEX	D-pad Left
+LRIGHT_INDEX	D-pad Right
+LUP_INDEX	D-pad Up
+R1_INDEX	Right Shoulder Button
+R2_INDEX	Right Trigger (considered "pressed" half way through the travel of the trigger)
+R3_INDEX	Right Stick Press
+RDOWN_INDEX	A / Cross
+RLEFT_INDEX	X / Square
+RRIGHT_INDEX	B / Circle
+RUP_INDEX	Y / Triangle
+SELECT_INDEX	Change View / Share
+START_INDEX	Menu / Options
+TOUCH_INDEX	Touchpad (?)
+[keys:PAD_DIGITALBUTTONANY]
+L1_INDEX	Left Shoulder Button
+L2_INDEX	Left Trigger (considered "pressed" half way through the travel of the trigger)
+L3_INDEX	Left Stick Press
+LDOWN_INDEX	D-pad Down
+LLEFT_INDEX	D-pad Left
+LRIGHT_INDEX	D-pad Right
+LUP_INDEX	D-pad Up
+R1_INDEX	Right Shoulder Button
+R2_INDEX	Right Trigger (considered "pressed" half way through the travel of the trigger)
+R3_INDEX	Right Stick Press
+RDOWN_INDEX	A / Cross
+RLEFT_INDEX	X / Square
+RRIGHT_INDEX	B / Circle
+RUP_INDEX	Y / Triangle
+SELECT_INDEX	Change View / Share
+START_INDEX	Menu / Options
+TOUCH_INDEX	Touchpad (?)
+[keys:TOUCHPAD_ABSOLUTE_AXIS]
+[keys:TOUCHPAD_CENTERED_AXIS]

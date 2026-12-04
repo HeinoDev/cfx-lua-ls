@@ -26,6 +26,100 @@ pub enum AssetRole {
     Clip,
     /// A weapon, vehicle weapon, gadget, component, ammo type or pickup name.
     Weapon(WeaponKind),
+    /// An id or name of the FiveM docs' game references (a control, a blip
+    /// sprite, a radio station, ...).
+    Ref(RefKind),
+}
+
+/// What a game reference names.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum RefKind {
+    Control,
+    BlipSprite,
+    BlipColour,
+    Marker,
+    Checkpoint,
+    HudColour,
+    VehicleColour,
+    GamerTag,
+    ProfileSetting,
+    RadioStation,
+    RadioIndex,
+    Zone,
+    KeyMapper,
+    /// A key of `RegisterKeyMapping`; the mapper is in `AssetAt::dict`.
+    Key,
+    /// A `data_file` type of a manifest.
+    DataFile,
+}
+
+impl RefKind {
+    /// Its section of the embedded references (`Key`: `keys:<MAPPER>`).
+    pub fn section(self) -> &'static str {
+        match self {
+            RefKind::Control => "controls",
+            RefKind::BlipSprite => "blips",
+            RefKind::BlipColour => "blip-colors",
+            RefKind::Marker => "markers",
+            RefKind::Checkpoint => "checkpoints",
+            RefKind::HudColour => "hud-colors",
+            RefKind::VehicleColour => "vehicle-colors",
+            RefKind::GamerTag => "gamer-tags",
+            RefKind::ProfileSetting => "profile-settings",
+            RefKind::RadioStation | RefKind::RadioIndex => "radio-stations",
+            RefKind::Zone => "zones",
+            RefKind::KeyMapper | RefKind::Key => "key-mappers",
+            RefKind::DataFile => "data-files",
+        }
+    }
+
+    /// Written as a number; the others are strings.
+    pub fn numeric(self) -> bool {
+        !matches!(self, RefKind::RadioStation | RefKind::Zone | RefKind::KeyMapper | RefKind::Key | RefKind::DataFile)
+    }
+
+    /// A name its list does not have can be reported (the docs' list of
+    /// `data_file` types misses real ones, so those are only hovered).
+    pub fn checked(self) -> bool {
+        matches!(self, RefKind::RadioStation | RefKind::Zone | RefKind::KeyMapper | RefKind::Key)
+    }
+
+    pub fn noun(self) -> &'static str {
+        match self {
+            RefKind::Control => "control",
+            RefKind::BlipSprite => "blip sprite",
+            RefKind::BlipColour => "blip colour",
+            RefKind::Marker => "marker type",
+            RefKind::Checkpoint => "checkpoint type",
+            RefKind::HudColour => "HUD colour",
+            RefKind::VehicleColour => "vehicle colour",
+            RefKind::GamerTag => "gamer tag component",
+            RefKind::ProfileSetting => "profile setting",
+            RefKind::RadioStation | RefKind::RadioIndex => "radio station",
+            RefKind::Zone => "zone",
+            RefKind::KeyMapper => "input mapper",
+            RefKind::Key => "key",
+            RefKind::DataFile => "data file type",
+        }
+    }
+
+    /// The FiveM docs page.
+    pub fn page(self) -> &'static str {
+        match self {
+            RefKind::Control => "controls",
+            RefKind::BlipSprite | RefKind::BlipColour => "blips",
+            RefKind::Marker => "markers",
+            RefKind::Checkpoint => "checkpoints",
+            RefKind::HudColour => "hud-colors",
+            RefKind::VehicleColour => "vehicle-references/vehicle-colors",
+            RefKind::GamerTag => "gamer-tags",
+            RefKind::ProfileSetting => "profile-settings",
+            RefKind::RadioStation | RefKind::RadioIndex => "radiostations",
+            RefKind::Zone => "zones",
+            RefKind::KeyMapper | RefKind::Key => "input-mapper-parameter-ids",
+            RefKind::DataFile => "data-files",
+        }
+    }
 }
 
 /// A model, dict or clip name written as a literal.
@@ -55,6 +149,13 @@ const W: AssetRole = AssetRole::Weapon(WeaponKind::Weapon);
 const C: AssetRole = AssetRole::Weapon(WeaponKind::Component);
 const A: AssetRole = AssetRole::Weapon(WeaponKind::Ammo);
 const P: AssetRole = AssetRole::Weapon(WeaponKind::Pickup);
+const CONTROL: AssetRole = AssetRole::Ref(RefKind::Control);
+const SPRITE: AssetRole = AssetRole::Ref(RefKind::BlipSprite);
+const BLIP_COLOUR: AssetRole = AssetRole::Ref(RefKind::BlipColour);
+const HUD: AssetRole = AssetRole::Ref(RefKind::HudColour);
+const VEH_COLOUR: AssetRole = AssetRole::Ref(RefKind::VehicleColour);
+const TAG: AssetRole = AssetRole::Ref(RefKind::GamerTag);
+const RADIO: AssetRole = AssetRole::Ref(RefKind::RadioStation);
 
 /// Calls and the arguments (0-based) that name a model, dict or clip.
 const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
@@ -283,6 +384,83 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("lib.requestWeaponAsset", &[(0, W)]),
     ("ESX.GetWeapon", &[(0, W)]),
     ("ESX.GetWeaponLabel", &[(0, W)]),
+    // The FiveM docs' game references: controls, blips, markers, colours, ...
+    ("DisableControlAction", &[(1, CONTROL)]),
+    ("EnableControlAction", &[(1, CONTROL)]),
+    ("GetControlInstructionalButton", &[(1, CONTROL)]),
+    ("GetControlNormal", &[(1, CONTROL)]),
+    ("GetControlUnboundNormal", &[(1, CONTROL)]),
+    ("GetControlValue", &[(1, CONTROL)]),
+    ("GetDisabledControlNormal", &[(1, CONTROL)]),
+    ("GetDisabledControlUnboundNormal", &[(1, CONTROL)]),
+    ("IsControlEnabled", &[(1, CONTROL)]),
+    ("IsControlJustPressed", &[(1, CONTROL)]),
+    ("IsControlJustReleased", &[(1, CONTROL)]),
+    ("IsControlPressed", &[(1, CONTROL)]),
+    ("IsControlReleased", &[(1, CONTROL)]),
+    ("IsDisabledControlJustPressed", &[(1, CONTROL)]),
+    ("IsDisabledControlJustReleased", &[(1, CONTROL)]),
+    ("IsDisabledControlPressed", &[(1, CONTROL)]),
+    ("IsDisabledControlReleased", &[(1, CONTROL)]),
+    ("SetControlNormal", &[(1, CONTROL)]),
+    ("SetInputExclusive", &[(1, CONTROL)]),
+    ("SetBlipSprite", &[(1, SPRITE)]),
+    ("SetPedAiBlipSprite", &[(1, SPRITE)]),
+    ("GetClosestBlipOfType", &[(0, SPRITE)]),
+    ("GetFirstBlipInfoId", &[(0, SPRITE)]),
+    ("GetNextBlipInfoId", &[(0, SPRITE)]),
+    ("SetBlipColour", &[(1, BLIP_COLOUR)]),
+    ("SetBlipRouteColour", &[(1, BLIP_COLOUR)]),
+    ("SetMainPlayerBlipColour", &[(0, BLIP_COLOUR)]),
+    ("SetPedHasAiBlipWithColor", &[(2, BLIP_COLOUR)]),
+    ("DrawMarker", &[(0, AssetRole::Ref(RefKind::Marker))]),
+    ("DrawMarker_2", &[(0, AssetRole::Ref(RefKind::Marker))]),
+    ("CreateCheckpoint", &[(0, AssetRole::Ref(RefKind::Checkpoint))]),
+    ("FlashMinimapDisplayWithColor", &[(0, HUD)]),
+    ("GetHudColour", &[(0, HUD)]),
+    ("ReplaceHudColour", &[(0, HUD), (1, HUD)]),
+    ("ReplaceHudColourWithRgba", &[(0, HUD)]),
+    ("SetMpGamerTagHealthBarColour", &[(1, HUD)]),
+    ("ThefeedSetNextPostBackgroundColor", &[(0, HUD)]),
+    ("OverrideMultiplayerChatColour", &[(1, HUD)]),
+    ("SetColourOfNextTextComponent", &[(0, HUD)]),
+    ("SetFloatingHelpTextStyle", &[(2, HUD)]),
+    ("SetHelpMessageTextStyle", &[(1, HUD)]),
+    ("SetMinimapComponent", &[(2, HUD)]),
+    ("StartGpsCustomRoute", &[(0, HUD)]),
+    ("StartGpsMultiRoute", &[(0, HUD)]),
+    ("SetVehicleColours", &[(1, VEH_COLOUR), (2, VEH_COLOUR)]),
+    ("SetVehicleExtraColours", &[(1, VEH_COLOUR), (2, VEH_COLOUR)]),
+    ("SetVehicleDashboardColor", &[(1, VEH_COLOUR)]),
+    ("SetVehicleInteriorColor", &[(1, VEH_COLOUR)]),
+    ("SetMpGamerTagVisibility", &[(1, TAG)]),
+    ("SetMpGamerTagAlpha", &[(1, TAG)]),
+    ("SetMpGamerTagColour", &[(1, TAG), (2, HUD)]),
+    ("GetProfileSetting", &[(0, AssetRole::Ref(RefKind::ProfileSetting))]),
+    ("StatSetProfileSettingValue", &[(0, AssetRole::Ref(RefKind::ProfileSetting))]),
+    ("SetRadioToStationIndex", &[(0, AssetRole::Ref(RefKind::RadioIndex))]),
+    ("GetRadioStationName", &[(0, AssetRole::Ref(RefKind::RadioIndex))]),
+    ("SetVehRadioStation", &[(1, RADIO)]),
+    ("SetEmitterRadioStation", &[(1, RADIO)]),
+    ("SetRadioToStationName", &[(0, RADIO)]),
+    ("ClearCustomRadioTrackList", &[(0, RADIO)]),
+    ("ForceMusicTrackList", &[(0, RADIO)]),
+    ("FreezeRadioStation", &[(0, RADIO)]),
+    ("UnfreezeRadioStation", &[(0, RADIO)]),
+    ("IsRadioStationFavourited", &[(0, RADIO)]),
+    ("LockRadioStation", &[(0, RADIO)]),
+    ("LockRadioStationTrackList", &[(0, RADIO)]),
+    ("UnlockRadioStationTrackList", &[(0, RADIO)]),
+    ("SetCustomRadioTrackList", &[(0, RADIO)]),
+    ("SetInitialPlayerStation", &[(0, RADIO)]),
+    ("SetRadioStationIsVisible", &[(0, RADIO)]),
+    ("SetRadioStationMusicOnly", &[(0, RADIO)]),
+    ("SetRadioTrack", &[(0, RADIO)]),
+    ("SetRadioTrackMix", &[(0, RADIO)]),
+    ("GetCurrentRadioTrackPlaybackTime", &[(0, RADIO)]),
+    ("GetCurrentTrackSoundName", &[(0, RADIO)]),
+    ("RegisterKeyMapping", &[(2, AssetRole::Ref(RefKind::KeyMapper)), (3, AssetRole::Ref(RefKind::Key))]),
+    ("data_file", &[(0, AssetRole::Ref(RefKind::DataFile))]),
     // Animations.
     ("RequestAnimDict", &[(0, Dict)]),
     ("HasAnimDictLoaded", &[(0, Dict)]),
@@ -443,8 +621,18 @@ fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
         NUMBER => (t.text_range(), Form::Number),
         _ => return None,
     };
-    let mut expr = t.parent().filter(|p| p.kind() == LITERAL_EXPR)?;
-    let mut at_call = call_of(&expr, text);
+    let parent = t.parent()?;
+    // `data_file 'X'`: a string call argument is the argument list's token.
+    let (mut expr, mut at_call) = if parent.kind() == ARG_LIST {
+        let call = parent.parent().filter(|c| c.kind() == CALL_EXPR)?;
+        let callee = call.first_child().filter(|c| matches!(c.kind(), NAME_EXPR | INDEX_EXPR))?;
+        let at = Some((call.clone(), &text[callee.text_range()], 0));
+        (parent, at)
+    } else {
+        let expr = Some(parent).filter(|p| p.kind() == LITERAL_EXPR)?;
+        let at = call_of(&expr, text);
+        (expr, at)
+    };
     if form == Form::Plain
         && let Some((call, callee, index)) = &at_call
         && HASHERS.contains(callee)
@@ -474,36 +662,73 @@ fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
     if let Some((call, callee, index)) = at_call {
         let table = roles(callee)?;
         let role = table.iter().find(|(i, _)| *i == index).map(|(_, r)| *r)?;
-        if form != Form::Plain && !matches!(role, Model | AssetRole::Weapon(_)) {
-            return None;
-        }
-        let dict_literal = || {
-            let at = table.iter().find(|(_, r)| *r == Dict).map(|(i, _)| *i)?;
+        let literal_of = |role: AssetRole| {
+            let at = table.iter().find(|(_, r)| *r == role).map(|(i, _)| *i)?;
             let args = call.children().find(|c| c.kind() == ARG_LIST)?;
             let arg = args.children().nth(at).filter(|a| a.kind() == LITERAL_EXPR)?;
             let tok = arg.first_token().filter(|t| t.kind() == STRING)?;
             let (r, closed) = string_content(&tok)?;
             closed.then(|| text[r].to_string())
         };
-        let dict = if role == Clip { dict_literal() } else { None };
+        if let AssetRole::Ref(kind) = role {
+            // An id is a number, a name a string; a number is no hash here.
+            if kind.numeric() != (form == Form::Number) || (!kind.numeric() && form != Form::Plain) {
+                return None;
+            }
+            let mapper = if kind == RefKind::Key { literal_of(AssetRole::Ref(RefKind::KeyMapper)) } else { None };
+            let name = text[content].to_string();
+            return Some(AssetAt {
+                role,
+                name,
+                content,
+                dict: mapper,
+                checked: kind.checked(),
+                hash: None,
+                loose: false,
+            });
+        }
+        if form != Form::Plain && !matches!(role, Model | AssetRole::Weapon(_)) {
+            return None;
+        }
+        let dict = if role == Clip { literal_of(Dict) } else { None };
         return at(role, dict, form != Form::Number && !ASKING.contains(&callee));
     }
     let parent = expr.parent()?;
     match parent.kind() {
         // ``GetEntityModel(e) == `adder` ``: asks, so not checked; a plain string
-        // there is never equal, so it is not taken for a model.
-        BINARY_EXPR if form != Form::Plain => {
+        // there is never equal, so it is not taken for a model. A zone name
+        // compared with `GetNameOfZone(...)` is checked.
+        BINARY_EXPR => {
             parent.children_with_tokens().filter_map(|e| e.into_token()).find(|o| matches!(o.kind(), EQ2 | NEQ))?;
             let other = parent.children().find(|c| *c != expr)?;
             let callee = other.first_child().filter(|c| other.kind() == CALL_EXPR && c.kind() == NAME_EXPR)?;
-            match &text[callee.text_range()] {
-                "GetEntityModel" => at(Model, None, false),
-                getter if WEAPON_GETTERS.contains(&getter) => at(W, None, false),
+            match (&text[callee.text_range()], form) {
+                ("GetNameOfZone", Form::Plain) => {
+                    let name = text[content].to_string();
+                    let role = AssetRole::Ref(RefKind::Zone);
+                    Some(AssetAt { role, name, content, dict: None, checked: true, hash: None, loose: false })
+                }
+                (_, Form::Plain) => None,
+                ("GetEntityModel", _) => at(Model, None, false),
+                (getter, _) if WEAPON_GETTERS.contains(&getter) => at(W, None, false),
                 _ => None,
             }
         }
         FIELD_NAMED => {
             let key = parent.first_token().filter(|k| k.kind() == NAME)?;
+            // `sprite = 280` in a blip config: hovered as a blip sprite.
+            if key.text().eq_ignore_ascii_case("sprite") && form == Form::Number {
+                let name = text[content].to_string();
+                return Some(AssetAt {
+                    role: SPRITE,
+                    name,
+                    content,
+                    dict: None,
+                    checked: false,
+                    hash: None,
+                    loose: false,
+                });
+            }
             model_key(key.text()).then_some(())?;
             at(Model, None, form == Form::Hashed)
         }
@@ -522,6 +747,76 @@ pub fn asset_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> 
     })?;
     let a = classify(&t, text)?;
     (offset <= a.content.end()).then_some(a)
+}
+
+/// An empty argument of a call that takes a numeric game reference
+/// (`SetBlipSprite(blip, |)`): offered for completion before a number is typed.
+pub fn reference_slot_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
+    let root = parse.syntax();
+    let mut t = token_at(&root, offset).left_biased()?;
+    while t.kind() == WHITESPACE {
+        t = t.prev_token()?;
+    }
+    if !matches!(t.kind(), L_PAREN | COMMA) || t.text_range().end() > offset {
+        return None;
+    }
+    let args = t.parent().filter(|p| p.kind() == ARG_LIST)?;
+    let index = args.children_with_tokens().filter(|e| e.kind() == COMMA && e.text_range().end() <= offset).count();
+    if args.children().any(|c| c.text_range().start() >= t.text_range().end() && c.text_range().start() <= offset) {
+        return None;
+    }
+    let call = args.parent().filter(|c| c.kind() == CALL_EXPR)?;
+    let callee = call.first_child().filter(|c| matches!(c.kind(), NAME_EXPR | INDEX_EXPR))?;
+    let (_, role) = roles(&text[callee.text_range()])?.iter().find(|(i, _)| *i == index)?;
+    let AssetRole::Ref(kind) = role else { return None };
+    kind.numeric().then(|| AssetAt {
+        role: *role,
+        name: String::new(),
+        content: TextRange::empty(offset),
+        dict: None,
+        checked: false,
+        hash: None,
+        loose: false,
+    })
+}
+
+/// A `~...~` text formatting code inside a string (`~INPUT_CONTEXT~`, `~r~`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FormatCode {
+    /// Between the tildes, to the cursor when the code is not closed yet.
+    pub content: TextRange,
+    pub code: String,
+    pub closed: bool,
+}
+
+/// The formatting code under the cursor: tildes pair up from the start of
+/// the string.
+pub fn format_code_at(parse: &Parse, text: &str, offset: TextSize) -> Option<FormatCode> {
+    let root = parse.syntax();
+    let at = token_at(&root, offset);
+    let t = [at.clone().left_biased(), at.right_biased()]
+        .into_iter()
+        .flatten()
+        .find(|t| t.kind() == STRING && t.text_range().start() < offset && offset <= t.text_range().end())?;
+    let (content, _) = string_content(&t)?;
+    let start = usize::from(content.start());
+    let cursor = usize::from(offset);
+    let body = &text[start..usize::from(content.end())];
+    let tildes: Vec<usize> = body.match_indices('~').map(|(i, _)| start + i).collect();
+    for pair in tildes.chunks(2) {
+        let open = pair[0];
+        let close = pair.get(1).copied();
+        let end = close.unwrap_or(cursor);
+        if open < cursor && cursor <= end {
+            let code = &text[open + 1..end];
+            if !code.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'*') {
+                return None;
+            }
+            let range = TextRange::new(TextSize::from(open as u32 + 1), TextSize::from(end as u32));
+            return Some(FormatCode { content: range, code: code.to_string(), closed: close.is_some() });
+        }
+    }
+    None
 }
 
 /// Every closed model, dict and clip name a file writes in those positions.
@@ -734,6 +1029,62 @@ pub(crate) fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>)
         .map(|(_, c)| c)
 }
 
+/// A string reference no list has, with a near miss: its code and message.
+fn reference_problem(kind: RefKind, name: &str, mapper: Option<&str>) -> Option<(&'static str, String)> {
+    let g = game();
+    let upper = name.to_ascii_uppercase();
+    let keys = |section: &str| g.references(section).iter().map(|(k, _)| *k).collect::<Vec<_>>();
+    match kind {
+        RefKind::RadioStation => {
+            if upper == "OFF" || g.reference("radio-stations", &upper).is_some() {
+                return None;
+            }
+            let mut names = keys("radio-stations");
+            names.push("OFF");
+            let c = closest(name, names.into_iter())?;
+            Some(("fivem/unknown-radio-station", format!("No radio station is called `{name}`. Did you mean `{c}`?")))
+        }
+        RefKind::Zone => {
+            if g.reference("zones", name).is_some() {
+                return None;
+            }
+            if g.reference("zones", &upper).is_some() {
+                return Some((
+                    "fivem/unknown-zone",
+                    format!("`GetNameOfZone` returns upper case: `{name}` never equals it, `{upper}` does."),
+                ));
+            }
+            let c = closest(name, keys("zones").into_iter())?;
+            Some(("fivem/unknown-zone", format!("No zone is called `{name}`. Did you mean `{c}`?")))
+        }
+        RefKind::KeyMapper => {
+            if g.reference("key-mappers", &upper).is_some() {
+                return None;
+            }
+            let c = closest(name, keys("key-mappers").into_iter())?;
+            Some((
+                "fivem/unknown-key-mapping",
+                format!("No input mapper is called `{name}`. Did you mean `{}`?", c.to_ascii_lowercase()),
+            ))
+        }
+        RefKind::Key => {
+            let mapper = mapper?.to_ascii_uppercase();
+            let section = format!("keys:{mapper}");
+            let list = keys(&section);
+            if name.is_empty() || list.is_empty() || g.reference(&section, &upper).is_some() {
+                return None;
+            }
+            let c = closest(name, list.into_iter())?;
+            let m = mapper.to_ascii_lowercase();
+            Some((
+                "fivem/unknown-key-mapping",
+                format!("The `{m}` input mapper has no key `{name}`. Did you mean `{c}`?"),
+            ))
+        }
+        _ => None,
+    }
+}
+
 /// The `fivem/unknown-model` message. A name that differs from the suggestion
 /// only in its trailing number (`tampa5` for `tampa3`) is often an addon
 /// vehicle whose resource is not in the workspace.
@@ -801,6 +1152,11 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
                 });
                 if let Some(c) = hint {
                     push("fivem/unknown-model", a.content, model_message(&a.name, c));
+                }
+            }
+            AssetRole::Ref(kind) => {
+                if let Some((code, message)) = reference_problem(kind, &a.name, a.dict.as_deref()) {
+                    push(code, a.content, message);
                 }
             }
             AssetRole::Weapon(kind) => {
@@ -993,6 +1349,43 @@ mod tests {
         assert_eq!(found[0].1, "WEAPON_PISTL");
         assert!(found[0].2.contains("Did you mean `WEAPON_PISTOL`?"), "{}", found[0].2);
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn reference_lints_take_near_misses_only() {
+        let ws = Workspace::scan(&[]);
+        let src = [
+            "SetVehRadioStation(veh, 'RADIO_02_POPP')",
+            "SetVehRadioStation(veh, 'OFF')",
+            "SetVehRadioStation(veh, radio)",
+            "SetVehRadioStation(veh, 'MY_CUSTOM_STATION_FM')",
+            "if GetNameOfZone(x, y, z) == 'ALAMO' then end",
+            "if GetNameOfZone(x, y, z) == 'alamo' then end",
+            "if GetNameOfZone(x, y, z) == 'ALAMOO' then end",
+            "RegisterKeyMapping('a', 'A', 'keyboard', 'e')",
+            "RegisterKeyMapping('a', 'A', 'keyboard', '')",
+            "RegisterKeyMapping('a', 'A', 'keybord', 'E')",
+            "RegisterKeyMapping('a', 'A', 'KEYBOARD', 'F55')",
+            "RegisterKeyMapping('a', 'A', 'MOUSE_WHEEL', 'IOM_WHEEL_UP')",
+            "IsControlJustPressed(0, 9999)",
+        ]
+        .join("\n");
+        let p = crate::parse(&src);
+        let mut found = Vec::new();
+        lints(&ws, &p, &src, &mut |code, r, m| found.push((code, src[r].to_string(), m)));
+        let got: Vec<(&str, &str)> = found.iter().map(|(c, n, _)| (*c, n.as_str())).collect();
+        assert_eq!(
+            got,
+            [
+                ("fivem/unknown-radio-station", "RADIO_02_POPP"),
+                ("fivem/unknown-zone", "alamo"),
+                ("fivem/unknown-zone", "ALAMOO"),
+                ("fivem/unknown-key-mapping", "keybord"),
+                ("fivem/unknown-key-mapping", "F55"),
+            ],
+            "{found:?}"
+        );
+        assert!(found[1].2.contains("`ALAMO` does"), "{}", found[1].2);
     }
 
     const LONG: &str =

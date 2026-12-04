@@ -862,6 +862,25 @@ error ("invalid UTF-8 code").
   `joaat`, all valid): 0 findings, same check time. Hover is where it pays: a
   game weapon name anywhere, the label, the hash as Lua sees it (signed), and
   `GetSelectedPedWeapon(ped) == -1569615261` reads as `WEAPON_UNARMED`.
+- **Game references (2026-12-04).** `refs.txt` now holds the rest of the docs'
+  game references: controls (361), blip sprites (966) and colours (86), markers
+  (44), checkpoints (190), HUD colours (212), vehicle colours (159), gamer tag
+  components, profile settings, radio stations (36), zones (93), `data_file`
+  types (90), the `~r~` text colours and the 26 input mappers with their keys.
+  The positions come from native signatures (`control`, `spriteId`,
+  `hudColorIndex`, `radioStation`, ...), not names: `GetZoneFromNameId` takes
+  the zone's name id (`PrLog`), not the short name `GetNameOfZone` returns, so
+  it is not read as a zone. Numbers are only hovered and completed, never
+  linted: the lists are the docs' and they lag the game. Strings get a
+  near-miss lint where the list is closed: radio stations, zone names compared
+  with `GetNameOfZone(...)` (a lower-case one never matches), and
+  `RegisterKeyMapping` mappers and keys (68 calls in the corpora: 33 lower
+  case, 4 with an empty default key, all valid, so case is ignored and `''`
+  allowed). `data_file` types are hover only: the corpora use five real types
+  the docs miss (`DLCTEXT_FILE`, `CARCOLS_GEN9_FILE`, ...). Formatting codes
+  (`~INPUT_CONTEXT~`, `~HC_13~`, `~r~`) are hovered and completed inside any
+  string. A string call argument (`data_file 'X'`) now counts as argument 0
+  for every asset position. Five corpora: 0 new findings, same check time.
 
 ## Design decisions
 

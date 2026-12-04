@@ -196,6 +196,18 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
         "A weapon, component, ammo type or pickup name that is neither in GTA V's weapon files nor in a weapon `data_file` meta of the workspace, reported only when a game name of the same kind is within two edits. Checked: a string, `` `x` `` or `joaat('x')` / `GetHashKey('x')` in the weapon argument of a native (`GiveWeaponToPed`, `GiveWeaponComponentToPed`, `SetPedAmmoByType`, `CreatePickup`, ...), of `lib.requestWeaponAsset` and of ESX's `xPlayer.addWeapon` and its siblings. Only completed and hovered: the natives that ask (`HasPedGotWeapon`, `IsWeaponValid`, ...) and a `GetSelectedPedWeapon(ped)` comparison. Not in RedM resources. Off with `\"cfx.gameAssets\": false`.",
     ),
     (
+        "fivem/unknown-radio-station",
+        "A radio station name that is not in the FiveM docs' list of stations (`RADIO_01_CLASS_ROCK`, ... and `OFF`), reported only when one is within two edits, in the station argument of `SetVehRadioStation`, `SetRadioToStationName`, `SetEmitterRadioStation` and the other radio natives. Not in RedM resources. Off with `\"cfx.gameAssets\": false`.",
+    ),
+    (
+        "fivem/unknown-zone",
+        "A string compared with `GetNameOfZone(...)` that is no zone name of the FiveM docs' list: written in lower case (the native returns upper case, so it never matches) or within two edits of a zone name. Not in RedM resources. Off with `\"cfx.gameAssets\": false`.",
+    ),
+    (
+        "fivem/unknown-key-mapping",
+        "A `RegisterKeyMapping` input mapper (`keyboard`, `mouse_button`, `pad_digitalbutton`, ...) or default key that the FiveM docs' input mapper lists do not have, reported only when a listed name is within two edits; case does not matter and an empty key (no default) is fine. Not in RedM resources. Off with `\"cfx.gameAssets\": false`.",
+    ),
+    (
         "fivem/unknown-item",
         "An item name no item list of the workspace has, in the item argument of an inventory call (`tgiCore.addItem`, `xPlayer.addInventoryItem`, `Player.Functions.AddItem`, `exports.ox_inventory:AddItem`, `ESX.RegisterUsableItem`, ...). The lists: tgiann-inventory `data/items.json` / `data/weapons.json`, ox_inventory `data/items.lua` / `data/weapons.lua`, qb-core `QBShared.Items`, plus `INSERT INTO items` in `.sql` files and items registered at run time. Off when the workspace has no list.",
     ),

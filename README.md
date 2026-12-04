@@ -108,7 +108,7 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**140 rules.** Every LuaLS diagnostic, plus 77 of its own, reported as you type:
+**143 rules.** Every LuaLS diagnostic, plus 80 of its own, reported as you type:
 
 ![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 
@@ -116,7 +116,7 @@ off by default, on in the screenshots), and type checks
 |---|---|
 | security | `fivem/unchecked-net-arg`, `security/sql-concatenation`, `qb/unchecked-player`, `fivem/net-event-same-side` |
 | FiveM API | `fivem/unknown-export`, `fivem/wrong-side-native`, `fivem/event-argument-count`, `fivem/manifest-missing-file` |
-| game assets and items | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`, `fivem/unknown-weapon`, `fivem/unknown-item` |
+| game assets and items | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`, `fivem/unknown-weapon`, `fivem/unknown-item`, `fivem/unknown-key-mapping`, `fivem/unknown-radio-station`, `fivem/unknown-zone` |
 | Lua 5.5 (GTA V Enhanced) | `fivem/lua55-global-name`, `fivem/lua55-for-variable`, `fivem/lua55-nil-error` |
 | ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/callback`, ... |
 | translations | `ox/missing-locale`, `esx/missing-locale`, `qb/missing-locale`, `fivem/missing-translation` |
@@ -141,6 +141,27 @@ have is a warning with a "did you mean", a model one letter or two off a known
 one a hint. On by default; `"cfx.gameAssets": false` turns it off.
 
 ![Hovering an animation dictionary shows it comes from GTA V with 3 clips; the clip idle_e is flagged with "did you mean idle_a", and completion lists idle_a, idle_b and idle_c](docs/images/asset-names.gif)
+
+**Weapons and the FiveM game references.** Weapon, component, ammo and pickup
+names in `GiveWeaponToPed`, `GiveWeaponComponentToPed`, `CreatePickup` and 90
+other natives complete from GTA V's weapon files and your weapon metas, with
+the in-game label and hash on hover. The numbers and names that
+[docs.fivem.net/docs/game-references](https://docs.fivem.net/docs/game-references/)
+lists are read where they are used:
+
+- controls in `IsControlJustPressed(0, 38)` and the other control natives, and
+  `~INPUT_CONTEXT~` in a help text, show their key and pad button;
+- blip sprites and colours, marker and checkpoint types, and vehicle colours
+  show their name and the docs' picture;
+- HUD colours, gamer tag components, profile settings, radio stations, zone
+  names, `data_file` types and `~r~`-style text colours say what they are;
+- `RegisterKeyMapping` mappers and keys complete and hover.
+
+An empty argument (`SetBlipSprite(blip, |`) lists the ids by name. A radio
+station, a zone compared with `GetNameOfZone(...)`, or a key mapping a letter
+or two off a listed one is a warning with a "did you mean".
+
+![Hovering IsControlJustPressed's 38 shows INPUT_PICKUP on E; SetBlipSprite's 280 shows the blip's picture; ~INPUT_CONTEXT~ in a help text shows its key; completion inside SetBlipColour lists the colours by name](docs/images/game-refs.gif)
 
 **Item names checked against your inventory.** The item given to
 `tgiCore.addItem`, `xPlayer.addInventoryItem`, `Player.Functions.AddItem`,

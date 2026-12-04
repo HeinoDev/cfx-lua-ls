@@ -1190,3 +1190,57 @@ fn weapon_names_hover_completion_and_metas() {
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn game_references_hover_and_completion() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-refs-{}", std::process::id()));
+    let res = root.join("app");
+    std::fs::create_dir_all(&res).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'\n").unwrap();
+    std::fs::write(root.join(".luarc.json"), "{ \"cfx.gameAssets\": true }").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("client.lua"));
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = [
+        "if IsControlJustPressed(0, 38) then end",
+        "SetBlipSprite(blip, 280)",
+        "SetVehRadioStation(veh, 'RADIO_02_POP')",
+        "BeginTextCommandDisplayHelp('STRING') AddTextComponentSubstringPlayerName('Press ~INPUT_CONTEXT~ to ~r~open')",
+        "RegisterKeyMapping('open', 'Open', 'keyboard', 'F5')",
+        "SetBlipColour(blip, ",
+        "local s = '~INPUT_CONT'",
+        "data_file 'HANDLING_FILE' 'handling.meta'",
+    ]
+    .join("\n");
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
+    let mut request = |method: &str, line: u64, character: u64| {
+        c.request(method, json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }))
+    };
+    let value = |r: serde_json::Value| r["contents"]["value"].as_str().unwrap_or_default().to_string();
+    let h = value(request("textDocument/hover", 0, 28));
+    assert!(h.contains("INPUT_PICKUP") && h.contains("keyboard and mouse: E"), "{h}");
+    let h = value(request("textDocument/hover", 1, 21));
+    assert!(h.contains("blip sprite `280`") && h.contains("https://docs.fivem.net/blips/"), "{h}");
+    let h = value(request("textDocument/hover", 2, 30));
+    assert!(h.contains("Non-Stop-Pop FM"), "{h}");
+    let h = value(request("textDocument/hover", 3, 82));
+    assert!(h.contains("~INPUT_CONTEXT~") && h.contains("control 51"), "{h}");
+    let h = value(request("textDocument/hover", 3, 102));
+    assert!(h.contains("HUD_COLOUR_RED"), "{h}");
+    let h = value(request("textDocument/hover", 4, 48));
+    assert!(h.contains("key `F5`"), "{h}");
+    let r = request("textDocument/completion", 5, 20);
+    let labels: Vec<String> = r["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap().to_string()).collect();
+    assert!(labels.first().map(String::as_str) == Some("White") && labels.contains(&"Red".to_string()), "{labels:?}");
+    let r = request("textDocument/completion", 6, 22);
+    let labels: Vec<String> = r["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap().to_string()).collect();
+    assert!(labels.contains(&"INPUT_CONTEXT".to_string()), "{labels:?}");
+    let h = value(request("textDocument/hover", 7, 14));
+    assert!(h.contains("data file type `HANDLING_FILE`") && h.contains("CHandlingDataMgr"), "{h}");
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}

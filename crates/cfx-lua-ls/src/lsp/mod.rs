@@ -471,6 +471,15 @@ impl Server<'_> {
                 range: Some(convert::range(&doc.index, it.content, self.encoding)),
             });
         }
+        if self.game_assets(&p.text_document.uri)
+            && let Some(f) = cfx_lua_ide::assets::format_code_at(doc.parse.as_ref()?, &doc.text, offset)
+            && let Some(markdown) = self.format_hover(&f)
+        {
+            return Some(lsp_types::Hover {
+                contents: lsp_types::HoverContents::Markup(lsp_types::MarkupContent { kind: lsp_types::MarkupKind::Markdown, value: markdown }),
+                range: Some(convert::range(&doc.index, f.content, self.encoding)),
+            });
+        }
         let cx = self.ide_context(&p.text_document.uri, path.as_deref());
         // `Lua.hover.expandAlias` (on unless the client turns it off, as in LuaLS).
         let expand_alias = self.client_settings.as_ref().and_then(|s| s.get("hover")).and_then(|h| h.get("expandAlias")).and_then(|v| v.as_bool()).unwrap_or(true);
@@ -496,6 +505,17 @@ impl Server<'_> {
             && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
             && a.hash.is_none()
             && !a.loose
+        {
+            return Some(self.asset_completion(doc, &a, offset));
+        }
+        if self.game_assets(&p.text_document.uri)
+            && let Some(f) = cfx_lua_ide::assets::format_code_at(doc.parse.as_ref()?, &doc.text, offset)
+            && let Some(list) = self.format_completion(doc, &f, offset)
+        {
+            return Some(list);
+        }
+        if self.game_assets(&p.text_document.uri)
+            && let Some(a) = cfx_lua_ide::assets::reference_slot_at(doc.parse.as_ref()?, &doc.text, offset)
         {
             return Some(self.asset_completion(doc, &a, offset));
         }
