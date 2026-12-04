@@ -8,4 +8,10 @@ repository = "https://github.com/TGIANN/cfx-lua-ls"
 
 [language_servers.cfx-lua-ls]
 name = "CfxLua Language Server"
-languages = ["Lua"]
+languages = ["CfxLua", "Lua"]
+language_ids = { "CfxLua" = "lua", "Lua" = "lua" }
+
+# The grammar of the Lua extension (tree-sitter-lua v0.5.0, MIT).
+[grammars.lua]
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-lua"
+commit = "10fe0054734eec83049514ea2e718b2a56acd0c9"

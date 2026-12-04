@@ -4,11 +4,22 @@ Starts `cfx-lua-ls lsp` for Lua files in Zed.
 
 ## Install
 
-1. Install Zed's **Lua** extension: it defines the Lua language (file types,
-   highlighting) that this server attaches to.
-2. Install Rust with rustup (Zed compiles the extension when it is installed).
-3. In Zed, open the command palette and run `zed: install dev extension`.
-4. Pick this folder, `editors/zed`.
+1. Install Rust with rustup (Zed compiles the extension when it is installed).
+2. In Zed, open the command palette and run `zed: install dev extension`.
+3. Pick this folder, `editors/zed`.
+
+The extension brings its own language, **CfxLua**, for `.lua` files (the Lua
+extension's grammar and highlighting), so the Lua extension is not needed. When
+the Lua extension is installed too, both claim `.lua`; pick one in your Zed
+`settings.json` (the server runs with either):
+
+```json
+{
+  "file_types": {
+    "CfxLua": ["lua"]
+  }
+}
+```
 
 The server is found in this order:
 
