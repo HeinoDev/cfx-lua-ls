@@ -127,13 +127,13 @@ pub(super) fn names(l: &mut Linter) {
                 || matches!(name, "_ENV" | "_G")
                 || config_globals.contains(name)
                 || lib.has_global(name, l.ctx.game)
-                || (l.ctx.ox_lib && matches!(name, "lib" | "cache"))
+                || l.ctx.active.plugins().any(|p| p.defines_global(name))
                 || (l.ctx.defined_elsewhere)(name)
         });
         if !defined {
             let mut msg = format!("Undefined global `{name}`.");
-            if matches!(name, "lib" | "cache") {
-                msg.push_str(" ox_lib is not loaded for this file: add '@ox_lib/init.lua' to shared_scripts in fxmanifest.lua.");
+            if let Some(hint) = crate::plugins::ALL.iter().find_map(|p| p.missing_global_hint(name)) {
+                msg.push_str(hint);
             }
             l.push("undefined-global", r.range, msg);
         }

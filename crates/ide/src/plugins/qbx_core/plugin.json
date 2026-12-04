@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "qbx_core",
+  "description": "Qbox core modules.",
+  "imports": {
+    "@qbx_core/modules/lib.lua": [
+      "qbx"
+    ],
+    "@qbx_core/modules/playerdata.lua": [
+      "QBX"
+    ]
+  }
+}

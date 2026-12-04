@@ -22,7 +22,7 @@ fn only(found: &[(&'static str, String)], code: &str) -> Vec<String> {
 }
 
 fn client_ox() -> Context<'static> {
-    Context { side: FileSide::Client, ox_lib: true, ..Context::default() }
+    Context { side: FileSide::Client, active: crate::plugin::Active::named(&["ox_lib"]), ..Context::default() }
 }
 
 #[test]
@@ -259,7 +259,7 @@ print(w, other, players, pedCount, h)
     assert_eq!(only(&f, "ox/add-command"), ["TriggerEvent('chat:addSuggestion', '/cmd', 'help')"]);
     assert_eq!(only(&f, "ox/raycast"), ["StartShapeTestLosProbe(0, 0, 0, 1, 1, 1, -1, 0, 4)"]);
     // Client natives in a server file: none of the client suggestions.
-    let server = Context { side: FileSide::Server, ox_lib: true, ..Context::default() };
+    let server = Context { side: FileSide::Server, active: crate::plugin::Active::named(&["ox_lib"]), ..Context::default() };
     let f = run(text, &server);
     for code in ["ox/cache-weapon", "ox/text-ui", "ox/keybind", "ox/raycast"] {
         assert!(only(&f, code).is_empty(), "{code}: {f:?}");
@@ -281,7 +281,7 @@ local w = GetSelectedPedWeapon(ped)
 local w2 = GetSelectedPedWeapon(PlayerPedId())
 print(ped, id, sid, sid2, veh, w, w2)
 ";
-    let client = Context { side: FileSide::Client, ai_lib: true, ox_lib: true, ..Context::default() };
+    let client = Context { side: FileSide::Client, active: crate::plugin::Active::named(&["ox_lib", "ai-lib"]), ..Context::default() };
     let f = run(text, &client);
     assert_eq!(only(&f, "ai/cache-ped"), ["PlayerPedId()", "PlayerPedId()"]);
     assert_eq!(only(&f, "ai/cache-playerid"), ["PlayerId()"]);
@@ -303,7 +303,7 @@ print(ped)
 ", &fixed).0, "local ped = aiLib.cache.ped
 print(ped)
 ");
-    let server = Context { side: FileSide::Server, ai_lib: true, ..Context::default() };
+    let server = Context { side: FileSide::Server, active: crate::plugin::Active::named(&["ai-lib"]), ..Context::default() };
     assert!(run(text, &server).iter().all(|(c, _)| !c.starts_with("ai/")));
     assert!(codes(text).iter().all(|(c, _)| !c.starts_with("ai/")));
 }

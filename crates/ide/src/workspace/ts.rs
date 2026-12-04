@@ -203,8 +203,8 @@ fn call(text: &str, open: usize, k: Kind, doc: String, file: &Path, side: FileSi
     match k {
         Kind::Handler => event(first, true, out),
         Kind::Trigger => event(first, false, out),
-        Kind::CallbackHandler => event(format!("{}{first}", crate::assist::CALLBACK_PREFIX), true, out),
-        Kind::CallbackTrigger => event(format!("{}{first}", crate::assist::CALLBACK_PREFIX), false, out),
+        Kind::CallbackHandler => event(format!("{}{first}", crate::plugin::callback_prefix()), true, out),
+        Kind::CallbackTrigger => event(format!("{}{first}", crate::plugin::callback_prefix()), false, out),
         Kind::Export { twin } => {
             let params = next_char(b, after).filter(|&j| b[j] == b',').and_then(|j| fn_params(text, j + 1));
             let mut names = vec![first.clone()];

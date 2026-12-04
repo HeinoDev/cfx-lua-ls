@@ -1,7 +1,7 @@
 //! One line per rule: what it flags and why. Shown by `check --format sarif`, the
 //! MCP `rules` tool and docs/RULES.md.
 
-pub const RULE_DOCS: &[(&str, &str)] = &[
+const CORE_RULE_DOCS: &[(&str, &str)] = &[
     ("unused-local", "A local variable, function or parameter that is never read (LuaLS)."),
     ("unused-vararg", "A function takes `...` and never uses it (LuaLS)."),
     ("unused-label", "A `::label::` no `goto` jumps to (LuaLS)."),
@@ -227,10 +227,6 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
         "fivem/nui-message-encoded",
         "`SendNUIMessage(json.encode(t))`: `SendNUIMessage` encodes the table itself, so the page gets a JSON string.",
     ),
-    (
-        "qb/unchecked-player",
-        "A QBCore / Qbox player from `Functions.GetPlayer`, `GetPlayerByCitizenId` or the qbx_core exports, used before a nil check: both return `nil` for a player who is not loaded or has left.",
-    ),
     ("fivem/manifest-missing-file", "A script, `ui_page` or `data_file` path (for the types that name a file: vehicles, handling, carcols, layouts, weapons, peds, text) in fxmanifest.lua that does not exist in the resource."),
     (
         "fivem/manifest-path-case",
@@ -240,14 +236,6 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     (
         "fivem/manifest-missing-import",
         "`@res/file` in fxmanifest.lua where `res` is in the workspace and has no such file.",
-    ),
-    (
-        "esx/shared-object-event",
-        "`TriggerEvent('esx:getSharedObject', cb)` where the workspace's `es_extended` exports `getSharedObject`: ESX Legacy imports ESX with the export or `@es_extended/imports.lua`; the event is kept for old scripts and 1.12 prints a warning on every use.",
-    ),
-    (
-        "qb/core-object-event",
-        "`TriggerEvent('QBCore:GetObject', cb)` where the workspace's `qb-core` (qbx_core on Qbox) is fully known and no file handles the event: the callback never runs.",
     ),
     (
         "fivem/net-event-same-side",
@@ -315,36 +303,8 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
         "security/sql-concatenation",
         "A value joined with `..` into the query of a MySQL call (`'... WHERE id = ' .. id`): pass it as a `?` parameter, or a quote in it changes the query.",
     ),
-    ("ox/cache-ped", "ox_lib keeps the local ped in `cache.ped`."),
-    ("ox/missing-locale", "`locale('key')` with a key none of the resource's `locales/*.json` files has: ox_lib returns the key itself."),
-    ("esx/missing-locale", "`_U('key')` / `TranslateCap('key')` with a key none of the resource's ESX locale tables has: ESX shows `Translation [<lang>][key] does not exist`."),
-    ("qb/missing-locale", "`Lang:t('key')` with a key none of the resource's `Locale:new` phrases has: qb-core prints a warning and returns the key itself."),
-    ("esx/incomplete-locale", "`_U('key')` with a key one ESX locale of the resource has and another lacks: with that language ESX shows `Translation [<lang>][key] does not exist`. Only keys the code asks for count."),
     ("fivem/incomplete-translation", "`t('key')` with a key one `<config>.langs.<lang>` table of the resource has and another lacks: with that language the player sees `[key] Missing translation`. Only keys the code asks for count."),
     ("fivem/missing-translation", "`t('key')` (the resource's own translation function, or a function passing its first parameter to it) with a key none of the resource's `<config>.langs.<lang>` tables has."),
-    ("ox/cache-playerid", "ox_lib keeps the local player id in `cache.playerId`."),
-    ("ox/cache-serverid", "ox_lib keeps the local player's server id in `cache.serverId`."),
-    ("ox/cache-vehicle", "ox_lib keeps the local player's vehicle in `cache.vehicle` (`false` on foot, not `0`)."),
-    ("ox/cache-weapon", "ox_lib keeps the current weapon in `cache.weapon` (`false` when unarmed)."),
-    ("ox/cache-resource", "ox_lib keeps the resource name in `cache.resource`."),
-    ("ox/request-asset", "A request-and-wait loop for a model / dict / asset: `lib.requestModel` and friends do it with a timeout."),
-    ("ox/callback", "Framework callbacks (ESX / QBCore): `lib.callback` / `lib.callback.register`."),
-    ("ox/notify", "Native or framework notifications: `lib.notify`."),
-    ("ox/text-ui", "Per-frame help text: `lib.showTextUI` / `lib.hideTextUI`."),
-    ("ox/progress", "Framework progress bars: `lib.progressBar` / `lib.progressCircle`."),
-    ("ox/closest", "Entity pool scans and framework closest-entity helpers: `lib.getClosest*` / `lib.getNearby*`."),
-    ("ox/keybind", "Key polling in a loop or `RegisterKeyMapping`: `lib.addKeybind`."),
-    ("ox/add-command", "Manual `chat:addSuggestion`: `lib.addCommand` registers the command with its suggestion and permissions."),
-    ("ox/raycast", "Hand-rolled shape tests: `lib.raycast.fromCoords` / `lib.raycast.cam`."),
-    (
-        "ai/wrong-side",
-        "`aiLib.<name>` in a client file where ai-lib has the module only for the server (`lua/server/<name>.lua`, no `lua/client/` or `lua/shared/` file), or the reverse: ai-lib raises an error on first use.",
-    ),
-    ("ai/cache-ped", "`PlayerPedId()` where ai-lib keeps the ped in `aiLib.cache.ped`."),
-    ("ai/cache-playerid", "`PlayerId()` where ai-lib keeps it in `aiLib.cache.playerId`."),
-    ("ai/cache-serverid", "`GetPlayerServerId(PlayerId())` where ai-lib keeps it in `aiLib.cache.serverId`."),
-    ("ai/cache-vehicle", "`GetVehiclePedIsIn(<own ped>, false)` where ai-lib keeps it in `aiLib.cache.vehicle` (`false` on foot, not `0`)."),
-    ("ai/cache-weapon", "`GetSelectedPedWeapon(<own ped>)` where ai-lib keeps it in `aiLib.cache.weapon` (`false` when unarmed)."),
     ("perf/concat-in-loop", "`s = s .. x` on the same variable in a loop is quadratic; collect parts and `table.concat` them."),
     ("perf/table-insert-append", "`table.insert(t, v)` is a function call; `t[#t + 1] = v` is not."),
     ("perf/sequential-index-keys", "`{ [1] = a, [2] = b }` fills the hash part; `{ a, b }` fills the array part."),
@@ -364,6 +324,11 @@ pub const RULE_DOCS: &[(&str, &str)] = &[
     ("naming/const", "A `<const>` local holding a literal not in UPPER_SNAKE_CASE."),
 ];
 
+/// Every rule's description: the core's, then the built-in plugins'.
+pub static RULE_DOCS: std::sync::LazyLock<Vec<(&'static str, &'static str)>> = std::sync::LazyLock::new(|| {
+    CORE_RULE_DOCS.iter().copied().chain(crate::plugin::builtin_rules().map(|r| (r.code, r.doc))).collect()
+});
+
 pub fn describe(code: &str) -> Option<&'static str> {
     RULE_DOCS.iter().find(|(c, _)| *c == code).map(|(_, d)| *d)
 }
@@ -372,7 +337,7 @@ pub fn describe(code: &str) -> Option<&'static str> {
 mod tests {
     #[test]
     fn every_rule_is_described() {
-        for (code, _) in super::super::RULES {
+        for (code, _) in super::super::RULES.iter() {
             assert!(super::describe(code).is_some(), "{code}");
         }
         assert_eq!(super::RULE_DOCS.len(), super::super::RULES.len());
@@ -381,7 +346,7 @@ mod tests {
     #[test]
     fn rules_md_lists_every_rule() {
         let md = include_str!("../../../../docs/RULES.md");
-        for (code, _) in super::super::RULES {
+        for (code, _) in super::super::RULES.iter() {
             assert!(md.contains(&format!("| `{code}` |")), "docs/RULES.md has no row for {code}");
         }
     }

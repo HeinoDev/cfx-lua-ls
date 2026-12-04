@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "name": "tgiann-inventory",
+  "description": "tgiann-inventory exports that take an item name.",
+  "inventories": {
+    "tgiann-inventory": {
+      "AddItem": {
+        "server": 1
+      },
+      "RemoveItem": {
+        "server": 1
+      },
+      "CanCarryItem": {
+        "server": 1
+      },
+      "GetItem": {
+        "server": 1
+      },
+      "GetItemByName": {
+        "server": 1
+      },
+      "GetItemCount": {
+        "server": 1,
+        "client": 0,
+        "list": true
+      },
+      "HasItem": {
+        "server": 1,
+        "client": 0,
+        "list": true
+      },
+      "Search": {
+        "server": 2,
+        "client": 1,
+        "list": true
+      }
+    }
+  }
+}

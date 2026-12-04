@@ -77,9 +77,10 @@ pub(crate) fn serve(connection: &Connection) -> Result<(), Error> {
 
     let workspace = workspace_folders(&params);
     let started = std::time::Instant::now();
-    let ws = Workspace::scan(&workspace);
+    let mut ws = Workspace::scan(&workspace);
     eprintln!("cfx-lua-ls: {} resources read in {:.2?}", ws.resource_count(), started.elapsed());
     let diagnostics = crate::config::load(&workspace, None);
+    crate::config::use_plugins(&mut ws, &diagnostics);
     let mut server = Server {
         connection,
         encoding,
@@ -453,7 +454,7 @@ impl Server<'_> {
         let (doc, offset) = self.at(p)?;
         let path = format::file_path(&p.text_document.uri);
         if self.game_assets(&p.text_document.uri)
-            && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
+            && let Some(a) = cfx_lua_ide::assets::asset_at(self.ws.plugins(), doc.parse.as_ref()?, &doc.text, offset)
             // A weapon name given as an inventory item: the item's hover.
             && !(a.loose && self.item_at(doc, path.as_deref(), offset).is_some())
             && let Some(markdown) = self.asset_hover(&a)
@@ -502,7 +503,7 @@ impl Server<'_> {
             return Some(self.event_completion(doc, &ev, offset));
         }
         if self.game_assets(&p.text_document.uri)
-            && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
+            && let Some(a) = cfx_lua_ide::assets::asset_at(self.ws.plugins(), doc.parse.as_ref()?, &doc.text, offset)
             && a.hash.is_none()
             && !a.loose
         {
@@ -515,7 +516,7 @@ impl Server<'_> {
             return Some(list);
         }
         if self.game_assets(&p.text_document.uri)
-            && let Some(a) = cfx_lua_ide::assets::reference_slot_at(doc.parse.as_ref()?, &doc.text, offset)
+            && let Some(a) = cfx_lua_ide::assets::reference_slot_at(self.ws.plugins(), doc.parse.as_ref()?, &doc.text, offset)
         {
             return Some(self.asset_completion(doc, &a, offset));
         }
@@ -570,8 +571,8 @@ impl Server<'_> {
     fn event_completion(&self, doc: &Document, ev: &cfx_lua_ide::EventAt, offset: cfx_lua_ide::TextSize) -> lsp_types::CompletionResponse {
         const MAX: usize = 300;
         let typed = doc.text[usize::from(ev.content.start())..usize::from(offset)].to_ascii_lowercase();
-        // ai-lib's callbacks by the name written, without their net event prefix.
-        let prefix = cfx_lua_ide::CALLBACK_PREFIX;
+        // Callbacks by the name written, without their net event prefix.
+        let prefix = cfx_lua_ide::callback_prefix();
         let mut names: Vec<(String, usize, usize)> = self
             .ws
             .event_names()
@@ -1030,6 +1031,7 @@ impl Server<'_> {
 
     fn reload_config(&mut self) -> Result<(), Error> {
         self.diagnostics = crate::config::load(&self.workspace, self.client_settings.as_ref());
+        crate::config::use_plugins(&mut self.ws, &self.diagnostics);
         self.publish_all()
     }
 

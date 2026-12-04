@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "oxmysql",
+  "description": "oxmysql's MySQL wrapper.",
+  "imports": {
+    "@oxmysql/lib/mysql.lua": [
+      "MySQL"
+    ]
+  }
+}

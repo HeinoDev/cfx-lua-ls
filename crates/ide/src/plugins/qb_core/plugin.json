@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "name": "qb-core",
+  "description": "QBCore: locale and item calls.",
+  "imports": {
+    "@qb-core/shared/locale.lua": [
+      "Locale"
+    ]
+  },
+  "itemCalls": {
+    "QBCore.Functions.CreateUseableItem": 0,
+    "QBCore.Functions.HasItem": {
+      "arg": 0,
+      "list": true
+    }
+  },
+  "assetCalls": {
+    "QBCore.Functions.SpawnVehicle": [
+      [
+        0,
+        "model"
+      ],
+      [
+        1,
+        "model"
+      ]
+    ],
+    "QBCore.Functions.CreateVehicle": [
+      [
+        1,
+        "model"
+      ]
+    ],
+    "QBCore.Functions.CreateAutomobile": [
+      [
+        1,
+        "model"
+      ]
+    ],
+    "QBCore.Functions.LoadModel": [
+      [
+        0,
+        "model"
+      ]
+    ]
+  },
+  "itemMethods": {
+    "AddItem": {
+      "on": "local.Functions",
+      "arg": 0
+    },
+    "RemoveItem": {
+      "on": "local.Functions",
+      "arg": 0
+    },
+    "GetItemByName": {
+      "on": "local.Functions",
+      "arg": 0
+    },
+    "HasItem": {
+      "on": "local.Functions",
+      "arg": 0,
+      "list": true
+    }
+  }
+}

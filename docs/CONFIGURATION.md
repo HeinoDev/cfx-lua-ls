@@ -37,6 +37,10 @@ acts as `assert`, `error`, `os.exit`, `type`, `setmetatable`, `pcall`, `xpcall`,
 editor `hover.expandAlias` and `hint.enable` (inlay hints: parameter names and
 local types, off by default).
 
+## `cfx.plugins`
+
+JSON plugin files that teach the server a framework, core or inventory: the globals an import defines, item calls, inventory exports and money / item / job setters. Paths are relative to the `.luarc.json`. See [PLUGINS.md](PLUGINS.md).
+
 ## `cfx.lualsCompat`
 
 By default this server is narrower than LuaLS in a few places where it would

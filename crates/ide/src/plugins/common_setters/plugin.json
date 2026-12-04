@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "name": "common-setters",
+  "description": "Server money, item, weapon, job and permission setters of the common frameworks (fivem/unchecked-net-arg sinks; matched by method name, any case).",
+  "netArgSinks": [
+    "addMoney",
+    "addAccountMoney",
+    "setMoney",
+    "setAccountMoney",
+    "addInventoryItem",
+    "AddItem",
+    "addWeapon",
+    "giveWeapon",
+    "setJob",
+    "setGroup",
+    "addPermission",
+    "setPermission"
+  ]
+}

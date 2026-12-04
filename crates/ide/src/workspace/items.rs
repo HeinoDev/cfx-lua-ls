@@ -1,10 +1,9 @@
-//! Inventory items: the item lists of tgiann-inventory (`data/items.json` and
-//! `data/weapons.json`, or the older `itemsData` table), ox_inventory
-//! (`data/items.lua`, `data/weapons.lua`) and qb-core (`QBShared.Items`), plus
-//! the items ESX resources insert with SQL and the ones code registers at run
-//! time. `fivem/unknown-item` checks the names item calls give against them.
+//! Inventory items: the lists the plugins read (`Plugin::item_lists`,
+//! `Plugin::item_files`), the items ESX resources insert with SQL, and the
+//! player item methods a resource defines itself. `fivem/unknown-item`
+//! checks the names item calls give against them.
 
-use super::locale::{assignment, field_value, index, is_name, literal_string};
+use super::locale::{assignment, field_value, index, literal_string};
 use super::{Workspace, key};
 use cfx_lua_syntax::{SyntaxKind::*, SyntaxNode};
 use std::collections::HashMap;
@@ -19,46 +18,19 @@ pub struct Item {
     pub weight: Option<f64>,
 }
 
-/// Which table of a Lua file lists items.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum List {
-    /// `QBShared.Items = { ... }`.
-    Qb,
-    /// `itemsData = { ... }` (older tgiann-inventory).
-    Data,
-    /// The table the file returns (ox_inventory `data/items.lua`; for
-    /// `data/weapons.lua` the `Weapons`, `Components` and `Ammo` tables in it).
-    Returned,
-}
-
-/// What one Lua file says about items.
+/// What one Lua file says about items the core reads itself.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub(super) struct Facts {
-    lists: Vec<(List, Vec<Item>)>,
-    /// A list has a key the text does not show.
-    computed: bool,
-    /// Names registered at run time: `QBCore.Functions.AddItem('x', ...)`,
-    /// `QBCore.Functions.AddItems({ x = ... })`, `exports['qb-core']:AddItem`,
-    /// `QBShared.Items['x'] = ...`.
-    registered: Vec<String>,
     /// Player item methods the file defines itself (`self.Functions.AddItem =
     /// function`, `function self.addInventoryItem(...)`): in its resource such
     /// calls are the resource's own.
     defines: Vec<String>,
 }
 
-/// The methods `defines` looks for.
-const METHODS: &[&str] = &[
-    "AddItem",
-    "RemoveItem",
-    "GetItemByName",
-    "HasItem",
-    "addInventoryItem",
-    "removeInventoryItem",
-    "getInventoryItem",
-    "canCarryItem",
-    "hasItem",
-];
+/// The methods `defines` looks for (`Plugin::item_methods`).
+fn methods() -> impl Iterator<Item = &'static str> {
+    crate::plugins::ALL.iter().flat_map(|p| p.item_methods().iter().copied())
+}
 
 /// `name` may be defined in the text: `name = function` or `function ...name(`.
 fn defined_here(text: &str, name: &str) -> bool {
@@ -70,20 +42,9 @@ fn defined_here(text: &str, name: &str) -> bool {
     })
 }
 
-/// ox_inventory's weapon file groups its items in these tables.
-const SECTIONS: [&str; 3] = ["Weapons", "Components", "Ammo"];
-
-/// `QBShared.Items` or `QBCore.Shared.Items`.
-fn is_qb_items(text: &str, n: &SyntaxNode) -> bool {
-    let Some((base, Some(field))) = index(text, n) else { return false };
-    field == "Items"
-        && (is_name(text, &base, "QBShared")
-            || index(text, &base).is_some_and(|(b, f)| f.as_deref() == Some("Shared") && is_name(text, &b, "QBCore")))
-}
-
 /// A field's string key: a name, or a quoted string (`None` when computed,
 /// `Some(None)` for a positional or number key).
-fn field_key(text: &str, field: &SyntaxNode) -> Option<Option<String>> {
+pub(crate) fn field_key(text: &str, field: &SyntaxNode) -> Option<Option<String>> {
     match field.kind() {
         FIELD_NAMED | FIELD_SET => Some(field.children_with_tokens().find(|e| e.kind() == NAME).map(|e| e.to_string())),
         FIELD_INDEXED => {
@@ -113,7 +74,7 @@ fn details(text: &str, table: &SyntaxNode) -> (Option<String>, Option<f64>) {
 
 /// The entries of an item table whose values are tables; `None` when a key is
 /// computed.
-fn entries(text: &str, table: &SyntaxNode, out: &mut Vec<Item>) -> Option<()> {
+pub(crate) fn entries(text: &str, table: &SyntaxNode, out: &mut Vec<Item>) -> Option<()> {
     for field in table.children() {
         let Some(value) = field_value(&field).filter(|v| v.kind() == TABLE_EXPR) else { continue };
         let Some(name) = field_key(text, &field)? else { continue };
@@ -124,7 +85,7 @@ fn entries(text: &str, table: &SyntaxNode, out: &mut Vec<Item>) -> Option<()> {
 }
 
 /// The first argument of a call, a quoted string.
-fn first_string(text: &str, call: &SyntaxNode) -> Option<String> {
+pub(crate) fn first_string(text: &str, call: &SyntaxNode) -> Option<String> {
     let args = call.children().find(|c| c.kind() == ARG_LIST)?;
     literal_string(text, &args.children().next()?)
 }
@@ -132,64 +93,7 @@ fn first_string(text: &str, call: &SyntaxNode) -> Option<String> {
 impl Facts {
     pub(super) fn read(text: &str, root: &SyntaxNode) -> Facts {
         let mut f = Facts::default();
-        if text.contains("QBShared") || text.contains("Shared.Items") || text.contains("itemsData") {
-            for n in root.descendants().filter(|n| n.kind() == ASSIGN_STAT) {
-                let Some((targets, values)) = assignment(&n) else { continue };
-                for (i, t) in targets.iter().enumerate() {
-                    let list = if is_name(text, t, "itemsData") {
-                        List::Data
-                    } else if is_qb_items(text, t) {
-                        List::Qb
-                    } else {
-                        if let Some((base, Some(name))) = index(text, t)
-                            && is_qb_items(text, &base)
-                        {
-                            f.registered.push(name);
-                        }
-                        continue;
-                    };
-                    let Some(value) = values.get(i).filter(|v| v.kind() == TABLE_EXPR) else { continue };
-                    let mut items = Vec::new();
-                    f.computed |= entries(text, value, &mut items).is_none();
-                    f.lists.push((list, items));
-                }
-            }
-        }
-        if text.contains("Functions.AddItem") || text.contains("qb-core") {
-            for n in root.descendants() {
-                match n.kind() {
-                    CALL_EXPR => {
-                        let Some(callee) = n.first_child() else { continue };
-                        match &text[callee.text_range()] {
-                            "QBCore.Functions.AddItem" => f.registered.extend(first_string(text, &n)),
-                            "QBCore.Functions.AddItems" => {
-                                let args = n.children().find(|c| c.kind() == ARG_LIST);
-                                if let Some(table) =
-                                    args.and_then(|a| a.children().next()).filter(|t| t.kind() == TABLE_EXPR)
-                                {
-                                    for field in table.children() {
-                                        f.registered.extend(field_key(text, &field).flatten());
-                                    }
-                                }
-                            }
-                            _ => {}
-                        }
-                    }
-                    METHOD_CALL_EXPR => {
-                        let method = n.children_with_tokens().filter_map(|e| e.into_token()).find(|t| t.kind() == NAME);
-                        if method.is_some_and(|m| m.text() == "AddItem")
-                            && n.first_child().and_then(|r| index(text, &r)).is_some_and(|(b, res)| {
-                                is_name(text, &b, "exports") && res.as_deref() == Some("qb-core")
-                            })
-                        {
-                            f.registered.extend(first_string(text, &n));
-                        }
-                    }
-                    _ => {}
-                }
-            }
-        }
-        if METHODS.iter().any(|m| defined_here(text, m)) {
+        if methods().any(|m| defined_here(text, m)) {
             for n in root.descendants() {
                 let name = match n.kind() {
                     FUNCTION_STAT => n
@@ -208,34 +112,9 @@ impl Facts {
                     }
                     _ => continue,
                 };
-                if let Some(name) = name.filter(|m| METHODS.contains(&m.as_str()) && !f.defines.contains(m)) {
+                if let Some(name) = name.filter(|m| methods().any(|x| x == m) && !f.defines.contains(m)) {
                     f.defines.push(name);
                 }
-            }
-        }
-        if text.contains("label")
-            && let Some(block) = root.children().find(|c| c.kind() == BLOCK)
-            && let Some(ret) = block.children().filter(|c| c.kind() == RETURN_STAT).last()
-            && let Some(table) = ret
-                .children()
-                .find(|c| c.kind() == EXPR_LIST)
-                .and_then(|l| l.first_child())
-                .filter(|v| v.kind() == TABLE_EXPR)
-        {
-            let mut items = Vec::new();
-            let sections: Vec<SyntaxNode> = table
-                .children()
-                .filter(|field| field_key(text, field).flatten().is_some_and(|k| SECTIONS.contains(&k.as_str())))
-                .filter_map(|field| field_value(&field).filter(|v| v.kind() == TABLE_EXPR))
-                .collect();
-            let ok = if sections.is_empty() {
-                entries(text, &table, &mut items)
-            } else {
-                sections.iter().try_for_each(|s| entries(text, s, &mut items))
-            };
-            f.computed |= ok.is_none();
-            if !items.is_empty() || ok.is_none() {
-                f.lists.push((List::Returned, items));
             }
         }
         f
@@ -247,30 +126,10 @@ impl Facts {
 pub(super) struct ItemFile {
     resource: usize,
     rel: String,
-    /// An inventory's own list (tgiann-inventory's JSON), not SQL.
-    list: bool,
+    /// The plugin whose own list the file is (its place in `plugins::ALL`);
+    /// `None` for SQL.
+    reader: Option<usize>,
     items: Vec<Item>,
-}
-
-/// tgiann-inventory's `{ "records": { "<name>": { "label": ..., "weight": ... } } }`;
-/// a label may be one string or one per language.
-fn json_items(text: &str) -> Option<Vec<Item>> {
-    let v: serde_json::Value = serde_json::from_str(text).ok()?;
-    let records = v.get("records")?.as_object()?;
-    Some(
-        records
-            .iter()
-            .map(|(name, r)| {
-                let label = r.get("label").and_then(|l| {
-                    l.as_str()
-                        .or_else(|| l.get("en").and_then(|e| e.as_str()))
-                        .or_else(|| l.as_object()?.values().find_map(|e| e.as_str()))
-                        .map(str::to_string)
-                });
-                Item { name: name.clone(), label, weight: r.get("weight").and_then(|w| w.as_f64()) }
-            })
-            .collect(),
-    )
 }
 
 /// The values of an SQL tuple `('a', 'B', 1)`, from just after its `(`; the
@@ -331,9 +190,17 @@ fn sql_items(text: &str) -> Vec<Item> {
     out
 }
 
-fn read_item_file(root: &Path, rel: &str, list: bool) -> Option<Vec<Item>> {
+fn read_item_file(root: &Path, rel: &str, reader: Option<usize>) -> Option<Vec<Item>> {
     let text = std::fs::read_to_string(root.join(rel)).ok()?;
-    if list { json_items(&text) } else { Some(sql_items(&text)) }
+    match reader {
+        Some(p) => crate::plugins::ALL[p].read_item_file(&text),
+        None => Some(sql_items(&text)),
+    }
+}
+
+/// The plugin whose own item list `rel` is in a resource named `resource`.
+fn list_reader(resource: &str, rel: &str) -> Option<usize> {
+    crate::plugins::ALL.iter().position(|p| p.item_files(resource).iter().any(|f| f.eq_ignore_ascii_case(rel)))
 }
 
 /// Every item name of the workspace (lower case), with where it is defined.
@@ -344,39 +211,51 @@ pub struct ItemIndex {
     pub lists: Vec<String>,
 }
 
+/// The item lists the plugins read from the workspace's files
+/// (`Plugin::item_lists`).
+#[derive(Default)]
+pub(crate) struct ItemLists<'a> {
+    /// (file, `resource/file`, items) of each list.
+    pub(crate) lists: Vec<(&'a Path, String, &'a [Item])>,
+    /// (file, `resource/file`, names) registered at run time.
+    pub(crate) registered: Vec<(&'a Path, String, &'a [String])>,
+    /// A list has a key the text does not show: no index.
+    pub(crate) computed: bool,
+}
+
 impl Workspace {
-    /// Reads the item files of resources `ids` (at scan): tgiann-inventory's
-    /// JSON lists and the `.sql` files the scan found.
+    /// Reads the item files of resources `ids` (at scan): the inventories' own
+    /// lists (`Plugin::item_files`) and the `.sql` files the scan found.
     pub(super) fn read_item_files(&mut self, ids: &[usize], sql: &[PathBuf]) {
-        let mut wanted: Vec<(usize, String, bool)> = Vec::new();
+        let mut wanted: Vec<(usize, String, Option<usize>)> = Vec::new();
         for &id in ids {
             let r = &self.resources[id];
-            if r.name.eq_ignore_ascii_case("tgiann-inventory") {
-                for f in ["data/items.json", "data/weapons.json"] {
+            for (p, plugin) in crate::plugins::ALL.iter().enumerate() {
+                for f in plugin.item_files(&r.name) {
                     if r.root.join(f).is_file() {
-                        wanted.push((id, f.to_string(), true));
+                        wanted.push((id, f.to_string(), Some(p)));
                     }
                 }
             }
         }
         for p in sql {
             if let Some((id, rel)) = self.resource_of(p).filter(|(id, _)| ids.contains(id)) {
-                wanted.push((id, rel, false));
+                wanted.push((id, rel, None));
             }
         }
-        let read: Vec<(usize, String, bool, Vec<Item>)> = {
+        let read: Vec<(usize, String, Option<usize>, Vec<Item>)> = {
             use rayon::prelude::*;
             wanted
                 .into_par_iter()
-                .filter_map(|(id, rel, list)| {
-                    let items = read_item_file(&self.resources[id].root, &rel, list)?;
-                    (list || !items.is_empty()).then_some((id, rel, list, items))
+                .filter_map(|(id, rel, reader)| {
+                    let items = read_item_file(&self.resources[id].root, &rel, reader)?;
+                    (reader.is_some() || !items.is_empty()).then_some((id, rel, reader, items))
                 })
                 .collect()
         };
-        for (resource, rel, list, items) in read {
+        for (resource, rel, reader, items) in read {
             let path = self.resources[resource].root.join(&rel);
-            self.item_files.insert(key(&path), ItemFile { resource, rel, list, items });
+            self.item_files.insert(key(&path), ItemFile { resource, rel, reader, items });
         }
         self.item_index = Default::default();
     }
@@ -386,17 +265,15 @@ impl Workspace {
     pub fn update_item_file(&mut self, path: &Path, exists: bool) -> bool {
         let Some((resource, rel)) = self.resource_of(path) else { return false };
         let r = &self.resources[resource];
-        let lower = rel.to_ascii_lowercase();
-        let list = r.name.eq_ignore_ascii_case("tgiann-inventory")
-            && matches!(lower.as_str(), "data/items.json" | "data/weapons.json");
-        if !list && !lower.ends_with(".sql") {
+        let reader = list_reader(&r.name, &rel);
+        if reader.is_none() && !rel.to_ascii_lowercase().ends_with(".sql") {
             return false;
         }
-        let items = if exists { read_item_file(&r.root, &rel, list) } else { None };
+        let items = if exists { read_item_file(&r.root, &rel, reader) } else { None };
         let k = key(path);
-        let changed = match items.filter(|i| list || !i.is_empty()) {
+        let changed = match items.filter(|i| reader.is_some() || !i.is_empty()) {
             Some(items) => {
-                let new = ItemFile { resource, rel, list, items };
+                let new = ItemFile { resource, rel, reader, items };
                 let same = self.item_files.get(&k).is_some_and(|old| old.items == new.items);
                 self.item_files.insert(k, new);
                 !same
@@ -422,47 +299,35 @@ impl Workspace {
                 index.items.entry(it.name.to_lowercase()).or_insert_with(|| (it.clone(), from.to_string()));
             }
         };
-        let mut files: Vec<_> = self.files.values().collect();
-        files.sort_by(|a, b| a.path.cmp(&b.path));
-        for e in &files {
-            let Some(id) = e.resource else { continue };
-            let r = &self.resources[id];
-            for (list, items) in &e.items.lists {
-                let counts = match list {
-                    List::Qb => true,
-                    List::Data => r.name.eq_ignore_ascii_case("tgiann-inventory"),
-                    List::Returned => {
-                        r.name.eq_ignore_ascii_case("ox_inventory")
-                            && matches!(e.rel.to_ascii_lowercase().as_str(), "data/items.lua" | "data/weapons.lua")
-                    }
-                };
-                if !counts {
-                    continue;
-                }
-                if e.items.computed {
-                    return None;
-                }
-                let from = format!("{}/{}", r.name, e.rel);
-                add(&mut index, items, &from);
-                index.lists.push(from);
-            }
+        let mut lists = ItemLists::default();
+        for p in crate::plugins::ALL {
+            p.item_lists(self, &mut lists);
+        }
+        if lists.computed {
+            return None;
+        }
+        // In file order, as the files sort; one file's lists in plugin order.
+        lists.lists.sort_by(|a, b| a.0.cmp(b.0));
+        for (_, from, items) in &lists.lists {
+            add(&mut index, items, from);
+            index.lists.push(from.clone());
         }
         let mut item_files: Vec<_> = self.item_files.values().collect();
-        item_files.sort_by_key(|f| (!f.list, f.resource, f.rel.clone()));
+        item_files.sort_by_key(|f| (f.reader.is_none(), f.resource, f.rel.clone()));
         for f in item_files {
             let from = format!("{}/{}", self.resources[f.resource].name, f.rel);
             add(&mut index, &f.items, &from);
-            if f.list {
+            if f.reader.is_some() {
                 index.lists.push(from);
             }
         }
         if index.lists.is_empty() {
             return None;
         }
-        for e in &files {
-            let Some(id) = e.resource else { continue };
-            let from = format!("{}/{} (registered at run time)", self.resources[id].name, e.rel);
-            for name in &e.items.registered {
+        lists.registered.sort_by(|a, b| a.0.cmp(b.0));
+        for (_, from, names) in &lists.registered {
+            let from = format!("{from} (registered at run time)");
+            for name in names.iter() {
                 index
                     .items
                     .entry(name.to_lowercase())
@@ -470,6 +335,16 @@ impl Workspace {
             }
         }
         Some(index)
+    }
+
+    /// The files of the workspace's resources with a plugin's facts of each:
+    /// path, resource name, path relative to the resource, facts.
+    pub(crate) fn resource_file_facts<T: 'static>(&self) -> impl Iterator<Item = (&Path, &str, &str, &T)> {
+        self.files.values().filter_map(|e| {
+            let id = e.resource?;
+            let facts = e.facts.get::<T>()?;
+            Some((e.path.as_path(), self.resources[id].name.as_str(), e.rel.as_str(), facts))
+        })
     }
 
     /// A file of the resource `file` is in defines the player item method
@@ -511,34 +386,9 @@ mod tests {
     }
 
     #[test]
-    fn lua_lists() {
-        let read = |text: &str| {
-            let p = crate::parse(text);
-            Facts::read(text, &p.syntax())
-        };
-        let f = read(
-            "QBShared.Items = {\n ['bread'] = { ['name'] = 'bread', ['label'] = 'Bread', ['weight'] = 200 },\n water = { label = 'Water' },\n}\nQBShared.Items['extra'] = {}\n",
-        );
-        assert_eq!(f.lists.len(), 1);
-        assert_eq!(f.lists[0].0, List::Qb);
-        let names: Vec<_> = f.lists[0].1.iter().map(|i| (i.name.as_str(), i.label.as_deref(), i.weight)).collect();
-        assert_eq!(names, [("bread", Some("Bread"), Some(200.0)), ("water", Some("Water"), None)]);
-        assert_eq!(f.registered, ["extra"]);
-        assert!(!f.computed);
-        let f = read(
-            "return {\n Weapons = { ['WEAPON_KNIFE'] = { label = 'Knife' } },\n Ammo = { ['ammo-9'] = { label = '9mm' } },\n}\n",
-        );
-        let names: Vec<_> = f.lists[0].1.iter().map(|i| i.name.as_str()).collect();
-        assert_eq!(names, ["WEAPON_KNIFE", "ammo-9"]);
-        let f = read("local k = 'x'\nreturn { [k] = { label = 'X' } }\n");
-        assert!(f.computed);
-        let f = read(
-            "QBCore.Functions.AddItem('pizza', { label = 'Pizza' })\nexports['qb-core']:AddItem('soda', {})\nQBCore.Functions.AddItems({ cake = {}, ['pie'] = {} })\n",
-        );
-        assert_eq!(f.registered, ["pizza", "soda", "cake", "pie"]);
-        let f = read(
-            "local Shop = {}\nShop.Functions.RemoveItem = function(n) return n end\nfunction self.addInventoryItem(n) end\nfunction Other.Thing() end\n",
-        );
-        assert_eq!(f.defines, ["RemoveItem", "addInventoryItem"]);
+    fn defined_methods() {
+        let text = "local Shop = {}\nShop.Functions.RemoveItem = function(n) return n end\nfunction self.addInventoryItem(n) end\nfunction Other.Thing() end\n";
+        let p = crate::parse(text);
+        assert_eq!(Facts::read(text, &p.syntax()).defines, ["RemoveItem", "addInventoryItem"]);
     }
 }

@@ -3,7 +3,6 @@
 //! results then pass through the off switches: `---@diagnostic disable*` comments
 //! in the file and the configured disabled codes / severities.
 
-mod ai;
 mod docs;
 mod fivem;
 mod flow;
@@ -13,7 +12,6 @@ mod lua55;
 mod luals;
 pub mod name_style;
 mod spell;
-mod ox;
 mod signature;
 mod style;
 
@@ -76,7 +74,7 @@ pub(crate) fn diagnostic_names() -> impl Iterator<Item = &'static str> {
     luadoc::LUALS_CODES.iter().copied().chain(RULES.iter().map(|(c, _)| *c))
 }
 
-pub const RULES: &[(&str, Option<Severity>)] = &[
+const CORE_RULES: &[(&str, Option<Severity>)] = &[
     // LuaLS
     ("unused-local", Some(Severity::Hint)),
     ("unused-vararg", Some(Severity::Hint)),
@@ -164,10 +162,6 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/readdir-pairs", Some(Severity::Error)),
     ("fivem/sandbox-setlocale", Some(Severity::Warning)),
     ("security/sql-concatenation", Some(Severity::Warning)),
-    ("ox/missing-locale", Some(Severity::Warning)),
-    ("esx/missing-locale", Some(Severity::Warning)),
-    ("esx/incomplete-locale", Some(Severity::Hint)),
-    ("qb/missing-locale", Some(Severity::Warning)),
     ("fivem/missing-translation", Some(Severity::Warning)),
     ("fivem/incomplete-translation", Some(Severity::Warning)),
     ("fivem/unknown-item", Some(Severity::Warning)),
@@ -183,9 +177,6 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/export-wrong-side", Some(Severity::Error)),
     ("fivem/export-dot-call", Some(Severity::Warning)),
     ("fivem/nui-message-encoded", Some(Severity::Information)),
-    ("qb/unchecked-player", Some(Severity::Information)),
-    ("qb/core-object-event", Some(Severity::Warning)),
-    ("esx/shared-object-event", Some(Severity::Information)),
     ("fivem/net-event-same-side", Some(Severity::Information)),
     ("fivem/event-argument-count", Some(Severity::Warning)),
     ("fivem/event-missing-arguments", Some(Severity::Warning)),
@@ -194,29 +185,6 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/manifest-path-case", Some(Severity::Warning)),
     ("fivem/manifest-no-match", Some(Severity::Warning)),
     ("fivem/manifest-missing-import", Some(Severity::Error)),
-    // ox_lib (only where the manifest loads `@ox_lib/init.lua` for the file's side)
-    ("ox/cache-ped", Some(Severity::Information)),
-    ("ox/cache-playerid", Some(Severity::Information)),
-    ("ox/cache-serverid", Some(Severity::Information)),
-    ("ox/cache-vehicle", Some(Severity::Information)),
-    ("ox/cache-weapon", Some(Severity::Hint)),
-    ("ox/cache-resource", Some(Severity::Information)),
-    ("ox/request-asset", Some(Severity::Information)),
-    ("ox/callback", Some(Severity::Hint)),
-    ("ox/notify", Some(Severity::Hint)),
-    ("ox/text-ui", Some(Severity::Hint)),
-    ("ox/progress", Some(Severity::Hint)),
-    ("ox/closest", Some(Severity::Hint)),
-    ("ox/keybind", Some(Severity::Hint)),
-    ("ox/add-command", Some(Severity::Hint)),
-    ("ox/raycast", Some(Severity::Hint)),
-    // ai-lib (where a resource loads `@ai-lib/init.lua` or carries a copy)
-    ("ai/wrong-side", Some(Severity::Error)),
-    ("ai/cache-ped", Some(Severity::Information)),
-    ("ai/cache-playerid", Some(Severity::Information)),
-    ("ai/cache-serverid", Some(Severity::Information)),
-    ("ai/cache-vehicle", Some(Severity::Information)),
-    ("ai/cache-weapon", Some(Severity::Hint)),
     // Lua performance
     ("perf/concat-in-loop", Some(Severity::Warning)),
     ("perf/table-insert-append", Some(Severity::Hint)),
@@ -231,6 +199,11 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("naming/local", Some(Severity::Information)),
     ("naming/const", Some(Severity::Information)),
 ];
+/// Every rule: the core's, then the built-in plugins' (`crate::plugin::Rule`).
+pub static RULES: std::sync::LazyLock<Vec<(&'static str, Option<Severity>)>> = std::sync::LazyLock::new(|| {
+    CORE_RULES.iter().copied().chain(crate::plugin::builtin_rules().map(|r| (r.code, r.severity))).collect()
+});
+
 
 /// A library function surely there when this file runs: in this game, in Lua 5.4
 /// (not `unpack`), not written by the file itself, and a native of this file's
@@ -363,10 +336,10 @@ pub struct Context<'a> {
     pub game: Game,
     /// The resource's folder name (its name on the server).
     pub resource: Option<&'a str>,
-    /// `@ox_lib/init.lua` is loaded for this file's side.
-    pub ox_lib: bool,
-    /// `aiLib` is ai-lib's in this file's state (`@ai-lib/init.lua` or a copy).
-    pub ai_lib: bool,
+    /// The built-in plugins active for the file (`crate::plugin::Plugin::active`).
+    pub active: crate::plugin::Active,
+    /// The plugins in force (`crate::plugin`).
+    pub plugins: &'a crate::plugin::Plugins,
     /// Whether a global is defined by another file the file can see (its resource
     /// on the same side, the manifest's `@res/file.lua` imports).
     pub defined_elsewhere: &'a dyn Fn(&str) -> bool,
@@ -393,8 +366,8 @@ impl Default for Context<'_> {
             side: FileSide::Unknown,
             game: Game::Gta5,
             resource: None,
-            ox_lib: false,
-            ai_lib: false,
+            active: crate::plugin::Active::default(),
+            plugins: crate::plugin::Plugins::builtin(),
             defined_elsewhere: &NO,
             used_elsewhere: &NO,
             globals_unknown: false,
@@ -540,11 +513,13 @@ pub(crate) fn field_name(expr: &SyntaxNode) -> Option<SyntaxToken> {
     tokens.find(|t| t.kind() == NAME)
 }
 
-/// Calls that yield the running coroutine (`source` is restored after them).
-pub(crate) fn is_yield(path: &str) -> bool {
-    matches!(path, "Wait" | "Citizen.Wait" | "Citizen.Await" | "coroutine.yield" | "lib.waitFor" | "lib.callback.await")
+/// Calls that yield the running coroutine (`source` is restored after them);
+/// the plugins add their own (`yieldCalls`).
+pub(crate) fn is_yield(ctx: &Context, path: &str) -> bool {
+    matches!(path, "Wait" | "Citizen.Wait" | "Citizen.Await" | "coroutine.yield")
         || path.ends_with(".await")
         || path.ends_with(".Await")
+        || ctx.plugins.data.yield_calls.contains(path)
 }
 
 /// A lint made outside the tree walk (the workspace's rules), at the configured
@@ -621,8 +596,9 @@ pub fn lint(parse: &Parse, text: &str, names: &Names, ctx: &Context) -> Vec<Lint
                 luals::node(&mut l, &n);
                 flow::node(&mut l, &n);
                 fivem::node(&mut l, &n);
-                ox::node(&mut l, &n);
-                ai::node(&mut l, &n);
+                for p in crate::plugins::ALL {
+                    p.lint_node(&mut l, &n);
+                }
                 style::node(&mut l, &n);
                 framework::node(&mut l, &n);
             }
@@ -634,7 +610,7 @@ pub fn lint(parse: &Parse, text: &str, names: &Names, ctx: &Context) -> Vec<Lint
                     l.frames.pop();
                 }
                 CALL_EXPR => {
-                    if l.callee(&n).is_some_and(|p| is_yield(&p))
+                    if l.callee(&n).is_some_and(|p| is_yield(l.ctx, &p))
                         && let Some((_, yielded)) = l.function()
                     {
                         *yielded = true;

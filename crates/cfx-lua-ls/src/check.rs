@@ -191,7 +191,7 @@ pub(crate) fn check_cmd(args: &[String]) {
         usage();
     }
     let started = std::time::Instant::now();
-    let (ws, mut files) = load(&paths);
+    let (mut ws, mut files) = load(&paths);
     // Files no manifest loads (notes, examples, templates saved as .lua) are left
     // out unless asked for or named on the command line.
     let before = files.len();
@@ -201,6 +201,7 @@ pub(crate) fn check_cmd(args: &[String]) {
     let skipped = before - files.len();
     let folders: Vec<PathBuf> = paths.iter().filter(|p| p.is_dir()).cloned().collect();
     let config = crate::config::load(&folders, None);
+    crate::config::use_plugins(&mut ws, &config);
     if fix {
         // Only UTF-8 files: a lossy read written back would change the bytes.
         let done: Vec<usize> = files

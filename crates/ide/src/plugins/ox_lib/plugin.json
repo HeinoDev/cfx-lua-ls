@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "ox_lib",
+  "description": "ox_lib's init.lua globals (its start modules, such as Class, are read from ox_lib's own require.lua).",
+  "imports": {
+    "@ox_lib/init.lua": [
+      "lib",
+      "cache",
+      "locale",
+      "SetInterval",
+      "ClearInterval",
+      "noop",
+      "require"
+    ]
+  },
+  "yieldCalls": [
+    "lib.waitFor",
+    "lib.callback.await"
+  ],
+  "assetCalls": {
+    "lib.requestModel": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "lib.requestWeaponAsset": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "lib.requestAnimDict": [
+      [
+        0,
+        "dict"
+      ]
+    ]
+  }
+}

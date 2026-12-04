@@ -262,7 +262,7 @@ claude mcp add cfx-lua-ls -- /path/to/cfx-lua-ls mcp
 | tool | |
 |---|---|
 | `check` | diagnostics for a file or folder, or for unsaved text; optional fixed text |
-| `lint_snippet` | lint code before it is written to a file (side, ox_lib, known globals) |
+| `lint_snippet` | lint code before it is written to a file (side, the plugins it runs with, known globals) |
 | `native` | a native by name or a search: side, game, parameters, docs |
 | `rules` | what each rule flags and why |
 | `resource_info` | a file's resource, side, manifest imports and globals |
@@ -308,6 +308,11 @@ LuaLS by default; `"cfx.lualsCompat": true` restores LuaLS's behaviour
 `"runtime.version": "Lua 5.5"` reads a resource made only for GTA V Enhanced
 as Lua 5.5. Rule levels,
 groups, LuaLS's type switches, `Lua.workspace.library` and the `check` options: [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+
+The core knows FiveM and Lua; ox_lib, ESX, QB, Qbox, tgiann-core and the
+inventories come in as plugins. Your own framework, core or inventory: describe
+its imports, item calls and money setters in a JSON plugin and name it in
+`"cfx.plugins"`, no code change ([docs/PLUGINS.md](docs/PLUGINS.md)).
 
 ## Build from source
 

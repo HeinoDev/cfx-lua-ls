@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "name": "es_extended",
+  "description": "ESX: imports, locale and usable items.",
+  "imports": {
+    "@es_extended/imports.lua": [
+      "ESX"
+    ],
+    "@es_extended/locale.lua": [
+      "_U",
+      "_",
+      "Translate",
+      "TranslateCap",
+      "Locales"
+    ]
+  },
+  "itemCalls": {
+    "ESX.RegisterUsableItem": 0
+  },
+  "assetCalls": {
+    "ESX.Game.SpawnObject": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.Game.SpawnLocalObject": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.Game.SpawnVehicle": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.Game.SpawnLocalVehicle": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.OneSync.SpawnVehicle": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.OneSync.SpawnObject": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.OneSync.SpawnPed": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.OneSync.SpawnPedInVehicle": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "ESX.GetWeapon": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "ESX.GetWeaponLabel": [
+      [
+        0,
+        "weapon"
+      ]
+    ]
+  },
+  "assetMethods": {
+    "addWeapon": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "removeWeapon": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "hasWeapon": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "getWeapon": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "addWeaponAmmo": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "removeWeaponAmmo": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "updateWeaponAmmo": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "setWeaponTint": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "getWeaponTint": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "addWeaponComponent": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "removeWeaponComponent": [
+      [
+        0,
+        "weapon"
+      ]
+    ],
+    "hasWeaponComponent": [
+      [
+        0,
+        "weapon"
+      ]
+    ]
+  },
+  "itemMethods": {
+    "addInventoryItem": {
+      "on": "local",
+      "arg": 0
+    },
+    "removeInventoryItem": {
+      "on": "local",
+      "arg": 0
+    },
+    "getInventoryItem": {
+      "on": "local",
+      "arg": 0
+    },
+    "canCarryItem": {
+      "on": "local",
+      "arg": 0
+    },
+    "hasItem": {
+      "on": "local",
+      "arg": 0
+    }
+  }
+}

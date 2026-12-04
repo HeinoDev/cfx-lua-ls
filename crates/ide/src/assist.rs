@@ -286,13 +286,11 @@ pub struct EventAt {
     pub content: TextRange,
     /// The call registers a handler (`RegisterNetEvent`, `AddEventHandler`).
     pub handler: bool,
-    /// An ai-lib callback name (`aiLib.triggerServerCallback('x')`): `name` is
-    /// the net event it travels as, [`CALLBACK_PREFIX`] + the name written.
+    /// A callback name (`aiLib.triggerServerCallback('x')`): `name` is the net
+    /// event it travels as, [`crate::callback_prefix`] + the name written.
     pub callback: bool,
 }
 
-/// ai-lib's callbacks travel as the net event `aicore:cb:<name>`.
-pub const CALLBACK_PREFIX: &str = "aicore:cb:";
 
 const EVENT_HANDLERS: &[&str] = &["RegisterNetEvent", "AddEventHandler", "RegisterServerEvent"];
 const EVENT_TRIGGERS: &[&str] =
@@ -323,16 +321,14 @@ pub fn event_at(parse: &Parse, text: &str, offset: TextSize) -> Option<EventAt> 
     let call = args.parent().filter(|c| c.kind() == CALL_EXPR)?;
     let callee = call.first_child().filter(|c| matches!(c.kind(), NAME_EXPR | INDEX_EXPR))?;
     let name = &text[callee.text_range()];
-    let (handler, callback) = match name {
-        "aiLib.onClientEvent" | "aiLib.onServerEvent" => (true, false),
-        "aiLib.onClientCallback" | "aiLib.onServerCallback" => (true, true),
-        "aiLib.triggerServerCallback" | "aiLib.triggerClientCallback" | "aiLib.callAction" => (false, true),
-        _ if EVENT_HANDLERS.contains(&name) => (true, false),
-        _ if EVENT_TRIGGERS.contains(&name) => (false, false),
-        _ => return None,
+    let (handler, callback) = match crate::plugin::event_call(name) {
+        Some(call) => (call.handler, call.callback),
+        None if EVENT_HANDLERS.contains(&name) => (true, false),
+        None if EVENT_TRIGGERS.contains(&name) => (false, false),
+        None => return None,
     };
     let written = &text[content];
-    let name = if callback { format!("{CALLBACK_PREFIX}{written}") } else { written.to_string() };
+    let name = if callback { format!("{}{written}", crate::plugin::callback_prefix()) } else { written.to_string() };
     Some(EventAt { name, content, handler, callback })
 }
 

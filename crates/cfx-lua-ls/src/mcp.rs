@@ -147,8 +147,9 @@ fn tools() -> Value {
                 "properties": {
                     "code": { "type": "string" },
                     "side": { "type": "string", "enum": ["client", "server", "shared"], "description": "Default: client." },
-                    "ox_lib": { "type": "boolean", "description": "The manifest loads @ox_lib/init.lua (enables ox_lib suggestions and its globals)." },
-                    "ai_lib": { "type": "boolean", "description": "The manifest loads @ai-lib/init.lua (enables the aiLib.cache suggestions and the aiLib global)." },
+                    "plugins": { "type": "array", "items": { "type": "string", "enum": cfx_lua_ide::plugin::builtin_names() }, "description": "The libraries the manifest loads, by plugin name: their rules apply, and the globals their plugin data lists for the files the manifest imports. A global a framework hands out at run time (a core object an export returns) still goes in `globals`." },
+                    "ox_lib": { "type": "boolean", "description": "Same as `plugins: [\"ox_lib\"]`." },
+                    "ai_lib": { "type": "boolean", "description": "Same as `plugins: [\"ai-lib\"]`." },
                     "globals": { "type": "array", "items": { "type": "string" }, "description": "Globals defined elsewhere (Config, QBCore, ...)." },
                     "level": level
                 },
@@ -413,6 +414,7 @@ fn tool_check(args: &Value) -> Result<Value, String> {
         ws.ensure(&path);
         (ws, vec![path.clone()])
     };
+    crate::config::use_plugins(&mut ws, &config);
     if path.is_dir() {
         files.retain(|f| ws.info(f).loaded);
     }
@@ -454,17 +456,24 @@ fn tool_snippet(args: &Value) -> Result<Value, String> {
     if let Some(list) = args["globals"].as_array() {
         config.globals.extend(list.iter().filter_map(|g| g.as_str().map(str::to_string)));
     }
-    let ox = args["ox_lib"].as_bool().unwrap_or(false);
-    if ox {
-        config.globals.extend(["locale", "SetInterval", "ClearInterval"].map(String::from));
+    let mut named: Vec<String> = args["plugins"].as_array().into_iter().flatten().filter_map(|n| n.as_str().map(String::from)).collect();
+    // The older flags for two of them.
+    for (flag, name) in [("ox_lib", "ox_lib"), ("ai_lib", "ai-lib")] {
+        if args[flag].as_bool() == Some(true) && !named.iter().any(|n| n == name) {
+            named.push(name.into());
+        }
     }
-    let ai = args["ai_lib"].as_bool().unwrap_or(false);
-    if ai {
-        config.globals.insert("aiLib".into());
+    let known = cfx_lua_ide::plugin::builtin_names();
+    if let Some(bad) = named.iter().find(|n| !known.contains(&n.as_str())) {
+        return Err(format!("unknown plugin `{bad}`; built-in: {}", known.join(", ")));
+    }
+    for n in &named {
+        config.globals.extend(cfx_lua_ide::plugin::import_globals(n));
     }
     let parse = cfx_lua_ide::parse(code);
     let names = cfx_lua_ide::names(&parse, code);
-    let ctx = Context { side, ox_lib: ox, ai_lib: ai, config: &config, ..Default::default() };
+    let named: Vec<&str> = named.iter().map(String::as_str).collect();
+    let ctx = Context { side, active: cfx_lua_ide::plugin::Active::named(&named), config: &config, ..Default::default() };
     let lints = cfx_lua_ide::lint::lint(&parse, code, &names, &ctx);
     let index = LineIndex::new(code);
     let file = PathBuf::from("snippet.lua");
@@ -591,7 +600,8 @@ fn with_folder<T>(args: &Value, f: impl FnOnce(&Path, &mut Workspace) -> Result<
             if scanned.len() >= MAX_SCANNED {
                 scanned.remove(0);
             }
-            let ws = Workspace::scan(std::slice::from_ref(&folder));
+            let mut ws = Workspace::scan(std::slice::from_ref(&folder));
+            crate::config::use_plugins(&mut ws, &crate::config::load_for(&folder));
             scanned.push(Scanned { folder: folder.clone(), stamp, ws });
             scanned.len() - 1
         }
@@ -743,10 +753,12 @@ fn tool_resource(args: &Value) -> Result<Value, String> {
     }
     if given.is_file() {
         let info = ws.info(&given);
+        let active = ws.active_plugins(&given);
         out["file"] = json!({
             "side": side_name(info.side),
             "loaded": info.loaded,
-            "oxLib": info.ox_lib,
+            "oxLib": active.has("ox_lib"),
+            "plugins": active.names(),
             "globalsUnknown": info.globals_unknown,
             "globalsDefined": ws.globals_of(&given),
         });
@@ -827,6 +839,13 @@ mod tests {
         assert_eq!(s["fixedText"], "local ped = cache.ped\nprint(ped, Config)\n");
         let r = call("lint_snippet", json!({ "code": "local p = PlayerPedId()\nprint(p)\n", "side": "server" }));
         assert_eq!(r["structuredContent"]["diagnostics"][0]["code"], "fivem/wrong-side-native");
+        // `plugins` names any built-in plugin: its rules and its files' globals.
+        let code = "local ped = PlayerPedId()\nprint(ped, ESX, MySQL, noop)\n";
+        let r = call("lint_snippet", json!({ "code": code, "plugins": ["ox_lib", "es_extended", "oxmysql"] }));
+        let codes: Vec<_> = r["structuredContent"]["diagnostics"].as_array().unwrap().iter().map(|d| d["code"].as_str().unwrap().to_string()).collect();
+        assert_eq!(codes, ["ox/cache-ped"], "{r}");
+        let r = call("lint_snippet", json!({ "code": code, "plugins": ["nope"] }));
+        assert_eq!(r["isError"], true);
         let r = call("native", json!({ "name": "GetEntityCoords" }));
         // A GTA V client native and a CFX server one share the name.
         let entries = r["structuredContent"]["entries"].as_array().unwrap().clone();

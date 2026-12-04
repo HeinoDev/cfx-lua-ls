@@ -107,7 +107,7 @@ fn luals_diagnostics() {
     let path = root.join("test.lua");
     // Every rule on, as LuaLS's test turns every file status to `Any!`.
     let mut config = LintConfig::default();
-    for (code, _) in RULES {
+    for (code, _) in RULES.iter() {
         config.severity.insert(code.to_string(), Some(Severity::Warning));
     }
     let ours: BTreeSet<&str> = RULES.iter().map(|(c, _)| *c).collect();

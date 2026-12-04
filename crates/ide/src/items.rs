@@ -23,46 +23,6 @@ pub struct ItemAt {
     pub closed: bool,
 }
 
-/// Functions by their full name, with the position of the item argument.
-const CALLS: &[(&str, usize)] = &[
-    ("tgiCore.addItem", 1),
-    ("tgiCore.removeItem", 1),
-    ("tgiCore.getItemByName", 1),
-    ("tgiCore.addItemToStash", 1),
-    ("tgiCore.removeItemFromStash", 1),
-    ("tgiCore.getStashItemByName", 1),
-    ("tgiCore.itemName", 0),
-    ("tgiCore.CreateUseableItem", 0),
-    ("tgiCore.search", 2),
-    ("QBCore.Functions.CreateUseableItem", 0),
-    ("QBCore.Functions.HasItem", 0),
-    ("ESX.RegisterUsableItem", 0),
-];
-
-/// ESX player methods (`xPlayer.addInventoryItem('bread', 1)`), item first.
-const ESX_PLAYER: &[&str] = &["addInventoryItem", "removeInventoryItem", "getInventoryItem", "canCarryItem", "hasItem"];
-
-/// qb-core player functions (`Player.Functions.AddItem('bread', 1)`), item first.
-const QB_PLAYER: &[&str] = &["AddItem", "RemoveItem", "GetItemByName", "HasItem"];
-
-/// Inventories whose exports take item names.
-const INVENTORIES: &[&str] = &["ox_inventory", "tgiann-inventory", "qb-inventory"];
-
-/// Their exports: name, item position on the server and on the client.
-const EXPORTS: &[(&str, Option<usize>, Option<usize>)] = &[
-    ("AddItem", Some(1), None),
-    ("RemoveItem", Some(1), None),
-    ("CanCarryItem", Some(1), None),
-    ("GetItem", Some(1), None),
-    ("GetItemByName", Some(1), None),
-    ("GetItemCount", Some(1), Some(0)),
-    ("HasItem", Some(1), Some(0)),
-    ("Search", Some(2), Some(1)),
-];
-
-/// Calls that also take a table of items (names as values or as keys).
-const LISTS: &[&str] = &["HasItem", "GetItemCount", "Search", "QBCore.Functions.HasItem"];
-
 /// A local variable (the player objects come from `local xPlayer = ...`).
 fn is_local(names: &Names, n: &SyntaxNode) -> bool {
     n.kind() == NAME_EXPR && matches!(name_target(names, n.text_range()), Some(Target::Decl(_)))
@@ -81,35 +41,40 @@ fn item_position(
         CALL_EXPR => {
             let callee = call.first_child().filter(|c| matches!(c.kind(), NAME_EXPR | INDEX_EXPR))?;
             let full = &text[callee.text_range()];
-            if let Some((_, at)) = CALLS.iter().find(|(n, _)| *n == full) {
-                return Some((*at, LISTS.contains(&full)));
+            // Item calls and inventory exports come from the plugins (`crate::plugin`).
+            if let Some(&found) = ws.plugins().data.item_calls.get(full) {
+                return Some(found);
             }
             let field = crate::lint::field_name(&callee)?;
             let base = callee.first_child()?;
             let method = field.text();
-            // The player is in a local (`local xPlayer = ESX.GetPlayerFromId(src)`);
-            // a resource that defines such a method itself (es_extended, qb-core,
-            // a market's `self.Functions.RemoveItem`) means its own.
-            let esx = ESX_PLAYER.contains(&method) && is_local(names, &base);
-            let qb = QB_PLAYER.contains(&method)
-                && crate::lint::field_name(&base).is_some_and(|f| f.text() == "Functions")
-                && base.first_child().is_some_and(|p| is_local(names, &p));
-            ((esx || qb) && !ws.defines_item_method(file, method)).then_some((0, method == "HasItem"))
+            // The plugins' `itemMethods`: the object is a local (`local xPlayer =
+            // ...`) or a field of one (`Player.Functions`); a resource that defines
+            // such a method itself (the framework, a market's
+            // `self.Functions.RemoveItem`) means its own.
+            let spec = ws.plugins().data.item_methods.get(method)?.iter().find(|m| match &m.field {
+                None => is_local(names, &base),
+                Some(f) => {
+                    crate::lint::field_name(&base).is_some_and(|t| t.text() == f) && base.first_child().is_some_and(|p| is_local(names, &p))
+                }
+            })?;
+            (!ws.defines_item_method(file, method)).then_some((spec.arg, spec.list))
         }
         METHOD_CALL_EXPR => {
             let receiver = call.first_child()?;
             let res = exports_resource(text, names, &receiver)?;
-            if !INVENTORIES.iter().any(|i| i.eq_ignore_ascii_case(&res)) || !ws.has_resource(&res) {
+            let exports = ws.plugins().data.inventories.get(&res.to_lowercase())?;
+            if !ws.has_resource(&res) {
                 return None;
             }
             let method = method_name(call)?;
-            let (_, server, client) = EXPORTS.iter().find(|(n, ..)| *n == method.text())?;
+            let e = exports.get(method.text())?;
             let at = match side {
-                FileSide::Server => *server,
-                FileSide::Client => *client,
+                FileSide::Server => e.server,
+                FileSide::Client => e.client,
                 _ => None,
             }?;
-            Some((at, LISTS.contains(&method.text())))
+            Some((at, e.list))
         }
         _ => None,
     }

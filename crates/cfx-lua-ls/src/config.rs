@@ -25,6 +25,8 @@ pub(crate) struct Diagnostics {
     group_status: std::collections::HashMap<String, bool>,
     forced_severity: std::collections::HashSet<String>,
     forced_status: std::collections::HashSet<String>,
+    /// The JSON plugins `cfx.plugins` names: (path, text).
+    pub(crate) plugins: Vec<(String, String)>,
 }
 
 impl Default for Diagnostics {
@@ -39,6 +41,7 @@ impl Default for Diagnostics {
             group_status: Default::default(),
             forced_severity: Default::default(),
             forced_status: Default::default(),
+            plugins: Vec::new(),
         }
     }
 }
@@ -348,16 +351,53 @@ pub(crate) fn luarc(folders: &[PathBuf]) -> Option<(PathBuf, Value)> {
     })
 }
 
-/// `.luarc.json` settings, then the client's `Lua` section.
+/// `.luarc.json` settings, then the client's `Lua` section, with the text of
+/// the JSON plugins they name (`cfx.plugins`).
 pub(crate) fn load(folders: &[PathBuf], client: Option<&Value>) -> Diagnostics {
     let mut d = Diagnostics { folders: folders.to_vec(), ..Diagnostics::default() };
-    if let Some((_, v)) = luarc(folders) {
+    let mut paths = Vec::new();
+    if let Some((path, v)) = luarc(folders) {
         apply(&mut d, &v);
+        plugin_paths(&v, path.parent(), &mut paths);
     }
     if let Some(v) = client {
         apply(&mut d, v);
+        plugin_paths(v, folders.first().map(PathBuf::as_path), &mut paths);
     }
+    d.plugins = paths
+        .iter()
+        .filter_map(|p| match std::fs::read_to_string(p) {
+            Ok(text) => Some((p.display().to_string(), text)),
+            Err(e) => {
+                eprintln!("cfx-lua-ls: plugin {}: {e}", p.display());
+                None
+            }
+        })
+        .collect();
     d
+}
+
+/// Puts the settings' plugins in force in a workspace; what is wrong with them
+/// goes to the log.
+pub(crate) fn use_plugins(ws: &mut cfx_lua_ide::workspace::Workspace, d: &Diagnostics) {
+    for e in ws.set_plugins(&d.plugins) {
+        eprintln!("cfx-lua-ls: plugin {e}");
+    }
+}
+
+/// `cfx.plugins`: JSON plugin files (`docs/PLUGINS.md`), relative to `base` (the
+/// `.luarc.json`'s folder, or the first workspace folder for client settings).
+fn plugin_paths(v: &Value, base: Option<&Path>, out: &mut Vec<PathBuf>) {
+    for p in get(v, "cfx", "plugins").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str) {
+        let path = Path::new(p);
+        let full = match base {
+            Some(b) if path.is_relative() => b.join(path),
+            _ => path.to_path_buf(),
+        };
+        if !out.contains(&full) {
+            out.push(full);
+        }
+    }
 }
 
 /// Settings for a path outside an editor session: the nearest `.luarc.json` in it
@@ -458,5 +498,15 @@ mod tests {
         assert!(!d.lint.lua_name_patterns);
         apply(&mut d, &serde_json::json!({ "doc.regengine": "lua" }));
         assert!(d.lint.lua_name_patterns);
+    }
+
+    #[test]
+    fn plugins_are_named_relative_to_the_luarc() {
+        let base = std::env::temp_dir().join("srv");
+        let other = std::env::temp_dir().join("other.json");
+        let mut out = Vec::new();
+        plugin_paths(&serde_json::json!({ "cfx.plugins": ["plugins/mine.json", other.to_str().unwrap()] }), Some(&base), &mut out);
+        plugin_paths(&serde_json::json!({ "cfx": { "plugins": ["plugins/mine.json"] } }), Some(&base), &mut out);
+        assert_eq!(out, [base.join("plugins/mine.json"), other]);
     }
 }

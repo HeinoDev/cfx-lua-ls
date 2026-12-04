@@ -196,9 +196,9 @@ impl Manifest {
         self.dynamic || self.side(rel) != FileSide::Unknown || self.files.iter().any(|p| glob(p, rel))
     }
 
-    /// Whether `@ox_lib/init.lua` is loaded for files of that side.
-    pub fn loads_ox_lib(&self, side: FileSide) -> bool {
-        let has = |list: &[String]| list.iter().any(|p| p.eq_ignore_ascii_case("@ox_lib/init.lua"));
+    /// Whether an `@res/file` import is loaded for files of that side.
+    pub fn loads_import(&self, entry: &str, side: FileSide) -> bool {
+        let has = |list: &[String]| list.iter().any(|p| p.eq_ignore_ascii_case(entry));
         let shared = has(&self.shared);
         match side {
             FileSide::Client => shared || has(&self.client),
@@ -309,7 +309,7 @@ mod tests {
         assert_eq!(m.side("client/sub/x.lua"), FileSide::Unknown);
         assert_eq!(m.side("server/sub/x.lua"), FileSide::Server);
         assert_eq!(m.side("other.lua"), FileSide::Unknown);
-        assert!(m.loads_ox_lib(FileSide::Client) && m.loads_ox_lib(FileSide::Server));
+        assert!(m.loads_import("@ox_lib/init.lua", FileSide::Client) && m.loads_import("@ox_lib/init.lua", FileSide::Server));
         assert_eq!(m.dependencies, ["ox_lib"]);
         assert_eq!(m.game(), Game::Gta5);
         assert!(!m.dynamic);

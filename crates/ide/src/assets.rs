@@ -7,6 +7,7 @@
 //! not a model (weapons, components and sounds are hashed the same way); inside
 //! a model position it is.
 
+use crate::plugin::Plugins;
 use crate::selection::token_at;
 use crate::workspace::Workspace;
 use crate::{Parse, TextRange, TextSize};
@@ -272,24 +273,6 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("SpecialAbilityUnlock", &[(0, Model)]),
     ("TaskVehicleDriveToCoord", &[(7, Model)]),
     ("WouldEntityBeOccluded", &[(0, Model)]),
-    // Framework helpers.
-    ("lib.requestModel", &[(0, Model)]),
-    ("ESX.Game.SpawnObject", &[(0, Model)]),
-    ("ESX.Game.SpawnLocalObject", &[(0, Model)]),
-    ("ESX.Game.SpawnVehicle", &[(0, Model)]),
-    ("ESX.Game.SpawnLocalVehicle", &[(0, Model)]),
-    ("ESX.OneSync.SpawnVehicle", &[(0, Model)]),
-    ("ESX.OneSync.SpawnObject", &[(0, Model)]),
-    ("ESX.OneSync.SpawnPed", &[(0, Model)]),
-    ("ESX.OneSync.SpawnPedInVehicle", &[(0, Model)]),
-    // `(model, cb, ...)` on the client, `(source, model, ...)` on the server.
-    ("QBCore.Functions.SpawnVehicle", &[(0, Model), (1, Model)]),
-    ("QBCore.Functions.CreateVehicle", &[(1, Model)]),
-    ("QBCore.Functions.CreateAutomobile", &[(1, Model)]),
-    ("QBCore.Functions.LoadModel", &[(0, Model)]),
-    ("tgiCore.RequestModel", &[(0, Model)]),
-    ("tgiCore.spawnVehicle", &[(0, Model)]),
-    ("tgiCore.GetVehicleModelStats", &[(0, Model)]),
     // Weapons: natives with a weapon, component, ammo type or pickup hash.
     ("AddAmmoToPed", &[(1, W)]),
     ("AddAmmoToPedByType", &[(1, A)]),
@@ -380,9 +363,6 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("ShootSingleBulletBetweenCoordsIgnoreEntity", &[(8, W)]),
     ("ShootSingleBulletBetweenCoordsIgnoreEntityNew", &[(8, W)]),
     ("ToggleUsePickupsForPlayer", &[(1, P)]),
-    ("lib.requestWeaponAsset", &[(0, W)]),
-    ("ESX.GetWeapon", &[(0, W)]),
-    ("ESX.GetWeaponLabel", &[(0, W)]),
     // The FiveM docs' game references: controls, blips, markers, colours, ...
     ("DisableControlAction", &[(1, CONTROL)]),
     ("EnableControlAction", &[(1, CONTROL)]),
@@ -463,7 +443,6 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("HasAnimDictLoaded", &[(0, Dict)]),
     ("RemoveAnimDict", &[(0, Dict)]),
     ("DoesAnimDictExist", &[(0, Dict)]),
-    ("lib.requestAnimDict", &[(0, Dict)]),
     ("GetAnimDuration", &[(0, Dict), (1, Clip)]),
     ("FindAnimEventPhase", &[(0, Dict), (1, Clip)]),
     ("TaskPlayAnim", &[(1, Dict), (2, Clip)]),
@@ -501,22 +480,6 @@ const ASKING: &[&str] = &[
     "IsVehicleWeaponDisabled",
     "CanUseWeaponOnParachute",
     "DoesPickupOfTypeExistInArea",
-];
-
-/// ESX player methods that take a weapon name first (`xPlayer.addWeapon('WEAPON_PISTOL', 50)`).
-const ESX_WEAPON_METHODS: &[&str] = &[
-    "addWeapon",
-    "removeWeapon",
-    "hasWeapon",
-    "getWeapon",
-    "addWeaponAmmo",
-    "removeWeaponAmmo",
-    "updateWeaponAmmo",
-    "setWeaponTint",
-    "getWeaponTint",
-    "addWeaponComponent",
-    "removeWeaponComponent",
-    "hasWeaponComponent",
 ];
 
 /// Calls whose result compared with a hash is a weapon (`GetSelectedPedWeapon(ped) == `WEAPON_UNARMED``).
@@ -586,13 +549,17 @@ fn call_of<'a>(arg: &SyntaxNode, text: &'a str) -> Option<(SyntaxNode, &'a str, 
     Some((call, &text[callee.text_range()], index))
 }
 
-fn roles(callee: &str) -> Option<&'static [(usize, AssetRole)]> {
+/// The arguments of a call that name an asset: the natives', then the plugins'
+/// calls (`assetCalls`) and methods on any object (`assetMethods`).
+fn roles<'a>(plugins: &'a Plugins, callee: &str) -> Option<&'a [(usize, AssetRole)]> {
     if let Some((_, r)) = CALLS.iter().find(|(n, _)| *n == callee) {
         return Some(r);
     }
-    // `xPlayer.addWeapon(...)`: any local or field holding an ESX player.
+    if let Some(r) = plugins.data.asset_calls.get(callee) {
+        return Some(r);
+    }
     let (_, method) = callee.rsplit_once('.')?;
-    ESX_WEAPON_METHODS.contains(&method).then_some(&[(0, W)])
+    plugins.data.asset_methods.get(method).map(Vec::as_slice)
 }
 
 /// A string anywhere that is the game's weapon, component, ammo or pickup name.
@@ -614,13 +581,13 @@ fn loose_weapon(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
 
 /// What the token `t` (a string, backtick hash or number) names, if it is such
 /// a literal.
-fn classify(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
-    placed(t, text).or_else(|| loose_weapon(t, text))
+fn classify(plugins: &Plugins, t: &SyntaxToken, text: &str) -> Option<AssetAt> {
+    placed(plugins, t, text).or_else(|| loose_weapon(t, text))
 }
 
 /// What a literal in a known position (a call table's argument, a model field,
 /// a comparison) names.
-fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
+fn placed(plugins: &Plugins, t: &SyntaxToken, text: &str) -> Option<AssetAt> {
     let (mut content, mut form) = match t.kind() {
         STRING => (string_content(t)?.0, Form::Plain),
         HASH_STRING => (string_content(t)?.0, Form::Hashed),
@@ -666,7 +633,7 @@ fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
         Some(AssetAt { role, name: text[content].to_string(), content, dict, checked, hash, loose: false })
     };
     if let Some((call, callee, index)) = at_call {
-        let table = roles(callee)?;
+        let table = roles(plugins, callee)?;
         let role = table.iter().find(|(i, _)| *i == index).map(|(_, r)| *r)?;
         let literal_of = |role: AssetRole| {
             let at = table.iter().find(|(_, r)| *r == role).map(|(i, _)| *i)?;
@@ -743,7 +710,7 @@ fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
 }
 
 /// The model, dict or clip name being typed or pointed at.
-pub fn asset_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
+pub fn asset_at(plugins: &Plugins, parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
     let root = parse.syntax();
     let at = token_at(&root, offset);
     // A number has no quote: its first digit is in it (`5` is hovered there).
@@ -753,13 +720,13 @@ pub fn asset_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> 
             && (start < offset || (start == offset && t.kind() == NUMBER))
             && offset <= t.text_range().end()
     })?;
-    let a = classify(&t, text)?;
+    let a = classify(plugins, &t, text)?;
     (offset <= a.content.end()).then_some(a)
 }
 
 /// An empty argument of a call that takes a numeric game reference
 /// (`SetBlipSprite(blip, |)`): offered for completion before a number is typed.
-pub fn reference_slot_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
+pub fn reference_slot_at(plugins: &Plugins, parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
     let root = parse.syntax();
     let mut t = token_at(&root, offset).left_biased()?;
     while t.kind() == WHITESPACE {
@@ -775,7 +742,7 @@ pub fn reference_slot_at(parse: &Parse, text: &str, offset: TextSize) -> Option<
     }
     let call = args.parent().filter(|c| c.kind() == CALL_EXPR)?;
     let callee = call.first_child().filter(|c| matches!(c.kind(), NAME_EXPR | INDEX_EXPR))?;
-    let (_, role) = roles(&text[callee.text_range()])?.iter().find(|(i, _)| *i == index)?;
+    let (_, role) = roles(plugins, &text[callee.text_range()])?.iter().find(|(i, _)| *i == index)?;
     let AssetRole::Ref(kind) = role else { return None };
     kind.numeric().then(|| AssetAt {
         role: *role,
@@ -828,7 +795,7 @@ pub fn format_code_at(parse: &Parse, text: &str, offset: TextSize) -> Option<For
 }
 
 /// Every closed model, dict and clip name a file writes in those positions.
-pub fn asset_args(parse: &Parse, text: &str) -> Vec<AssetAt> {
+pub fn asset_args(plugins: &Plugins, parse: &Parse, text: &str) -> Vec<AssetAt> {
     parse
         .syntax()
         .descendants_with_tokens()
@@ -838,7 +805,7 @@ pub fn asset_args(parse: &Parse, text: &str) -> Vec<AssetAt> {
             NUMBER => true,
             _ => false,
         })
-        .filter_map(|t| classify(&t, text))
+        .filter_map(|t| classify(plugins, &t, text))
         .collect()
 }
 
@@ -1119,7 +1086,7 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
     let mut model_hints: HashMap<String, Option<String>> = HashMap::new();
     let mut stream_models: Option<Vec<(&str, usize)>> = None;
     let mut weapon_hints: HashMap<String, Option<String>> = HashMap::new();
-    for a in asset_args(parse, text) {
+    for a in asset_args(ws.plugins(), parse, text) {
         if a.name.is_empty() || !a.checked {
             continue;
         }
@@ -1223,7 +1190,7 @@ mod tests {
 
     fn all(src: &str) -> Vec<(AssetRole, String, Option<String>)> {
         let p = crate::parse(src);
-        asset_args(&p, src).into_iter().map(|a| (a.role, a.name, a.dict)).collect()
+        asset_args(Plugins::builtin(), &p, src).into_iter().map(|a| (a.role, a.name, a.dict)).collect()
     }
 
     #[test]
@@ -1275,7 +1242,7 @@ mod tests {
         let src =
             "if GetEntityModel(v) == `x` or IsVehicleModel(v, `y`) or IsModelValid('z') then CreateVehicle('w') end";
         let p = crate::parse(src);
-        let checked: Vec<(String, bool)> = asset_args(&p, src).into_iter().map(|a| (a.name, a.checked)).collect();
+        let checked: Vec<(String, bool)> = asset_args(Plugins::builtin(), &p, src).into_iter().map(|a| (a.name, a.checked)).collect();
         assert_eq!(checked, [("x".into(), false), ("y".into(), false), ("z".into(), false), ("w".into(), true)]);
         assert_eq!(all("if joaat('bus') ~= GetEntityModel(v) then end"), vec![(Model, "bus".into(), None)]);
         // Never equal: not taken for a model.
@@ -1286,7 +1253,7 @@ mod tests {
             vec![(Model, "adder".into(), None), (Model, "prop_a".into(), None), (W, "weapon_pistol".into(), None)]
         );
         let p = crate::parse("local t = { model = 'iphone', vehicle = `adder` }");
-        let checked: Vec<(String, bool)> = asset_args(&p, "local t = { model = 'iphone', vehicle = `adder` }")
+        let checked: Vec<(String, bool)> = asset_args(Plugins::builtin(), &p, "local t = { model = 'iphone', vehicle = `adder` }")
             .into_iter()
             .map(|a| (a.name, a.checked))
             .collect();
@@ -1298,7 +1265,7 @@ mod tests {
         let src = "CreateObject(-1234, 0)\nCreateObject(0x7B, 0)\nRequestModel(123)\nlocal t = { model = 5 }\nGetAnimDuration(5, 'c')";
         let p = crate::parse(src);
         let got: Vec<(String, Option<u32>, bool)> =
-            asset_args(&p, src).into_iter().filter(|a| a.role == Model).map(|a| (a.name, a.hash, a.checked)).collect();
+            asset_args(Plugins::builtin(), &p, src).into_iter().filter(|a| a.role == Model).map(|a| (a.name, a.hash, a.checked)).collect();
         assert_eq!(
             got,
             [
@@ -1318,7 +1285,7 @@ mod tests {
         let src = "GiveWeaponToPed(ped, `WEAPON_PISTL`, 1)\nGiveWeaponComponentToPed(ped, 'WEAPON_PISTOL', 'COMPONENT_PISTOL_CLIP_02')\nSetPedAmmoByType(ped, `AMMO_PISTL`, 1)\nCreatePickup(`PICKUP_HEALTH_STANDARD`, 0, 0, 0)\nHasPedGotWeapon(ped, `WEAPON_PISTL`)\nxPlayer.addWeapon('WEAPON_SMGG', 50)\nlocal cfg = { weapon = 'WEAPON_CARBINERIFLE' }\nif GetSelectedPedWeapon(ped) == -1569615261 then end\n";
         let p = crate::parse(src);
         let got: Vec<(AssetRole, String, bool, bool)> =
-            asset_args(&p, src).into_iter().map(|a| (a.role, a.name, a.checked, a.loose)).collect();
+            asset_args(Plugins::builtin(), &p, src).into_iter().map(|a| (a.role, a.name, a.checked, a.loose)).collect();
         assert_eq!(
             got,
             [
@@ -1402,9 +1369,9 @@ mod tests {
     fn a_number_is_found_from_its_first_digit() {
         let src = "SetBlipColour(blip, 5)";
         let p = crate::parse(src);
-        let a = asset_at(&p, src, TextSize::from(20)).expect("at the digit");
+        let a = asset_at(Plugins::builtin(), &p, src, TextSize::from(20)).expect("at the digit");
         assert_eq!(a.name, "5");
-        assert!(asset_at(&p, src, TextSize::from(19)).is_none());
+        assert!(asset_at(Plugins::builtin(), &p, src, TextSize::from(19)).is_none());
     }
 
     const LONG: &str =
@@ -1456,13 +1423,13 @@ mod tests {
     fn at_cursor() {
         let src = "RequestAnimDict('amb@wo')";
         let p = crate::parse(src);
-        let a = asset_at(&p, src, TextSize::from(20)).unwrap();
+        let a = asset_at(Plugins::builtin(), &p, src, TextSize::from(20)).unwrap();
         assert_eq!((a.role, a.name.as_str()), (Dict, "amb@wo"));
-        assert!(asset_at(&p, src, TextSize::from(5)).is_none());
+        assert!(asset_at(Plugins::builtin(), &p, src, TextSize::from(5)).is_none());
         // Unterminated string while typing.
         let src = "TaskPlayAnim(ped, 'amb@wo', 'id";
         let p = crate::parse(src);
-        let a = asset_at(&p, src, TextSize::from(src.len() as u32)).unwrap();
+        let a = asset_at(Plugins::builtin(), &p, src, TextSize::from(src.len() as u32)).unwrap();
         assert_eq!((a.role, a.name.as_str(), a.dict.as_deref()), (Clip, "id", Some("amb@wo")));
     }
 }

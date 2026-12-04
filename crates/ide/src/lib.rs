@@ -19,6 +19,9 @@ mod inlay;
 pub mod luacats;
 mod luapat;
 pub mod manifest;
+pub mod plugin;
+pub use plugin::callback_prefix;
+mod plugins;
 pub mod workspace;
 mod names;
 mod selection;
@@ -29,7 +32,7 @@ mod util;
 
 pub use cfx_lua_syntax::{LuaVersion, Parse, TextRange, TextSize, parse};
 pub use assist::{
-    CALLBACK_PREFIX, CompleteOptions, Completion, CompletionKind, Completions, EventAt, FileCtx, Hover, ShowWord, Signature, SignatureHelp, api_definition, complete, complete_with, event_at,
+    CompleteOptions, Completion, CompletionKind, Completions, EventAt, FileCtx, Hover, ShowWord, Signature, SignatureHelp, api_definition, complete, complete_with, event_at,
     hover, hover_with, signature_help,
 };
 pub use diagnostics::{Diagnostic, MAX_DIAGNOSTICS, syntax_diagnostics};

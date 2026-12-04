@@ -1133,30 +1133,28 @@ impl Builder<'_> {
                 _ => {}
             }
         }
-        // ai-lib's events and callbacks; a callback travels as the net event
-        // `aicore:cb:<name>` (ai-lib's wire format, the TypeScript lib's too).
+        // A system's event functions (`aiLib.onClientEvent`); a callback
+        // travels as the net event `<callback prefix><name>`.
         if callee.kind() == INDEX_EXPR
-            && let Some(root) = callee.first_child().filter(|r| r.kind() == NAME_EXPR && &self.text[r.text_range()] == "aiLib")
+            && let Some(root) = callee.first_child().filter(|r| r.kind() == NAME_EXPR)
             && root.first_token().is_some_and(|t| is_global(self.names, t.text_range()))
+            && let Some(call) = crate::plugin::event_call(callee_text)
             && let Some(name) = first_string.clone()
         {
-            let callback = format!("{}{name}", crate::assist::CALLBACK_PREFIX);
-            match callee_text.strip_prefix("aiLib.").unwrap_or("") {
-                f @ ("onClientEvent" | "onServerEvent") => {
-                    if let Some(rowan::NodeOrToken::Node(v)) = a.get(1) {
-                        let r = self.reference(v, 0);
-                        self.api.event_handlers.push((name.clone(), r, f == "onClientEvent"));
-                    }
-                    self.api.events_handled.push((name, first_offset));
+            let event = if call.callback { format!("{}{name}", crate::plugin::callback_prefix()) } else { name };
+            if call.handler {
+                if !call.callback
+                    && let Some(rowan::NodeOrToken::Node(v)) = a.get(1)
+                {
+                    let r = self.reference(v, 0);
+                    self.api.event_handlers.push((event.clone(), r, call.sender_first));
                 }
-                "onClientCallback" | "onServerCallback" => self.api.events_handled.push((callback, first_offset)),
-                f @ ("triggerServerCallback" | "triggerClientCallback" | "callAction") => {
-                    if f != "triggerClientCallback" && !self.api.server_bound.contains(&callback) {
-                        self.api.server_bound.push(callback.clone());
-                    }
-                    self.api.events_triggered.push((callback, first_offset));
+                self.api.events_handled.push((event, first_offset));
+            } else {
+                if call.server_bound && !self.api.server_bound.contains(&event) {
+                    self.api.server_bound.push(event.clone());
                 }
-                _ => {}
+                self.api.events_triggered.push((event, first_offset));
             }
         }
         // `wrapper('Name', value)`: a function whose name says export.

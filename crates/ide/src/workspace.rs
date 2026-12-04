@@ -6,10 +6,10 @@
 //! both) and through the manifest's `@resource/file.lua` imports. Closed files keep
 //! only this summary, never a tree.
 
-mod items;
+pub(crate) mod items;
 mod load_order;
-mod locale;
-mod query;
+pub(crate) mod locale;
+pub(crate) mod query;
 #[cfg(test)]
 pub(crate) use query::distance;
 mod ts;
@@ -118,7 +118,7 @@ struct FileEntry {
     uses: HashSet<String>,
     escrow: bool,
     api: FileApi,
-    locale: locale::Facts,
+    facts: crate::plugin::PluginFacts,
     items: items::Facts,
     load: load_order::Facts,
 }
@@ -310,6 +310,8 @@ pub struct Workspace {
     /// `fivem/load-order` results per (resource, server side), built on first use;
     /// reset when a file or a manifest changes.
     load_order: std::sync::Mutex<HashMap<(usize, bool), std::sync::Arc<load_order::Results>>>,
+    /// The plugins in force (`crate::plugin`).
+    plugins: std::sync::Arc<crate::plugin::Plugins>,
 }
 
 /// A `.ydr`, `.yft` or `.ycd` file a resource streams.
@@ -350,26 +352,12 @@ pub struct FileInfo {
     pub side: FileSide,
     pub game: Game,
     pub resource: Option<String>,
-    pub ox_lib: bool,
     pub globals_unknown: bool,
     pub manifest: bool,
     /// The resource's manifest loads the file (always true outside resources).
     pub loaded: bool,
 }
 
-/// Globals these files are known to define, added to what the workspace's copy
-/// shows (and used alone when the resource is not in the workspace). ox_lib's
-/// `locale` comes from a module `init.lua` loads when the manifest asks for it.
-const KNOWN_IMPORTS: &[(&str, &[&str])] = &[
-    ("@ox_lib/init.lua", &["lib", "cache", "locale", "SetInterval", "ClearInterval", "noop", "require"]),
-    ("@ai-lib/init.lua", &["aiLib"]),
-    ("@oxmysql/lib/mysql.lua", &["MySQL"]),
-    ("@es_extended/imports.lua", &["ESX"]),
-    ("@es_extended/locale.lua", &["_U", "_", "Translate", "TranslateCap", "Locales"]),
-    ("@qb-core/shared/locale.lua", &["Locale"]),
-    ("@qbx_core/modules/lib.lua", &["qbx"]),
-    ("@qbx_core/modules/playerdata.lua", &["QBX"]),
-];
 
 /// A TypeScript source by its name (`.ts`, `.tsx`, `.mts`, `.cts`).
 fn is_ts(name: &str) -> bool {
@@ -445,7 +433,7 @@ struct Summary {
     /// Loads Lua code at run time (`load`, `require`, `lib.load`, `lib.require`):
     /// files its manifest does not list may still run.
     loader: bool,
-    locale: locale::Facts,
+    facts: crate::plugin::PluginFacts,
     items: items::Facts,
     load: load_order::Facts,
 }
@@ -458,7 +446,7 @@ fn summarize(text: &str) -> Summary {
             escrow: true,
             loader: false,
             api: FileApi::default(),
-            locale: locale::Facts::default(),
+            facts: crate::plugin::PluginFacts::default(),
             items: items::Facts::default(),
             load: load_order::Facts::default(),
         };
@@ -466,12 +454,10 @@ fn summarize(text: &str) -> Summary {
     let parse = crate::parse(text);
     let names = crate::names(&parse, text);
     let uses = global_uses(text, &names);
-    let loader = uses.contains("load")
-        || uses.contains("require")
-        || text.contains("lib.load(")
-        || text.contains("lib.require(");
+    // `load` / `require`, or a plugin's loader (`Plugin::loads_code`).
+    let loader = uses.contains("load") || uses.contains("require") || crate::plugins::ALL.iter().any(|p| p.loads_code(text));
     let api = crate::api::file_api(&parse, text, &names);
-    let locale = locale::Facts::read(text, &parse.syntax());
+    let facts = crate::plugin::PluginFacts::read(text, &parse.syntax());
     let items = items::Facts::read(text, &parse.syntax());
     let load = load_order::Facts::read(&parse.syntax(), text, &names);
     Summary {
@@ -480,7 +466,7 @@ fn summarize(text: &str) -> Summary {
         escrow: false,
         loader,
         api,
-        locale,
+        facts,
         items,
         load,
     }
@@ -706,14 +692,15 @@ impl Workspace {
     }
 
     fn insert(&mut self, path: &Path, s: Summary) {
-        let Summary { globals, uses, escrow, loader, api, locale, items, load } = s;
+        let Summary { globals, uses, escrow, loader, api, facts, items, load } = s;
         self.load_order = Default::default();
         let k = key(path);
         let old = self.files.remove(&k);
         if let Some(old) = &old {
             self.forget(&k, &old.api);
         }
-        if old.map_or(items != items::Facts::default(), |o| o.items != items) {
+        // Item lists are plugin facts.
+        if old.map_or(items != items::Facts::default() || facts != crate::plugin::PluginFacts::default(), |o| o.items != items || o.facts != facts) {
             self.item_index = Default::default();
         }
         for n in api.classes.iter().map(|c| &c.name).chain(api.class_binds.iter().map(|(_, c)| c)) {
@@ -761,7 +748,7 @@ impl Workspace {
             side = r.manifest.side(&rel);
         }
         self.files
-            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, locale, items, load });
+            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, facts, items, load });
     }
 
     /// A deleted file; `true` when other files' diagnostics may change. A deleted
@@ -778,7 +765,7 @@ impl Workspace {
         let Some(e) = self.files.remove(&k) else { return false };
         self.load_order = Default::default();
         self.forget(&k, &e.api);
-        if e.items != items::Facts::default() {
+        if e.items != items::Facts::default() || e.facts != crate::plugin::PluginFacts::default() {
             self.item_index = Default::default();
         }
         if let Some(id) = e.resource {
@@ -939,12 +926,53 @@ impl Workspace {
                     || e.uses != s.uses
                     || e.escrow != s.escrow
                     || !e.api.same_shape(&s.api)
-                    || e.locale != s.locale
+                    || e.facts != s.facts
                     || e.items != s.items
                     || !e.load.same_shape(&s.load)
             });
         self.insert(path, s);
         changed
+    }
+
+    /// The plugins in force.
+    pub fn plugins(&self) -> &crate::plugin::Plugins {
+        &self.plugins
+    }
+
+    /// Puts the built-in plugins and the user's JSON plugins (a label, the text)
+    /// in force; returns what was wrong with the latter.
+    pub fn set_plugins(&mut self, user: &[(String, String)]) -> Vec<String> {
+        let (plugins, errors) = crate::plugin::Plugins::with_user(user);
+        self.plugins = std::sync::Arc::new(plugins);
+        self.load_order = Default::default();
+        errors
+    }
+
+    /// Whether a file of the workspace handles an event (`AddEventHandler`,
+    /// `RegisterNetEvent` with a handler...).
+    pub(crate) fn handles_event(&self, event: &str) -> bool {
+        self.files.values().any(|e| e.api.events_handled.iter().any(|(e, _)| e == event))
+    }
+
+    /// The built-in plugins active for a file.
+    pub fn active_plugins(&self, path: &Path) -> crate::plugin::Active {
+        self.active_plugins_for(path, &self.info(path))
+    }
+
+    pub(crate) fn active_plugins_for(&self, path: &Path, info: &FileInfo) -> crate::plugin::Active {
+        crate::plugins::ALL
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| p.active(self, path, info))
+            .fold(crate::plugin::Active::default(), |a, (i, _)| a.with(i))
+    }
+
+    /// Whether the file's manifest loads an `@res/file` import for the file's side.
+    pub(crate) fn loads_import(&self, path: &Path, entry: &str) -> bool {
+        let Some(e) = self.files.get(&key(path)) else { return false };
+        let Some(id) = e.resource else { return false };
+        let r = &self.resources[id];
+        r.manifest.loads_import(entry, r.manifest.side(&e.rel))
     }
 
     pub fn info(&self, path: &Path) -> FileInfo {
@@ -954,7 +982,6 @@ impl Workspace {
                 side: FileSide::Unknown,
                 game: Game::Gta5,
                 resource: None,
-                ox_lib: false,
                 globals_unknown: false,
                 manifest: is_manifest(path),
                 loaded: true,
@@ -966,7 +993,6 @@ impl Workspace {
             side,
             game: r.manifest.game(),
             resource: Some(r.name.clone()),
-            ox_lib: r.manifest.loads_ox_lib(side) || r.name.eq_ignore_ascii_case("ox_lib"),
             globals_unknown: r.escrow || r.manifest.dynamic || imports_unknown,
             manifest: is_manifest(path),
             loaded: is_manifest(path) || r.loader || r.manifest.loads(rel) || self.imported(&r.name, rel),
@@ -1135,10 +1161,9 @@ impl Workspace {
             .filter(|p| p.starts_with('@'))
             .map(|p| {
                 let lower = p.to_lowercase();
-                let known: Option<HashSet<String>> = KNOWN_IMPORTS
-                    .iter()
-                    .find(|(f, _)| *f == lower)
-                    .map(|(_, names)| names.iter().map(|n| n.to_string()).collect());
+                // What the plugins know a file defines, added to what the workspace's
+                // copy shows (and used alone when the resource is not here).
+                let known: Option<HashSet<String>> = self.plugins.data.imports.get(&lower).cloned();
                 let found = match (known, self.import_globals(p)) {
                     (Some(mut k), Some(w)) => {
                         k.extend(w);
@@ -1146,7 +1171,7 @@ impl Workspace {
                     }
                     (k, w) => k.or(w),
                 };
-                let startup = self.ox_startup_globals(p);
+                let startup = self.startup_globals(p);
                 match found {
                     Some(mut k) => {
                         k.extend(startup);
@@ -1159,9 +1184,10 @@ impl Workspace {
             .collect()
     }
 
-    /// The globals the module v2 files ox_lib's `init.lua` requires at start define (`Class`), for the
-    /// workspace's copy of the resource an `@res/init.lua` entry names; empty for any other entry.
-    fn ox_startup_globals(&self, entry: &str) -> HashSet<String> {
+    /// The globals the files an `@res/init.lua` entry runs at start define
+    /// (`Plugin::init_runs`: ox_lib's `Class`), for the workspace's copy of the
+    /// resource; empty for any other entry.
+    fn startup_globals(&self, entry: &str) -> HashSet<String> {
         let mut out = HashSet::new();
         let Some((res, file)) = entry[1..].split_once('/') else { return out };
         let Some(&id) = self.by_name.get(&res.to_lowercase()) else { return out };
@@ -1169,7 +1195,7 @@ impl Workspace {
             return out;
         }
         let rr = &self.resources[id];
-        for path in ox_startup_module_paths(&rr.root) {
+        for path in crate::plugins::ALL.iter().flat_map(|p| p.init_runs(&rr.root)) {
             if let Some(e) = self.files.get(&key(&rr.root.join(path))).filter(|e| !e.escrow) {
                 out.extend(e.globals.iter().cloned());
             }
@@ -1290,21 +1316,6 @@ const MANIFEST_RULES: &[&str] = &[
 ];
 
 /// The files under a resource folder, relative with `/`, in their real case.
-/// The files ox_lib's `require.lua` loads at start in every resource that loads `init.lua` (`require 'Ox.Class'`
-/// -> `modules/Class.lua`), read from the resource's own `require.lua`; empty when it has none.
-pub(crate) fn ox_startup_module_paths(root: &Path) -> Vec<String> {
-    let Ok(text) = std::fs::read_to_string(root.join("require.lua")) else { return Vec::new() };
-    let mut out = Vec::new();
-    for line in text.lines().map(str::trim).filter(|l| !l.starts_with("--")) {
-        let Some(rest) = line.strip_prefix("require") else { continue };
-        let rest = rest.trim_start().trim_start_matches('(').trim_start();
-        let Some(quote) = rest.chars().next().filter(|c| *c == '\'' || *c == '"') else { continue };
-        let Some(name) = rest[1..].split(quote).next().and_then(|n| n.strip_prefix("Ox.")) else { continue };
-        out.push(format!("modules/{}.lua", name.replace('.', "/")));
-    }
-    out
-}
-
 pub(crate) fn resource_files(root: &Path) -> Vec<String> {
     const MAX: usize = 50_000;
     fn go(dir: &Path, rel: &str, out: &mut Vec<String>) {
@@ -1428,8 +1439,8 @@ pub fn lint_file(
         side: info.side,
         game: info.game,
         resource: info.resource.as_deref(),
-        ox_lib: info.ox_lib,
-        ai_lib: !info.manifest && ws.uses_ai_lib(path),
+        active: ws.active_plugins_for(path, &info),
+        plugins: ws.plugins(),
         defined_elsewhere: &defined,
         used_elsewhere: &used,
         globals_unknown: info.globals_unknown,
@@ -1564,7 +1575,7 @@ Fields.number('z')
         let client = root.join("app/client.lua");
         let server = root.join("app/server.lua");
         let info = ws.info(&client);
-        assert_eq!((info.side, info.ox_lib, info.globals_unknown), (FileSide::Client, true, false));
+        assert_eq!((info.side, ws.active_plugins(&client).has("ox_lib"), info.globals_unknown), (FileSide::Client, true, false));
         assert_eq!(info.resource.as_deref(), Some("app"));
         assert!(ws.defined_elsewhere(&client, "Config"));
         assert!(ws.defined_elsewhere(&client, "Shared"));

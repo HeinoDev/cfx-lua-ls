@@ -5,7 +5,7 @@
 //! watcher; `vehicle` / `weapon` are `false` (not `0` or the unarmed hash) when
 //! there is none. Rewrites are offered only where the value is the same.
 
-use super::{Fix, Linter};
+use crate::lint::{Fix, Linter};
 use crate::manifest::FileSide;
 use cfx_lua_syntax::SyntaxKind::*;
 use cfx_lua_syntax::SyntaxNode;
@@ -24,7 +24,7 @@ fn is_self_ped(l: &Linter, expr: &SyntaxNode) -> bool {
 }
 
 pub(super) fn node(l: &mut Linter, n: &SyntaxNode) {
-    if !l.ctx.ai_lib || l.ctx.side != FileSide::Client || n.kind() != CALL_EXPR {
+    if !l.ctx.active.has("ai-lib") || l.ctx.side != FileSide::Client || n.kind() != CALL_EXPR {
         return;
     }
     let r = n.text_range();
