@@ -755,7 +755,7 @@ impl Workspace {
     /// manifest rescans the workspace (resource ids would shift otherwise).
     pub fn remove(&mut self, path: &Path) -> bool {
         if is_manifest(path) {
-            *self = Workspace::scan_with(&self.folders, &self.library);
+            self.rescan();
             return true;
         }
         if is_ts(&path.to_string_lossy()) {
@@ -833,7 +833,7 @@ impl Workspace {
         let changed: Vec<&Path> = after.iter().filter(|(p, s)| before.get(*p) != Some(*s)).map(|(p, _)| *p).collect();
         let gone: Vec<&Path> = before.keys().filter(|p| !after.contains_key(*p)).copied().collect();
         if changed.iter().chain(&gone).any(|p| is_manifest(p)) {
-            *self = Workspace::scan_with(&self.folders, &self.library);
+            self.rescan();
             return;
         }
         for p in gone {
@@ -938,6 +938,16 @@ impl Workspace {
         // A Lua item list a JSON plugin names, as the editor has it.
         let list = !self.plugins.data.item_lists.is_empty() && self.update_item_text(path, Some(text));
         changed || list
+    }
+
+    /// Scans the folders again, keeping the plugins in force.
+    fn rescan(&mut self) {
+        let plugins = self.plugins.clone();
+        *self = Workspace::scan_with(&self.folders, &self.library);
+        self.plugins = plugins;
+        if !self.plugins.data.item_lists.is_empty() {
+            self.reread_user_lists();
+        }
     }
 
     /// The plugins in force.

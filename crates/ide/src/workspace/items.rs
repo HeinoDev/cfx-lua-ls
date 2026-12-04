@@ -208,9 +208,9 @@ fn sql_items(text: &str) -> Vec<Item> {
 fn read_items(text: &str, reader: &Reader) -> Option<(Vec<Item>, bool)> {
     match reader {
         Reader::Plugin(p) => crate::plugins::ALL[*p].read_item_file(text).map(|i| (i, false)),
-        // A list the plugin names but the text does not show turns the rule
-        // off rather than report every name.
-        Reader::User(source) => Some(user_list(text, source).unwrap_or((Vec::new(), true))),
+        // A list the plugin names but the text does not show (or shows empty,
+        // filled later by code) turns the rule off rather than report every name.
+        Reader::User(source) => Some(user_list(text, source).filter(|(items, _)| !items.is_empty()).unwrap_or((Vec::new(), true))),
         Reader::Sql => Some((sql_items(text), false)),
     }
 }

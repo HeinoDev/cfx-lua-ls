@@ -2904,6 +2904,23 @@ QBShared.Items = { ['fish'] = { label = 'Fish' } }
         assert!(hits(&ws).is_empty());
         ws.update(&root.join("my-inv/shared/list.lua"), "Shared = {}\nShared.Items = { bread = {} }\n");
         assert_eq!(hits(&ws), ["nope"]);
+        // A list filled by code after an empty literal turns the rule off.
+        ws.update(&root.join("my-inv/shared/list.lua"), "Shared = {}
+Shared.Items = {}
+Shared.Items['bread'] = {}
+");
+        assert!(hits(&ws).is_empty());
+        ws.update(&root.join("my-inv/shared/list.lua"), "Shared = {}
+Shared.Items = { bread = {} }
+");
+        // A manifest deleted rescans the workspace; the plugin's lists stay.
+        write(&root, "other/fxmanifest.lua", "server_script 'x.lua'
+");
+        ws.update(&root.join("other/fxmanifest.lua"), "server_script 'x.lua'
+");
+        std::fs::remove_file(root.join("other/fxmanifest.lua")).unwrap();
+        assert!(ws.remove(&root.join("other/fxmanifest.lua")));
+        assert_eq!(hits(&ws), ["nope"]);
         // A list not where the plugin says turns the rule off.
         assert!(ws.set_plugins(&[("my-core.json".into(), plugin("records"))]).is_empty());
         assert!(hits(&ws).is_empty());
