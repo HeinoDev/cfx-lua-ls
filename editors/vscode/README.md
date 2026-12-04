@@ -60,6 +60,8 @@ QBCore, Qbox and ESX. Written in Rust.
 
 ![Passing the client's price into exports.ox_inventory:AddItem is flagged as you type](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/security.gif)
 
+![Hovering joaat('WEAPON_PISTOL_MK2') and a flashlight component shows their in-game labels and hashes; -1569615261 next to GetSelectedPedWeapon reads as WEAPON_UNARMED; completion of weapon_carb offers the carbine rifles](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/weapons.gif)
+
 ![Hovering IsControlJustPressed's 38 shows INPUT_PICKUP on E; SetBlipSprite's 357 shows the garage blip's picture; ~INPUT_CONTEXT~ and ~y~ in a help text show their key and colour; completion inside SetBlipColour lists the colours by name and the 5 it inserts hovers as Yellow](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/game-refs.gif)
 
 ![Hovering an animation dictionary shows it comes from GTA V with 3 clips; the clip idle_e is flagged with "did you mean idle_a", and completion lists idle_a, idle_b and idle_c](https://raw.githubusercontent.com/TGIANN/cfx-lua-ls/main/docs/images/asset-names.gif)

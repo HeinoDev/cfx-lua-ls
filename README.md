@@ -161,6 +161,8 @@ An empty argument (`SetBlipSprite(blip, |`) lists the ids by name. A radio
 station, a zone compared with `GetNameOfZone(...)`, or a key mapping a letter
 or two off a listed one is a warning with a "did you mean".
 
+![Hovering joaat('WEAPON_PISTOL_MK2') and a flashlight component shows their in-game labels and hashes; -1569615261 next to GetSelectedPedWeapon reads as WEAPON_UNARMED; completion of weapon_carb offers the carbine rifles](docs/images/weapons.gif)
+
 ![Hovering IsControlJustPressed's 38 shows INPUT_PICKUP on E; SetBlipSprite's 357 shows the garage blip's picture; ~INPUT_CONTEXT~ and ~y~ in a help text show their key and colour; completion inside SetBlipColour lists the colours by name and the 5 it inserts hovers as Yellow](docs/images/game-refs.gif)
 
 **Item names checked against your inventory.** The item given to
