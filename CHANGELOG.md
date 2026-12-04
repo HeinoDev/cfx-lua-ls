@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.8.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.7.0...v1.8.0) (2026-12-04)
+
+
+### New Features
+
+* **lint:** ask about a missing addon resource for numbered model names ([daf6882](https://github.com/TGIANN/cfx-lua-ls/commit/daf68826532264575821ce3a2761bdba2d539b71))
+* **lint:** check data_file paths and vehicles.meta models against the resource ([8ee5ed9](https://github.com/TGIANN/cfx-lua-ls/commit/8ee5ed9b980cbb7068c1c55fb9ae239e9cfc7caf))
+* **lint:** check item names in inventory calls against the workspace's item lists ([18a971a](https://github.com/TGIANN/cfx-lua-ls/commit/18a971a9773707a2f45cc79366418785e79d8eea))
+* **lint:** FiveM game references: controls, blips, markers, colours, radio stations, zones and key mappings ([a547281](https://github.com/TGIANN/cfx-lua-ls/commit/a547281df7fefae24be365ffde6c613f32073317))
+* **lint:** read models in backticks, spawn helpers, model comparisons and config fields ([017eb02](https://github.com/TGIANN/cfx-lua-ls/commit/017eb02717c58913af71345578ebf8ca961edae8))
+* **lint:** report translation keys one language of the resource lacks ([7a37d2b](https://github.com/TGIANN/cfx-lua-ls/commit/7a37d2bfb408d3475b3e79f07d290dd04e1ad6eb))
+* **lint:** weapon, component, ammo and pickup names: hover, completion and fivem/unknown-weapon ([bcb2eeb](https://github.com/TGIANN/cfx-lua-ls/commit/bcb2eebcb809279d8ed5551f5f60fabdd70238ca))
+
+
+### Bug Fixes
+
+* **lint:** read reference ids by value, drop build-dependent radio indexes, radio and key mapping near misses as hints ([71dcc31](https://github.com/TGIANN/cfx-lua-ls/commit/71dcc31aef9201883581d6e5c4b5a387729b2d5b))
+* **lsp:** hover and complete a number from its first digit ([095d02c](https://github.com/TGIANN/cfx-lua-ls/commit/095d02c27cc651a506d7d48c252861bbe1e1691f))
+* **lsp:** keep a game reference hover off names that are not plain identifiers ([74edc5f](https://github.com/TGIANN/cfx-lua-ls/commit/74edc5f60469cdcafac470c0ee84166ed6f2b41f))
+* **lsp:** leave true, false and nil to the grammar's constant colour ([d9d51c3](https://github.com/TGIANN/cfx-lua-ls/commit/d9d51c3d492bb8edf7949fc119216e8f2e601070))
+
 ## [1.7.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.6.1...v1.7.0) (2026-12-03)
 
 

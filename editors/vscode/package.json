@@ -2,7 +2,7 @@
   "name": "cfx-lua-ls",
   "displayName": "CfxLua Language Server",
   "description": "Lua language server and linter for FiveM: fxmanifest sides, natives, exports, events, ox_lib, QBCore, Qbox and ESX. Fast and light, written in Rust.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "publisher": "tgiann",
   "license": "MIT",
   "icon": "images/icon.png",
