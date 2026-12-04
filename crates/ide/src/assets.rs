@@ -740,9 +740,11 @@ fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
 pub fn asset_at(parse: &Parse, text: &str, offset: TextSize) -> Option<AssetAt> {
     let root = parse.syntax();
     let at = token_at(&root, offset);
-    let t = [at.clone().left_biased(), at.right_biased()].into_iter().flatten().find(|t| {
+    // A number has no quote: its first digit is in it (`5` is hovered there).
+    let t = [at.clone().right_biased(), at.left_biased()].into_iter().flatten().find(|t| {
+        let start = t.text_range().start();
         matches!(t.kind(), STRING | HASH_STRING | NUMBER)
-            && t.text_range().start() < offset
+            && (start < offset || (start == offset && t.kind() == NUMBER))
             && offset <= t.text_range().end()
     })?;
     let a = classify(&t, text)?;
@@ -1386,6 +1388,15 @@ mod tests {
             "{found:?}"
         );
         assert!(found[1].2.contains("`ALAMO` does"), "{}", found[1].2);
+    }
+
+    #[test]
+    fn a_number_is_found_from_its_first_digit() {
+        let src = "SetBlipColour(blip, 5)";
+        let p = crate::parse(src);
+        let a = asset_at(&p, src, TextSize::from(20)).expect("at the digit");
+        assert_eq!(a.name, "5");
+        assert!(asset_at(&p, src, TextSize::from(19)).is_none());
     }
 
     const LONG: &str =
