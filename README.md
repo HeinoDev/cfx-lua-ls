@@ -56,6 +56,7 @@
 |---|---|
 | VS Code | [Marketplace](https://marketplace.visualstudio.com/items?itemName=tgiann.cfx-lua-ls), or `ext install tgiann.cfx-lua-ls` in Quick Open |
 | Cursor, VSCodium, Windsurf | [Open VSX](https://open-vsx.org/extension/tgiann/cfx-lua-ls): search for **CfxLua Language Server** |
+| Zed | the dev extension in [editors/zed](editors/zed/README.md) |
 | any LSP editor | download `cfx-lua-ls` from [Releases](https://github.com/TGIANN/cfx-lua-ls/releases) and run `cfx-lua-ls lsp` (stdio) |
 | from source | `cargo build --release` |
 

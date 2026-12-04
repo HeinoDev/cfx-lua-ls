@@ -1,0 +1,11 @@
+id = "cfx-lua-ls"
+name = "CfxLua Language Server"
+version = "1.8.0"
+schema_version = 1
+authors = ["TGIANN"]
+description = "Lua language server and linter for FiveM: fxmanifest sides, natives, exports, events, ox_lib, QBCore, Qbox and ESX."
+repository = "https://github.com/TGIANN/cfx-lua-ls"
+
+[language_servers.cfx-lua-ls]
+name = "CfxLua Language Server"
+languages = ["Lua"]
