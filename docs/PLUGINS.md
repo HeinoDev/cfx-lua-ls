@@ -54,6 +54,13 @@ server's log (the `check` command prints it).
       "Search": { "server": 2, "client": 1, "list": true }
     }
   },
+  "itemLists": {
+    "my-inventory": [
+      { "file": "data/items.json", "json": "records" },
+      { "file": "shared/items.lua", "table": "Shared.Items" },
+      { "file": "data/weapons.lua" }
+    ]
+  },
   "netArgSinks": ["grantCash", "setRank"]
 }
 ```
@@ -65,12 +72,12 @@ server's log (the `check` command prints it).
 | `imports` | `@resource/file.lua` -> the globals it defines. Added to what the workspace's copy of the file shows, and used alone when that resource is not in the workspace. An import whose globals are unknown turns `undefined-global` off for the files that load it; once a plugin names them, other unknown names there are reported, so list every global the file defines. |
 | `itemCalls` | A call path as written (`MyCore.giveItem`) -> the item name's argument (0 = first). `{ "arg": n, "list": true }` when a table of names is accepted too. `fivem/unknown-item` checks the names there, and hover and completion offer the workspace's items. |
 | `inventories` | An inventory resource -> its exports that take an item name: the argument on the server and on the client side (leave a side out when it has none), and `list` as above. Read only when the resource is in the workspace. |
+| `itemLists` | A resource -> the files that hold its item list. A `.json` file: the object at the key path `json` (`a.b`; left out: the whole file), its keys the item names, or an array of objects with a `name`; `label` (a string, or one per language) and `weight` are read. A `.lua` file: the table literal it returns, or with `table` the one it assigns to that name (`Shared.Items`); its keys are the names, `label` and `weight` are read. The files are read from the workspace, a Lua list also as you type. A list that is not where the plugin says, or has a key the text does not show, turns `fivem/unknown-item` off rather than report every name. |
 | `netArgSinks` | Method or function names (any case) that give a player money, items, weapons, a job or permissions: `fivem/unchecked-net-arg` reports a server net event parameter passed into one unread. |
 
-The item lists themselves (`tgiann-inventory/data/items.json`, ox_inventory's
-`data/items.lua`, `QBShared.Items`) are read by the built-in plugins from the
-workspace, and an SQL `INSERT INTO items` by the core; a JSON plugin cannot add
-a list reader yet.
+The built-in plugins read the lists of the systems they know
+(`tgiann-inventory/data/items.json`, ox_inventory's `data/items.lua`,
+`QBShared.Items`), and the core an SQL `INSERT INTO items`.
 
 What a JSON plugin cannot do yet: rules that need logic (ox_lib's `cache.*`
 suggestions, ai-lib's handlers, the player-object checks of ESX and QB) are

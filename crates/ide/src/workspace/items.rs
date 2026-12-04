@@ -1,5 +1,6 @@
 //! Inventory items: the lists the plugins read (`Plugin::item_lists`,
-//! `Plugin::item_files`), the items ESX resources insert with SQL, and the
+//! `Plugin::item_files`, a JSON plugin's `itemLists`), the items ESX
+//! resources insert with SQL, and the
 //! player item methods a resource defines itself. `fivem/unknown-item`
 //! checks the names item calls give against them.
 
@@ -121,15 +122,27 @@ impl Facts {
     }
 }
 
-/// Items a JSON or SQL file defines.
+/// Who reads an item file.
+#[derive(Debug, Clone, PartialEq)]
+enum Reader {
+    /// A built-in plugin's own list (its place in `plugins::ALL`).
+    Plugin(usize),
+    /// A list a JSON plugin names (`itemLists`).
+    User(crate::plugin::ListSource),
+    /// An SQL file that inserts items.
+    Sql,
+}
+
+/// Items a JSON, SQL or Lua file defines, read from the file itself.
 #[derive(Debug, Clone)]
 pub(super) struct ItemFile {
     resource: usize,
     rel: String,
-    /// The plugin whose own list the file is (its place in `plugins::ALL`);
-    /// `None` for SQL.
-    reader: Option<usize>,
+    reader: Reader,
     items: Vec<Item>,
+    /// The list has a key the text does not show, or is not where its plugin
+    /// says: no index.
+    computed: bool,
 }
 
 /// The values of an SQL tuple `('a', 'B', 1)`, from just after its `(`; the
@@ -190,17 +203,76 @@ fn sql_items(text: &str) -> Vec<Item> {
     out
 }
 
-fn read_item_file(root: &Path, rel: &str, reader: Option<usize>) -> Option<Vec<Item>> {
-    let text = std::fs::read_to_string(root.join(rel)).ok()?;
+/// The items of a file's text, and whether its list has a key the text does
+/// not show.
+fn read_items(text: &str, reader: &Reader) -> Option<(Vec<Item>, bool)> {
     match reader {
-        Some(p) => crate::plugins::ALL[p].read_item_file(&text),
-        None => Some(sql_items(&text)),
+        Reader::Plugin(p) => crate::plugins::ALL[*p].read_item_file(text).map(|i| (i, false)),
+        // A list the plugin names but the text does not show turns the rule
+        // off rather than report every name.
+        Reader::User(source) => Some(user_list(text, source).unwrap_or((Vec::new(), true))),
+        Reader::Sql => Some((sql_items(text), false)),
     }
 }
 
-/// The plugin whose own item list `rel` is in a resource named `resource`.
-fn list_reader(resource: &str, rel: &str) -> Option<usize> {
-    crate::plugins::ALL.iter().position(|p| p.item_files(resource).iter().any(|f| f.eq_ignore_ascii_case(rel)))
+/// A JSON label: a string, or one per language (`en` first).
+fn json_label(r: &serde_json::Value) -> Option<String> {
+    let l = r.get("label")?;
+    l.as_str()
+        .or_else(|| l.get("en").and_then(|e| e.as_str()))
+        .or_else(|| l.as_object()?.values().find_map(|e| e.as_str()))
+        .map(str::to_string)
+}
+
+/// The list a JSON plugin names in a file (`itemLists`).
+fn user_list(text: &str, source: &crate::plugin::ListSource) -> Option<(Vec<Item>, bool)> {
+    use crate::plugin::ListSource;
+    match source {
+        ListSource::Json(path) => {
+            let whole: serde_json::Value = serde_json::from_str(text).ok()?;
+            let mut v = &whole;
+            for k in path.split('.').filter(|k| !k.is_empty()) {
+                v = v.get(k)?;
+            }
+            let item = |name: &str, r: &serde_json::Value| Item {
+                name: name.to_string(),
+                label: json_label(r),
+                weight: r.get("weight").and_then(|w| w.as_f64()),
+            };
+            let items = match v {
+                serde_json::Value::Object(m) => m.iter().map(|(n, r)| item(n, r)).collect(),
+                serde_json::Value::Array(a) => a.iter().map(|r| Some(item(r.get("name")?.as_str()?, r))).collect::<Option<Vec<_>>>()?,
+                _ => return None,
+            };
+            Some((items, false))
+        }
+        ListSource::Lua(table) => {
+            let parse = crate::parse(text);
+            let root = parse.syntax();
+            let value = match table {
+                None => root
+                    .children()
+                    .find(|c| c.kind() == BLOCK)?
+                    .children()
+                    .filter(|c| c.kind() == RETURN_STAT)
+                    .last()?
+                    .children()
+                    .find(|c| c.kind() == EXPR_LIST)?
+                    .first_child()?,
+                Some(name) => root.descendants().filter(|n| n.kind() == ASSIGN_STAT).find_map(|n| {
+                    let (targets, values) = assignment(&n)?;
+                    let at = targets.iter().position(|t| text[t.text_range()].split_whitespace().collect::<String>() == *name)?;
+                    values.get(at).cloned()
+                })?,
+            };
+            if value.kind() != TABLE_EXPR {
+                return None;
+            }
+            let mut items = Vec::new();
+            let ok = entries(text, &value, &mut items);
+            Some((items, ok.is_none()))
+        }
+    }
 }
 
 /// Every item name of the workspace (lower case), with where it is defined.
@@ -227,54 +299,83 @@ impl Workspace {
     /// Reads the item files of resources `ids` (at scan): the inventories' own
     /// lists (`Plugin::item_files`) and the `.sql` files the scan found.
     pub(super) fn read_item_files(&mut self, ids: &[usize], sql: &[PathBuf]) {
-        let mut wanted: Vec<(usize, String, Option<usize>)> = Vec::new();
+        let mut wanted: Vec<(usize, String, Reader)> = Vec::new();
         for &id in ids {
             let r = &self.resources[id];
             for (p, plugin) in crate::plugins::ALL.iter().enumerate() {
                 for f in plugin.item_files(&r.name) {
                     if r.root.join(f).is_file() {
-                        wanted.push((id, f.to_string(), Some(p)));
+                        wanted.push((id, f.to_string(), Reader::Plugin(p)));
                     }
+                }
+            }
+            for l in self.plugins.data.item_lists.get(&r.name.to_lowercase()).into_iter().flatten() {
+                if r.root.join(&l.file).is_file() {
+                    wanted.push((id, l.file.clone(), Reader::User(l.source.clone())));
                 }
             }
         }
         for p in sql {
             if let Some((id, rel)) = self.resource_of(p).filter(|(id, _)| ids.contains(id)) {
-                wanted.push((id, rel, None));
+                wanted.push((id, rel, Reader::Sql));
             }
         }
-        let read: Vec<(usize, String, Option<usize>, Vec<Item>)> = {
+        let read: Vec<ItemFile> = {
             use rayon::prelude::*;
             wanted
                 .into_par_iter()
-                .filter_map(|(id, rel, reader)| {
-                    let items = read_item_file(&self.resources[id].root, &rel, reader)?;
-                    (reader.is_some() || !items.is_empty()).then_some((id, rel, reader, items))
+                .filter_map(|(resource, rel, reader)| {
+                    let text = std::fs::read_to_string(self.resources[resource].root.join(&rel)).ok()?;
+                    let (items, computed) = read_items(&text, &reader)?;
+                    (reader != Reader::Sql || !items.is_empty()).then_some(ItemFile { resource, rel, reader, items, computed })
                 })
                 .collect()
         };
-        for (resource, rel, reader, items) in read {
-            let path = self.resources[resource].root.join(&rel);
-            self.item_files.insert(key(&path), ItemFile { resource, rel, reader, items });
+        for f in read {
+            let path = self.resources[f.resource].root.join(&f.rel);
+            self.item_files.insert(key(&path), f);
         }
         self.item_index = Default::default();
+    }
+
+    /// The JSON plugins changed: their lists read again.
+    pub(super) fn reread_user_lists(&mut self) {
+        self.item_files.retain(|_, f| !matches!(f.reader, Reader::User(_)));
+        let ids: Vec<usize> = (0..self.resources.len()).collect();
+        self.read_item_files(&ids, &[]);
+    }
+
+    /// Who reads `rel` of resource `resource` as an item file, if anyone.
+    fn list_reader(&self, resource: usize, rel: &str) -> Option<Reader> {
+        let name = &self.resources[resource].name;
+        if let Some(p) = crate::plugins::ALL.iter().position(|p| p.item_files(name).iter().any(|f| f.eq_ignore_ascii_case(rel))) {
+            return Some(Reader::Plugin(p));
+        }
+        let lists = self.plugins.data.item_lists.get(&name.to_lowercase());
+        if let Some(l) = lists.into_iter().flatten().find(|l| l.file.eq_ignore_ascii_case(rel)) {
+            return Some(Reader::User(l.source.clone()));
+        }
+        rel.to_ascii_lowercase().ends_with(".sql").then_some(Reader::Sql)
     }
 
     /// A JSON or SQL file created, changed (`exists`) or deleted; `true` when the
     /// items changed.
     pub fn update_item_file(&mut self, path: &Path, exists: bool) -> bool {
+        let text = if exists { std::fs::read_to_string(path).ok() } else { None };
+        self.update_item_text(path, text.as_deref())
+    }
+
+    /// An item file's text (`None`: deleted), from the disk or the editor;
+    /// `true` when the items changed.
+    pub(super) fn update_item_text(&mut self, path: &Path, text: Option<&str>) -> bool {
         let Some((resource, rel)) = self.resource_of(path) else { return false };
-        let r = &self.resources[resource];
-        let reader = list_reader(&r.name, &rel);
-        if reader.is_none() && !rel.to_ascii_lowercase().ends_with(".sql") {
-            return false;
-        }
-        let items = if exists { read_item_file(&r.root, &rel, reader) } else { None };
+        let Some(reader) = self.list_reader(resource, &rel) else { return false };
+        let read = text.and_then(|t| read_items(t, &reader));
         let k = key(path);
-        let changed = match items.filter(|i| reader.is_some() || !i.is_empty()) {
-            Some(items) => {
-                let new = ItemFile { resource, rel, reader, items };
-                let same = self.item_files.get(&k).is_some_and(|old| old.items == new.items);
+        let changed = match read.filter(|(items, _)| reader != Reader::Sql || !items.is_empty()) {
+            Some((items, computed)) => {
+                let new = ItemFile { resource, rel, reader, items, computed };
+                let same = self.item_files.get(&k).is_some_and(|old| old.items == new.items && old.computed == new.computed);
                 self.item_files.insert(k, new);
                 !same
             }
@@ -303,7 +404,7 @@ impl Workspace {
         for p in crate::plugins::ALL {
             p.item_lists(self, &mut lists);
         }
-        if lists.computed {
+        if lists.computed || self.item_files.values().any(|f| f.computed) {
             return None;
         }
         // In file order, as the files sort; one file's lists in plugin order.
@@ -313,11 +414,11 @@ impl Workspace {
             index.lists.push(from.clone());
         }
         let mut item_files: Vec<_> = self.item_files.values().collect();
-        item_files.sort_by_key(|f| (f.reader.is_none(), f.resource, f.rel.clone()));
+        item_files.sort_by_key(|f| (f.reader == Reader::Sql, f.resource, f.rel.clone()));
         for f in item_files {
             let from = format!("{}/{}", self.resources[f.resource].name, f.rel);
             add(&mut index, &f.items, &from);
-            if f.reader.is_some() {
+            if f.reader != Reader::Sql {
                 index.lists.push(from);
             }
         }

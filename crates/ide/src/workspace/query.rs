@@ -2859,6 +2859,64 @@ QBShared.Items = { ['fish'] = { label = 'Fish' } }
     }
 
     #[test]
+    fn a_json_plugin_names_item_lists() {
+        let root = std::env::temp_dir().join(format!("cfx-lists-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let hits = |ws: &Workspace| {
+            let text = std::fs::read_to_string(root.join("shop/s.lua")).unwrap();
+            let p = crate::parse(&text);
+            let n = crate::names(&p, &text);
+            crate::workspace::lint_file(ws, &root.join("shop/s.lua"), &p, &text, &n, &crate::lint::LintConfig::default())
+                .into_iter()
+                .filter(|l| l.code == "fivem/unknown-item")
+                .map(|l| text[l.range].to_string())
+                .collect::<Vec<_>>()
+        };
+        write(&root, "shop/fxmanifest.lua", "server_scripts { '@my-core/import.lua', 's.lua' }\n");
+        write(
+            &root,
+            "shop/s.lua",
+            "MyCore.giveItem(1, 'fish')\nMyCore.giveItem(1, 'bread')\nMyCore.giveItem(1, 'gun')\nMyCore.giveItem(1, 'nope')\n",
+        );
+        write(&root, "my-inv/fxmanifest.lua", "shared_scripts { 'shared/list.lua', 'data/weapons.lua' }\n");
+        write(&root, "my-inv/data/items.json", r#"{ "data": { "items": { "fish": { "label": { "en": "Fish" }, "weight": 100 } } } }"#);
+        write(&root, "my-inv/shared/list.lua", "Shared = {}\nShared.Items = { ['bread'] = { label = 'Bread' } }\n");
+        write(&root, "my-inv/data/weapons.lua", "return { gun = { label = 'Gun' } }\n");
+        let plugin = |json_path: &str| {
+            format!(
+                r#"{{ "format": 1, "imports": {{ "@my-core/import.lua": ["MyCore"] }}, "itemCalls": {{ "MyCore.giveItem": 1 }},
+                "itemLists": {{ "my-inv": [
+                    {{ "file": "data/items.json", "json": "{json_path}" }},
+                    {{ "file": "shared/list.lua", "table": "Shared.Items" }},
+                    {{ "file": "data/weapons.lua" }} ] }} }}"#
+            )
+        };
+        let mut ws = Workspace::scan(std::slice::from_ref(&root));
+        // No list in the workspace: nothing is checked.
+        assert!(hits(&ws).is_empty());
+        assert!(ws.set_plugins(&[("my-core.json".into(), plugin("data.items"))]).is_empty());
+        assert_eq!(hits(&ws), ["nope"]);
+        let index = ws.item_index().unwrap();
+        assert_eq!(index.items["fish"].0.label.as_deref(), Some("Fish"));
+        assert_eq!(index.lists, ["my-inv/data/items.json", "my-inv/data/weapons.lua", "my-inv/shared/list.lua"]);
+        // The Lua list edited in the editor.
+        ws.update(&root.join("my-inv/shared/list.lua"), "Shared = {}\nShared.Items = { bread = {}, nope = {} }\n");
+        assert!(hits(&ws).is_empty());
+        ws.update(&root.join("my-inv/shared/list.lua"), "Shared = {}\nShared.Items = { bread = {} }\n");
+        assert_eq!(hits(&ws), ["nope"]);
+        // A list not where the plugin says turns the rule off.
+        assert!(ws.set_plugins(&[("my-core.json".into(), plugin("records"))]).is_empty());
+        assert!(hits(&ws).is_empty());
+        // The plugin gone: so are its lists.
+        assert!(ws.set_plugins(&[]).is_empty());
+        assert!(ws.item_index().is_none());
+        // A wrong entry is reported.
+        let errors = ws.set_plugins(&[("bad.json".into(), r#"{ "format": 1, "itemLists": { "x": [ { "file": "a.lua", "json": "k" } ] } }"#.into())]);
+        assert_eq!(errors.len(), 1, "{errors:?}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn translation_keys_of_esx_qb_and_own_tables() {
         let root = std::env::temp_dir().join(format!("cfx-translate-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);

@@ -351,6 +351,25 @@ impl Active {
     }
 }
 
+/// An item list file a JSON plugin names (`itemLists`), in a resource.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ItemList {
+    /// The path relative to the resource, with `/`.
+    pub file: String,
+    pub source: ListSource,
+}
+
+/// Where in its file an item list is.
+#[derive(Debug, Clone, PartialEq)]
+pub enum ListSource {
+    /// A JSON file: the object (item name -> fields) or the array (objects
+    /// with a `name`) at this key path (`a.b`; empty: the whole file).
+    Json(String),
+    /// A Lua file: the table literal it returns (`None`) or assigns to this
+    /// name (`MyItems`, `Shared.Items`).
+    Lua(Option<String>),
+}
+
 /// An inventory export that takes an item name: its argument on each side, and
 /// whether a table of names is accepted too.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -369,6 +388,8 @@ pub struct Data {
     pub item_calls: HashMap<String, (usize, bool)>,
     /// Inventory resource (lowercase) -> export -> its item argument.
     pub inventories: HashMap<String, HashMap<String, ItemExport>>,
+    /// Resource (lowercase) -> the item list files JSON plugins name in it.
+    pub item_lists: HashMap<String, Vec<ItemList>>,
     /// Method names (lowercase) a server net event must not pass a client value to.
     pub net_arg_sinks: HashSet<String>,
     /// Calls that yield the running coroutine besides `Wait` and the `.await` /
@@ -563,6 +584,30 @@ fn read(out: &mut Data, label: &str, v: &Value, errors: &mut Vec<String>) {
                             continue;
                         }
                         table.insert(name.clone(), e);
+                    }
+                }
+            }
+            "itemLists" => {
+                for (resource, lists) in value.as_object().into_iter().flatten() {
+                    let shape = "{ \"file\": \"x.json\", \"json\": \"key.path\" } or { \"file\": \"x.lua\", \"table\": \"Name\" }";
+                    let Some(lists) = lists.as_array() else {
+                        bad(format!("itemLists.{resource}: a list of {shape}"));
+                        continue;
+                    };
+                    for l in lists {
+                        let file = l.get("file").and_then(Value::as_str).map(|f| f.replace('\\', "/"));
+                        let lower = file.as_deref().unwrap_or_default().to_ascii_lowercase();
+                        let source = match (l.get("json"), l.get("table")) {
+                            (None, None) if lower.ends_with(".json") => Some(ListSource::Json(String::new())),
+                            (Some(Value::String(p)), None) if lower.ends_with(".json") => Some(ListSource::Json(p.clone())),
+                            (None, None) if lower.ends_with(".lua") => Some(ListSource::Lua(None)),
+                            (None, Some(Value::String(t))) if lower.ends_with(".lua") => Some(ListSource::Lua(Some(t.clone()))),
+                            _ => None,
+                        };
+                        match (file, source) {
+                            (Some(file), Some(source)) => out.item_lists.entry(resource.to_lowercase()).or_default().push(ItemList { file, source }),
+                            _ => bad(format!("itemLists.{resource}: {shape}")),
+                        }
                     }
                 }
             }

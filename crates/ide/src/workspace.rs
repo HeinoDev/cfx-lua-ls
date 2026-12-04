@@ -762,7 +762,11 @@ impl Workspace {
             return self.update_ts(path);
         }
         let k = key(path);
-        let Some(e) = self.files.remove(&k) else { return false };
+        let list = self.item_files.remove(&k).is_some();
+        if list {
+            self.item_index = Default::default();
+        }
+        let Some(e) = self.files.remove(&k) else { return list };
         self.load_order = Default::default();
         self.forget(&k, &e.api);
         if e.items != items::Facts::default() || e.facts.has_items() {
@@ -931,7 +935,9 @@ impl Workspace {
                     || !e.load.same_shape(&s.load)
             });
         self.insert(path, s);
-        changed
+        // A Lua item list a JSON plugin names, as the editor has it.
+        let list = !self.plugins.data.item_lists.is_empty() && self.update_item_text(path, Some(text));
+        changed || list
     }
 
     /// The plugins in force.
@@ -943,8 +949,12 @@ impl Workspace {
     /// in force; returns what was wrong with the latter.
     pub fn set_plugins(&mut self, user: &[(String, String)]) -> Vec<String> {
         let (plugins, errors) = crate::plugin::Plugins::with_user(user);
+        let lists = plugins.data.item_lists != self.plugins.data.item_lists;
         self.plugins = std::sync::Arc::new(plugins);
         self.load_order = Default::default();
+        if lists {
+            self.reread_user_lists();
+        }
         errors
     }
 
