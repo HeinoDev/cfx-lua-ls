@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.11.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.10.0...v1.11.0) (2026-12-04)
+
+
+### New Features
+
+* Zed editor support ([#22](https://github.com/TGIANN/cfx-lua-ls/issues/22)) ([9d8319f](https://github.com/TGIANN/cfx-lua-ls/commit/9d8319f3ddaa6d0317394a93be1e43ff6f9a089e))
+* **zed:** own CfxLua language (tree-sitter-lua, the Lua extension's queries), so the Lua extension is not needed ([1c92225](https://github.com/TGIANN/cfx-lua-ls/commit/1c92225586d89dcd32a51ea288d6cef1382b519b))
+
+
+### Bug Fixes
+
+* **zed:** pass lsp settings and initialization options to the server; README names the Lua extension ([a28e7fe](https://github.com/TGIANN/cfx-lua-ls/commit/a28e7fe44f5bd46eb1c352c4a4ba911efd07c40a))
+
 ## [1.10.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.9.0...v1.10.0) (2026-12-04)
 
 

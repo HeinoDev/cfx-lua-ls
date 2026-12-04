@@ -31,7 +31,7 @@ checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
 
 [[package]]
 name = "cfx-lua-assets"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "miniz_oxide",
  "rayon",
@@ -39,7 +39,7 @@ dependencies = [
 
 [[package]]
 name = "cfx-lua-fmt"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "cfx-lua-syntax",
  "serde_json",
@@ -47,7 +47,7 @@ dependencies = [
 
 [[package]]
 name = "cfx-lua-ide"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "cfx-lua-assets",
  "cfx-lua-fmt",
@@ -60,7 +60,7 @@ dependencies = [
 
 [[package]]
 name = "cfx-lua-ls"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "cfx-lua-assets",
  "cfx-lua-fmt",
@@ -75,7 +75,7 @@ dependencies = [
 
 [[package]]
 name = "cfx-lua-syntax"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "rowan",
  "rustc-hash",
