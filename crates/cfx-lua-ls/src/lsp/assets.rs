@@ -4,7 +4,7 @@
 use super::{Document, Server, convert};
 use cfx_lua_assets::AssetType;
 use cfx_lua_assets::game::{WeaponKind, game};
-use cfx_lua_ide::assets::{AssetAt, AssetRole, FormatCode, RefKind};
+use cfx_lua_ide::assets::{AssetAt, AssetRole, FormatCode, RefKind, number_value};
 use cfx_lua_ide::items::ItemAt;
 use cfx_lua_ide::lint::Severity;
 
@@ -198,13 +198,12 @@ impl Server<'_> {
             (RefKind::Key, None) => return None,
             _ => kind.section().to_string(),
         };
-        let row = match kind {
-            RefKind::RadioIndex => g
-                .references(&section)
-                .iter()
-                .find(|(_, v)| v.rsplit('\t').next() == Some(name))
-                .map(|(k, v)| format!("{k}\t{v}")),
-            RefKind::Zone => g.reference(&section, name).map(str::to_string),
+        // An id is looked up by its value (`0x26` is control 38); a float or a
+        // negative number names nothing.
+        let id = if kind.numeric() { Some(number_value(name)?) } else { None };
+        let row = match (kind, id) {
+            (_, Some(id)) => g.reference(&section, &id.to_string()).map(str::to_string),
+            (RefKind::Zone, None) => g.reference(&section, name).map(str::to_string),
             _ => g.reference(&section, &name.to_ascii_uppercase()).map(str::to_string),
         };
         let Some(row) = row else {
@@ -251,8 +250,7 @@ impl Server<'_> {
             RefKind::HudColour => lines.push(format!("- `{}`: {}", col(0)?, col(2).unwrap_or_default())),
             RefKind::GamerTag | RefKind::Zone | RefKind::Key => lines.push(format!("- {}", col(0)?)),
             RefKind::ProfileSetting => lines.push(format!("- {}: {}", col(0).unwrap_or_default(), col(1)?)),
-            RefKind::RadioStation => lines.push(format!("- {} (index {})", col(0)?, col(1).unwrap_or_default())),
-            RefKind::RadioIndex => lines.push(format!("- `{}`: {}", col(0)?, col(1).unwrap_or_default())),
+            RefKind::RadioStation => lines.push(format!("- {}", col(0)?)),
             RefKind::KeyMapper => {}
             RefKind::DataFile => {
                 if let Some(t) = col(0) {
@@ -287,10 +285,6 @@ impl Server<'_> {
         for (key, value) in g.references(&section) {
             let first = value.split('\t').next().unwrap_or_default();
             let item = match kind {
-                RefKind::RadioIndex => {
-                    let index = value.rsplit('\t').next().unwrap_or_default().to_string();
-                    (key.to_string(), first.to_string(), index)
-                }
                 k if k.numeric() => {
                     let label = if first.is_empty() { key.to_string() } else { first.to_string() };
                     (label, key.to_string(), key.to_string())

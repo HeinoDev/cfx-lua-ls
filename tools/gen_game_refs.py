@@ -119,11 +119,11 @@ def profile_settings(text):
 
 
 def radio_stations(text):
-    """Station name -> label and index."""
+    """Station name -> label (the index column changes with the game build)."""
     rows = {}
     for c in table_rows(text):
         if len(c) >= 3 and c[0].isdigit() and c[2].startswith("RADIO_"):
-            rows[c[2]] = c[1] + "\t" + c[0]
+            rows[c[2]] = c[1]
     return [("radio-stations", rows)]
 
 

@@ -876,7 +876,10 @@ error ("invalid UTF-8 code").
   with `GetNameOfZone(...)` (a lower-case one never matches), and
   `RegisterKeyMapping` mappers and keys (68 calls in the corpora: 33 lower
   case, 4 with an empty default key, all valid, so case is ignored and `''`
-  allowed). `data_file` types are hover only: the corpora use five real types
+  allowed); those two are hints (a resource can add radio stations, and the
+  docs' lists lag the game), the zone rule a warning. A one-character key is not
+  checked (one edit from every other one). The docs' radio index column depends
+  on the game build, so indexes are not read. `data_file` types are hover only: the corpora use five real types
   the docs miss (`DLCTEXT_FILE`, `CARCOLS_GEN9_FILE`, ...). Formatting codes
   (`~INPUT_CONTEXT~`, `~HC_13~`, `~r~`) are hovered and completed inside any
   string. A string call argument (`data_file 'X'`) now counts as argument 0

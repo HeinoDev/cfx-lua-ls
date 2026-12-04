@@ -1214,6 +1214,7 @@ fn game_references_hover_and_completion() {
         "SetBlipColour(blip, ",
         "local s = '~INPUT_CONT'",
         "data_file 'HANDLING_FILE' 'handling.meta'",
+        "IsControlPressed(0, 0x26)",
     ]
     .join("\n");
     c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
@@ -1241,6 +1242,8 @@ fn game_references_hover_and_completion() {
     assert!(labels.contains(&"INPUT_CONTEXT".to_string()), "{labels:?}");
     let h = value(request("textDocument/hover", 7, 14));
     assert!(h.contains("data file type `HANDLING_FILE`") && h.contains("CHandlingDataMgr"), "{h}");
+    let h = value(request("textDocument/hover", 8, 22));
+    assert!(h.contains("INPUT_PICKUP"), "{h}");
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }

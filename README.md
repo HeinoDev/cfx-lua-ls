@@ -159,7 +159,7 @@ lists are read where they are used:
 
 An empty argument (`SetBlipSprite(blip, |`) lists the ids by name. A radio
 station, a zone compared with `GetNameOfZone(...)`, or a key mapping a letter
-or two off a listed one is a warning with a "did you mean".
+or two off a listed one is flagged with a "did you mean".
 
 ![Hovering joaat('WEAPON_PISTOL_MK2') and a flashlight component shows their in-game labels and hashes; -1569615261 next to GetSelectedPedWeapon reads as WEAPON_UNARMED; completion of weapon_carb offers the carbine rifles](docs/images/weapons.gif)
 

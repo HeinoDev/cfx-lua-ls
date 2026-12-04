@@ -44,7 +44,6 @@ pub enum RefKind {
     GamerTag,
     ProfileSetting,
     RadioStation,
-    RadioIndex,
     Zone,
     KeyMapper,
     /// A key of `RegisterKeyMapping`; the mapper is in `AssetAt::dict`.
@@ -66,7 +65,7 @@ impl RefKind {
             RefKind::VehicleColour => "vehicle-colors",
             RefKind::GamerTag => "gamer-tags",
             RefKind::ProfileSetting => "profile-settings",
-            RefKind::RadioStation | RefKind::RadioIndex => "radio-stations",
+            RefKind::RadioStation => "radio-stations",
             RefKind::Zone => "zones",
             RefKind::KeyMapper | RefKind::Key => "key-mappers",
             RefKind::DataFile => "data-files",
@@ -95,7 +94,7 @@ impl RefKind {
             RefKind::VehicleColour => "vehicle colour",
             RefKind::GamerTag => "gamer tag component",
             RefKind::ProfileSetting => "profile setting",
-            RefKind::RadioStation | RefKind::RadioIndex => "radio station",
+            RefKind::RadioStation => "radio station",
             RefKind::Zone => "zone",
             RefKind::KeyMapper => "input mapper",
             RefKind::Key => "key",
@@ -114,7 +113,7 @@ impl RefKind {
             RefKind::VehicleColour => "vehicle-references/vehicle-colors",
             RefKind::GamerTag => "gamer-tags",
             RefKind::ProfileSetting => "profile-settings",
-            RefKind::RadioStation | RefKind::RadioIndex => "radiostations",
+            RefKind::RadioStation => "radiostations",
             RefKind::Zone => "zones",
             RefKind::KeyMapper | RefKind::Key => "input-mapper-parameter-ids",
             RefKind::DataFile => "data-files",
@@ -438,8 +437,6 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("SetMpGamerTagColour", &[(1, TAG), (2, HUD)]),
     ("GetProfileSetting", &[(0, AssetRole::Ref(RefKind::ProfileSetting))]),
     ("StatSetProfileSettingValue", &[(0, AssetRole::Ref(RefKind::ProfileSetting))]),
-    ("SetRadioToStationIndex", &[(0, AssetRole::Ref(RefKind::RadioIndex))]),
-    ("GetRadioStationName", &[(0, AssetRole::Ref(RefKind::RadioIndex))]),
     ("SetVehRadioStation", &[(1, RADIO)]),
     ("SetEmitterRadioStation", &[(1, RADIO)]),
     ("SetRadioToStationName", &[(0, RADIO)]),
@@ -558,6 +555,15 @@ fn string_content(t: &SyntaxToken) -> Option<(TextRange, bool)> {
 }
 
 /// A number literal as a hash: decimal (negative ones wrap) or hex.
+/// A whole number written in decimal or `0x` hex: the id a reference
+/// position takes. Floats and negative numbers are `None`.
+pub fn number_value(s: &str) -> Option<u64> {
+    match s.strip_prefix("0x").or_else(|| s.strip_prefix("0X")) {
+        Some(hex) => u64::from_str_radix(hex, 16).ok(),
+        None => s.bytes().all(|b| b.is_ascii_digit()).then(|| s.parse().ok()).flatten(),
+    }
+}
+
 fn number_hash(s: &str) -> Option<u32> {
     let (neg, digits) = match s.strip_prefix('-') {
         Some(d) => (true, d.trim_start()),
@@ -1069,7 +1075,8 @@ fn reference_problem(kind: RefKind, name: &str, mapper: Option<&str>) -> Option<
                 format!("No input mapper is called `{name}`. Did you mean `{}`?", c.to_ascii_lowercase()),
             ))
         }
-        RefKind::Key => {
+        // A one-character key is one edit from every other one.
+        RefKind::Key if name.len() > 1 => {
             let mapper = mapper?.to_ascii_uppercase();
             let section = format!("keys:{mapper}");
             let list = keys(&section);
@@ -1369,6 +1376,7 @@ mod tests {
             "RegisterKeyMapping('a', 'A', 'keybord', 'E')",
             "RegisterKeyMapping('a', 'A', 'KEYBOARD', 'F55')",
             "RegisterKeyMapping('a', 'A', 'MOUSE_WHEEL', 'IOM_WHEEL_UP')",
+            "RegisterKeyMapping('a', 'A', 'keyboard', '~')",
             "IsControlJustPressed(0, 9999)",
         ]
         .join("\n");
