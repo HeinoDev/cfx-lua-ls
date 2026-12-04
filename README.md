@@ -161,7 +161,7 @@ An empty argument (`SetBlipSprite(blip, |`) lists the ids by name. A radio
 station, a zone compared with `GetNameOfZone(...)`, or a key mapping a letter
 or two off a listed one is a warning with a "did you mean".
 
-![Hovering IsControlJustPressed's 38 shows INPUT_PICKUP on E; SetBlipSprite's 280 shows the blip's picture; ~INPUT_CONTEXT~ in a help text shows its key; completion inside SetBlipColour lists the colours by name](docs/images/game-refs.gif)
+![Hovering IsControlJustPressed's 38 shows INPUT_PICKUP on E; SetBlipSprite's 357 shows the garage blip's picture; ~INPUT_CONTEXT~ and ~y~ in a help text show their key and colour; completion inside SetBlipColour lists the colours by name and the 5 it inserts hovers as Yellow](docs/images/game-refs.gif)
 
 **Item names checked against your inventory.** The item given to
 `tgiCore.addItem`, `xPlayer.addInventoryItem`, `Player.Functions.AddItem`,
