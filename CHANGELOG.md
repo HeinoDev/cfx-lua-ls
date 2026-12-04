@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.9.0...v1.10.0) (2026-12-04)
+
+
+### New Features
+
+* plugins, each library's knowledge in its own plugin ([#23](https://github.com/TGIANN/cfx-lua-ls/issues/23)) ([8152e80](https://github.com/TGIANN/cfx-lua-ls/commit/8152e80fb05b34950ceb83814e38484ed1562c1a))
+
 ## [1.9.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.8.0...v1.9.0) (2026-12-04)
 
 
