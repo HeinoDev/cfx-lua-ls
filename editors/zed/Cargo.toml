@@ -1,0 +1,15 @@
+[package]
+name = "cfx-lua-ls-zed"
+version = "1.8.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/TGIANN/cfx-lua-ls"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "0.7.0"
+
+[workspace]
