@@ -560,6 +560,20 @@ pub(crate) fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>)
         .map(|(_, c)| c)
 }
 
+/// The `fivem/unknown-model` message. A name that differs from the suggestion
+/// only in its trailing number (`tampa5` for `tampa3`) is often an addon
+/// vehicle whose resource is not in the workspace.
+fn model_message(name: &str, suggestion: &str) -> String {
+    let stem = |s: &str| s.trim_end_matches(|c: char| c.is_ascii_digit()).to_ascii_lowercase();
+    let addon = name.ends_with(|c: char| c.is_ascii_digit()) && stem(name) == stem(suggestion);
+    let tail = if addon {
+        format!(", or is the resource that streams `{name}` missing from the workspace")
+    } else {
+        String::new()
+    };
+    format!("No GTA V model or stream file of the workspace is called `{name}`. Did you mean `{suggestion}`{tail}?")
+}
+
 /// `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`.
 /// A clip is reported only against a complete list of its dict; a model or a
 /// dict only when a close name exists (a typo), since it may come from a
@@ -611,7 +625,7 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
                         .map(str::to_string)
                 });
                 if let Some(c) = hint {
-                    push("fivem/unknown-model", a.content, format!("No GTA V model or stream file of the workspace is called `{}`. Did you mean `{c}`?", a.name));
+                    push("fivem/unknown-model", a.content, model_message(&a.name, c));
                 }
             }
             Dict => {
@@ -630,6 +644,19 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn model_message_names_a_missing_addon() {
+        assert_eq!(
+            model_message("tampa5", "tampa3"),
+            "No GTA V model or stream file of the workspace is called `tampa5`. Did you mean `tampa3`, or is the resource that streams `tampa5` missing from the workspace?"
+        );
+        assert_eq!(
+            model_message("adderr", "adder"),
+            "No GTA V model or stream file of the workspace is called `adderr`. Did you mean `adder`?"
+        );
+        assert!(!model_message("bimx", "bmx").contains("resource"));
+    }
 
     fn all(src: &str) -> Vec<(AssetRole, String, Option<String>)> {
         let p = crate::parse(src);
