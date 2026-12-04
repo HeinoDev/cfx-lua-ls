@@ -451,8 +451,11 @@ impl Server<'_> {
 
     fn hover(&self, p: &lsp_types::TextDocumentPositionParams) -> Option<lsp_types::Hover> {
         let (doc, offset) = self.at(p)?;
+        let path = format::file_path(&p.text_document.uri);
         if self.game_assets(&p.text_document.uri)
             && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
+            // A weapon name given as an inventory item: the item's hover.
+            && !(a.loose && self.item_at(doc, path.as_deref(), offset).is_some())
             && let Some(markdown) = self.asset_hover(&a)
         {
             return Some(lsp_types::Hover {
@@ -460,7 +463,6 @@ impl Server<'_> {
                 range: Some(convert::range(&doc.index, a.content, self.encoding)),
             });
         }
-        let path = format::file_path(&p.text_document.uri);
         if let Some(it) = self.item_at(doc, path.as_deref(), offset)
             && let Some(markdown) = self.item_hover(&it)
         {
@@ -493,6 +495,7 @@ impl Server<'_> {
         if self.game_assets(&p.text_document.uri)
             && let Some(a) = cfx_lua_ide::assets::asset_at(doc.parse.as_ref()?, &doc.text, offset)
             && a.hash.is_none()
+            && !a.loose
         {
             return Some(self.asset_completion(doc, &a, offset));
         }
@@ -946,6 +949,9 @@ impl Server<'_> {
                     } else if cfx_lua_assets::AssetType::from_path(&path).is_some() {
                         // A model or animation in a stream folder.
                         changed |= self.ws.update_stream(&path, event.typ != lsp_types::FileChangeType::DELETED);
+                    } else if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("meta")) {
+                        // A weapon data file.
+                        changed |= self.ws.update_meta(&path);
                     } else if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("json") || e.eq_ignore_ascii_case("sql")) {
                         // An item list or an SQL file that inserts items.
                         changed |= self.ws.update_item_file(&path, event.typ != lsp_types::FileChangeType::DELETED);

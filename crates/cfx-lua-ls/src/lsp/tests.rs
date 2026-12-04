@@ -1146,3 +1146,47 @@ fn item_names_hover_completion_and_list_changes() {
     c.shutdown(handle);
     std::fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn weapon_names_hover_completion_and_metas() {
+    let root = std::env::temp_dir().join(format!("cfx-lua-ls-weapons-{}", std::process::id()));
+    let res = root.join("app");
+    std::fs::create_dir_all(res.join("meta")).unwrap();
+    std::fs::write(res.join("fxmanifest.lua"), "client_script 'client.lua'\ndata_file 'WEAPONINFO_FILE' 'meta/weapons.meta'\n").unwrap();
+    std::fs::write(res.join("meta/weapons.meta"), "<Item><Name>WEAPON_MYGUN</Name></Item>").unwrap();
+    std::fs::write(root.join(".luarc.json"), "{ \"cfx.gameAssets\": true }").unwrap();
+    let to_uri = |p: &std::path::Path| {
+        let s = p.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        if s.starts_with('/') { format!("file://{s}") } else { format!("file:///{s}") }
+    };
+    let file = to_uri(&res.join("client.lua"));
+    let (mut c, handle) =
+        Client::start_with(json!({ "capabilities": {}, "workspaceFolders": [{ "uri": to_uri(&root), "name": "w" }] }));
+    let text = [
+        "GiveWeaponToPed(ped, `WEAPON_PISTOL`, 1)",
+        "if GetSelectedPedWeapon(ped) == -1569615261 then end",
+        "local cfg = { weapon = 'WEAPON_CARBINERIFLE' }",
+        "GiveWeaponToPed(ped, `WEAPON_MYGUN`, 1)",
+        "GiveWeaponToPed(ped, `weapon_pist",
+    ]
+    .join("\n");
+    c.notify("textDocument/didOpen", json!({ "textDocument": { "uri": file, "languageId": "lua", "version": 1, "text": text } }));
+    let mut request = |method: &str, line: u64, character: u64| {
+        c.request(method, json!({ "textDocument": { "uri": file }, "position": { "line": line, "character": character } }))
+    };
+    let value = |r: serde_json::Value| r["contents"]["value"].as_str().unwrap_or_default().to_string();
+    let h = value(request("textDocument/hover", 0, 26));
+    assert!(h.contains("weapon `WEAPON_PISTOL`") && h.contains("Pistol") && h.contains("453432689"), "{h}");
+    let h = value(request("textDocument/hover", 1, 38));
+    assert!(h.contains("`WEAPON_UNARMED`"), "{h}");
+    let h = value(request("textDocument/hover", 2, 30));
+    assert!(h.contains("Carbine Rifle"), "{h}");
+    let h = value(request("textDocument/hover", 3, 26));
+    assert!(h.contains("weapon meta of the workspace"), "{h}");
+    let r = request("textDocument/completion", 4, 33);
+    let labels: Vec<String> = r["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap().to_string()).collect();
+    assert!(labels.contains(&"WEAPON_PISTOL".to_string()) && labels.contains(&"WEAPON_PISTOL_MK2".to_string()), "{labels:?}");
+    assert!(!labels.iter().any(|l| l.starts_with("COMPONENT_")), "{labels:?}");
+    c.shutdown(handle);
+    std::fs::remove_dir_all(&root).unwrap();
+}

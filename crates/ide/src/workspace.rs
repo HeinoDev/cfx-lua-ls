@@ -12,6 +12,7 @@ mod query;
 #[cfg(test)]
 pub(crate) use query::distance;
 mod ts;
+mod weapons;
 
 pub use query::{ApiItem, Exports, FileRanges, TypeTarget, WsSymbol, WsSymbolKind};
 
@@ -301,6 +302,9 @@ pub struct Workspace {
     item_files: HashMap<String, items::ItemFile>,
     /// Built on first use; reset when an item list changes.
     item_index: std::sync::OnceLock<Option<std::sync::Arc<items::ItemIndex>>>,
+    /// Weapon names of the resources' weapon data files, read on first use;
+    /// reset when a manifest or a `.meta` file changes.
+    weapon_names: std::sync::OnceLock<std::sync::Arc<HashSet<String>>>,
 }
 
 /// A `.ydr`, `.yft` or `.ycd` file a resource streams.
@@ -892,6 +896,7 @@ impl Workspace {
         {
             let parse = crate::parse(text);
             let manifest = Manifest::parse(&parse, text);
+            self.weapon_names = Default::default();
             match self.by_root.get(&key(dir)) {
                 Some(&id) => {
                     let r = &mut self.resources[id];

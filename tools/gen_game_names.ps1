@@ -14,6 +14,9 @@
                         (ytyp files keep archetype names as hashes only)
     anims.deflate       dict<TAB>clip:seconds<TAB>clip:seconds... per .ycd; a clip
                         named "*" marks a dict with clips known by hash only
+    weapons.deflate     weapon, vehicle weapon, gadget, component, ammo and pickup
+                        names (upper case): the <Name> items of the weapon, ammo,
+                        pickup and loadout .meta files
 #>
 param(
     [Parameter(Mandatory)][string]$CodeWalker,
@@ -66,6 +69,10 @@ foreach ($line in Read-List "anims.deflate") {
     $anims[$parts[0]] = $clips
 }
 
+$weapons = [Collections.Generic.HashSet[string]]::new()
+foreach ($w in Read-List "weapons.deflate") { [void]$weapons.Add($w) }
+$weaponName = [regex]"<Name>\s*((?:WEAPON|VEHICLE_WEAPON|GADGET|COMPONENT|AMMO|PICKUP)_[A-Za-z0-9_]+)\s*</Name>"
+
 $watch = [Diagnostics.Stopwatch]::StartNew()
 [CodeWalker.GameFiles.GTA5Keys]::LoadFromPath($Gta, [bool]$Gen9, $null)
 $rpf = [CodeWalker.GameFiles.RpfManager]::new()
@@ -85,6 +92,12 @@ foreach ($file in $rpf.AllRpfs) {
             switch ($ext) {
                 { $_ -in ".ydr", ".yft" } {
                     if (-not $stem.EndsWith("_hi")) { [void]$models.Add($stem) }
+                }
+                ".meta" {
+                    if ($stem -match "weapon|pickup|ammo|loadout") {
+                        $text = [Text.Encoding]::UTF8.GetString($e.File.ExtractFile($e))
+                        foreach ($m in $weaponName.Matches($text)) { [void]$weapons.Add($m.Groups[1].Value.ToUpperInvariant()) }
+                    }
                 }
                 ".ytyp" {
                     $ytyp = [CodeWalker.GameFiles.YtypFile]::new()
@@ -141,3 +154,4 @@ foreach ($kv in $anims.GetEnumerator()) {
     $lines.Add($kv.Key + "`t" + ($clips -join "`t"))
 }
 Write-List "anims.deflate" $lines
+Write-List "weapons.deflate" $weapons

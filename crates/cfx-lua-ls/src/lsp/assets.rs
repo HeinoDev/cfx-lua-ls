@@ -3,7 +3,7 @@
 
 use super::{Document, Server, convert};
 use cfx_lua_assets::AssetType;
-use cfx_lua_assets::game::game;
+use cfx_lua_assets::game::{WeaponKind, game};
 use cfx_lua_ide::assets::{AssetAt, AssetRole};
 use cfx_lua_ide::items::ItemAt;
 use cfx_lua_ide::lint::Severity;
@@ -45,6 +45,23 @@ impl Server<'_> {
                     }
                 }
             }
+            AssetRole::Weapon(kind) => {
+                let g = game();
+                let own = self.ws.weapon_names();
+                let mut own: Vec<&String> = own
+                    .iter()
+                    .filter(|n| WeaponKind::of(n) == Some(kind) && matches(&n.to_ascii_lowercase()))
+                    .collect();
+                own.sort();
+                for n in own {
+                    if g.weapon(n).is_none() {
+                        items.push((n.clone(), "weapon meta of the workspace".into()));
+                    }
+                }
+                for w in g.weapons().filter(|w| WeaponKind::of(w) == Some(kind) && matches(&w.to_ascii_lowercase())) {
+                    items.push((w.to_string(), g.weapon_label(w).unwrap_or("GTA V").to_string()));
+                }
+            }
             AssetRole::Clip => {
                 if let Some(list) = a.dict.as_deref().and_then(|d| cfx_lua_ide::assets::dict_clips(&self.ws, d)) {
                     for (n, secs) in list.clips.iter().filter(|(n, _)| matches(n)) {
@@ -60,7 +77,7 @@ impl Server<'_> {
         let kind = match a.role {
             AssetRole::Model => lsp_types::CompletionItemKind::FILE,
             AssetRole::Dict => lsp_types::CompletionItemKind::FOLDER,
-            AssetRole::Clip => lsp_types::CompletionItemKind::VALUE,
+            AssetRole::Clip | AssetRole::Weapon(_) => lsp_types::CompletionItemKind::VALUE,
         };
         let items = items
             .into_iter()
@@ -103,6 +120,9 @@ impl Server<'_> {
                 lines.push(format!("- stream file of `{resource}`: `{file}`{about}"));
             }
         };
+        if let AssetRole::Weapon(kind) = a.role {
+            return self.weapon_hover(a, kind);
+        }
         if let Some(hash) = a.hash {
             // A number: the names with that hash.
             let names = cfx_lua_ide::assets::models_by_hash(&self.ws, hash);
@@ -134,6 +154,7 @@ impl Server<'_> {
                 }
                 "animation dictionary"
             }
+            AssetRole::Weapon(_) => return None,
             AssetRole::Clip => {
                 let dict = a.dict.as_deref()?;
                 let list = cfx_lua_ide::assets::dict_clips(&self.ws, dict)?;
@@ -155,6 +176,43 @@ impl Server<'_> {
             lines.push("- not in GTA V's list nor in a stream folder of the workspace".into());
         }
         Some(format!("{title} `{name}`\n\n{}", lines.join("\n")))
+    }
+
+    /// A weapon, component, ammo or pickup name or hash: its label and hash.
+    fn weapon_hover(&self, a: &AssetAt, kind: WeaponKind) -> Option<String> {
+        let g = game();
+        let noun = kind.noun();
+        let hash_line = |h: u32| format!("- hash `{}` (`{h:#010x}`)", h as i32);
+        if let Some(hash) = a.hash {
+            let own = self.ws.weapon_names();
+            let name = g
+                .weapon_by_hash(hash)
+                .map(str::to_string)
+                .or_else(|| own.iter().find(|n| cfx_lua_assets::game::joaat(n) == hash).cloned())?;
+            let label = g.weapon_label(&name).map(|l| format!(" ({l})")).unwrap_or_default();
+            return Some(format!("{noun} hash `{}`\n\n- `{name}`{label}", a.name));
+        }
+        let name = &a.name;
+        let mut lines = Vec::new();
+        if let Some(game_name) = g.weapon(name) {
+            match g.weapon_label(game_name) {
+                Some(label) => lines.push(format!("- GTA V: {label}")),
+                None => lines.push("- GTA V".to_string()),
+            }
+        } else if self.ws.weapon_names().contains(&name.to_ascii_uppercase()) {
+            lines.push("- weapon meta of the workspace".to_string());
+        } else if a.checked {
+            lines.push("- not in GTA V's weapon files nor in a weapon meta of the workspace".to_string());
+        } else {
+            return None;
+        }
+        lines.push(hash_line(cfx_lua_assets::game::joaat(name)));
+        if matches!(kind, WeaponKind::Weapon | WeaponKind::Component) && g.weapon(name).is_some() {
+            lines.push(
+                "- [FiveM docs: weapon models](https://docs.fivem.net/docs/game-references/weapon-models/)".to_string(),
+            );
+        }
+        Some(format!("{noun} `{name}`\n\n{}", lines.join("\n")))
     }
 
     /// The item name of an inventory call under the cursor.

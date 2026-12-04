@@ -174,6 +174,7 @@ pub const RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/unknown-export", Some(Severity::Warning)),
     ("fivem/unknown-anim-clip", Some(Severity::Warning)),
     ("fivem/unknown-model", Some(Severity::Hint)),
+    ("fivem/unknown-weapon", Some(Severity::Hint)),
     ("fivem/unknown-anim-dict", Some(Severity::Hint)),
     ("fivem/export-wrong-side", Some(Severity::Error)),
     ("fivem/export-dot-call", Some(Severity::Warning)),

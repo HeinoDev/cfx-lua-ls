@@ -14,7 +14,7 @@ QBCore, Qbox and ESX. Written in Rust.
 - **Light.** Checking 586 files takes about 85 MB where lua-language-server
   takes a gigabyte, and runs about 25 times faster
   ([numbers](https://github.com/TGIANN/cfx-lua-ls#speed-and-memory)).
-- **139 rules.** Every LuaLS diagnostic, plus 76 of its own: code that breaks on
+- **140 rules.** Every LuaLS diagnostic, plus 77 of its own: code that breaks on
   Lua 5.5 (FiveM for GTA V Enhanced), client values passed
   unchecked into money and item calls, values joined into SQL text, unknown
   exports, events fired with the wrong arguments, natives on the wrong side,

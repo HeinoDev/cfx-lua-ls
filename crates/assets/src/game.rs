@@ -1,11 +1,55 @@
-//! The game's own model and animation names (GTA V Legacy and Enhanced), made by
-//! `tools/gen_game_names.ps1` and inflated on first use.
+//! The game's own model, animation and weapon names (GTA V Legacy and
+//! Enhanced), made by `tools/gen_game_names.ps1` and inflated on first use, and
+//! the labels and ids of the FiveM docs' game references
+//! (`tools/gen_game_refs.py`).
 
 use std::sync::OnceLock;
 
 static MODELS: &[u8] = include_bytes!("../data/models.deflate");
 static ARCHETYPES: &[u8] = include_bytes!("../data/archetypes.deflate");
 static ANIMS: &[u8] = include_bytes!("../data/anims.deflate");
+static WEAPONS: &[u8] = include_bytes!("../data/weapons.deflate");
+static REFS: &str = include_str!("../data/refs.txt");
+
+/// What a weapon-family name is, by its prefix.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum WeaponKind {
+    /// `WEAPON_`, `VEHICLE_WEAPON_`, `GADGET_`
+    Weapon,
+    /// `COMPONENT_`
+    Component,
+    /// `AMMO_`
+    Ammo,
+    /// `PICKUP_`
+    Pickup,
+}
+
+impl WeaponKind {
+    /// The kind a name's prefix gives (any case).
+    pub fn of(name: &str) -> Option<WeaponKind> {
+        let starts = |p: &str| name.len() > p.len() && name.as_bytes()[..p.len()].eq_ignore_ascii_case(p.as_bytes());
+        if starts("WEAPON_") || starts("VEHICLE_WEAPON_") || starts("GADGET_") {
+            Some(WeaponKind::Weapon)
+        } else if starts("COMPONENT_") {
+            Some(WeaponKind::Component)
+        } else if starts("AMMO_") {
+            Some(WeaponKind::Ammo)
+        } else if starts("PICKUP_") {
+            Some(WeaponKind::Pickup)
+        } else {
+            None
+        }
+    }
+
+    pub fn noun(self) -> &'static str {
+        match self {
+            WeaponKind::Weapon => "weapon",
+            WeaponKind::Component => "weapon component",
+            WeaponKind::Ammo => "ammo type",
+            WeaponKind::Pickup => "pickup",
+        }
+    }
+}
 
 /// GTA's name hash (Jenkins one-at-a-time over the lower-case bytes), what
 /// `joaat` / `GetHashKey` return as an unsigned number.
@@ -67,6 +111,12 @@ pub struct Game {
     models: Lines,
     archetypes: Vec<u32>,
     anims: Lines,
+    /// Upper case, sorted.
+    weapons: Lines,
+    /// (hash, line of `weapons`), sorted.
+    weapon_hashes: Vec<(u32, u32)>,
+    /// `[section]` of refs.txt with its (key, value) rows sorted by key.
+    refs: Vec<(&'static str, Vec<(&'static str, &'static str)>)>,
 }
 
 /// One animation dictionary of the game.
@@ -105,7 +155,18 @@ pub fn game() -> &'static Game {
         let archetypes = Lines::inflate(ARCHETYPES);
         let mut hashes: Vec<u32> = archetypes.iter().filter_map(|h| u32::from_str_radix(h, 16).ok()).collect();
         hashes.sort_unstable();
-        Game { models: Lines::inflate(MODELS), archetypes: hashes, anims: Lines::inflate(ANIMS) }
+        let weapons = Lines::inflate(WEAPONS);
+        let mut weapon_hashes: Vec<(u32, u32)> =
+            weapons.iter().enumerate().map(|(i, w)| (joaat(w), i as u32)).collect();
+        weapon_hashes.sort_unstable();
+        Game {
+            models: Lines::inflate(MODELS),
+            archetypes: hashes,
+            anims: Lines::inflate(ANIMS),
+            weapons,
+            weapon_hashes,
+            refs: parse_refs(REFS),
+        }
     })
 }
 
@@ -134,5 +195,62 @@ impl Game {
     pub fn dict(&self, name: &str) -> Option<Dict<'_>> {
         let line = self.anims.find(&name.to_ascii_lowercase())?;
         Some(Dict { name: line.split('\t').next().unwrap_or_default(), line })
+    }
+}
+
+/// `[section]` lines and tab-separated rows; `#` lines are comments.
+fn parse_refs(text: &'static str) -> Vec<(&'static str, Vec<(&'static str, &'static str)>)> {
+    let mut out: Vec<(&'static str, Vec<(&'static str, &'static str)>)> = Vec::new();
+    for line in text.lines() {
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            out.push((name, Vec::new()));
+        } else if let Some((_, rows)) = out.last_mut() {
+            rows.push(line.split_once('\t').unwrap_or((line, "")));
+        }
+    }
+    for (_, rows) in &mut out {
+        rows.sort_unstable_by_key(|r| r.0);
+    }
+    out
+}
+
+impl Game {
+    /// Weapon, vehicle weapon, gadget, component, ammo and pickup names (upper
+    /// case, sorted).
+    pub fn weapons(&self) -> impl Iterator<Item = &str> {
+        self.weapons.iter()
+    }
+
+    /// The game's spelling of a weapon-family name given in any case.
+    pub fn weapon(&self, name: &str) -> Option<&str> {
+        self.weapons.find(&name.to_ascii_uppercase())
+    }
+
+    pub fn weapon_by_hash(&self, hash: u32) -> Option<&str> {
+        let i = self.weapon_hashes.binary_search_by_key(&hash, |(h, _)| *h).ok()?;
+        Some(self.weapons.line(self.weapon_hashes[i].1 as usize))
+    }
+
+    /// The in-game label of a weapon or component (FiveM docs).
+    pub fn weapon_label(&self, name: &str) -> Option<&'static str> {
+        let section = match WeaponKind::of(name)? {
+            WeaponKind::Component => "components",
+            _ => "weapons",
+        };
+        self.reference(section, &name.to_ascii_uppercase()).filter(|v| !v.is_empty())
+    }
+
+    /// The rows of a section of the docs' references.
+    pub fn references(&self, section: &str) -> &[(&'static str, &'static str)] {
+        self.refs.iter().find(|(n, _)| *n == section).map_or(&[], |(_, rows)| rows.as_slice())
+    }
+
+    /// A row's value by its key.
+    pub fn reference(&self, section: &str, key: &str) -> Option<&'static str> {
+        let rows = self.references(section);
+        rows.binary_search_by_key(&key, |r| r.0).ok().map(|i| rows[i].1)
     }
 }

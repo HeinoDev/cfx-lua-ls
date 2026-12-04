@@ -113,7 +113,7 @@ async function start(context: vscode.ExtensionContext): Promise<void> {
     // installed without clashing.
     synchronize: {
       configurationSection: ["Lua.format", "Lua.diagnostics", "Lua.type", "Lua.doc", "Lua.hint", "Lua.hover", "Lua.runtime", "Lua.nameStyle", "Lua.spell", "Lua.workspace"],
-      fileEvents: vscode.workspace.createFileSystemWatcher("**/{*.lua,*.ts,*.tsx,*.mts,*.cts,*.ydr,*.yft,*.ycd,*.sql,items.json,weapons.json,.luarc.json,.luarc.jsonc,.editorconfig}"),
+      fileEvents: vscode.workspace.createFileSystemWatcher("**/{*.lua,*.ts,*.tsx,*.mts,*.cts,*.ydr,*.yft,*.ycd,*.sql,*.meta,items.json,weapons.json,.luarc.json,.luarc.jsonc,.editorconfig}"),
     },
     // This extension runs `cfxLuaLs.spell.addWord`, the spell-check quick fix.
     initializationOptions: { spellAddWord: true },

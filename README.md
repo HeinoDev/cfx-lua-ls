@@ -108,7 +108,7 @@ off by default, on in the screenshots), and type checks
 (`param-type-mismatch`, `missing-fields`, `need-check-nil`, `undefined-field`,
 ...) that stay quiet where they would only be guessing.
 
-**139 rules.** Every LuaLS diagnostic, plus 76 of its own, reported as you type:
+**140 rules.** Every LuaLS diagnostic, plus 77 of its own, reported as you type:
 
 ![In a server event handler, passing the client's price into exports.ox_inventory:AddItem is flagged at once, with the reason on hover and in the Problems panel](docs/images/security.gif)
 
@@ -116,7 +116,7 @@ off by default, on in the screenshots), and type checks
 |---|---|
 | security | `fivem/unchecked-net-arg`, `security/sql-concatenation`, `qb/unchecked-player`, `fivem/net-event-same-side` |
 | FiveM API | `fivem/unknown-export`, `fivem/wrong-side-native`, `fivem/event-argument-count`, `fivem/manifest-missing-file` |
-| game assets and items | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`, `fivem/unknown-item` |
+| game assets and items | `fivem/unknown-anim-clip`, `fivem/unknown-model`, `fivem/unknown-anim-dict`, `fivem/unknown-weapon`, `fivem/unknown-item` |
 | Lua 5.5 (GTA V Enhanced) | `fivem/lua55-global-name`, `fivem/lua55-for-variable`, `fivem/lua55-nil-error` |
 | ox_lib | `ox/cache-ped`, `ox/cache-vehicle`, `ox/callback`, ... |
 | translations | `ox/missing-locale`, `esx/missing-locale`, `qb/missing-locale`, `fivem/missing-translation` |

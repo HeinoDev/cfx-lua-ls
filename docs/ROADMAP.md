@@ -844,6 +844,24 @@ error ("invalid UTF-8 code").
   `vehicles.meta` names (modkit parts are `.yft` files named only in
   `carcols.meta`), and whether a data file is also in `files` (none of the
   five corpora missed one).
+- Weapons (2026-12-04, owner asked for the FiveM docs' game references): the
+  names come from the game, not the docs. The docs' weapon page lists 113 player
+  weapons; on the five corpora it lacks real hashes scripts use
+  (`GADGET_PARACHUTE`, `WEAPON_FALL`, `WEAPON_RUN_OVER_BY_CAR`, vehicle weapons).
+  `gen_game_names.ps1` now also writes `weapons.deflate`: the `<Name>` items of
+  the weapon, ammo, pickup and loadout metas, Legacy and Enhanced (1,112 names;
+  Enhanced adds `WEAPON_NEWSPAPER`). The same run picked up 60 models of the
+  latest game update. `tools/gen_game_refs.py` writes `refs.txt` from the docs at
+  a pinned commit: the docs repository has no licence, so only names, ids and
+  short in-game labels are taken, never descriptions or images; hovers link to
+  the page. `fivem/unknown-weapon` checks the weapon, component, ammo and pickup
+  arguments of 90 natives found from the native library's parameter names and
+  checked by signature (`blip`, `pickup`, `checkpoint` there are handles;
+  `componentHash` of the shop natives is clothing). In the corpora weapon
+  arguments are almost never literals (14-27 per server, all backtick or
+  `joaat`, all valid): 0 findings, same check time. Hover is where it pays: a
+  game weapon name anywhere, the label, the hash as Lua sees it (signed), and
+  `GetSelectedPedWeapon(ped) == -1569615261` reads as `WEAPON_UNARMED`.
 
 ## Design decisions
 

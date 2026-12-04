@@ -24,6 +24,8 @@ pub enum AssetRole {
     Model,
     Dict,
     Clip,
+    /// A weapon, vehicle weapon, gadget, component, ammo type or pickup name.
+    Weapon(WeaponKind),
 }
 
 /// A model, dict or clip name written as a literal.
@@ -39,11 +41,20 @@ pub struct AssetAt {
     /// The lints check it. Not a plain string in a table field (`model = 'iphone'`
     /// may name a phone or a display name) nor a number.
     pub checked: bool,
-    /// A number in a model position, read as a hash.
+    /// A number in a model or weapon position, read as a hash.
     pub hash: Option<u32>,
+    /// A weapon name written somewhere no call table names (a config, an
+    /// inventory item): hovered only, and an item call's hover comes first.
+    pub loose: bool,
 }
 
 use AssetRole::{Clip, Dict, Model};
+use cfx_lua_assets::game::WeaponKind;
+
+const W: AssetRole = AssetRole::Weapon(WeaponKind::Weapon);
+const C: AssetRole = AssetRole::Weapon(WeaponKind::Component);
+const A: AssetRole = AssetRole::Weapon(WeaponKind::Ammo);
+const P: AssetRole = AssetRole::Weapon(WeaponKind::Pickup);
 
 /// Calls and the arguments (0-based) that name a model, dict or clip.
 const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
@@ -54,20 +65,20 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("AddScriptToRandomPed", &[(1, Model)]),
     ("CanSetEnterStateForRegisteredEntity", &[(1, Model)]),
     ("CanSetExitStateForRegisteredEntity", &[(1, Model)]),
-    ("CreateAmbientPickup", &[(6, Model)]),
+    ("CreateAmbientPickup", &[(0, P), (6, Model)]),
     ("CreateForcedObject", &[(4, Model)]),
     ("CreateModelHide", &[(4, Model)]),
     ("CreateModelHideExcludingScriptObjects", &[(4, Model)]),
     ("CreateModelSwap", &[(4, Model), (5, Model)]),
     ("CreateMoneyPickups", &[(5, Model)]),
-    ("CreateNonNetworkedPortablePickup", &[(5, Model)]),
+    ("CreateNonNetworkedPortablePickup", &[(0, P), (5, Model)]),
     ("CreateObject", &[(0, Model)]),
     ("CreateObjectNoOffset", &[(0, Model)]),
     ("CreatePed", &[(1, Model)]),
     ("CreatePedInsideVehicle", &[(2, Model)]),
-    ("CreatePickup", &[(7, Model)]),
-    ("CreatePickupRotate", &[(11, Model)]),
-    ("CreatePortablePickup", &[(5, Model)]),
+    ("CreatePickup", &[(0, P), (7, Model)]),
+    ("CreatePickupRotate", &[(0, P), (11, Model)]),
+    ("CreatePortablePickup", &[(0, P), (5, Model)]),
     ("CreateScriptVehicleGenerator", &[(6, Model)]),
     ("CreateVehicle", &[(0, Model)]),
     ("CreateVehicleServerSetter", &[(0, Model)]),
@@ -179,6 +190,99 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
     ("tgiCore.RequestModel", &[(0, Model)]),
     ("tgiCore.spawnVehicle", &[(0, Model)]),
     ("tgiCore.GetVehicleModelStats", &[(0, Model)]),
+    // Weapons: natives with a weapon, component, ammo type or pickup hash.
+    ("AddAmmoToPed", &[(1, W)]),
+    ("AddAmmoToPedByType", &[(1, A)]),
+    ("CanUseWeaponOnParachute", &[(0, W)]),
+    ("CreateAirDefenceAngledArea", &[(10, W)]),
+    ("CreateAirDefenceSphere", &[(7, W)]),
+    ("CreateNonNetworkedAmbientPickup", &[(0, P)]),
+    ("CreateWeaponObject", &[(0, W)]),
+    ("DisableVehicleWeapon", &[(1, W)]),
+    ("DoesPickupOfTypeExistInArea", &[(0, P)]),
+    ("DoesWeaponTakeWeaponComponent", &[(0, W), (1, C)]),
+    ("ExplodePedHead", &[(1, W)]),
+    ("ExplodeProjectiles", &[(1, W)]),
+    ("GetAmmoInClip", &[(1, W)]),
+    ("GetCoordsOfProjectileTypeWithinDistance", &[(1, W)]),
+    ("GetMaxAmmo", &[(1, W)]),
+    ("GetMaxAmmoByType", &[(1, A)]),
+    ("GetMaxAmmoInClip", &[(1, W)]),
+    ("GetPedAmmoByType", &[(1, A)]),
+    ("GetPedAmmoTypeFromWeapon", &[(1, W)]),
+    ("GetPedAmmoTypeFromWeapon_2", &[(1, W)]),
+    ("GetPedWeaponLiveryColor", &[(1, W), (2, C)]),
+    ("GetPedWeaponTintIndex", &[(1, W)]),
+    ("GetPickupHashFromWeapon", &[(0, W)]),
+    ("GetProjectileNearPed", &[(1, W)]),
+    ("GetTimeOfLastPedWeaponDamage", &[(1, W)]),
+    ("GetWeaponAccuracySpread", &[(0, W)]),
+    ("GetWeaponClipSize", &[(0, W)]),
+    ("GetWeaponComponentAccuracyModifier", &[(0, C)]),
+    ("GetWeaponComponentCameraHash", &[(0, C)]),
+    ("GetWeaponComponentClipSize", &[(0, C)]),
+    ("GetWeaponComponentDamageModifier", &[(0, C)]),
+    ("GetWeaponComponentHudStats", &[(0, C)]),
+    ("GetWeaponComponentRangeDamageModifier", &[(0, C)]),
+    ("GetWeaponComponentRangeModifier", &[(0, C)]),
+    ("GetWeaponComponentReticuleHash", &[(0, C)]),
+    ("GetWeaponComponentTypeModel", &[(0, C)]),
+    ("GetWeaponComponentVariantExtraComponentCount", &[(0, C)]),
+    ("GetWeaponComponentVariantExtraComponentModel", &[(0, C)]),
+    ("GetWeaponDamage", &[(0, W), (1, C)]),
+    ("GetWeaponDamageModifier", &[(0, W)]),
+    ("GetWeaponDamageType", &[(0, W)]),
+    ("GetWeaponHudStats", &[(0, W)]),
+    ("GetWeaponObjectLiveryColor", &[(1, C)]),
+    ("GetWeaponRecoilShakeAmplitude", &[(0, W)]),
+    ("GetWeaponTimeBetweenShots", &[(0, W)]),
+    ("GetWeaponTintCount", &[(0, W)]),
+    ("GetWeaponTypeFromPickupType", &[(0, P)]),
+    ("GetWeapontypeGroup", &[(0, W)]),
+    ("GetWeapontypeModel", &[(0, W)]),
+    ("GetWeapontypeSlot", &[(0, W)]),
+    ("GiveDelayedWeaponToPed", &[(1, W)]),
+    ("GiveWeaponComponentToPed", &[(1, W), (2, C)]),
+    ("GiveWeaponToPed", &[(1, W)]),
+    ("HasEntityBeenDamagedByWeapon", &[(1, W)]),
+    ("HasPedBeenDamagedByWeapon", &[(1, W)]),
+    ("HasPedGotWeapon", &[(1, W)]),
+    ("HasPedGotWeaponComponent", &[(1, W), (2, C)]),
+    ("HasVehicleGotProjectileAttached", &[(2, W)]),
+    ("HasWeaponAssetLoaded", &[(0, W)]),
+    ("HudSetWeaponWheelTopSlot", &[(0, W)]),
+    ("IsPedWeaponComponentActive", &[(1, W), (2, C)]),
+    ("IsProjectileTypeInAngledArea", &[(8, W)]),
+    ("IsVehicleWeaponDisabled", &[(0, W)]),
+    ("IsWeaponValid", &[(0, W)]),
+    ("RemoveAllPickupsOfType", &[(0, P)]),
+    ("RemoveAllProjectilesOfType", &[(0, W)]),
+    ("RemoveWeaponAsset", &[(0, W)]),
+    ("RemoveWeaponComponentFromPed", &[(1, W), (2, C)]),
+    ("RemoveWeaponFromPed", &[(1, W)]),
+    ("RequestWeaponAsset", &[(0, W)]),
+    ("SetAmmoInClip", &[(1, W)]),
+    ("SetCanPedEquipWeapon", &[(1, W)]),
+    ("SetCurrentPedVehicleWeapon", &[(1, W)]),
+    ("SetCurrentPedWeapon", &[(1, W)]),
+    ("SetPedAmmo", &[(1, W)]),
+    ("SetPedAmmoByType", &[(1, A)]),
+    ("SetPedDropsInventoryWeapon", &[(1, W)]),
+    ("SetPedInfiniteAmmo", &[(2, W)]),
+    ("SetPedWeaponLiveryColor", &[(1, W), (2, C)]),
+    ("SetPedWeaponTintIndex", &[(1, W)]),
+    ("SetWeaponAccuracySpread", &[(0, W)]),
+    ("SetWeaponDamageModifier", &[(0, W)]),
+    ("SetWeaponExplosionRadiusMultiplier", &[(0, W)]),
+    ("SetWeaponObjectLiveryColor", &[(1, C)]),
+    ("SetWeaponRecoilShakeAmplitude", &[(0, W)]),
+    ("ShootSingleBulletBetweenCoords", &[(8, W)]),
+    ("ShootSingleBulletBetweenCoordsIgnoreEntity", &[(8, W)]),
+    ("ShootSingleBulletBetweenCoordsIgnoreEntityNew", &[(8, W)]),
+    ("ToggleUsePickupsForPlayer", &[(1, P)]),
+    ("lib.requestWeaponAsset", &[(0, W)]),
+    ("ESX.GetWeapon", &[(0, W)]),
+    ("ESX.GetWeaponLabel", &[(0, W)]),
     // Animations.
     ("RequestAnimDict", &[(0, Dict)]),
     ("HasAnimDictLoaded", &[(0, Dict)]),
@@ -203,8 +307,45 @@ const CALLS: &[(&str, &[(usize, AssetRole)])] = &[
 /// Natives that ask whether an entity is a model or whether a model exists:
 /// correct code even when the model is not on the server (an optional addon),
 /// so completed and hovered, not checked. So is a `GetEntityModel` comparison.
-const ASKING: &[&str] =
-    &["IsVehicleModel", "IsPedModel", "IsPedInModel", "IsEntityTouchingModel", "IsModelValid", "IsModelInCdimage"];
+const ASKING: &[&str] = &[
+    "IsVehicleModel",
+    "IsPedModel",
+    "IsPedInModel",
+    "IsEntityTouchingModel",
+    "IsModelValid",
+    "IsModelInCdimage",
+    "HasPedGotWeapon",
+    "HasPedGotWeaponComponent",
+    "IsPedWeaponComponentActive",
+    "DoesWeaponTakeWeaponComponent",
+    "HasEntityBeenDamagedByWeapon",
+    "HasPedBeenDamagedByWeapon",
+    "HasVehicleGotProjectileAttached",
+    "HasWeaponAssetLoaded",
+    "IsWeaponValid",
+    "IsVehicleWeaponDisabled",
+    "CanUseWeaponOnParachute",
+    "DoesPickupOfTypeExistInArea",
+];
+
+/// ESX player methods that take a weapon name first (`xPlayer.addWeapon('WEAPON_PISTOL', 50)`).
+const ESX_WEAPON_METHODS: &[&str] = &[
+    "addWeapon",
+    "removeWeapon",
+    "hasWeapon",
+    "getWeapon",
+    "addWeaponAmmo",
+    "removeWeaponAmmo",
+    "updateWeaponAmmo",
+    "setWeaponTint",
+    "getWeaponTint",
+    "addWeaponComponent",
+    "removeWeaponComponent",
+    "hasWeaponComponent",
+];
+
+/// Calls whose result compared with a hash is a weapon (`GetSelectedPedWeapon(ped) == `WEAPON_UNARMED``).
+const WEAPON_GETTERS: &[&str] = &["GetSelectedPedWeapon", "GetPedCauseOfDeath"];
 
 /// Calls that hash their string: a model when they are in a model position.
 const HASHERS: &[&str] = &["joaat", "GetHashKey"];
@@ -262,12 +403,40 @@ fn call_of<'a>(arg: &SyntaxNode, text: &'a str) -> Option<(SyntaxNode, &'a str, 
 }
 
 fn roles(callee: &str) -> Option<&'static [(usize, AssetRole)]> {
-    CALLS.iter().find(|(n, _)| *n == callee).map(|(_, r)| *r)
+    if let Some((_, r)) = CALLS.iter().find(|(n, _)| *n == callee) {
+        return Some(r);
+    }
+    // `xPlayer.addWeapon(...)`: any local or field holding an ESX player.
+    let (_, method) = callee.rsplit_once('.')?;
+    ESX_WEAPON_METHODS.contains(&method).then_some(&[(0, W)])
+}
+
+/// A string anywhere that is the game's weapon, component, ammo or pickup name.
+fn loose_weapon(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
+    let (content, _) = string_content(t).filter(|_| matches!(t.kind(), STRING | HASH_STRING))?;
+    let name = &text[content];
+    let kind = WeaponKind::of(name)?;
+    game().weapon(name)?;
+    Some(AssetAt {
+        role: AssetRole::Weapon(kind),
+        name: name.to_string(),
+        content,
+        dict: None,
+        checked: false,
+        hash: None,
+        loose: true,
+    })
 }
 
 /// What the token `t` (a string, backtick hash or number) names, if it is such
 /// a literal.
 fn classify(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
+    placed(t, text).or_else(|| loose_weapon(t, text))
+}
+
+/// What a literal in a known position (a call table's argument, a model field,
+/// a comparison) names.
+fn placed(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
     let (mut content, mut form) = match t.kind() {
         STRING => (string_content(t)?.0, Form::Plain),
         HASH_STRING => (string_content(t)?.0, Form::Hashed),
@@ -299,12 +468,13 @@ fn classify(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
         Form::Number => Some(number_hash(&text[content])?),
         _ => None,
     };
-    let at =
-        |role, dict, checked| Some(AssetAt { role, name: text[content].to_string(), content, dict, checked, hash });
+    let at = |role, dict, checked| {
+        Some(AssetAt { role, name: text[content].to_string(), content, dict, checked, hash, loose: false })
+    };
     if let Some((call, callee, index)) = at_call {
         let table = roles(callee)?;
         let role = table.iter().find(|(i, _)| *i == index).map(|(_, r)| *r)?;
-        if form != Form::Plain && role != Model {
+        if form != Form::Plain && !matches!(role, Model | AssetRole::Weapon(_)) {
             return None;
         }
         let dict_literal = || {
@@ -326,8 +496,11 @@ fn classify(t: &SyntaxToken, text: &str) -> Option<AssetAt> {
             parent.children_with_tokens().filter_map(|e| e.into_token()).find(|o| matches!(o.kind(), EQ2 | NEQ))?;
             let other = parent.children().find(|c| *c != expr)?;
             let callee = other.first_child().filter(|c| other.kind() == CALL_EXPR && c.kind() == NAME_EXPR)?;
-            (&text[callee.text_range()] == "GetEntityModel").then_some(())?;
-            at(Model, None, false)
+            match &text[callee.text_range()] {
+                "GetEntityModel" => at(Model, None, false),
+                getter if WEAPON_GETTERS.contains(&getter) => at(W, None, false),
+                _ => None,
+            }
         }
         FIELD_NAMED => {
             let key = parent.first_token().filter(|k| k.kind() == NAME)?;
@@ -477,7 +650,7 @@ pub fn drawable_summary(d: &cfx_lua_assets::drawable::Drawable) -> String {
     out
 }
 
-/// The edit distance of `a` and `b` (bytes, `b` lower case) when it is at
+/// The edit distance of `a` and `b` (bytes, any case) when it is at
 /// most `k`. Stops at the first row past `k`: a scan of the game's 120,000
 /// model names for every unknown name of a long config must stay cheap.
 fn within(a: &[u8], b: &[u8], k: usize) -> Option<usize> {
@@ -502,7 +675,7 @@ fn within(a: &[u8], b: &[u8], k: usize) -> Option<usize> {
         let mut best = row[0];
         for j in 1..=b.len() {
             let cur = row[j];
-            row[j] = (prev + usize::from(ca.to_ascii_lowercase() != b[j - 1])).min(row[j] + 1).min(row[j - 1] + 1);
+            row[j] = (prev + usize::from(!ca.eq_ignore_ascii_case(&b[j - 1]))).min(row[j] + 1).min(row[j - 1] + 1);
             prev = cur;
             best = best.min(row[j]);
         }
@@ -542,6 +715,7 @@ pub(crate) fn closest<'a>(name: &str, candidates: impl Iterator<Item = &'a str>)
     // name with more differences is skipped before the distance is computed.
     let chars = |s: &[u8]| {
         s.iter().fold(0u64, |m, &b| {
+            let b = b.to_ascii_lowercase();
             m | 1
                 << match b {
                     b'a'..=b'z' => b - b'a',
@@ -584,6 +758,7 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
     let mut known_models: HashSet<String> = HashSet::new();
     let mut model_hints: HashMap<String, Option<String>> = HashMap::new();
     let mut stream_models: Option<Vec<(&str, usize)>> = None;
+    let mut weapon_hints: HashMap<String, Option<String>> = HashMap::new();
     for a in asset_args(parse, text) {
         if a.name.is_empty() || !a.checked {
             continue;
@@ -626,6 +801,29 @@ pub(crate) fn lints(ws: &Workspace, parse: &Parse, text: &str, push: &mut dyn Fn
                 });
                 if let Some(c) = hint {
                     push("fivem/unknown-model", a.content, model_message(&a.name, c));
+                }
+            }
+            AssetRole::Weapon(kind) => {
+                let upper = a.name.to_ascii_uppercase();
+                if g.weapon(&upper).is_some() {
+                    continue;
+                }
+                // Only a near miss of a game name: the workspace's own weapon
+                // metas are read for those alone.
+                let hint = weapon_hints.entry(upper).or_insert_with_key(|upper| {
+                    let c = closest(upper, g.weapons().filter(|w| WeaponKind::of(w) == Some(kind)))?;
+                    (!ws.weapon_names().contains(upper)).then(|| c.to_string())
+                });
+                if let Some(c) = hint {
+                    let noun = kind.noun();
+                    push(
+                        "fivem/unknown-weapon",
+                        a.content,
+                        format!(
+                            "No GTA V {noun} or weapon meta of the workspace is called `{}`. Did you mean `{c}`?",
+                            a.name
+                        ),
+                    );
                 }
             }
             Dict => {
@@ -685,9 +883,11 @@ mod tests {
     fn hashers_only_inside_model_arguments() {
         assert_eq!(all("CreateObject(joaat('prop_b'), 0, 0, 0)"), vec![(Model, "prop_b".into(), None)]);
         assert_eq!(all("CreateObject(GetHashKey('prop_c'), 0)"), vec![(Model, "prop_c".into(), None)]);
-        assert!(all("local h = joaat('weapon_pistol')").is_empty());
+        // A game weapon name is hovered wherever it is written.
+        assert_eq!(all("local h = joaat('weapon_pistol')"), vec![(W, "weapon_pistol".into(), None)]);
+        assert!(all("local h = joaat('prop_d')").is_empty());
         assert!(all("TaskPlayAnim(ped, joaat('d'), 'c')").iter().all(|(r, _, _)| *r == Clip));
-        assert!(all("GiveWeaponToPed(ped, joaat('weapon_pistol'), 1)").is_empty());
+        assert_eq!(all("GiveWeaponToPed(ped, joaat('weapon_pistol'), 1)"), vec![(W, "weapon_pistol".into(), None)]);
     }
 
     #[test]
@@ -695,7 +895,8 @@ mod tests {
         assert_eq!(all("CreateVehicle(`adder`, 0, 0, 0)"), vec![(Model, "adder".into(), None)]);
         assert_eq!(all("IsVehicleModel(veh, `bmx`)"), vec![(Model, "bmx".into(), None)]);
         assert_eq!(all("CreateModelSwap(0, 0, 0, 5.0, `a`, `b`, false)").len(), 2);
-        assert!(all("local h = `weapon_pistol`").is_empty());
+        // Not a model; a game weapon name, hovered as one.
+        assert_eq!(all("local h = `weapon_pistol`"), vec![(W, "weapon_pistol".into(), None)]);
         assert!(all("TaskPlayAnim(ped, `d`, 'c')").iter().all(|(r, _, _)| *r == Clip));
     }
 
@@ -716,8 +917,8 @@ mod tests {
         assert!(all("if GetEntityModel(v) == 'adder' then end").is_empty());
         assert!(all("if GetEntityModel(v) > `adder` then end").is_empty());
         assert_eq!(
-            all("local t = { model = `adder`, propModel = joaat('prop_a'), weapon = `weapon_pistol` }").len(),
-            2
+            all("local t = { model = `adder`, propModel = joaat('prop_a'), weapon = `weapon_pistol` }"),
+            vec![(Model, "adder".into(), None), (Model, "prop_a".into(), None), (W, "weapon_pistol".into(), None)]
         );
         let p = crate::parse("local t = { model = 'iphone', vehicle = `adder` }");
         let checked: Vec<(String, bool)> = asset_args(&p, "local t = { model = 'iphone', vehicle = `adder` }")
@@ -745,6 +946,53 @@ mod tests {
         assert_eq!(number_hash("4294967295"), Some(u32::MAX));
         assert_eq!(number_hash("4294967296"), None);
         assert_eq!(number_hash("1.5"), None);
+    }
+
+    #[test]
+    fn weapon_positions() {
+        let src = "GiveWeaponToPed(ped, `WEAPON_PISTL`, 1)\nGiveWeaponComponentToPed(ped, 'WEAPON_PISTOL', 'COMPONENT_PISTOL_CLIP_02')\nSetPedAmmoByType(ped, `AMMO_PISTL`, 1)\nCreatePickup(`PICKUP_HEALTH_STANDARD`, 0, 0, 0)\nHasPedGotWeapon(ped, `WEAPON_PISTL`)\nxPlayer.addWeapon('WEAPON_SMGG', 50)\nlocal cfg = { weapon = 'WEAPON_CARBINERIFLE' }\nif GetSelectedPedWeapon(ped) == -1569615261 then end\n";
+        let p = crate::parse(src);
+        let got: Vec<(AssetRole, String, bool, bool)> =
+            asset_args(&p, src).into_iter().map(|a| (a.role, a.name, a.checked, a.loose)).collect();
+        assert_eq!(
+            got,
+            [
+                (W, "WEAPON_PISTL".to_string(), true, false),
+                (W, "WEAPON_PISTOL".to_string(), true, false),
+                (C, "COMPONENT_PISTOL_CLIP_02".to_string(), true, false),
+                (A, "AMMO_PISTL".to_string(), true, false),
+                (P, "PICKUP_HEALTH_STANDARD".to_string(), true, false),
+                (W, "WEAPON_PISTL".to_string(), false, false),
+                (W, "WEAPON_SMGG".to_string(), true, false),
+                (W, "WEAPON_CARBINERIFLE".to_string(), false, true),
+                (W, "-1569615261".to_string(), false, false),
+            ]
+        );
+        assert_eq!(game().weapon_by_hash(-1569615261i32 as u32), Some("WEAPON_UNARMED"));
+        assert_eq!(game().weapon_label("weapon_pistol"), Some("Pistol"));
+    }
+
+    #[test]
+    fn weapon_lint_counts_the_workspace_metas() {
+        let root = std::env::temp_dir().join(format!("cfx-weapons-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let write = |rel: &str, text: &str| {
+            let p = root.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, text).unwrap();
+        };
+        write("guns/fxmanifest.lua", "data_file 'WEAPONINFO_FILE' 'meta/weapons.meta'");
+        write("guns/meta/weapons.meta", "<Item type=\"CWeaponInfo\"><Name>WEAPON_PISTOLX</Name></Item>");
+        write("use/fxmanifest.lua", "client_script 'a.lua'");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let src = "GiveWeaponToPed(ped, `WEAPON_PISTOLX`, 1)\nGiveWeaponToPed(ped, `WEAPON_PISTL`, 1)\nGiveWeaponToPed(ped, `WEAPON_MYADDON`, 1)\nHasPedGotWeapon(ped, `WEAPON_PISTL`)\n";
+        let p = crate::parse(src);
+        let mut found = Vec::new();
+        lints(&ws, &p, src, &mut |code, r, m| found.push((code, src[r].to_string(), m)));
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert_eq!(found[0].1, "WEAPON_PISTL");
+        assert!(found[0].2.contains("Did you mean `WEAPON_PISTOL`?"), "{}", found[0].2);
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     const LONG: &str =
