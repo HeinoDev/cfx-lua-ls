@@ -71,7 +71,22 @@ fn in_function(node: &SyntaxNode, stop: &SyntaxNode) -> bool {
     node.ancestors().take_while(|a| a != stop).any(|a| a.kind() == FUNC_BODY)
 }
 
+impl Body {
+    fn shape(&self) -> (Vec<&str>, Vec<&str>) {
+        (self.reads.iter().map(|r| r.name.as_str()).collect(), self.calls.iter().map(|(c, _)| c.as_str()).collect())
+    }
+}
+
 impl Facts {
+    /// The same names in the same order: what other files' findings depend on.
+    /// Offsets change on every edit; they only order code within this file,
+    /// whose own findings are rebuilt with it.
+    pub(crate) fn same_shape(&self, other: &Facts) -> bool {
+        self.top_defs.iter().map(|(n, _)| n).eq(other.top_defs.iter().map(|(n, _)| n))
+            && self.top.shape() == other.top.shape()
+            && self.fns.iter().map(|(p, b)| (p, b.shape())).eq(other.fns.iter().map(|(p, b)| (p, b.shape())))
+    }
+
     pub(crate) fn read(root: &SyntaxNode, text: &str, names: &Names) -> Facts {
         let mut r = Reader { text, names, refs: HashMap::new(), aliases: HashMap::new(), local_fns: HashMap::new() };
         for (i, nr) in names.refs.iter().enumerate() {

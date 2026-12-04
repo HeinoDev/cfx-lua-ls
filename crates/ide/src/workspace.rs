@@ -941,7 +941,7 @@ impl Workspace {
                     || !e.api.same_shape(&s.api)
                     || e.locale != s.locale
                     || e.items != s.items
-                    || e.load != s.load
+                    || !e.load.same_shape(&s.load)
             });
         self.insert(path, s);
         changed
@@ -1487,7 +1487,7 @@ mod tests {
         // server/b.lua loads before server/a.lua (manifest order, not names).
         write(&root, "app/server/b.lua", "ServerA.run()\nEarly()\nfunction Early() end\n");
         write(&root, "app/server/a.lua", "ServerA = { run = function() end }\nlocal function load() Save() end\nfunction Save() end\nload()\n");
-        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let mut ws = Workspace::scan(std::slice::from_ref(&root));
         let at = |rel: &str| {
             let path = root.join(rel);
             let text = std::fs::read_to_string(&path).unwrap();
@@ -1505,6 +1505,17 @@ mod tests {
         assert_eq!(b, ["ServerA", "Early"]);
         // A local function runs when it is called, not where it is written.
         assert!(at("app/server/a.lua").is_empty(), "{:?}", at("app/server/a.lua"));
+        // Moving code does not change other files' findings; a new call does.
+        let main = root.join("app/main.lua");
+        assert!(!ws.update(&main, "
+
+function t(k) return k end
+Main = {}
+"));
+        assert!(ws.update(&main, "function t(k) return k end
+Main = {}
+Fields.number('z')
+"));
         std::fs::remove_dir_all(&root).unwrap();
     }
 
