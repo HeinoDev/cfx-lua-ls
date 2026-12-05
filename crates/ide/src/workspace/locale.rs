@@ -187,6 +187,45 @@ impl Workspace {
             .any(|e| e.api.defs.iter().any(|d| d.path.is_empty() && matches!(&d.owner, Owner::Global(n) if n == name)))
     }
 
+    /// Whether a file of the resource, or a file it imports from another
+    /// resource of the workspace (`@res/file.lua`), defines the global `name`.
+    pub(crate) fn defines_or_imports(&self, id: usize, name: &str) -> bool {
+        let defines = |e: &super::FileEntry| {
+            e.api.defs.iter().any(|d| d.path.is_empty() && matches!(&d.owner, Owner::Global(n) if n == name))
+        };
+        self.entries(id).any(defines) || self.imported_files(id).into_iter().any(|(e, _)| defines(e))
+    }
+
+    /// The files the resource's manifest imports from other resources of the
+    /// workspace (`@res/file.lua`, a glob too), each with the side of the list
+    /// that names it; escrow files are left out.
+    fn imported_files(&self, id: usize) -> Vec<(&super::FileEntry, FileSide)> {
+        let m = &self.resources[id].manifest;
+        let mut out = Vec::new();
+        for (list, side) in [(&m.shared, FileSide::Shared), (&m.client, FileSide::Client), (&m.server, FileSide::Server)] {
+            for entry in list.iter().filter(|p| p.starts_with('@')) {
+                let Some((res, file)) = entry[1..].split_once('/') else { continue };
+                let Some(&other) = self.by_name.get(&res.to_lowercase()).filter(|&&o| o != id) else { continue };
+                out.extend(
+                    self.entries(other).filter(|e| !e.escrow && crate::manifest::glob(file, &e.rel)).map(|e| (e, side)),
+                );
+            }
+        }
+        out
+    }
+
+    /// [`Self::resource_facts`], then the files the resource imports from
+    /// other resources (`@res/file.lua`), with the side of the manifest list
+    /// that loads them; their path keeps the `@res/` prefix.
+    pub(crate) fn resource_facts_with_imports<T: 'static>(&self, id: usize) -> Vec<(String, FileSide, Option<&T>)> {
+        let mut out: Vec<_> = self.resource_facts::<T>(id).map(|(rel, side, f)| (rel.to_string(), side, f)).collect();
+        for (e, side) in self.imported_files(id) {
+            let res = e.resource.map(|r| self.resources[r].name.as_str()).unwrap_or_default();
+            out.push((format!("@{res}/{}", e.rel), side, e.facts.get::<T>()));
+        }
+        out
+    }
+
     /// The resource of a file the missing-locale rules look at: listed by its
     /// manifest, not escrow, and not imported by another resource
     /// (`@res/file.lua`), where the loading resource's files would count.

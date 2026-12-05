@@ -161,14 +161,18 @@ impl OwnLang {
 }
 
 /// The keys of the resource's own `t` (a global function a file of the
-/// resource defines) and the functions passing a key to it.
+/// resource defines, or a file it imports from another resource defines:
+/// tgiann-lib's `@tgiann-lib/lib/lang.lua`) and the functions passing a key
+/// to it.
 pub(super) fn own_lang(ws: &Workspace, id: usize) -> Option<OwnLang> {
-    if !ws.defines(id, "t") {
+    if !ws.defines_or_imports(id, "t") {
         return None;
     }
+    let facts = ws.resource_facts_with_imports::<Facts>(id);
     let (mut keys, mut found) = (HashSet::new(), false);
     let mut defs = Vec::new();
-    for (_, side, f) in ws.resource_facts::<Facts>(id) {
+    for (_, side, f) in &facts {
+        let side = *side;
         let f = f.unwrap_or(&DEFAULT);
         keys.extend(f.langs.clone()?);
         found |= f.langs_found;
@@ -185,6 +189,6 @@ pub(super) fn own_lang(ws: &Workspace, id: usize) -> Option<OwnLang> {
         })
         .map(|(n, s, _)| (n.to_string(), *s))
         .collect();
-    let by_lang = merge_langs(ws.resource_facts::<Facts>(id).map(|(_, _, f)| &f.unwrap_or(&DEFAULT).langs_by_lang));
+    let by_lang = merge_langs(facts.iter().map(|(_, _, f)| &f.unwrap_or(&DEFAULT).langs_by_lang));
     Some(OwnLang { keys, by_lang, wrappers })
 }

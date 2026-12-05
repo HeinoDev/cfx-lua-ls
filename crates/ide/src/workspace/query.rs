@@ -3012,7 +3012,46 @@ Shared.Items = { bread = {} }
             "print(t('HELLO'), t('ONLY_TR'), t('NOPE'), t('company'), t('company.noMoney'), t('company.nope'))\nNotify('MISSING', 'error')\nNotify('HELLO')\n",
         );
         write(&root, "own/s.lua", "print(t('NOPE_S'))\nNotify('a string, not a key', 'MISSING')\n");
+        // `t` and `Notify` imported from another resource (tgiann-lib's lib/lang.lua), the tables the resource's own.
+        write(&root, "lib/fxmanifest.lua", "files { 'lib/lang.lua' }
+");
+        write(
+            &root,
+            "lib/lib/lang.lua",
+            "function t(key, ...) return LANG[key] end
+if not IsDuplicityVersion() then
+  function Notify(msg, kind) notif(t(msg), kind) end
+else
+  function Notify(src, msg, ...) TriggerClientEvent('n', src, msg, ...) end
+end
+",
+        );
+        write(
+            &root,
+            "user/fxmanifest.lua",
+            "shared_scripts { 'languages/*.lua', '@lib/lib/lang.lua' }
+client_script 'c.lua'
+server_script 's.lua'
+",
+        );
+        write(&root, "user/languages/en.lua", "config.langs.en = { HELLO = 'Hi', ONLY_EN = 'x' }
+");
+        write(&root, "user/languages/tr.lua", "config.langs.tr = { HELLO = 'Selam' }
+");
+        write(&root, "user/c.lua", "print(t('HELLO'), t('NOPE'))
+Notify('MISSING')
+Notify(ONLY_EN_LOCAL)
+Notify('ONLY_EN')
+");
+        write(&root, "user/s.lua", "print(t('NOPE_S'))
+Notify(1, 'not checked on the server')
+");
         let mut ws = Workspace::scan(std::slice::from_ref(&root));
+        assert_eq!(hits(&ws, "user/c.lua", "fivem/missing-translation"), ["'NOPE'", "'MISSING'"]);
+        assert_eq!(hits(&ws, "user/s.lua", "fivem/missing-translation"), ["'NOPE_S'"]);
+        assert_eq!(hits(&ws, "user/c.lua", "fivem/incomplete-translation"), ["'ONLY_EN'"]);
+        // The imported file itself checks nothing (no tables of its own, and the importing resources' would count).
+        assert!(hits(&ws, "lib/lib/lang.lua", "fivem/missing-translation").is_empty());
         assert_eq!(hits(&ws, "esx/c.lua", "esx/missing-locale"), ["'nope'", "'nope2'"]);
         assert!(hits(&ws, "esx2/c.lua", "esx/missing-locale").is_empty());
         assert_eq!(hits(&ws, "qb/c.lua", "qb/missing-locale"), ["'error'", "'nope'"]);
