@@ -227,7 +227,7 @@ Only where the manifest loads `@ox_lib/init.lua` for the file's side.
 | `ox/progress` | framework progress bars | H | |
 | `ox/closest` | entity pool scans, framework closest-entity helpers | H | |
 | `ox/keybind` | key polling in a loop, `RegisterKeyMapping` | H | |
-| `ox/add-command` | manual `chat:addSuggestion` | H | |
+| `ox/add-command` | manual `chat:addSuggestion` in a server file that does not use `lib.addCommand` (server only) | H | |
 | `ox/raycast` | hand-rolled shape tests | H | |
 
 ## ai-lib

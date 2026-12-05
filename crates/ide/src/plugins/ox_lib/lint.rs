@@ -129,7 +129,13 @@ fn call(l: &mut Linter, call: &SyntaxNode) {
             "StartShapeTestLosProbe" | "StartExpensiveSynchronousShapeTestLosProbe" if client => {
                 l.push("ox/raycast", r, "ox_lib's `lib.raycast.fromCoords` / `lib.raycast.cam` run the shape test and wait for the result.");
             }
-            "TriggerEvent" if args.first().is_some_and(|a| l.src(a.text_range()).trim_matches(['\'', '"']) == "chat:addSuggestion") => {
+            // `lib.addCommand` is a server function: a client command keeps its own suggestion, and a file that
+            // registers with it may send the suggestion again (a command turned back on)
+            "TriggerEvent" | "TriggerClientEvent"
+                if l.ctx.side == FileSide::Server
+                    && !l.text.contains("lib.addCommand")
+                    && args.first().is_some_and(|a| l.src(a.text_range()).trim_matches(['\'', '"']) == "chat:addSuggestion") =>
+            {
                 l.push("ox/add-command", r, "ox_lib's `lib.addCommand` registers the command with its chat suggestion and permissions.");
             }
             _ => {}

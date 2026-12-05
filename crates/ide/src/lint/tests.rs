@@ -256,7 +256,8 @@ print(w, other, players, pedCount, h)
     assert_eq!(only(&f, "ox/closest"), ["GetGamePool('CVehicle')", "ESX.Game.GetClosestPlayer()"]);
     // A key mapping, and a control polled in a loop; not a single test outside one.
     assert_eq!(only(&f, "ox/keybind"), ["RegisterKeyMapping('cmd', 'desc', 'keyboard', 'e')", "IsControlJustPressed(0, 38)"]);
-    assert_eq!(only(&f, "ox/add-command"), ["TriggerEvent('chat:addSuggestion', '/cmd', 'help')"]);
+    // `lib.addCommand` exists on the server only: a client command's suggestion is not reported.
+    assert!(only(&f, "ox/add-command").is_empty());
     assert_eq!(only(&f, "ox/raycast"), ["StartShapeTestLosProbe(0, 0, 0, 1, 1, 1, -1, 0, 4)"]);
     // Client natives in a server file: none of the client suggestions.
     let server = Context { side: FileSide::Server, active: crate::plugin::Active::named(&["ox_lib"]), ..Context::default() };
@@ -264,6 +265,12 @@ print(w, other, players, pedCount, h)
     for code in ["ox/cache-weapon", "ox/text-ui", "ox/keybind", "ox/raycast"] {
         assert!(only(&f, code).is_empty(), "{code}: {f:?}");
     }
+    assert_eq!(only(&f, "ox/add-command"), ["TriggerEvent('chat:addSuggestion', '/cmd', 'help')"]);
+    let f = run("TriggerClientEvent('chat:addSuggestion', -1, '/cmd', 'help')", &server);
+    assert_eq!(only(&f, "ox/add-command"), ["TriggerClientEvent('chat:addSuggestion', -1, '/cmd', 'help')"]);
+    // A command registered with `lib.addCommand` and turned back on sends its suggestion again: not reported.
+    let f = run("lib.addCommand('cmd', { help = 'help' }, function() end)\nTriggerClientEvent('chat:addSuggestion', -1, '/cmd', 'help')", &server);
+    assert!(only(&f, "ox/add-command").is_empty());
     // Without ox_lib: nothing.
     assert!(codes(text).iter().all(|(c, _)| !c.starts_with("ox/")));
 }
