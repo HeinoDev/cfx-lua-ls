@@ -939,7 +939,8 @@ fn desc_range(p: &P, at: TextSize) -> Option<TextRange> {
     let rest = &p.line[start..];
     let lead = rest.len() - rest.trim_start().len();
     let end = rest.trim_end().len();
-    (end > lead).then(|| TextRange::new(at + TextSize::from((start + lead) as u32), at + TextSize::from((start + end) as u32)))
+    (end > lead)
+        .then(|| TextRange::new(at + TextSize::from((start + lead) as u32), at + TextSize::from((start + end) as u32)))
 }
 
 /// The description range of one doc comment line (`---@param x T text`), the
