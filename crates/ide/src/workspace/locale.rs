@@ -206,9 +206,17 @@ impl Workspace {
             for entry in list.iter().filter(|p| p.starts_with('@')) {
                 let Some((res, file)) = entry[1..].split_once('/') else { continue };
                 let Some(&other) = self.by_name.get(&res.to_lowercase()).filter(|&&o| o != id) else { continue };
-                out.extend(
-                    self.entries(other).filter(|e| !e.escrow && crate::manifest::glob(file, &e.rel)).map(|e| (e, side)),
-                );
+                if file.contains('*') {
+                    out.extend(
+                        self.entries(other)
+                            .filter(|e| !e.escrow && crate::manifest::glob(file, &e.rel))
+                            .map(|e| (e, side)),
+                    );
+                } else if let Some(e) =
+                    self.files.get(&super::key(&self.resources[other].root.join(file))).filter(|e| !e.escrow)
+                {
+                    out.push((e, side));
+                }
             }
         }
         out
