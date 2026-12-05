@@ -142,6 +142,11 @@ fn classify(t: &SyntaxToken, out: &mut Vec<HighlightToken>) {
                 let tag = tag + range.start();
                 push(TextRange::new(range.start(), tag.start()), TokenType::Comment, 0);
                 push(tag, TokenType::Keyword, modifier::DOCUMENTATION);
+                // The description is plain text: without a token the editor's grammar
+                // reads it as more type and colours `QBCore's (or Qbox's)` as a string.
+                if let Some(desc) = crate::luacats::line_description(t.text(), range.start()) {
+                    push(desc, TokenType::Comment, 0);
+                }
             }
             None => push(range, TokenType::Comment, 0),
         },
@@ -410,6 +415,16 @@ mod tests {
         assert_eq!(of(t, "-- plain"), [(TokenType::Comment, 0)]);
         assert_eq!(of(t, "/* c */"), [(TokenType::Comment, 0)]);
         assert_eq!(of(t, "done"), [(TokenType::Struct, 0), (TokenType::Struct, DECLARATION)]);
+    }
+
+    #[test]
+    fn doc_descriptions_are_comments() {
+        let t = "---@param object table QBCore's (or Qbox's) core object\n---@return boolean ok it worked\n---@field name string the name\n---@param x number\n---@param y fun(a: 'x'|'y'): string the callback\nlocal y\n";
+        let all = tokens(t);
+        let comments: Vec<_> = all.iter().filter(|(_, ty, _)| *ty == TokenType::Comment).map(|(s, _, _)| s.as_str()).collect();
+        assert_eq!(comments, ["---", "QBCore's (or Qbox's) core object", "---", "it worked", "---", "the name", "---", "---", "the callback"]);
+        let toks = semantic_tokens(&parse(t));
+        assert!(toks.windows(2).all(|w| w[0].range.end() <= w[1].range.start()));
     }
 
     #[test]

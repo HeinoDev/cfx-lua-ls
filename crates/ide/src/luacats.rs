@@ -132,6 +132,9 @@ pub struct DocTag {
     /// Every type name written in the tag (`A` in `---@param x A|B[]`, a
     /// class's parents, a generic's bound), in order.
     pub types: Vec<TextRange>,
+    /// The free text after the name and type of a tag that has one (`param`,
+    /// `field`, `return`, `---|`), `#` / `@` included; `None` when it is empty.
+    pub desc: Option<TextRange>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -602,7 +605,8 @@ fn parse_line(text: &str, at: TextSize, errors: &mut Vec<DocError>) -> Option<Do
         let ty = p.unit()?;
         let rest_at = at + TextSize::from((lead + 1) as u32);
         let types = token_ranges(&p, rest_at);
-        return Some(DocTag { tag: Tag::AliasValue { ty, desc: p.rest() }, range: line_range, name: None, types });
+        let desc = desc_range(&p, rest_at);
+        return Some(DocTag { tag: Tag::AliasValue { ty, desc: p.rest() }, range: line_range, name: None, types, desc });
     }
     let rest = trimmed.strip_prefix('@')?;
     let tag_len = rest.bytes().take_while(|b| b.is_ascii_alphanumeric() || *b == b'_').count();
@@ -922,7 +926,32 @@ fn parse_line(text: &str, at: TextSize, errors: &mut Vec<DocError>) -> Option<Do
         other => Tag::Other(other.to_string()),
     };
     let types = token_ranges(&p, body_at);
-    Some(DocTag { tag, range: line_range, name: name_range, types })
+    let desc = match &tag {
+        Tag::Field { .. } | Tag::Param { .. } | Tag::Return { .. } => desc_range(&p, body_at),
+        _ => None,
+    };
+    Some(DocTag { tag, range: line_range, name: name_range, types, desc })
+}
+
+/// The text `p` left unread, trimmed, as a range (`at`: where its line starts).
+fn desc_range(p: &P, at: TextSize) -> Option<TextRange> {
+    let start = p.pos().min(p.line.len());
+    let rest = &p.line[start..];
+    let lead = rest.len() - rest.trim_start().len();
+    let end = rest.trim_end().len();
+    (end > lead).then(|| TextRange::new(at + TextSize::from((start + lead) as u32), at + TextSize::from((start + end) as u32)))
+}
+
+/// The description range of one doc comment line (`---@param x T text`), the
+/// whole comment token at `at`. Only one-line tags: a type left open for the
+/// next lines gives `None`.
+pub fn line_description(comment: &str, at: TextSize) -> Option<TextRange> {
+    let rest = comment.strip_prefix("---")?;
+    if open_brackets(rest) > 0 {
+        return None;
+    }
+    let mut errors = Vec::new();
+    parse_line(rest, at + TextSize::from(3), &mut errors)?.desc
 }
 
 /// The ranges of the tokens `p` read as type names; `at`: where its text starts.
@@ -993,6 +1022,7 @@ pub fn parse_lines<'a>(lines: impl IntoIterator<Item = (TextSize, &'a str)>) -> 
                 let range = |r: TextRange| TextRange::new(map(r.start()), map(r.end()).max(map(r.start())));
                 tag.name = tag.name.map(range);
                 tag.types = tag.types.iter().map(|r| range(*r)).collect();
+                tag.desc = tag.desc.map(range);
             }
             tags.push(tag);
         }
