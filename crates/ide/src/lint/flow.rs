@@ -174,10 +174,12 @@ fn stats(block: &SyntaxNode) -> Vec<SyntaxNode> {
 fn unreachable(l: &mut Linter, block: &SyntaxNode) {
     let stats = stats(block);
     let Some(i) = stats.iter().position(exits) else { return };
-    if i + 1 >= stats.len() {
+    // a label after the exit is reached by `goto`: only the statements before it are dead
+    let end = stats[i + 1..].iter().position(|s| s.kind() == LABEL_STAT).map_or(stats.len(), |k| i + 1 + k);
+    if i + 1 >= end {
         return;
     }
-    if let (Some(a), Some(b)) = (trimmed(&stats[i + 1]), trimmed(stats.last().unwrap())) {
+    if let (Some(a), Some(b)) = (trimmed(&stats[i + 1]), trimmed(&stats[end - 1])) {
         l.push_full("unreachable-code", TextRange::new(a.start(), b.end()), "Unreachable code.".into(), Some(Tag::Unnecessary), None);
     }
 }

@@ -358,6 +358,17 @@ fn flow_rules_beyond_luals() {
     // A `goto` out of an inner loop leaves `while true` too.
     let f = codes("while true do\n    for i = 1, 2 do goto out end\nend\n::out::\nprint(1)\n");
     assert!(only(&f, "unreachable-code").is_empty(), "{f:?}");
+    // A label after a returning `if` is reached by `goto`; only what comes before it is dead.
+    let f = codes("local function f(x)
+    if x then goto done end
+    if x then return 1 else return 2 end
+    print(0)
+    ::done::
+    print(1)
+end
+f(1)
+");
+    assert_eq!(only(&f, "unreachable-code"), ["print(0)"]);
     // A fallback message is not ambiguous; a fallback number is.
     let f = codes("local t, k = {}, 1\nprint(t[k] or 'Missing: ' .. k, t[k] or 0 + 1)\n");
     assert_eq!(only(&f, "ambiguity-1"), ["t[k] or 0 + 1"]);
