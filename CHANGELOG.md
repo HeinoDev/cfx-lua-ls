@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.13.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.12.0...v1.13.0) (2026-12-06)
+
+
+### New Features
+
+* **lint:** fivem/unloaded-global, a global defined only in a file no script list of the manifest loads ([ca342ce](https://github.com/TGIANN/cfx-lua-ls/commit/ca342ce4c5d4a863353a9838edddf2736948c022))
+* native facts from docs.fivem.net, weekly native refresh, stricter types ([a399278](https://github.com/TGIANN/cfx-lua-ls/commit/a39927826e1c7a58b9ec4c7062e119c5d6c2f0b6))
+* **tgiann:** tgiLib item and model calls (tgiann-lib v5 name) next to tgiCore ([1b310cb](https://github.com/TGIANN/cfx-lua-ls/commit/1b310cb6e1e30a87537b9364e60ed7ee0b88e5c4))
+
+
+### Bug Fixes
+
+* **ide:** a doc tag's description is a comment token, so the editor grammar no longer colours an apostrophe in it as a string ([a4b0d6f](https://github.com/TGIANN/cfx-lua-ls/commit/a4b0d6f2b164fe1bc9c0ef48b1bd35b83f09e52d))
+* **ide:** the table a function M.f() is stored in is a variable token, so the editor grammar no longer colours it as the function name ([de56677](https://github.com/TGIANN/cfx-lua-ls/commit/de56677f546730df2879c8e523234601320ea503))
+* **lint:** unreachable-code stops at a label, which a goto reaches ([4fec77b](https://github.com/TGIANN/cfx-lua-ls/commit/4fec77b3d8163bd971e07bd2efa3830d0446e8df))
+* **plugins:** fivem/missing-translation also reads a t and its wrappers imported from another resource (@tgiann-lib/lib/lang.lua) ([1f860a4](https://github.com/TGIANN/cfx-lua-ls/commit/1f860a4b25d64b4fa48281df32946b5b806a47e2))
+* **plugins:** ox/add-command only in server files that do not use lib.addCommand (it is server only) ([304d499](https://github.com/TGIANN/cfx-lua-ls/commit/304d499c142474ff81225b6355bfdbead8b3ef5c))
+
+
+### Performance
+
+* **plugins:** an imported file named without a glob is looked up directly, not matched against every file of its resource ([3d93eb3](https://github.com/TGIANN/cfx-lua-ls/commit/3d93eb3eb30267015151adfc581ab74a7cb68a3a))
+
 ## [1.12.0](https://github.com/TGIANN/cfx-lua-ls/compare/v1.11.0...v1.12.0) (2026-12-04)
 
 
