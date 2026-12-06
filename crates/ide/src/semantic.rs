@@ -6,7 +6,8 @@
 //! read-only, `and` / `or` / `not` operators), operators, numbers (integers
 //! `static`), strings with their escapes, comments and the `@tag` of a LuaCATS line,
 //! parameter and local declarations (`<const>` read-only, `<close>` abstract, a
-//! function value as a function), fields, methods, `goto` and labels.
+//! function value as a function), the table a `function M.f()` is stored in, fields,
+//! methods, `goto` and labels.
 //!
 //! Left for name resolution (phase 4): uses of locals and parameters, globals and
 //! library globals. A CfxLua hash string (`` `name` ``) is coloured as a string.
@@ -205,7 +206,9 @@ fn name_role(t: &SyntaxToken, parent: &SyntaxNode) -> Option<(TokenType, u32)> {
                 // `function name()`: a function, local or global.
                 (TokenType::Function, 0)
             } else {
-                return None;
+                // `function M.f()`: the table M, local or global. Without a token the editor's grammar colours it
+                // as part of the function name.
+                (TokenType::Variable, 0)
             }
         }
         GOTO_STAT => (TokenType::Struct, 0),
@@ -398,7 +401,7 @@ mod tests {
         assert_eq!(of(t, "meth"), [(TokenType::Method, DECLARATION)]);
         assert_eq!(of(t, "top"), [(TokenType::Function, 0)]);
         assert_eq!(of(t, "key"), [(TokenType::Property, 0)]);
-        assert_eq!(of(t, "M"), []);
+        assert_eq!(of(t, "M"), [(TokenType::Variable, 0), (TokenType::Variable, 0)]);
     }
 
     #[test]
