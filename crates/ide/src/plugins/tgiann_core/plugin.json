@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "tgiann-core",
-  "description": "tgiann-core item calls.",
+  "description": "tgiann-core (v4, tgiCore) and tgiann-lib (v5, tgiLib) item and model calls.",
   "itemCalls": {
     "tgiCore.addItem": 1,
     "tgiCore.removeItem": 1,
@@ -11,7 +11,16 @@
     "tgiCore.getStashItemByName": 1,
     "tgiCore.itemName": 0,
     "tgiCore.CreateUseableItem": 0,
-    "tgiCore.search": 2
+    "tgiCore.search": 2,
+    "tgiLib.addItem": 1,
+    "tgiLib.removeItem": 1,
+    "tgiLib.getItemByName": 1,
+    "tgiLib.addItemToStash": 1,
+    "tgiLib.removeItemFromStash": 1,
+    "tgiLib.getStashItemByName": 1,
+    "tgiLib.itemName": 0,
+    "tgiLib.CreateUseableItem": 0,
+    "tgiLib.search": 2
   },
   "assetCalls": {
     "tgiCore.RequestModel": [
@@ -27,6 +36,24 @@
       ]
     ],
     "tgiCore.GetVehicleModelStats": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "tgiLib.RequestModel": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "tgiLib.spawnVehicle": [
+      [
+        0,
+        "model"
+      ]
+    ],
+    "tgiLib.GetVehicleModelStats": [
       [
         0,
         "model"
