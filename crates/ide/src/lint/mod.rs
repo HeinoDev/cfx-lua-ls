@@ -156,6 +156,7 @@ const CORE_RULES: &[(&str, Option<Severity>)] = &[
     ("fivem/source-after-wait", Some(Severity::Warning)),
     ("fivem/unchecked-net-arg", Some(Severity::Warning)),
     ("fivem/load-order", Some(Severity::Error)),
+    ("fivem/unloaded-global", Some(Severity::Warning)),
     ("fivem/sandbox-blocked", Some(Severity::Error)),
     ("fivem/sandbox-path", Some(Severity::Error)),
     ("fivem/sandbox-write", Some(Severity::Warning)),
@@ -345,6 +346,9 @@ pub struct Context<'a> {
     pub defined_elsewhere: &'a dyn Fn(&str) -> bool,
     /// Whether another file sharing the file's Lua state reads a global.
     pub used_elsewhere: &'a dyn Fn(&str) -> bool,
+    /// The resource-relative path of the file defining a global when only files no
+    /// script list loads define it (`defined_elsewhere` counts them).
+    pub unloaded_definer: &'a dyn Fn(&str) -> Option<String>,
     /// `undefined-global` stays silent: the resource has escrow files or imports a
     /// file that is not in the workspace (they may define any global).
     pub globals_unknown: bool,
@@ -361,6 +365,7 @@ pub struct Context<'a> {
 impl Default for Context<'_> {
     fn default() -> Self {
         static NO: fn(&str) -> bool = |_| false;
+        static NONE: fn(&str) -> Option<String> = |_| None;
         static CONFIG: std::sync::OnceLock<LintConfig> = std::sync::OnceLock::new();
         Context {
             side: FileSide::Unknown,
@@ -370,6 +375,7 @@ impl Default for Context<'_> {
             plugins: crate::plugin::Plugins::builtin(),
             defined_elsewhere: &NO,
             used_elsewhere: &NO,
+            unloaded_definer: &NONE,
             globals_unknown: false,
             aliases: &[],
             classes: &[],

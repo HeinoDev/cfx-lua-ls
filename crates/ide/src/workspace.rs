@@ -121,6 +121,10 @@ struct FileEntry {
     facts: crate::plugin::PluginFacts,
     items: items::Facts,
     load: load_order::Facts,
+    /// Loads Lua code at run time: `None` when it does not; else the resources
+    /// it reads the code from by name (`LoadResourceFile('res', ...)`), empty when
+    /// it may be its own (`require`, a non-literal resource, no file read).
+    runs_from: Option<Vec<String>>,
 }
 
 #[derive(Debug)]
@@ -433,9 +437,24 @@ struct Summary {
     /// Loads Lua code at run time (`load`, `require`, `lib.load`, `lib.require`):
     /// files its manifest does not list may still run.
     loader: bool,
+    runs_from: Option<Vec<String>>,
     facts: crate::plugin::PluginFacts,
     items: items::Facts,
     load: load_order::Facts,
+}
+
+/// The resources `LoadResourceFile('res', ...)` calls name, lowercased; empty when
+/// one names it otherwise (`GetCurrentResourceName()`, a variable) or none is made,
+/// so the code `load` runs may be the file's own resource's.
+fn load_sources(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for (at, _) in text.match_indices("LoadResourceFile(") {
+        let rest = text[at + "LoadResourceFile(".len()..].trim_start();
+        let Some(q) = rest.chars().next().filter(|c| *c == '"' || *c == '\'') else { return Vec::new() };
+        let Some(end) = rest[1..].find(q) else { return Vec::new() };
+        out.push(rest[1..1 + end].to_lowercase());
+    }
+    out
 }
 
 fn summarize(text: &str) -> Summary {
@@ -445,6 +464,7 @@ fn summarize(text: &str) -> Summary {
             uses: HashSet::new(),
             escrow: true,
             loader: false,
+            runs_from: None,
             api: FileApi::default(),
             facts: crate::plugin::PluginFacts::default(),
             items: items::Facts::default(),
@@ -455,7 +475,15 @@ fn summarize(text: &str) -> Summary {
     let names = crate::names(&parse, text);
     let uses = global_uses(text, &names);
     // `load` / `require`, or a plugin's loader (`Plugin::loads_code`).
-    let loader = uses.contains("load") || uses.contains("require") || crate::plugins::ALL.iter().any(|p| p.loads_code(text));
+    let module_loader = uses.contains("require") || crate::plugins::ALL.iter().any(|p| p.loads_code(text));
+    let loader = module_loader || uses.contains("load");
+    let runs_from = if module_loader {
+        Some(Vec::new())
+    } else if uses.contains("load") {
+        Some(load_sources(text))
+    } else {
+        None
+    };
     let api = crate::api::file_api(&parse, text, &names);
     let facts = crate::plugin::PluginFacts::read(text, &parse.syntax());
     let items = items::Facts::read(text, &parse.syntax());
@@ -465,6 +493,7 @@ fn summarize(text: &str) -> Summary {
         uses,
         escrow: false,
         loader,
+        runs_from,
         api,
         facts,
         items,
@@ -692,7 +721,7 @@ impl Workspace {
     }
 
     fn insert(&mut self, path: &Path, s: Summary) {
-        let Summary { globals, uses, escrow, loader, api, facts, items, load } = s;
+        let Summary { globals, uses, escrow, loader, runs_from, api, facts, items, load } = s;
         self.load_order = Default::default();
         let k = key(path);
         let old = self.files.remove(&k);
@@ -748,7 +777,7 @@ impl Workspace {
             side = r.manifest.side(&rel);
         }
         self.files
-            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, facts, items, load });
+            .insert(k, FileEntry { path: path.to_path_buf(), resource, rel, side, globals, uses, escrow, api, facts, items, load, runs_from });
     }
 
     /// A deleted file; `true` when other files' diagnostics may change. A deleted
@@ -1261,6 +1290,40 @@ impl Workspace {
         escrow || self.in_other_files(path, |e| e.uses.contains(name)).unwrap_or(false)
     }
 
+    /// The file defining a global, relative to the resource, when only files no
+    /// script list loads define it for a file the manifest does load (a dynamic
+    /// manifest or an import that defines it gives `None`).
+    pub fn unloaded_definer(&self, path: &Path, name: &str) -> Option<String> {
+        let k = key(path);
+        let entry = self.files.get(&k)?;
+        let r = &self.resources[entry.resource?];
+        if r.manifest.dynamic || entry.side == FileSide::Unknown || self.import_defines(path, name) {
+            return None;
+        }
+        let mut unloaded = None;
+        let mut runs_own = false;
+        for f in &r.files {
+            let Some(e) = self.files.get(f) else { continue };
+            // the asking file may be the one that loads it
+            if e.side != FileSide::Unknown
+                && e.runs_from.as_ref().is_some_and(|from| from.is_empty() || from.iter().any(|n| n.eq_ignore_ascii_case(&r.name)))
+            {
+                runs_own = true;
+            }
+            if *f == k || !e.globals.contains(name) {
+                continue;
+            }
+            match e.side {
+                FileSide::Unknown => unloaded = unloaded.or_else(|| Some(e.rel.clone())),
+                // a loaded file defines it on the asking file's side
+                s if s == FileSide::Shared || entry.side == FileSide::Shared || s == entry.side => return None,
+                _ => {}
+            }
+        }
+        // A loaded file that runs the resource's own code at run time may load it.
+        if runs_own { None } else { unloaded }
+    }
+
     fn import_defines(&self, path: &Path, name: &str) -> bool {
         let Some(entry) = self.files.get(&key(path)) else { return false };
         let Some(id) = entry.resource else { return false };
@@ -1450,6 +1513,7 @@ pub fn lint_file(
     let info = ws.info(path);
     let defined = |n: &str| ws.defined_elsewhere(path, n);
     let used = |n: &str| ws.used_elsewhere(path, n);
+    let unloaded = |n: &str| ws.unloaded_definer(path, n);
     let aliases = ws.visible_aliases(path);
     // The file's current summary (the index may hold an older copy).
     let overlay = crate::api::file_api(parse, text, names);
@@ -1463,6 +1527,7 @@ pub fn lint_file(
         plugins: ws.plugins(),
         defined_elsewhere: &defined,
         used_elsewhere: &used,
+        unloaded_definer: &unloaded,
         globals_unknown: info.globals_unknown,
         aliases: &aliases,
         classes: &classes,
@@ -1616,6 +1681,41 @@ Fields.number('z')
         let lints = lint_file(&ws, &s2, &p, &text, &n, &LintConfig::default());
         let lower: Vec<&str> = lints.iter().filter(|l| l.code == "lowercase-global").map(|l| &text[l.range]).collect();
         assert_eq!(lower, ["alone"]);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn global_from_a_file_no_script_list_loads() {
+        let root = std::env::temp_dir().join(format!("cfx-wsunl-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(
+            &root,
+            "app/fxmanifest.lua",
+            "shared_scripts { 'shared/main.lua', 'shared/other.lua' }\nserver_script 'server.lua'\nfiles { 'lib/*.lua' }\n",
+        );
+        write(&root, "app/lib/helpers.lua", "function IsReady() return true end\nfunction Both() end\n");
+        write(&root, "app/shared/main.lua", "function Both() end\n");
+        write(&root, "app/shared/other.lua", "print(1)\n");
+        write(&root, "app/server.lua", "print(IsReady(), Both())\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let server = root.join("app/server.lua");
+        let text = std::fs::read_to_string(&server).unwrap();
+        let p = crate::parse(&text);
+        let n = crate::names(&p, &text);
+        let lints = lint_file(&ws, &server, &p, &text, &n, &LintConfig::default());
+        let hits: Vec<&str> = lints.iter().filter(|l| l.code == "fivem/unloaded-global").map(|l| &text[l.range]).collect();
+        assert_eq!(hits, ["IsReady"]);
+        assert!(lints.iter().any(|l| l.message.contains("lib/helpers.lua")));
+        // The unloaded file itself is not checked against the manifest.
+        assert_eq!(ws.unloaded_definer(&root.join("app/lib/helpers.lua"), "Both"), None);
+        // Code read from another resource does not load the resource's own files...
+        write(&root, "app/shared/other.lua", "local c = LoadResourceFile('other_res', 'init.lua')\nlocal f = c and load(c)\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        assert_eq!(ws.unloaded_definer(&server, "IsReady").as_deref(), Some("lib/helpers.lua"));
+        // ...code read from its own folder may.
+        write(&root, "app/shared/other.lua", "local c = LoadResourceFile(GetCurrentResourceName(), 'lib/helpers.lua')\nlocal f = c and load(c)\n");
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        assert_eq!(ws.unloaded_definer(&server, "IsReady"), None);
         std::fs::remove_dir_all(&root).unwrap();
     }
 

@@ -284,6 +284,10 @@ const CORE_RULE_DOCS: &[(&str, &str)] = &[
         "A global still nil when a file's top-level code runs: fxmanifest.lua loads the file that defines it later (every `shared_script` first, then the side's own scripts, each list in order, the files of one glob sorted by name), or the same file defines it further down. Functions the top-level code calls run at that moment too, so a function in an earlier file reading a global a later file defines is reported at that read, naming the file whose loading calls it. Only calls, indexes and field sets count; a statement that also tests the name (`if X then`, `X or {}`) is skipped, and so are functions passed along to run later (threads, handlers).",
     ),
     (
+        "fivem/unloaded-global",
+        "A global defined only in a file of the resource that no script list of fxmanifest.lua loads (`files` alone does not run a file): it is nil where it is read. Silent when a loaded file of the resource runs its own code at run time (`require`, `load` of a file it reads from its own folder). Add the file to `shared_scripts`, `client_scripts` or `server_scripts`.",
+    ),
+    (
         "fivem/unchecked-net-arg",
         "A server net event handler (`RegisterNetEvent(name, fn)`, `AddEventHandler` for a name the file registers as a net event, or ai-lib's `aiLib.onClientEvent` / `aiLib.onClientCallback` after their first parameter, the sender's id) passing one of its parameters, read nowhere before, straight into a money, item, weapon, job or permission call (`addMoney`, `addAccountMoney`, `addInventoryItem`, `AddItem`, `setJob`, ...). The client chooses that value: check its type and range, and that the player may do it. Any earlier read of the parameter (a check, `tonumber`, a lookup) keeps it silent.",
     ),

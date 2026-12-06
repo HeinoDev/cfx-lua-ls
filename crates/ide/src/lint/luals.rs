@@ -66,7 +66,8 @@ pub(super) fn names(l: &mut Linter) {
     let written: HashSet<String> = crate::workspace::global_writes_in(&l.root, l.text, n).into_iter().collect();
     let lib = library();
     let config_globals = &l.ctx.config.globals;
-    let mut known: HashMap<&str, bool> = HashMap::new();
+    // Per name: defined, and the file no script list loads when that file alone defines it.
+    let mut known: HashMap<&str, (bool, Option<String>)> = HashMap::new();
     // `_ENV` locals and global `_ENV = v` assignments, found once.
     let (env_locals, env_sets): (Vec<usize>, Vec<SyntaxNode>) = if l.text.contains("_ENV") {
         (
@@ -122,14 +123,32 @@ pub(super) fn names(l: &mut Linter) {
         if l.ctx.globals_unknown {
             continue;
         }
-        let defined = *known.entry(name).or_insert_with(|| {
-            written.contains(name)
-                || matches!(name, "_ENV" | "_G")
-                || config_globals.contains(name)
-                || lib.has_global(name, l.ctx.game)
-                || l.ctx.active.plugins().any(|p| p.defines_global(name))
-                || (l.ctx.defined_elsewhere)(name)
-        });
+        let (defined, unloaded) = known
+            .entry(name)
+            .or_insert_with(|| {
+                if written.contains(name)
+                    || matches!(name, "_ENV" | "_G")
+                    || config_globals.contains(name)
+                    || lib.has_global(name, l.ctx.game)
+                    || l.ctx.active.plugins().any(|p| p.defines_global(name))
+                {
+                    (true, None)
+                } else if (l.ctx.defined_elsewhere)(name) {
+                    (true, (l.ctx.unloaded_definer)(name))
+                } else {
+                    (false, None)
+                }
+            })
+            .clone();
+        if let Some(file) = unloaded {
+            l.push(
+                "fivem/unloaded-global",
+                r.range,
+                format!(
+                    "`{name}` is defined only in `{file}`, which no script list of fxmanifest.lua loads: it is nil here unless code loads that file at run time. Add it to shared_scripts, client_scripts or server_scripts."
+                ),
+            );
+        }
         if !defined {
             let mut msg = format!("Undefined global `{name}`.");
             if let Some(hint) = crate::plugins::ALL.iter().find_map(|p| p.missing_global_hint(name)) {
