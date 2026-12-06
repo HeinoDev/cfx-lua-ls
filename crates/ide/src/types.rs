@@ -623,6 +623,43 @@ impl<'a> FileTypes<'a> {
         self
     }
 
+    /// What a value surely is, as FiveM's native bridge sees it: each member
+    /// of its type as `number`, `string`, `boolean`, `nil`, `table`, `function`
+    /// or `vector`. None when one member is anything else (a class, `any`, a
+    /// type the inference cannot tell).
+    pub(crate) fn value_kinds(&self, e: &SyntaxNode) -> Option<Vec<&'static str>> {
+        let t = self.inf.expr_type(e);
+        if self.inf.exhausted.get() {
+            return None;
+        }
+        let mut out: Vec<&'static str> = Vec::new();
+        for m in members_of(&t) {
+            let kind = match &m {
+                T::Int(_) => "number",
+                T::Str(..) => "string",
+                T::Bool(_) => "boolean",
+                T::Fun(_) => "function",
+                T::Table(_) | T::Array(_) | T::Tuple(_) => "table",
+                T::Generic(n, _) if n == "table" => "table",
+                T::Name(n) => match n.as_str() {
+                    "number" | "integer" => "number",
+                    "string" => "string",
+                    "boolean" => "boolean",
+                    "nil" => "nil",
+                    "table" => "table",
+                    "function" => "function",
+                    "vector2" | "vector3" | "vector4" | "quat" => "vector",
+                    _ => return None,
+                },
+                _ => return None,
+            };
+            if !out.contains(&kind) {
+                out.push(kind);
+            }
+        }
+        (!out.is_empty()).then_some(out)
+    }
+
     /// The expression is a string (`('%s'):`, a local holding one).
     pub(crate) fn is_string(&self, e: &SyntaxNode) -> bool {
         let t = non_nil(self.inf.expr_type(e));
@@ -1448,7 +1485,7 @@ impl<'a> FileTypes<'a> {
         let inf = &self.inf;
         let mut out = Vec::new();
         let enums = if inf.text.contains("@enum") { self.enum_fields() } else { Vec::new() };
-        if inf.classes.is_empty() && enums.is_empty() && !inf.text.contains("@type") {
+        if inf.classes.is_empty() && inf.ext_classes.is_empty() && enums.is_empty() && !inf.text.contains("@type") {
             return out;
         }
         // Every name the file writes as a field, anywhere, with what it is
@@ -1494,7 +1531,7 @@ impl<'a> FileTypes<'a> {
                         },
                         Writer::Token(t) => self.token_class(t, &globals),
                     };
-                    class.is_none_or(|c| names.contains(&c) || !inf.classes.contains_key(&c))
+                    class.is_none_or(|c| names.contains(&c) || inf.declared_class(&c).is_none())
                 })
             })
         };
@@ -1526,7 +1563,7 @@ impl<'a> FileTypes<'a> {
             }
             let T::Name(class) = non_nil(inf.expr_type(&object)) else { continue };
             // A library module's class (`---@type tablelib`): its functions.
-            if !inf.classes.contains_key(&class)
+            if inf.declared_class(&class).is_none()
                 && let Some(members) = crate::library::module_members(&class)
             {
                 if !members.contains(field.text()) && !hidden(field.text(), std::slice::from_ref(&class)) {
@@ -1535,7 +1572,7 @@ impl<'a> FileTypes<'a> {
                 continue;
             }
             // `---@generic T: A|B`: a field of neither.
-            let classes = if inf.classes.contains_key(&class) { vec![class] } else { self.generic_bound_classes(&object, &class) };
+            let classes = if inf.declared_class(&class).is_some() { vec![class] } else { self.generic_bound_classes(&object, &class) };
             if classes.is_empty() {
                 continue;
             }
@@ -2198,7 +2235,7 @@ impl<'a> FileTypes<'a> {
             if names.len() > 16 || BASIC.contains(&c.as_str()) {
                 return None;
             }
-            let def = inf.classes.get(&c)?;
+            let def = inf.declared_class(&c)?;
             if !def.indexes.is_empty() {
                 return None;
             }
@@ -3635,6 +3672,8 @@ impl<'a> Infer<'a> {
                         T::Int(_) => Some("integer"),
                         T::Table(_) | T::Array(_) | T::Tuple(_) => Some("table"),
                         T::Generic(g, _) if g == "table" => Some("table"),
+                        // A `---@class` value is a table: `type(x) == 'table'` keeps it.
+                        T::Name(c) if !BASIC.contains(&c.as_str()) && !matches!(c.as_str(), "any" | "unknown") && self.class_def(c).is_some() => Some("table"),
                         _ => None,
                     };
                     *m == n || is(&n, "number") && numeric(m).is_some() || kind.is_some_and(|k| is(&n, k) || (k == "integer" && is(&n, "number")))
@@ -4094,11 +4133,12 @@ impl<'a> Infer<'a> {
                 if self.builtin(&callee) == "assert"
                     && let Some(a) = call.children().find(|c| c.kind() == ARG_LIST).and_then(|a| a.first_child())
                 {
-                    if self.checks(&a, d) == Some(true) {
-                        return Some(self.guard(&a, d));
-                    }
+                    // `assert(type(x) == 'string')` first: it is a check of x too.
                     if let Some(t) = self.type_check(&a, d) {
                         return Some(Effect::Narrow(t));
+                    }
+                    if self.checks(&a, d) == Some(true) {
+                        return Some(self.guard(&a, d));
                     }
                 }
                 None

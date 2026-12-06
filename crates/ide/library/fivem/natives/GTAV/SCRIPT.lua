@@ -54,6 +54,9 @@ function DoesScriptExist(scriptName) end
 ---@return boolean
 function DoesScriptWithNameHashExist(scriptHash) end
 
+---@deprecated
+N_0xf86aa3c56ba31381 = DoesScriptWithNameHashExist
+
 ---**`SCRIPT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD8F66A3A60C62153)  
 ---```
@@ -179,6 +182,9 @@ function IsThreadActive(threadId) end
 ---Updates the display of the MP/SP loading buttons, and locks the state so that other options are not displayed or changed. This can only be done once.
 function LockLoadingScreenButtons() end
 
+---@deprecated
+N_0xb1577667c3708f9b = LockLoadingScreenButtons
+
 ---**`SCRIPT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F6F1EBBC4E1D5E6)  
 ---```
@@ -263,6 +269,8 @@ RequestStreamedScript = RequestScriptWithNameHash
 function ScriptThreadIteratorGetNextThreadId() end
 
 ---@deprecated
+N_0x30b4fa1c82dd4b9f = ScriptThreadIteratorGetNextThreadId
+---@deprecated
 GetIdOfNextThreadInEnumeration = ScriptThreadIteratorGetNextThreadId
 
 ---**`SCRIPT` `client`**  
@@ -271,6 +279,8 @@ GetIdOfNextThreadInEnumeration = ScriptThreadIteratorGetNextThreadId
 ---Call this first, then SCRIPT_THREAD_ITERATOR_GET_NEXT_THREAD_ID (0x30B4FA1C82DD4B9F)
 function ScriptThreadIteratorReset() end
 
+---@deprecated
+N_0xdadfada5a20143a8 = ScriptThreadIteratorReset
 ---@deprecated
 BeginEnumeratingThreads = ScriptThreadIteratorReset
 
@@ -337,3 +347,5 @@ function TriggerScriptEvent(eventGroup, eventDataSize, playerBits) end
 ---@return integer
 function TriggerScriptEvent_2(eventGroup, eventDataSize, playerBits) end
 
+---@deprecated
+N_0xa40cc53df8e50837 = TriggerScriptEvent_2

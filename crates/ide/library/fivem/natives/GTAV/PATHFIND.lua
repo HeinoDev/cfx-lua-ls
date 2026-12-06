@@ -57,6 +57,8 @@ function AreAllNavmeshRegionsLoaded() end
 function AreNodesLoadedForArea(x1, y1, x2, y2) end
 
 ---@deprecated
+N_0xf7b79a50b905a30d = AreNodesLoadedForArea
+---@deprecated
 ArePathNodesLoadedInArea = AreNodesLoadedForArea
 
 ---**`PATHFIND` `client`**  
@@ -80,6 +82,9 @@ function CalculateTravelDistanceBetweenPoints(x1, y1, z1, x2, y2, z2) end
 ---@param index integer
 function ClearGpsDisabledZoneAtIndex(index) end
 
+---@deprecated
+N_0x2801d0012266df07 = ClearGpsDisabledZoneAtIndex
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4C8872D8CDBE1B8B)  
 ---Use this if you want to completely disable a large area of navmesh.
@@ -99,6 +104,9 @@ function DisableNavmeshInArea(posMinX, posMinY, posMinZ, posMaxX, posMaxY, posMa
 ---@param p0 any
 ---@return boolean
 function DoesNavmeshBlockingObjectExist(p0) end
+
+---@deprecated
+N_0x0eaeb0db4b132399 = DoesNavmeshBlockingObjectExist
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF90125F1F79ECDF8)  
@@ -186,11 +194,17 @@ function GetClosestVehicleNodeWithHeading(x, y, z, nodeFlags, zMeasureMult, zTol
 ---@return boolean
 function GetGpsBlipRouteFound() end
 
+---@deprecated
+N_0x869daacbbe9fa006 = GetGpsBlipRouteFound
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBBB45C3CF5C8AA85)  
 ---This native does not have an official description.
 ---@return integer
 function GetGpsBlipRouteLength() end
+
+---@deprecated
+N_0xbbb45c3cf5c8aa85 = GetGpsBlipRouteLength
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3599D741C9AC6310)  
@@ -204,6 +218,9 @@ function GetGpsBlipRouteLength() end
 ---@return number
 function GetHeightmapBottomZForArea(x1, y1, x2, y2) end
 
+---@deprecated
+N_0x3599d741c9ac6310 = GetHeightmapBottomZForArea
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x336511A34F2E5185)  
 ---```
@@ -213,6 +230,9 @@ function GetHeightmapBottomZForArea(x1, y1, x2, y2) end
 ---@param y number
 ---@return number
 function GetHeightmapBottomZForPosition(x, y) end
+
+---@deprecated
+N_0x336511a34f2e5185 = GetHeightmapBottomZForPosition
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8ABE8608576D9CE3)  
@@ -226,6 +246,9 @@ function GetHeightmapBottomZForPosition(x, y) end
 ---@return number
 function GetHeightmapTopZForArea(x1, y1, x2, y2) end
 
+---@deprecated
+N_0x8abe8608576d9ce3 = GetHeightmapTopZForArea
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x29C24BFBED8AB8FB)  
 ---```
@@ -235,6 +258,9 @@ function GetHeightmapTopZForArea(x1, y1, x2, y2) end
 ---@param y number
 ---@return number
 function GetHeightmapTopZForPosition(x, y) end
+
+---@deprecated
+N_0x29c24bfbed8ab8fb = GetHeightmapTopZForPosition
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD3A6A0EF48823A8C)  
@@ -246,6 +272,9 @@ function GetHeightmapTopZForPosition(x, y) end
 ---@param index integer
 ---@return integer
 function GetNextGpsDisabledZoneIndex(index) end
+
+---@deprecated
+N_0xd3a6a0ef48823a8c = GetNextGpsDisabledZoneIndex
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE50E52416CCF948B)  
@@ -327,6 +356,9 @@ function GetNthClosestVehicleNodeWithHeading(x, y, z, nthClosest, nodeFlags, zMe
 ---@return integer
 function GetNumNavmeshesExistingInArea(posMinX, posMinY, posMinZ, posMaxX, posMaxY, posMaxZ) end
 
+---@deprecated
+N_0x01708e8dd3ff8c65 = GetNumNavmeshesExistingInArea
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x16F46FB18C8009E4)  
 ---This native does not have an official description.
@@ -334,8 +366,12 @@ function GetNumNavmeshesExistingInArea(posMinX, posMinY, posMinZ, posMaxX, posMa
 ---@param y number
 ---@param z number
 ---@param p3 integer
+---@param outPosition? vector3
 ---@return boolean, vector3
-function GetPointOnRoadSide(x, y, z, p3) end
+function GetPointOnRoadSide(x, y, z, p3, outPosition) end
+
+---@deprecated
+N_0x16f46fb18c8009e4 = GetPointOnRoadSide
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF3162836C28F9DA5)  
@@ -355,6 +391,8 @@ function GetPointOnRoadSide(x, y, z, p3) end
 ---@return boolean, vector3
 function GetPosAlongGpsTypeRoute(bStartAtPlayerPos, fDistanceAlongRoute, slotType) end
 
+---@deprecated
+N_0xf3162836c28f9da5 = GetPosAlongGpsTypeRoute
 ---@deprecated
 GetGpsWaypointRouteEnd = GetPosAlongGpsTypeRoute
 
@@ -378,9 +416,12 @@ function GetRandomVehicleNode(x, y, z, radius, p4, p5, p6) end
 ---@param y number
 ---@param z number
 ---@param heading number
+---@param outPosition? vector3
 ---@return boolean, vector3
-function GetRoadBoundaryUsingHeading(x, y, z, heading) end
+function GetRoadBoundaryUsingHeading(x, y, z, heading, outPosition) end
 
+---@deprecated
+N_0xa0f8a7517a273c05 = GetRoadBoundaryUsingHeading
 ---@deprecated
 GetRoadSidePointWithHeading = GetRoadBoundaryUsingHeading
 
@@ -437,6 +478,8 @@ function GetStreetNameAtCoord(x, y, z) end
 function GetVehicleNodeIsGpsAllowed(nodeID) end
 
 ---@deprecated
+N_0xa2ae5c478b96e3b6 = GetVehicleNodeIsGpsAllowed
+---@deprecated
 GetSupportsGpsRouteFlag = GetVehicleNodeIsGpsAllowed
 
 ---**`PATHFIND` `client`**  
@@ -450,6 +493,8 @@ GetSupportsGpsRouteFlag = GetVehicleNodeIsGpsAllowed
 function GetVehicleNodeIsSwitchedOff(nodeID) end
 
 ---@deprecated
+N_0x4f5070aa58f69279 = GetVehicleNodeIsSwitchedOff
+---@deprecated
 GetIsSlowRoadFlag = GetVehicleNodeIsSwitchedOff
 
 ---**`PATHFIND` `client`**  
@@ -460,8 +505,9 @@ GetIsSlowRoadFlag = GetVehicleNodeIsSwitchedOff
 ---Eg. IS_VEHICLE_NODE_ID_VALID(1) will return true, but will crash when calling GET_VEHICLE_NODE_POSITION().
 ---```
 ---@param nodeId integer
+---@param outPosition? vector3
 ---@return vector3
-function GetVehicleNodePosition(nodeId) end
+function GetVehicleNodePosition(nodeId, outPosition) end
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0568566ACBB5DEDC)  
@@ -511,6 +557,9 @@ function IsNavmeshLoadedInArea(x1, y1, z1, x2, y2, z2) end
 ---```
 ---@return boolean
 function IsNavmeshRequiredRegionOwnedByAnyThread() end
+
+---@deprecated
+N_0x705a844002b39dc0 = IsNavmeshRequiredRegionOwnedByAnyThread
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x125BF4ABFC536B09)  
@@ -578,6 +627,9 @@ function RemoveNavmeshRequiredRegions() end
 ---@return boolean
 function RequestPathsPreferAccurateBoundingstruct(x1, y1, x2, y2) end
 
+---@deprecated
+N_0x07fb139b592fa687 = RequestPathsPreferAccurateBoundingstruct
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF74B1FFA4A15FBEA)  
 ---Activates Cayo Perico path nodes if passed `1`. GPS navigation will start working, maybe more stuff will change, not sure. It seems if you try to unload (pass `0`) when close to the island, your game might crash.
@@ -596,11 +648,17 @@ function SetAiGlobalPathNodesType(type) end
 ---@param toggle boolean
 function SetAllPathsCacheBoundingstruct(toggle) end
 
+---@deprecated
+N_0x228e5c6ad4d74bfd = SetAllPathsCacheBoundingstruct
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0B919E1FB47CC4E0)  
 ---This native does not have an official description.
 ---@param multiplier number
 function SetAmbientPedRangeMultiplierThisFrame(multiplier) end
+
+---@deprecated
+N_0x0b919e1fb47cc4e0 = SetAmbientPedRangeMultiplierThisFrame
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDC20483CD3DD5201)  
@@ -637,6 +695,9 @@ function SetGpsDisabledZone(x1, y1, z1, x2, y2, z2) end
 ---@param index integer
 function SetGpsDisabledZoneAtIndex(x1, y1, z1, x2, y2, z2, index) end
 
+---@deprecated
+N_0xd0bc1c6fb18ee154 = SetGpsDisabledZoneAtIndex
+
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x72751156E7678833)  
 ---This native does not have an official description.
@@ -650,6 +711,9 @@ function SetIgnoreNoGpsFlag(toggle) end
 ---```
 ---@param toggle boolean
 function SetIgnoreSecondaryRouteNodes(toggle) end
+
+---@deprecated
+N_0x1fc289a0c3ff470f = SetIgnoreSecondaryRouteNodes
 
 ---**`PATHFIND` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE04B48F2CC926253)  
@@ -762,4 +826,3 @@ function SetRoadsInArea(x1, y1, z1, x2, y2, z2, nodeEnabled, unknown2) end
 ---@param heading number
 ---@param flags integer
 function UpdateNavmeshBlockingObject(object, posX, posY, posZ, scaleX, scaleY, scaleZ, heading, flags) end
-

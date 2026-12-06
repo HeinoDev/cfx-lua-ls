@@ -7,25 +7,40 @@
 ---@return boolean
 function AddModelToCreatorBudget(modelHash) end
 
+---@deprecated
+N_0x0bc3144deb678666 = AddModelToCreatorBudget
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8E2A065ABDAE6994)  
 ---This native does not have an official description.
 function AllowPlayerSwitchAscent() end
+
+---@deprecated
+N_0x8e2a065abdae6994 = AllowPlayerSwitchAscent
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAD5FDF34B81BFE79)  
 ---This native does not have an official description.
 function AllowPlayerSwitchDescent() end
 
+---@deprecated
+N_0xad5fdf34b81bfe79 = AllowPlayerSwitchDescent
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74DE2E8739086740)  
 ---This native does not have an official description.
 function AllowPlayerSwitchOutro() end
 
+---@deprecated
+N_0x74de2e8739086740 = AllowPlayerSwitchOutro
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x43D1680C6D19A8E9)  
 ---This native does not have an official description.
 function AllowPlayerSwitchPan() end
+
+---@deprecated
+N_0x43d1680c6d19a8e9 = AllowPlayerSwitchPan
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9BADDC94EF83B823)  
@@ -47,6 +62,9 @@ function ClearHdArea() end
 ---This native does not have an official description.
 function DisableSwitchOutroFx() end
 
+---@deprecated
+N_0xbd605b8e0e18b3bb = DisableSwitchOutroFx
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DA49C3B79856961)  
 ---This native does not have an official description.
@@ -58,6 +76,9 @@ function DoesAnimDictExist(animDict) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4793DFF3AF2ABCD)  
 ---This native does not have an official description.
 function EnableSwitchPauseBeforeDescent() end
+
+---@deprecated
+N_0xd4793dff3af2abcd = EnableSwitchPauseBeforeDescent
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A41540E63C9EE17)  
@@ -93,6 +114,9 @@ function GetIdealPlayerSwitchType(x1, y1, z1, x2, y2, z2) end
 ---@return number
 function GetLodscale() end
 
+---@deprecated
+N_0x0c15b0e443b2349d = GetLodscale
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4060057271CEBC89)  
 ---This native does not have an official description.
@@ -111,6 +135,9 @@ function GetPlayerShortSwitchState() end
 ---@return any
 function GetPlayerSwitchInterpOutCurrentTime() end
 
+---@deprecated
+N_0x5b48a06dd0e792a5 = GetPlayerSwitchInterpOutCurrentTime
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x08C2D6C52A3104BB)  
 ---This native does not have an official description.
@@ -119,12 +146,17 @@ function GetPlayerSwitchInterpOutDuration() end
 
 ---@deprecated
 SetPlayerInvertedUp = GetPlayerSwitchInterpOutDuration
+---@deprecated
+N_0x08c2d6c52a3104bb = GetPlayerSwitchInterpOutDuration
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x78C0D93253149435)  
 ---This native does not have an official description.
 ---@return integer
 function GetPlayerSwitchJumpCutIndex() end
+
+---@deprecated
+N_0x78c0d93253149435 = GetPlayerSwitchJumpCutIndex
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x470555300D10B2A5)  
@@ -150,6 +182,9 @@ function GetPlayerSwitchType() end
 ---```
 ---@return number
 function GetUsedCreatorModelMemoryPercentage() end
+
+---@deprecated
+N_0x3d3d8b3be5a83d35 = GetUsedCreatorModelMemoryPercentage
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD031A9162D01088C)  
@@ -210,6 +245,8 @@ function HasPtfxAssetLoaded() end
 ---This native does not have an official description.
 function InitCreatorBudget() end
 
+---@deprecated
+N_0xb5a4db34fe89b88a = InitCreatorBudget
 ---@deprecated
 LoadMissionCreatorData = InitCreatorBudget
 
@@ -288,6 +325,9 @@ function IsNewLoadSceneLoaded() end
 ---@return boolean
 function IsPlayerSwitchInProgress() end
 
+---@deprecated
+N_0xd9d2cfff49fab35f = IsPlayerSwitchInProgress
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD0263801A4C5B0BB)  
 ---Returns true when the srl from BEGIN_SRL is loaded.
@@ -300,11 +340,17 @@ function IsSrlLoaded() end
 ---@return boolean
 function IsStreamvolActive() end
 
+---@deprecated
+N_0xbc9823ab80a3dcac = IsStreamvolActive
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFA80CB25D0A19B3)  
 ---This native does not have an official description.
 ---@return boolean
 function IsSwitchReadyForDescent() end
+
+---@deprecated
+N_0xdfa80cb25d0a19b3 = IsSwitchReadyForDescent
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B74EA8CFD5E3E7E)  
@@ -498,6 +544,9 @@ function NewLoadSceneStart(posX, posY, posZ, offsetX, offsetY, offsetZ, radius, 
 ---@return boolean
 function NewLoadSceneStartSphere(x, y, z, radius, p4) end
 
+---@deprecated
+N_0xaccfb4acf53551b0 = NewLoadSceneStartSphere
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC197616D221FF4A4)  
 ---This native does not have an official description.
@@ -512,6 +561,9 @@ function NewLoadSceneStop() end
 ---```
 ---@param scaling number
 function OverrideLodscaleThisFrame(scaling) end
+
+---@deprecated
+N_0xa76359fc80b2438e = OverrideLodscaleThisFrame
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3D245789CE12982C)  
@@ -556,6 +608,9 @@ function RemoveIpl(iplName) end
 ---This native does not have an official description.
 ---@param modelHash integer | string
 function RemoveModelFromCreatorBudget(modelHash) end
+
+---@deprecated
+N_0xf086ad9354fac3a3 = RemoveModelFromCreatorBudget
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5F61EBBE1A00F96D)  
@@ -622,6 +677,9 @@ function RequestIpl(iplName) end
 ---@param model integer | string
 function RequestMenuPedModel(model) end
 
+---@deprecated
+N_0xa0261aef7acfc51e = RequestMenuPedModel
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x963D27A58DF860AC)  
 ---Request a model (archetype) to be loaded for use by the current script. Use SET_MODEL_AS_NO_LONGER_NEEDED when done using the model in script.
@@ -642,6 +700,8 @@ function RequestModel(model) end
 ---@param roomName string
 function RequestModelsInRoom(interior, roomName) end
 
+---@deprecated
+N_0x8a7a40100edfec58 = RequestModelsInRoom
 ---@deprecated
 RequestInteriorRoomByName = RequestModelsInRoom
 
@@ -753,6 +813,9 @@ SetIslandHopperEnabled = SetIslandEnabled
 ---@param toggle boolean
 function SetMapdatacullboxEnabled(name, toggle) end
 
+---@deprecated
+N_0xaf12610c644a35c9 = SetMapdatacullboxEnabled
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE532F5D78798DAAB)  
 ---Releases the script ownership assigned by REQUEST_MODEL. This command should be used when done using a specific model hash in script.
@@ -771,6 +834,9 @@ function SetPedPopulationBudget(budgetLevel) end
 ---@param style integer
 function SetPlayerShortSwitchStyle(style) end
 
+---@deprecated
+N_0x5f2013f8bc24ee69 = SetPlayerShortSwitchStyle
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0FDE9DBFC0A6BC65)  
 ---```
@@ -778,6 +844,9 @@ function SetPlayerShortSwitchStyle(style) end
 ---```
 ---@param name string
 function SetPlayerSwitchEstablishingShot(name) end
+
+---@deprecated
+N_0x0fde9dbfc0a6bc65 = SetPlayerSwitchEstablishingShot
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC208B673CE446B61)  
@@ -792,6 +861,9 @@ function SetPlayerSwitchEstablishingShot(name) end
 ---@param camFarClip number
 ---@param rotationOrder integer
 function SetPlayerSwitchOutro(cameraCoordX, cameraCoordY, cameraCoordZ, camRotationX, camRotationY, camRotationZ, camFov, camFarClip, rotationOrder) end
+
+---@deprecated
+N_0xc208b673ce446b61 = SetPlayerSwitchOutro
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77B5F9A36BF96710)  
@@ -810,6 +882,9 @@ function SetReduceVehicleModelBudget(toggle) end
 ---This native does not have an official description.
 ---@param toggle boolean
 function SetRenderHdOnly(toggle) end
+
+---@deprecated
+N_0x40aefd1a244741f2 = SetRenderHdOnly
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA74A541C6884E7B8)  
@@ -833,6 +908,9 @@ function SetVehiclePopulationBudget(p0) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCCE26000E9A6FAD7)  
 ---This native does not have an official description.
 function ShutdownCreatorBudget() end
+
+---@deprecated
+N_0xcce26000e9a6fad7 = ShutdownCreatorBudget
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFAA23F2CBA159D67)  
@@ -894,6 +972,9 @@ function StopPlayerSwitch() end
 ---@return any
 function StreamvolCreateFrustum(p0, p1, p2, p3, p4, p5, p6, p7, p8) end
 
+---@deprecated
+N_0x1f3f018bc3afa77c = StreamvolCreateFrustum
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0AD9710CEE2F590F)  
 ---```
@@ -908,6 +989,9 @@ function StreamvolCreateFrustum(p0, p1, p2, p3, p4, p5, p6, p7, p8) end
 ---@param p6 any
 ---@return any
 function StreamvolCreateLine(p0, p1, p2, p3, p4, p5, p6) end
+
+---@deprecated
+N_0x0ad9710cee2f590f = StreamvolCreateLine
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x219C7B8D53E429FD)  
@@ -924,6 +1008,8 @@ function StreamvolCreateLine(p0, p1, p2, p3, p4, p5, p6) end
 function StreamvolCreateSphere(x, y, z, rad, p4, p5) end
 
 ---@deprecated
+N_0x219c7b8d53e429fd = StreamvolCreateSphere
+---@deprecated
 FormatFocusHeading = StreamvolCreateSphere
 
 ---**`STREAMING` `client`**  
@@ -932,6 +1018,9 @@ FormatFocusHeading = StreamvolCreateSphere
 ---@param unused any
 function StreamvolDelete(unused) end
 
+---@deprecated
+N_0x1ee7d8df4425f053 = StreamvolDelete
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7D41E9D2D17C5B2D)  
 ---This native does not have an official description.
@@ -939,12 +1028,18 @@ function StreamvolDelete(unused) end
 ---@return boolean
 function StreamvolHasLoaded(unused) end
 
+---@deprecated
+N_0x7d41e9d2d17c5b2d = StreamvolHasLoaded
+
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x07C313F94746702C)  
 ---This native does not have an official description.
 ---@param unused any
 ---@return boolean
 function StreamvolIsValid(unused) end
+
+---@deprecated
+N_0x07c313f94746702c = StreamvolIsValid
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAAB3200ED59016BC)  
@@ -957,6 +1052,8 @@ function StreamvolIsValid(unused) end
 function SwitchToMultiFirstpart(ped, flags, switchType) end
 
 ---@deprecated
+N_0xaab3200ed59016bc = SwitchToMultiFirstpart
+---@deprecated
 SwitchOutPlayer = SwitchToMultiFirstpart
 
 ---**`STREAMING` `client`**  
@@ -966,5 +1063,6 @@ SwitchOutPlayer = SwitchToMultiFirstpart
 function SwitchToMultiSecondpart(ped) end
 
 ---@deprecated
+N_0xd8295af639fd9cb8 = SwitchToMultiSecondpart
+---@deprecated
 SwitchInPlayer = SwitchToMultiSecondpart
-

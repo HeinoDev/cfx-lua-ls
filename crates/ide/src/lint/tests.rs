@@ -51,6 +51,10 @@ fn globals() {
     assert!(run("print(Shared)\n", &ctx).is_empty());
     let ctx = Context { globals_unknown: true, ..Context::default() };
     assert!(run("print(Anything)\n", &ctx).is_empty());
+    // A RedM-only CFX native: undefined for GTA V, defined for a `common` resource.
+    assert_eq!(only(&codes("RegisterRawKeymap('a', print, print, 1, true)\n"), "undefined-global"), ["RegisterRawKeymap"]);
+    let common = Context { both_games: true, ..Context::default() };
+    assert!(only(&run("RegisterRawKeymap('a', print, print, 1, true)\n", &common), "undefined-global").is_empty());
 }
 
 #[test]
@@ -146,6 +150,87 @@ end)
     // A global the file defines itself is not the native.
     let f = run("function DropPlayer(id) print(id) end\nDropPlayer(1)\n", &client);
     assert!(only(&f, "fivem/wrong-side-native").is_empty());
+}
+
+#[test]
+fn type_tests_narrow() {
+    // `type(x) ~= 'table'` then return, and `assert(type(x) == 'table')`: a
+    // value of unknown type is a table after either.
+    let src = "local store = {}\n---@param layout string\nfunction store.set(layout) print(layout) end\nlocal function f(source, data)\n    if not source or type(data) ~= 'table' then return false end\n    store.set(data)\nend\nlocal function g(data)\n    assert(type(data) == 'table')\n    store.set(data)\nend\nprint(f, g)\n";
+    assert_eq!(only(&codes(src), "param-type-mismatch"), ["data", "data"]);
+}
+
+#[test]
+fn native_argument_types() {
+    let bad = |src: &str| only(&codes(src), "param-type-mismatch");
+    // A string or a function for a number or boolean parameter.
+    assert_eq!(bad("SetEntityHealth(1, '100')\n"), ["'100'"]);
+    assert_eq!(bad("local h = 'x'\nlocal function cb() end\nSetEntityHealth(h, cb)\nSetEntityHealth(1, function() end)\n"), ["h", "cb", "function() end"]);
+    assert_eq!(bad("SetEntityVisible(1, 'false', false)\n"), ["'false'"]);
+    // Left alone: a hash, nil and booleans (0 / 1), a table (`__data`), an
+    // unknown value, numbers.
+    assert!(bad("RequestModel('adder')\nSetEntityHealth(1, nil)\nSetEntityHealth(1, true)\n").is_empty());
+    assert!(bad("SetEntityHealth({}, 100)\nSetEntityHealth(Ped, X)\nSetEntityHealth(1, 1.5)\n").is_empty());
+    // A vector fills three parameters: the ones after it are not checked, nor
+    // after a value that may be one.
+    assert!(bad("SetEntityCoords(1, vector3(1, 2, 3), 'a', false, false, false)\n").is_empty());
+    assert!(bad("GetInteriorAtCoordsWithType(V.coords, 'mxc')\n").is_empty());
+    // An unknown value on a parameter that is not a number is not a vector.
+    assert_eq!(bad("local function f(ped) SetEntityHealth(ped, '100') end\nf(1)\n"), ["'100'"]);
+    // A local typed by its first value and changed later.
+    assert!(bad("local h = ''\nCreateThread(function() h = 1 end)\nSetEntityHealth(1, h)\n").is_empty());
+    assert_eq!(bad("AddExplosion(C.x, C.y, C.z, 'EXPLOSION_TANKER', 2.0, true, false, 2.0)\n"), ["'EXPLOSION_TANKER'"]);
+    // A global the file defines itself is not the native.
+    assert!(bad("function SetEntityHealth(a, b) print(a, b) end\nSetEntityHealth(1, 'x')\n").is_empty());
+}
+
+#[test]
+fn renamed_natives() {
+    let f = codes("local v = 1\nprint(GetVehicleCurrentAcceleration(v), N_0x153973ab99fe8980(v, 1), GetVehicleThrottleOffset(v))\n");
+    assert_eq!(only(&f, "fivem/renamed-native"), ["GetVehicleCurrentAcceleration", "N_0x153973ab99fe8980"]);
+    // FiveM defines the hash name too.
+    assert!(only(&f, "undefined-global").is_empty(), "{f:?}");
+    // The file's own global of that name; RedM.
+    assert!(only(&codes("function SetPedDecoration() end\nSetPedDecoration()\n"), "fivem/renamed-native").is_empty());
+    let redm = Context { game: Game::Rdr3, ..Context::default() };
+    assert!(only(&run("SetPedDecoration(1, 2, 3)\n", &redm), "fivem/renamed-native").is_empty());
+}
+
+#[test]
+fn enhanced_only_natives() {
+    use crate::manifest::GtaBuilds;
+    let both = Context { side: FileSide::Client, gta_builds: Some(GtaBuilds { legacy: true, enhanced: true }), ..Context::default() };
+    let legacy = Context { side: FileSide::Client, gta_builds: Some(GtaBuilds { legacy: true, enhanced: false }), ..Context::default() };
+    let enhanced = Context { side: FileSide::Client, gta_builds: Some(GtaBuilds { legacy: false, enhanced: true }), ..Context::default() };
+    let text = "local v = 1
+print(CreateColshapeCircle(v))
+if IsGameEnhancedVersion() then print(CreateColshapeCircle(v)) end
+local gen9 = GetConvar('gamename', '') == 'gta5enhanced'
+print(gen9 and CreateColshapeCircle(v))
+local function f()
+    if not gen9 then return end
+    print(CreateColshapeCircle(v))
+end
+f()
+if v then print(CreateColshapeCircle(v)) end
+";
+    assert_eq!(only(&run(text, &both), "fivem/enhanced-only-native").len(), 2);
+    assert_eq!(only(&run(text, &legacy), "fivem/enhanced-only-native").len(), 5);
+    assert!(only(&run(text, &enhanced), "fivem/enhanced-only-native").is_empty());
+    // Outside a resource: silent.
+    assert!(only(&run(text, &Context::default()), "fivem/enhanced-only-native").is_empty());
+    // A server one sharing its name with a GTA V client native that works everywhere.
+    let text = "SetVehicleEngineHealth(1, 100.0)\n";
+    assert!(only(&run(text, &both), "fivem/enhanced-only-native").is_empty());
+    let both_server = Context { side: FileSide::Server, ..both };
+    assert_eq!(only(&run(text, &both_server), "fivem/enhanced-only-native"), ["SetVehicleEngineHealth"]);
+    // A client native Enhanced also has on the server.
+    let server = |legacy: bool, enhanced: bool| Context { side: FileSide::Server, gta_builds: Some(GtaBuilds { legacy, enhanced }), ..Context::default() };
+    let text = "print(GetVehicleNumberOfWheels(1))\n";
+    assert_eq!(only(&run(text, &server(true, false)), "fivem/wrong-side-native"), ["GetVehicleNumberOfWheels"]);
+    assert_eq!(only(&run(text, &server(true, true)), "fivem/enhanced-only-native"), ["GetVehicleNumberOfWheels"]);
+    let f = run(text, &server(false, true));
+    assert!(only(&f, "fivem/wrong-side-native").is_empty() && only(&f, "fivem/enhanced-only-native").is_empty());
 }
 
 #[test]

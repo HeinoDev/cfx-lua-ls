@@ -57,6 +57,9 @@ function Round(value) end
 ---@param priority integer
 function SetThreadPriority(priority) end
 
+---@deprecated
+N_0x42b65deef2edf2a1 = SetThreadPriority
+
 ---**`SYSTEM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC1B1E9A034A63A62)  
 ---Sets the value for the timer A in milliseconds
@@ -149,7 +152,7 @@ function StartNewScript(scriptName, stackSize) end
 ---@param scriptName string
 ---@param argCount integer
 ---@param stackSize integer
----@return integer, any
+---@return integer, integer
 function StartNewScriptWithArgs(scriptName, argCount, stackSize) end
 
 ---**`SYSTEM` `client`**  
@@ -169,7 +172,7 @@ StartNewStreamedScript = StartNewScriptWithNameHash
 ---@param scriptHash integer | string
 ---@param argCount integer
 ---@param stackSize integer
----@return integer, any
+---@return integer, integer
 function StartNewScriptWithNameHashAndArgs(scriptHash, argCount, stackSize) end
 
 ---@deprecated
@@ -265,4 +268,3 @@ function Vmag2(x, y, z) end
 ---```
 ---@param ms integer
 function Wait(ms) end
-

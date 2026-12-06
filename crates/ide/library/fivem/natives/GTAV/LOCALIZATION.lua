@@ -44,3 +44,5 @@ GetUserLanguageId = LocalizationGetSystemDateFormat
 ---@return integer
 function LocalizationGetSystemLanguage() end
 
+---@deprecated
+N_0x497420e022796b3f = LocalizationGetSystemLanguage

@@ -20,6 +20,9 @@
 ---@param mode string
 function ActivateAudioSlowmoMode(mode) end
 
+---@deprecated
+N_0xd01005d2ba2eb778 = ActivateAudioSlowmoMode
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x153973AB99FE8980)  
 ---```
@@ -31,6 +34,8 @@ function ActivateAudioSlowmoMode(mode) end
 ---@param fadeIn number
 function AddEntityToAudioMixGroup(entity, groupName, fadeIn) end
 
+---@deprecated
+N_0x153973ab99fe8980 = AddEntityToAudioMixGroup
 ---@deprecated
 DynamicMixerRelatedFn = AddEntityToAudioMixGroup
 
@@ -73,6 +78,9 @@ function AddPedToConversation(speakerConversationIndex, ped, voiceName) end
 ---@return boolean
 function AudioIsScriptedMusicPlaying() end
 
+---@deprecated
+N_0x3d120012440e6683 = AudioIsScriptedMusicPlaying
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B9025BDA76822B6)  
 ---Plays a siren blip from the vehicle when you double press the horn key.
@@ -93,11 +101,17 @@ function BlipSiren(vehicle) end
 ---@param suppressOutgoingNetworkSpeech boolean
 function BlockAllSpeechFromPed(ped, shouldBlock, suppressOutgoingNetworkSpeech) end
 
+---@deprecated
+N_0xf8ad2eed7c47e8fe = BlockAllSpeechFromPed
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF154B8D1775B2DEC)  
 ---This native does not have an official description.
 ---@param blocked boolean
 function BlockDeathJingle(blocked) end
+
+---@deprecated
+N_0xf154b8d1775b2dec = BlockDeathJingle
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA8A7D434AFB4B97B)  
@@ -119,11 +133,26 @@ function BlockDeathJingle(blocked) end
 ---@param contextBlockTarget integer
 function BlockSpeechContextGroup(groupName, contextBlockTarget) end
 
+---@deprecated
+N_0xa8a7d434afb4b97b = BlockSpeechContextGroup
+
+---**`AUDIO` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x032A116663A4D5AC)  
+---This native does not have an official description.
+---@param vehicle integer
+---@return boolean
+function CanVehicleReceiveCbRadio(vehicle) end
+
+---@deprecated
+IsVehicleRadioLoud = CanVehicleReceiveCbRadio
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB4F90FAF7670B16F)  
 ---This native does not have an official description.
 function CancelAllPoliceReports() end
 
+---@deprecated
+N_0xb4f90faf7670b16f = CancelAllPoliceReports
 ---@deprecated
 DisablePoliceReports = CancelAllPoliceReports
 ---@deprecated
@@ -137,16 +166,6 @@ CancelCurrentPoliceReport = CancelAllPoliceReports
 ---@param eventName string
 ---@return boolean
 function CancelMusicEvent(eventName) end
-
----**`AUDIO` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x032A116663A4D5AC)  
----This native does not have an official description.
----@param vehicle integer
----@return boolean
-function CanVehicleReceiveCbRadio(vehicle) end
-
----@deprecated
-IsVehicleRadioLoud = CanVehicleReceiveCbRadio
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB32209EFFDC04913)  
@@ -177,6 +196,9 @@ function ClearAmbientZoneState(zoneName, forceUpdate) end
 ---@param radioStation string
 function ClearCustomRadioTrackList(radioStation) end
 
+---@deprecated
+N_0x1654f24a88a8e3fe = ClearCustomRadioTrackList
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2C91A0B572AAE56)  
 ---This native does not have an official description.
@@ -187,6 +209,9 @@ function CreateNewScriptedConversation() end
 ---Deactivates the named slowmo mode.
 ---@param mode string
 function DeactivateAudioSlowmoMode(mode) end
+
+---@deprecated
+N_0xddc635d5b3262c56 = DeactivateAudioSlowmoMode
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9A41C1E940FB0E8)  
@@ -202,6 +227,8 @@ function DisablePedPainAudio(ped, shouldDisable) end
 function DistantCopCarSirens(shouldPlay) end
 
 ---@deprecated
+N_0x552369f549563ad5 = DistantCopCarSirens
+---@deprecated
 ForceAmbientSiren = DistantCopCarSirens
 
 ---**`AUDIO` `client`**  
@@ -216,6 +243,8 @@ ForceAmbientSiren = DistantCopCarSirens
 function DoesContextExistForThisPed(ped, speechName, allowBackupPVGs) end
 
 ---@deprecated
+N_0x49b99bf3fda89a7a = DoesContextExistForThisPed
+---@deprecated
 CanPedSpeak = DoesContextExistForThisPed
 
 ---**`AUDIO` `client`**  
@@ -224,12 +253,18 @@ CanPedSpeak = DoesContextExistForThisPed
 ---@return boolean
 function DoesPlayerVehHaveRadio() end
 
+---@deprecated
+N_0x109697e2ffbac8a1 = DoesPlayerVehHaveRadio
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC15907D667F7CFB2)  
 ---Enable or disable the plane stall warning sounds
 ---@param vehicle integer
 ---@param enable boolean
 function EnableStallWarningSounds(vehicle, enable) end
+
+---@deprecated
+N_0xc15907d667f7cfb2 = EnableStallWarningSounds
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB81CF134AEB56FFB)  
@@ -238,6 +273,9 @@ function EnableStallWarningSounds(vehicle, enable) end
 ---This native is meant to be called per-frame for as long as detection is wanted.
 function EnableStuntJumpAudio() end
 
+---@deprecated
+N_0xb81cf134aeb56ffb = EnableStuntJumpAudio
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2BE4BC731D039D5A)  
 ---Enable or disable exhaust pops on the given vehicle.
@@ -245,12 +283,18 @@ function EnableStuntJumpAudio() end
 ---@param toggle boolean
 function EnableVehicleExhaustPops(vehicle, toggle) end
 
+---@deprecated
+N_0x2be4bc731d039d5a = EnableVehicleExhaustPops
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1C073274E065C6D2)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param enableFanbeltDamage boolean
 function EnableVehicleFanbeltDamage(vehicle, enableFanbeltDamage) end
+
+---@deprecated
+N_0x1c073274e065c6d2 = EnableVehicleFanbeltDamage
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8D67489793FF428B)  
@@ -268,12 +312,17 @@ function FindRadioStationIndex(stationNameHash) end
 function ForceMusicTrackList(radioStation, trackListName, timeOffsetMilliseconds) end
 
 ---@deprecated
+N_0x4e0af9114608257c = ForceMusicTrackList
+---@deprecated
 ForceRadioTrackListPosition = ForceMusicTrackList
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x062D5EAD4DA2FA6A)  
 ---Forces the ambient peds into their panic walla state
 function ForcePedPanicWalla() end
+
+---@deprecated
+N_0x062d5ead4da2fa6a = ForcePedPanicWalla
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4F0C413926060B38)  
@@ -282,6 +331,8 @@ function ForcePedPanicWalla() end
 ---@param gameObjectName string
 function ForceUseAudioGameObject(vehicle, gameObjectName) end
 
+---@deprecated
+N_0x4f0c413926060b38 = ForceUseAudioGameObject
 ---@deprecated
 SetVehicleAudio = ForceUseAudioGameObject
 ---@deprecated
@@ -304,6 +355,9 @@ function ForceVehicleEngineSynth(vehicle, force) end
 ---This native should be called every frame you want to keep the microphone frozen, when you stop calling it it will automatically unfreeze
 function FreezeMicrophone() end
 
+---@deprecated
+N_0xd57aaae0e2214d11 = FreezeMicrophone
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x344F393B027E38C3)  
 ---This native does not have an official description.
@@ -316,6 +370,9 @@ function FreezeRadioStation(radioStation) end
 ---@param ped integer
 ---@return integer
 function GetAmbientVoiceNameHash(ped) end
+
+---@deprecated
+N_0x5e203da2ba15d436 = GetAmbientVoiceNameHash
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x50B196FC9ED6545B)  
@@ -335,6 +392,8 @@ function GetAudibleMusicTrackTextId() end
 function GetCurrentRadioTrackPlaybackTime(radioStationName) end
 
 ---@deprecated
+N_0x3e65cde5215832c1 = GetCurrentRadioTrackPlaybackTime
+---@deprecated
 GetCurrentRadioStationHash = GetCurrentRadioTrackPlaybackTime
 
 ---**`AUDIO` `client`**  
@@ -351,6 +410,8 @@ function GetCurrentScriptedConversationLine() end
 function GetCurrentTrackSoundName(radioStationName) end
 
 ---@deprecated
+N_0x34d66bc058019ce0 = GetCurrentTrackSoundName
+---@deprecated
 GetCurrentRadioTrackName = GetCurrentTrackSoundName
 
 ---**`AUDIO` `client`**  
@@ -358,6 +419,9 @@ GetCurrentRadioTrackName = GetCurrentTrackSoundName
 ---This native does not have an official description.
 ---@return boolean
 function GetIsPreloadedConversationReady() end
+
+---@deprecated
+N_0xe73364db90778ffa = GetIsPreloadedConversationReady
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE7A0D23DC414507B)  
@@ -371,6 +435,9 @@ function GetMusicPlaytime() end
 ---@return integer
 function GetMusicVolSlider() end
 
+---@deprecated
+N_0x3a48ab4445d499be = GetMusicVolSlider
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DE3F0A134FFBC0D)  
 ---This native does not have an official description.
@@ -383,6 +450,9 @@ function GetNetworkIdFromSoundId(soundId) end
 ---This native does not have an official description.
 ---@return boolean, number, number, integer
 function GetNextAudibleBeat() end
+
+---@deprecated
+N_0xc64a06d939f826f5 = GetNextAudibleBeat
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1620ECB50E01DE7)  
@@ -439,6 +509,9 @@ function GetSoundId() end
 ---@return integer
 function GetSoundIdFromNetworkId(netId) end
 
+---@deprecated
+N_0x75262fd12d0a1c84 = GetSoundIdFromNetworkId
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E72BBDBCA58A3DB)  
 ---This native does not have an official description.
@@ -451,6 +524,9 @@ function GetStreamPlayTime() end
 ---@param textLabel string
 ---@return integer
 function GetVariationChosenForScriptedLine(textLabel) end
+
+---@deprecated
+N_0xaa19f5572c38b564 = GetVariationChosenForScriptedLine
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02165D55000219AC)  
@@ -467,6 +543,8 @@ function GetVehicleDefaultHorn(vehicle) end
 function GetVehicleDefaultHornIgnoreMods(vehicle) end
 
 ---@deprecated
+N_0xacb5dcca1ec76840 = GetVehicleDefaultHornIgnoreMods
+---@deprecated
 GetVehicleHornHash = GetVehicleDefaultHornIgnoreMods
 
 ---**`AUDIO` `client`**  
@@ -479,6 +557,10 @@ GetVehicleHornHash = GetVehicleDefaultHornIgnoreMods
 function GetVehicleHornSoundIndex(vehicle) end
 
 ---@deprecated
+N_0xd53f3a29bce2580e = GetVehicleHornSoundIndex
+---@deprecated
+N_0x22fecb546c276a30 = GetVehicleHornSoundIndex
+---@deprecated
 GetVehicleDefaultHornVariation = GetVehicleHornSoundIndex
 
 ---**`AUDIO` `client`**  
@@ -488,6 +570,8 @@ GetVehicleDefaultHornVariation = GetVehicleHornSoundIndex
 function HasLoadedMpDataSet() end
 
 ---@deprecated
+N_0x544810ed9db6bbe6 = HasLoadedMpDataSet
+---@deprecated
 HasMultiplayerAudioDataLoaded = HasLoadedMpDataSet
 
 ---**`AUDIO` `client`**  
@@ -496,6 +580,8 @@ HasMultiplayerAudioDataLoaded = HasLoadedMpDataSet
 ---@return boolean
 function HasLoadedSpDataSet() end
 
+---@deprecated
+N_0x5b50abb1fe3746f4 = HasLoadedSpDataSet
 ---@deprecated
 HasMultiplayerAudioDataUnloaded = HasLoadedSpDataSet
 
@@ -523,6 +609,9 @@ function HintAmbientAudioBank(bankName, bOverNetwork) end
 ---@return boolean
 function HintMissionAudioBank(bankName, bOverNetwork, playerBits) end
 
+---@deprecated
+N_0x40763ea7b9b783e7 = HintMissionAudioBank
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB380A29641EC31A)  
 ---Hints that this bank would be good to load if there are free slots.
@@ -544,6 +633,8 @@ function HintScriptAudioBank(bankName, bOverNetwork) end
 function InitSynchSceneAudioWithEntity(audioName, entity) end
 
 ---@deprecated
+N_0x950a154b8dab6185 = InitSynchSceneAudioWithEntity
+---@deprecated
 SetSynchronizedAudioEventPositionThisFrame = InitSynchSceneAudioWithEntity
 
 ---**`AUDIO` `client`**  
@@ -554,6 +645,9 @@ SetSynchronizedAudioEventPositionThisFrame = InitSynchSceneAudioWithEntity
 ---@param y number
 ---@param z number
 function InitSynchSceneAudioWithPosition(audioName, x, y, z) end
+
+---@deprecated
+N_0xc8ede9bdbccba6d4 = InitSynchSceneAudioWithPosition
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA018A12E5C5C2FA6)  
@@ -570,6 +664,9 @@ function InterruptConversation(interrupterPed, context, voiceName) end
 ---@param context string
 ---@param voiceName string
 function InterruptConversationAndPause(interrupterPed, context, voiceName) end
+
+---@deprecated
+N_0x8a694d7a68f8dc38 = InterruptConversationAndPause
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x226435CB96CCFC8C)  
@@ -606,6 +703,9 @@ function IsAmbientZoneEnabled(ambientZone) end
 ---@return boolean
 function IsAnimalVocalizationPlaying(pedHandle) end
 
+---@deprecated
+N_0xc265df9fb44a9fbd = IsAnimalVocalizationPlaying
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30CA2EF91D15ADF8)  
 ---Determines if any ped-independent, positionally-based scripted speech is currently active. This typically includes speech events triggered using [`PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE`](#\_0xED640017ED337E45).
@@ -615,6 +715,9 @@ function IsAnimalVocalizationPlaying(pedHandle) end
 ---```
 ---@return boolean
 function IsAnyPositionalSpeechPlaying() end
+
+---@deprecated
+N_0x30ca2ef91d15adf8 = IsAnyPositionalSpeechPlaying
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x729072355FA39EC9)  
@@ -657,6 +760,9 @@ function IsMissionCompletePlaying() end
 ---@return boolean
 function IsMissionCompleteReadyForUi() end
 
+---@deprecated
+N_0x6f259f82d873b8b8 = IsMissionCompleteReadyForUi
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x66E49BF55B4B1874)  
 ---This native does not have an official description.
@@ -672,6 +778,9 @@ GetNumberOfPassengerVoiceVariations = IsMissionNewsStoryUnlocked
 ---This native does not have an official description.
 ---@return boolean
 function IsMobileInterferenceActive() end
+
+---@deprecated
+N_0xc8b1b2425604cdd0 = IsMobileInterferenceActive
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7497D2CE2C30D24C)  
@@ -690,6 +799,9 @@ function IsMobilePhoneRadioActive() end
 ---This native does not have an official description.
 ---@return boolean
 function IsMusicOneshotPlaying() end
+
+---@deprecated
+N_0xa097ab275061fb21 = IsMusicOneshotPlaying
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x049E937F18F4020C)  
@@ -712,6 +824,8 @@ function IsPedRingtonePlaying(ped) end
 function IsPlayerVehRadioEnable() end
 
 ---@deprecated
+N_0x5f43d83fd6738741 = IsPlayerVehRadioEnable
+---@deprecated
 IsPlayerVehicleRadioEnabled = IsPlayerVehRadioEnable
 
 ---**`AUDIO` `client`**  
@@ -719,6 +833,9 @@ IsPlayerVehicleRadioEnabled = IsPlayerVehRadioEnable
 ---This native does not have an official description.
 ---@return boolean
 function IsRadioFadedOut() end
+
+---@deprecated
+N_0x0626a247d2405330 = IsRadioFadedOut
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA151A7394A214E65)  
@@ -768,6 +885,9 @@ function IsStreamPlaying() end
 ---@return boolean
 function IsVehicleAudiblyDamaged(vehicle) end
 
+---@deprecated
+N_0x5db8010ee71fdef2 = IsVehicleAudiblyDamaged
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0BE4BE946463F917)  
 ---This native does not have an official description.
@@ -775,6 +895,8 @@ function IsVehicleAudiblyDamaged(vehicle) end
 ---@return boolean
 function IsVehicleRadioOn(vehicle) end
 
+---@deprecated
+N_0x0be4be946463f917 = IsVehicleRadioOn
 ---@deprecated
 IsVehicleRadioEnabled = IsVehicleRadioOn
 
@@ -784,6 +906,9 @@ IsVehicleRadioEnabled = IsVehicleRadioOn
 ---@param emitterName string
 ---@param entity integer
 function LinkStaticEmitterToEntity(emitterName, entity) end
+
+---@deprecated
+N_0x651d3228960d08af = LinkStaticEmitterToEntity
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1F1F957154EC51DF)  
@@ -815,6 +940,8 @@ function LoadStreamWithStartOffset(streamName, startOffset, soundSet) end
 ---@param toggle boolean
 function LockRadioStation(radioStationName, toggle) end
 
+---@deprecated
+N_0x94f2e83ead7e6b82 = LockRadioStation
 ---@deprecated
 SetRadioStationDisabled = LockRadioStation
 
@@ -946,12 +1073,18 @@ function N_0xc1805d05e6d4fe10(vehicle) end
 ---@param toggle boolean
 function OverrideMicrophoneSettings(hash, toggle) end
 
+---@deprecated
+N_0x75773e11ba459e90 = OverrideMicrophoneSettings
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2CC78CD3D0B50F9)  
 ---Sets the footstep tuning modes
 ---@param overriddenMaterialHash integer | string
 ---@param scriptOverrides boolean
 function OverridePlayerGroundMaterial(overriddenMaterialHash, scriptOverrides) end
+
+---@deprecated
+N_0xd2cc78cd3d0b50f9 = OverridePlayerGroundMaterial
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x13AD665062541A7E)  
@@ -1012,6 +1145,8 @@ function PauseScriptedConversation(finishCurrentLine) end
 function PlayAmbientSpeechFromPositionNative(speechName, voiceName, x, y, z, speechParam) end
 
 ---@deprecated
+N_0xed640017ed337e45 = PlayAmbientSpeechFromPositionNative
+---@deprecated
 PlayAmbientSpeechAtCoords = PlayAmbientSpeechFromPositionNative
 
 ---**`AUDIO` `client`**  
@@ -1032,12 +1167,18 @@ PlayAmbientSpeechAtCoords = PlayAmbientSpeechFromPositionNative
 ---@param speechName string
 function PlayAnimalVocalization(pedHandle, animalType, speechName) end
 
+---@deprecated
+N_0xee066c7006c49c0a = PlayAnimalVocalization
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCADA5A0D0702381E)  
 ---This native does not have an official description.
 ---@param soundName string
 ---@param soundsetName string
 function PlayDeferredSoundFrontend(soundName, soundsetName) end
+
+---@deprecated
+N_0xcada5a0d0702381e = PlayDeferredSoundFrontend
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCD536C4D33DCC900)  
@@ -1291,6 +1432,9 @@ function PlayStreamFromObject(object) end
 ---@param ped integer
 function PlayStreamFromPed(ped) end
 
+---@deprecated
+N_0x89049dd63c08b5d1 = PlayStreamFromPed
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21442F412E8DE56B)  
 ---Plays a preloaded stream back from the specified Vector3.
@@ -1365,6 +1509,8 @@ function PreloadScriptPhoneConversation(displaySubtitles, addToBriefScreen) end
 function PreloadVehicleAudioBank(model) end
 
 ---@deprecated
+N_0xca4cea6ae0000a7e = PreloadVehicleAudioBank
+---@deprecated
 PreloadVehicleAudio = PreloadVehicleAudioBank
 
 ---**`AUDIO` `client`**  
@@ -1406,10 +1552,16 @@ function PrepareSynchronizedAudioEventForScene(sceneId, audioEvent) end
 ---@param radius number
 function RecordBrokenGlass(x, y, z, radius) end
 
+---@deprecated
+N_0xfbe20329593dec9d = RecordBrokenGlass
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5D2BFAAB8D956E0E)  
 ---Refreshes the closest shoreline using the nearest road position.
 function RefreshClosestOceanShoreline() end
+
+---@deprecated
+N_0x5d2bfaab8d956e0e = RefreshClosestOceanShoreline
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC6ED9D5092438D91)  
@@ -1458,6 +1610,9 @@ function ReleaseWeaponAudio() end
 ---@param fadeOut number
 function RemoveEntityFromAudioMixGroup(entity, fadeOut) end
 
+---@deprecated
+N_0x18eb48cfc41f2ea0 = RemoveEntityFromAudioMixGroup
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB4BBFD9CD8B3922B)  
 ---```
@@ -1472,6 +1627,9 @@ function RemoveEntityFromAudioMixGroup(entity, fadeOut) end
 ---For events like cars driving through windows, allows script to unocclude that window
 ---@param portalSettingsName string
 function RemovePortalSettingsOverride(portalSettingsName) end
+
+---@deprecated
+N_0xb4bbfd9cd8b3922b = RemovePortalSettingsOverride
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFE02FFBED8CA9D99)  
@@ -1514,6 +1672,8 @@ function RequestScriptAudioBank(bankName, bOverNetwork) end
 function RequestTennisBanks(opponentPed) end
 
 ---@deprecated
+N_0x4ada3f19be4a6047 = RequestTennisBanks
+---@deprecated
 SetPedTalk = RequestTennisBanks
 
 ---**`AUDIO` `client`**  
@@ -1533,6 +1693,9 @@ function ResetTrevorRage() end
 ---@param vehicle integer
 function ResetVehicleStartupRevSound(vehicle) end
 
+---@deprecated
+N_0xd2dccd8e16e20997 = ResetVehicleStartupRevSound
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9AEB285D1818C9AC)  
 ---Restarts a conversation that was previously paused with [PAUSE_SCRIPTED_CONVERSATION](#\_0x8530AD776CD72B12)
@@ -1544,6 +1707,9 @@ function RestartScriptedConversation() end
 ---@param override boolean
 ---@param windElevationHashName integer | string
 function ScriptOverridesWindElevation(override, windElevationHashName) end
+
+---@deprecated
+N_0x70b8ec8fc108a634 = ScriptOverridesWindElevation
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x395BF71085D1B1D9)  
@@ -1564,6 +1730,9 @@ function SetAmbientVoiceName(ped, voiceName) end
 ---@param ped integer
 ---@param hash integer | string
 function SetAmbientVoiceNameHash(ped, hash) end
+
+---@deprecated
+N_0x9a53ded9921de990 = SetAmbientVoiceNameHash
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9748FA4DE50CCE3E)  
@@ -1743,6 +1912,9 @@ function SetAudioSceneVariable(scene, variableName, value) end
 ---@param timeMs integer
 function SetAudioScriptCleanupTime(timeMs) end
 
+---@deprecated
+N_0xa5f377b175a699c5 = SetAudioScriptCleanupTime
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x12561FCBB62D5B9C)  
 ---Needs to be called every frame.
@@ -1763,6 +1935,9 @@ function SetAudioScriptCleanupTime(timeMs) end
 ---```
 ---@param mode integer
 function SetAudioSpecialEffectMode(mode) end
+
+---@deprecated
+N_0x12561fcbb62d5b9c = SetAudioSpecialEffectMode
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE5564483E407F914)  
@@ -1795,11 +1970,17 @@ function SetAudioVehiclePriority(vehicle, priority) end
 ---@param enable boolean
 function SetConversationAudioControlledByAnim(enable) end
 
+---@deprecated
+N_0x0b568201dd99f0eb = SetConversationAudioControlledByAnim
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x61631F5DF50D1C34)  
 ---Used to determine whether conversation should use robot speech or not
 ---@param isPlaceHolder boolean
 function SetConversationAudioPlaceholder(isPlaceHolder) end
+
+---@deprecated
+N_0x61631f5df50d1c34 = SetConversationAudioPlaceholder
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E404A9361F75BB2)  
@@ -1809,6 +1990,9 @@ function SetConversationAudioPlaceholder(isPlaceHolder) end
 ---@param trackListName string
 ---@param forceNow boolean
 function SetCustomRadioTrackList(radioStation, trackListName, forceNow) end
+
+---@deprecated
+N_0x4e404a9361f75bb2 = SetCustomRadioTrackList
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3B4BF5F0859204D9)  
@@ -1837,6 +2021,9 @@ function SetEmitterRadioStation(emitterName, radioStation) end
 ---@param entity integer
 function SetEntityForNullConvPed(speakerConversationIndex, entity) end
 
+---@deprecated
+N_0x892b6ab8f33606f5 = SetEntityForNullConvPed
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF7F26C6E9CC9EBB8)  
 ---Allows the radio to be played in the frontend.
@@ -1849,6 +2036,9 @@ function SetFrontendRadioActive(active) end
 ---Used only a handful of times in scripts.
 ---@param signalLevel number
 function SetGlobalRadioSignalLevel(signalLevel) end
+
+---@deprecated
+N_0x159b7318403a1cd8 = SetGlobalRadioSignalLevel
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3BD3F52BA9B1E4E8)  
@@ -1873,6 +2063,9 @@ function SetHornEnabled(vehicle, toggle) end
 ---@param vehicle integer
 ---@param time number
 function SetHornPermanentlyOnTime(vehicle, time) end
+
+---@deprecated
+N_0x9d3af56e94c9ae98 = SetHornPermanentlyOnTime
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x88795F13FACDA88D)  
@@ -1922,12 +2115,18 @@ function SetMobileRadioEnabledDuringGameplay(toggle) end
 ---@param toggle boolean
 function SetPedAudioFootstepLoud(ped, toggle) end
 
+---@deprecated
+N_0x0653b735bfbdfe87 = SetPedAudioFootstepLoud
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA5342D390CDA41D6)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@param p1 boolean
 function SetPedAudioGender(ped, p1) end
+
+---@deprecated
+N_0xa5342d390cda41d6 = SetPedAudioGender
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x29DA3CA8D8B2692D)  
@@ -1938,6 +2137,8 @@ function SetPedAudioGender(ped, p1) end
 ---@param enabled boolean
 function SetPedClothEventsEnabled(ped, enabled) end
 
+---@deprecated
+N_0x29da3ca8d8b2692d = SetPedClothEventsEnabled
 ---@deprecated
 SetPedAudioFootstepQuiet = SetPedClothEventsEnabled
 
@@ -1956,12 +2157,17 @@ function SetPedIsDrunk(ped, toggle) end
 ---@param pvgHash integer
 function SetPedRaceAndVoiceGroup(ped, pedRace, pvgHash) end
 
+---@deprecated
+N_0x1b7abe26cbcbf8c7 = SetPedRaceAndVoiceGroup
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x40CF0D12D142A9E8)  
 ---Calls the same internal function [`_SET_PED_VOICE_GROUP`](#\_0x7CDC8C3B89F661B3) calls, but passes `voiceGroupHash` (defined as a parameter in the referenced native) as `0`.
 ---@param ped integer
 function SetPedVoiceFull(ped) end
 
+---@deprecated
+N_0x40cf0d12d142a9e8 = SetPedVoiceFull
 ---@deprecated
 SetPedScream = SetPedVoiceFull
 
@@ -1977,6 +2183,9 @@ SetPedScream = SetPedVoiceFull
 ---@param ped integer
 ---@param voiceGroupHash integer | string
 function SetPedVoiceGroup(ped, voiceGroupHash) end
+
+---@deprecated
+N_0x7cdc8c3b89f661b3 = SetPedVoiceGroup
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0BABC1345ABBFB16)  
@@ -2000,6 +2209,9 @@ function SetPedVoiceGroupRace(ped, voiceGroupHash) end
 ---@param applyValue number
 function SetPedWallaDensity(density, applyValue) end
 
+---@deprecated
+N_0x149aee66f0cb3a99 = SetPedWallaDensity
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA241BB04110F091)  
 ---Sets a player ped to use his ANGRY speech contexts
@@ -2014,6 +2226,9 @@ function SetPlayerAngry(ped, isAngry) end
 ---@param active boolean
 function SetPlayerVehicleAlarmAudioActive(vehicle, active) end
 
+---@deprecated
+N_0x6fddad856e36988a = SetPlayerVehicleAlarmAudioActive
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x044DBAD7A7FA2BE5)  
 ---This native does not have an official description.
@@ -2021,11 +2236,8 @@ function SetPlayerVehicleAlarmAudioActive(vehicle, active) end
 ---@param newPortalSettingsName string
 function SetPortalSettingsOverride(oldPortalSettingsName, newPortalSettingsName) end
 
----**`AUDIO` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDA07819E452FFE8F)  
----This native does not have an official description.
----@param enabled boolean
-function SetPositionedPlayerVehicleRadioEmitterEnabled(enabled) end
+---@deprecated
+N_0x044dbad7a7fa2be5 = SetPortalSettingsOverride
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x33E3C6C6F2F0B506)  
@@ -2035,6 +2247,18 @@ function SetPositionedPlayerVehicleRadioEmitterEnabled(enabled) end
 ---@param y number
 ---@param z number
 function SetPositionForNullConvPed(speakerConversationIndex, x, y, z) end
+
+---@deprecated
+N_0x33e3c6c6f2f0b506 = SetPositionForNullConvPed
+
+---**`AUDIO` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xDA07819E452FFE8F)  
+---This native does not have an official description.
+---@param enabled boolean
+function SetPositionedPlayerVehicleRadioEmitterEnabled(enabled) end
+
+---@deprecated
+N_0xda07819e452ffe8f = SetPositionedPlayerVehicleRadioEmitterEnabled
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC1AA9F53CE982990)  
@@ -2048,15 +2272,24 @@ function SetRadioAutoUnfreeze(toggle) end
 ---@param fadeTime number
 function SetRadioFrontendFadeTime(fadeTime) end
 
+---@deprecated
+N_0x2c96cdb04fca358e = SetRadioFrontendFadeTime
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD6BCF9E94425DF9)  
 ---Sets radio to tune down. (Changes radio station)
 function SetRadioRetuneDown() end
 
+---@deprecated
+N_0xdd6bcf9e94425df9 = SetRadioRetuneDown
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF266D1D0EB1195D)  
 ---Sets the radio to tune up. (changes radio station)
 function SetRadioRetuneUp() end
+
+---@deprecated
+N_0xff266d1d0eb1195d = SetRadioRetuneUp
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4CAFEBFA21EC188D)  
@@ -2080,6 +2313,9 @@ function SetRadioStationIsVisible(radioStation, toggle) end
 ---@param radioStation string
 ---@param toggle boolean
 function SetRadioStationMusicOnly(radioStation, toggle) end
+
+---@deprecated
+N_0x774bd811f656a122 = SetRadioStationMusicOnly
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA619B168B8A8570F)  
@@ -2122,6 +2358,9 @@ function SetRadioTrackMix(radioStationName, mixName, p2) end
 ---@param toggle boolean
 function SetScriptUpdateDoorAudio(doorHash, toggle) end
 
+---@deprecated
+N_0x06c0023bed16dd6b = SetScriptUpdateDoorAudio
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF584CF8529B51434)  
 ---```
@@ -2130,6 +2369,9 @@ function SetScriptUpdateDoorAudio(doorHash, toggle) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetSirenKeepOn(vehicle, toggle) end
+
+---@deprecated
+N_0xf584cf8529b51434 = SetSirenKeepOn
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1FEF0683B96EBCF2)  
@@ -2198,6 +2440,9 @@ function SetVariableOnStream(p0, p1) end
 ---@param value number
 function SetVariableOnUnderWaterStream(variableName, value) end
 
+---@deprecated
+N_0x733adf241531e5c2 = SetVariableOnUnderWaterStream
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3E45765F3FBB582F)  
 ---```
@@ -2206,6 +2451,16 @@ function SetVariableOnUnderWaterStream(variableName, value) end
 ---@param vehicle integer
 function SetVehHasRadioOverride(vehicle) end
 
+---@deprecated
+N_0x3e45765f3fbb582f = SetVehHasRadioOverride
+
+---**`AUDIO` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x1B9C0099CB942AC6)  
+---Find the radio station list [here](https://gist.github.com/4mmonium/b47d6512a2d992cbf4eea15d9038b581)
+---@param vehicle integer
+---@param radioStation string
+function SetVehRadioStation(vehicle, radioStation) end
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x01BB4D577D38BD9E)  
 ---Vehicle will make a 'rattling' noise when decelerating
@@ -2213,12 +2468,18 @@ function SetVehHasRadioOverride(vehicle) end
 ---@param intensity number
 function SetVehicleAudioBodyDamageFactor(vehicle, intensity) end
 
+---@deprecated
+N_0x01bb4d577d38bd9e = SetVehicleAudioBodyDamageFactor
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x59E7B488451F4D3A)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param damageFactor number
 function SetVehicleAudioEngineDamageFactor(vehicle, damageFactor) end
+
+---@deprecated
+N_0x59e7b488451f4d3a = SetVehicleAudioEngineDamageFactor
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4A04DE7CAB2739A1)  
@@ -2240,12 +2501,20 @@ function SetVehicleBoostActive(vehicle, toggle) end
 ---@param value integer
 function SetVehicleHornVariation(vehicle, value) end
 
+---@deprecated
+N_0x0350e7e17ba767d0 = SetVehicleHornVariation
+---@deprecated
+N_0xcda42c4bb9bde779 = SetVehicleHornVariation
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF3365489E0DD50F9)  
 ---Toggles the incoming missile warning system for specified vehicle.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleMissileWarningEnabled(vehicle, toggle) end
+
+---@deprecated
+N_0xf3365489e0dd50f9 = SetVehicleMissileWarningEnabled
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3B988190C0AA6C0B)  
@@ -2273,12 +2542,8 @@ function SetVehicleRadioLoud(vehicle, loud) end
 ---@param setName string
 function SetVehicleStartupRevSound(vehicle, soundName, setName) end
 
----**`AUDIO` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1B9C0099CB942AC6)  
----Find the radio station list [here](https://gist.github.com/4mmonium/b47d6512a2d992cbf4eea15d9038b581)
----@param vehicle integer
----@param radioStation string
-function SetVehRadioStation(vehicle, radioStation) end
+---@deprecated
+N_0xf1f8157b8c3f171c = SetVehicleStartupRevSound
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6DDBBDD98E2E9C25)  
@@ -2297,6 +2562,9 @@ function SkipToNextScriptedConversationLine() end
 ---```
 ---@param vehicle integer
 function SoundVehicleHornThisFrame(vehicle) end
+
+---@deprecated
+N_0x9c11908013ea4715 = SoundVehicleHornThisFrame
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0355EF116C4C97B2)  
@@ -2373,12 +2641,17 @@ function StopCurrentPlayingAmbientSpeech(ped) end
 function StopCurrentPlayingSpeech(ped) end
 
 ---@deprecated
+N_0x7a73d05a607734c7 = StopCurrentPlayingSpeech
+---@deprecated
 SetPedMute = StopCurrentPlayingSpeech
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x806058BBDC136E06)  
 ---Stops audio for the current cutscene.
 function StopCutsceneAudio() end
+
+---@deprecated
+N_0x806058bbdc136e06 = StopCutsceneAudio
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6C5AE23EFA885092)  
@@ -2408,6 +2681,9 @@ function StopPedSpeaking(ped, shouldDisable) end
 ---@param shouldDisable boolean
 function StopPedSpeakingSynced(ped, shouldDisable) end
 
+---@deprecated
+N_0xab6781a5f3101470 = StopPedSpeakingSynced
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD79DEEFB53455EBA)  
 ---This native does not have an official description.
@@ -2419,6 +2695,9 @@ function StopScriptedConversation(finishCurrentLine) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE4E6DD5566D28C82)  
 ---Stops all smoke grenade sounds
 function StopSmokeGrenadeExplosionSounds() end
+
+---@deprecated
+N_0xe4e6dd5566d28c82 = StopSmokeGrenadeExplosionSounds
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA3B0C41BA5CC0BB5)  
@@ -2459,6 +2738,9 @@ function TriggerMusicEvent(eventName) end
 ---@param vehicle integer
 function TriggerSiren(vehicle) end
 
+---@deprecated
+N_0x66c3fb05206041ba = TriggerSiren
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2ACABED337622DF2)  
 ---```
@@ -2468,6 +2750,9 @@ function TriggerSiren(vehicle) end
 ---Removes all instances of a given context block.
 ---@param groupName string
 function UnblockSpeechContextGroup(groupName) end
+
+---@deprecated
+N_0x2acabed337622df2 = UnblockSpeechContextGroup
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC00454CF60B91DD)  
@@ -2490,6 +2775,9 @@ function UnlockMissionNewsStory(newsStory) end
 ---@param trackListName string
 function UnlockRadioStationTrackList(radioStation, trackListName) end
 
+---@deprecated
+N_0x031acb6aba18c729 = UnlockRadioStationTrackList
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA8638BE228D4751A)  
 ---**This native does absolutely nothing, just a nullsub**
@@ -2504,6 +2792,9 @@ function UnregisterScriptWithAudio() end
 ---Unloads tennis vocalization banks loaded with [`REQUEST_TENNIS_BANKS`](#\_0x4ADA3F19BE4A6047).
 function UnrequestTennisBanks() end
 
+---@deprecated
+N_0x0150b6ff25a9e2e5 = UnrequestTennisBanks
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7EC3C679D0E7E46B)  
 ---Updates a playing sounds absolute position.
@@ -2512,6 +2803,9 @@ function UnrequestTennisBanks() end
 ---@param y number
 ---@param z number
 function UpdateSoundCoord(soundId, x, y, z) end
+
+---@deprecated
+N_0x7ec3c679d0e7e46b = UpdateSoundCoord
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x47AED84213A47510)  
@@ -2534,10 +2828,12 @@ UpdateLsur = UpdateUnlockableDjRadioTracks
 ---@param soundSetHash integer | string
 function UseFootstepScriptSweeteners(ped, useSweetner, soundSetHash) end
 
+---@deprecated
+N_0xbf4dc1784be94dfa = UseFootstepScriptSweeteners
+
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA932DE350266EF8)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param sirenAsHorn boolean
 function UseSirenAsHorn(vehicle, sirenAsHorn) end
-

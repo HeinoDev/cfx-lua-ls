@@ -1,7 +1,7 @@
 //! FiveM rules (`docs/RULES.md`, "FiveM API").
 
-use super::{Fix, Frame, Linter, is_yield};
-use crate::library::{Origin, Side, library};
+use super::{Fix, Frame, Linter, Tag, is_yield};
+use crate::library::{Game, Origin, Side, library};
 use crate::manifest::FileSide;
 use crate::names::{Access, Target};
 use crate::util::trimmed;
@@ -206,7 +206,160 @@ fn call(l: &mut Linter, call: &SyntaxNode) {
         _ => {}
     }
     sandbox(l, &path, call, &args);
-    wrong_side(l, &path, callee_r);
+    wrong_side(l, &path, callee_r, call);
+    renamed_native(l, &path, callee_r);
+    enhanced_native(l, &path, callee_r, call);
+    native_arg_types(l, &path, &args);
+}
+
+/// param-type-mismatch on a native: a string or a function given for an
+/// integer, number or boolean parameter. FiveM's Lua bridge
+/// (citizen-scripting-lua LuaScriptNatives.cpp) passes a string as its address
+/// (the typed parsers: `1`, `0.0`, `true`) and stops on a function. Tables pass
+/// their `__data`, nil and booleans pass as 0 / 1, so those are left alone; a
+/// vector fills several parameters, so the check stops at one.
+fn native_arg_types(l: &mut Linter, path: &str, args: &[SyntaxNode]) {
+    if path.contains('.') || own_global(l, path) {
+        return;
+    }
+    let lib = library();
+    let items: Vec<_> = lib.get(path).iter().filter(|i| i.origin == Origin::Native && i.function && (i.game == Game::Any || i.game == l.ctx.game)).collect();
+    let [item] = items[..] else { return };
+    let doc = lib.doc(item);
+    // The whole type of the `---@param` line (a hash is `integer | string`).
+    let full = |name: &str| {
+        doc.lines().find_map(|line| {
+            let rest = line.trim().strip_prefix("@param")?.trim_start();
+            let (n, ty) = rest.split_once(char::is_whitespace)?;
+            (n.trim_end_matches('?') == name).then(|| ty.trim().to_string())
+        })
+    };
+    for (arg, (name, _)) in args.iter().zip(lib.params(item)) {
+        if arg.kind() == VARARG_EXPR {
+            return;
+        }
+        let ty = full(&name);
+        // A value of unknown type on a number parameter may be a vector that
+        // fills the coordinates from there; a vector's `.x` is not.
+        let Some(kinds) = l.types().value_kinds(arg) else {
+            let component = arg.kind() == INDEX_EXPR && matches!(l.src(arg.text_range()).rsplit('.').next().map(str::trim), Some("x" | "y" | "z" | "w"));
+            if component || ty.as_deref() != Some("number") {
+                continue;
+            }
+            return;
+        };
+        if kinds.contains(&"vector") {
+            return;
+        }
+        let Some(want) = ty.as_deref().filter(|t| matches!(*t, "integer" | "number" | "boolean")) else { continue };
+        // A name: only a local never written after its declaration (the flow
+        // type of one changed in a closure is not sure).
+        let fixed = arg.kind() != NAME_EXPR
+            || l.names.refs.iter().find(|r| r.range == arg.text_range()).is_some_and(|r| match r.target {
+                Target::Decl(d) => !l.names.refs.iter().any(|w| w.target == Target::Decl(d) && w.access == Access::Write),
+                Target::Global => false,
+            });
+        let set: Vec<&str> = kinds.into_iter().filter(|k| *k != "nil").collect();
+        if fixed && !set.is_empty() && set.iter().all(|k| matches!(*k, "string" | "function")) {
+            let got = set.join("|");
+            let name = name.trim_end_matches('?');
+            l.push("param-type-mismatch", arg.text_range(), format!("Cannot assign `{got}` to parameter `{want}` (`{name}` of the native `{path}`)."));
+        }
+    }
+}
+
+/// The file defines a global of that name itself (a wrapper or a stub), or
+/// another file it sees does.
+fn own_global(l: &Linter, path: &str) -> bool {
+    (l.ctx.defined_elsewhere)(path) || l.names.refs.iter().any(|r| r.target == Target::Global && r.access == Access::Write && l.src(r.range) == path)
+}
+
+/// fivem/renamed-native: a native called by an old name (or its `N_0x` hash
+/// name) that docs.fivem.net lists as an alias. FiveM still defines it.
+fn renamed_native(l: &mut Linter, path: &str, range: TextRange) {
+    if l.ctx.game == Game::Rdr3 || path.contains('.') {
+        return;
+    }
+    let Some(new) = crate::library::native_facts().renamed.get(path) else { return };
+    if own_global(l, path) {
+        return;
+    }
+    let message = if path.starts_with("N_0x") {
+        format!("`{path}` is a native's hash name; its name is `{new}`.")
+    } else {
+        format!("`{path}` is an old name of `{new}` (docs.fivem.net); FiveM still accepts it.")
+    };
+    let fix = Fix { title: format!("Use {new}"), edits: vec![(range, new.clone())] };
+    l.push_full("fivem/renamed-native", range, message, Some(Tag::Deprecated), Some(fix));
+}
+
+/// Whether a call runs only after a check for FiveM for GTA V Enhanced: inside
+/// an `if` / `and` whose condition reads `IsGameEnhancedVersion()` (client), the
+/// `gamename` convar (server, as txAdmin does) or a name the file sets from
+/// one, or after an `if <check> then return end` in a block around it.
+fn enhanced_guarded(l: &Linter, call: &SyntaxNode) -> bool {
+    let base = |t: &str| t.contains("IsGameEnhancedVersion") || t.contains("gamename");
+    // Names the file sets from a check (`local isGen9 = GetConvar('gamename', '') == 'gta5enhanced'`,
+    // `function IsEnhanced() return IsGameEnhancedVersion() end`).
+    let mut flags: Vec<String> = Vec::new();
+    for n in l.root.descendants().filter(|n| matches!(n.kind(), LOCAL_STAT | ASSIGN_STAT | FUNCTION_STAT | LOCAL_FUNCTION_STAT)) {
+        if !base(l.src(n.text_range())) {
+            continue;
+        }
+        let head = match n.kind() {
+            LOCAL_STAT | ASSIGN_STAT => n.first_child().map(|c| l.src(c.text_range()).to_string()),
+            _ => n.children().find(|c| matches!(c.kind(), FUNC_NAME | LOCAL_NAME | NAME_EXPR)).map(|c| l.src(c.text_range()).to_string()),
+        };
+        if let Some(h) = head {
+            flags.extend(h.split(',').map(|s| s.trim().trim_start_matches("local ").to_string()).filter(|s| !s.is_empty()));
+        }
+    }
+    let check = |t: &str| base(t) || flags.iter().any(|f| t.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '.' || c == ':')).any(|w| w == f));
+    let cond = |n: &SyntaxNode| n.children().find(|c| c.kind() != BLOCK).is_some_and(|c| check(l.src(c.text_range())));
+    let mut node = call.clone();
+    while let Some(parent) = node.parent() {
+        match parent.kind() {
+            IF_STAT | ELSEIF_CLAUSE if node.kind() == BLOCK && cond(&parent) => return true,
+            BINARY_EXPR if parent.first_child().is_some_and(|left| left != node && check(l.src(left.text_range()))) => return true,
+            BLOCK => {
+                // `if not IsGameEnhancedVersion() then return end` before the call.
+                for stat in parent.children().take_while(|s| s.text_range().end() <= node.text_range().start()) {
+                    if stat.kind() == IF_STAT && cond(&stat) && stat.descendants().any(|d| d.kind() == RETURN_STAT) {
+                        return true;
+                    }
+                }
+            }
+            _ => {}
+        }
+        node = parent;
+    }
+    false
+}
+
+/// fivem/enhanced-only-native: a native docs.fivem.net marks "only works in
+/// FiveM for GTA V Enhanced" in a resource whose manifest also lists Legacy
+/// (`gta5`, `common`) and no check for Enhanced around the call.
+fn enhanced_native(l: &mut Linter, path: &str, range: TextRange, call: &SyntaxNode) {
+    let Some(builds) = l.ctx.gta_builds.filter(|b| b.legacy) else { return };
+    if path.contains('.') || own_global(l, path) {
+        return;
+    }
+    // A server one in a file that may run on the client calls the GTA V
+    // client native of that name, if there is one (`SetVehicleEngineHealth`).
+    match crate::library::native_facts().enhanced.get(path) {
+        None => return,
+        Some(Side::Server) if l.ctx.side != FileSide::Server => return,
+        Some(Side::Client) if l.ctx.side == FileSide::Server => return,
+        _ => {}
+    }
+    let message = if !builds.enhanced {
+        format!("`{path}` only works in FiveM for GTA V Enhanced, and fxmanifest.lua lists only Legacy (`gta5`): add `gta5enhanced` to `games`, or do not call it.")
+    } else if enhanced_guarded(l, call) {
+        return;
+    } else {
+        format!("`{path}` only works in FiveM for GTA V Enhanced, and fxmanifest.lua also lists Legacy (`gta5`): call it after `IsGameEnhancedVersion()` (client) or `GetConvar('gamename', '') == 'gta5enhanced'` (server).")
+    };
+    l.push("fivem/enhanced-only-native", range, message);
 }
 
 /// The operands of a `..` chain, left to right (parentheses opened).
@@ -374,14 +527,23 @@ fn sandbox(l: &mut Linter, path: &str, call: &SyntaxNode, args: &[SyntaxNode]) {
     }
 }
 
-fn wrong_side(l: &mut Linter, path: &str, range: TextRange) {
+fn wrong_side(l: &mut Linter, path: &str, range: TextRange, call: &SyntaxNode) {
     let file = l.ctx.side;
-    if !matches!(file, FileSide::Client | FileSide::Server) || path.contains('.') || (l.ctx.defined_elsewhere)(path) {
+    if !matches!(file, FileSide::Client | FileSide::Server) || path.contains('.') || own_global(l, path) {
         return;
     }
-    // The file defines a global of that name itself (a wrapper or a stub).
-    let written = l.names.refs.iter().any(|r| r.target == Target::Global && r.access == Access::Write && l.src(r.range) == path);
-    if written {
+    // A client native FiveM for GTA V Enhanced also has on the server: fine
+    // there, on Legacy only after a check for Enhanced.
+    if file == FileSide::Server
+        && crate::library::native_facts().enhanced_server.contains(path)
+        && let Some(b) = l.ctx.gta_builds.filter(|b| b.enhanced)
+    {
+        if b.legacy && !enhanced_guarded(l, call) {
+            let message = format!(
+                "`{path}` is a client native that only FiveM for GTA V Enhanced also has on the server, and fxmanifest.lua also lists Legacy (`gta5`): call it after `GetConvar('gamename', '') == 'gta5enhanced'`."
+            );
+            l.push("fivem/enhanced-only-native", range, message);
+        }
         return;
     }
     let items = library().get(path);

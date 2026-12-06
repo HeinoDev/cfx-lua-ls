@@ -12,6 +12,9 @@
 ---@return boolean
 function CanRequestAssetsForCutsceneEntity() end
 
+---@deprecated
+N_0xb56bbbcc2955d9cb = CanRequestAssetsForCutsceneEntity
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x645D0B458D8E17B5)  
 ---```
@@ -56,6 +59,9 @@ function DoesCutsceneEntityExist(cutsceneEntName, modelHash) end
 ---@return integer
 function GetCutFileNumSections(cutsceneName) end
 
+---@deprecated
+N_0x0abc54de641dc0fc = GetCutFileNumSections
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x971D7B15BCDBEF99)  
 ---Returns the time of the cutscene's end accounting for [`REQUEST_CUTSCENE_WITH_PLAYBACK_LIST`](#\_0xC23DE0E91C30B58C)
@@ -67,6 +73,9 @@ function GetCutFileNumSections(cutsceneName) end
 ---```
 ---@return integer
 function GetCutsceneEndTime() end
+
+---@deprecated
+N_0x971d7b15bcdbef99 = GetCutsceneEndTime
 
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x710286BC5EF4D6E1)  
@@ -122,11 +131,17 @@ function GetEntityIndexOfRegisteredEntity(cutsceneEntName, modelHash) end
 ---@return boolean
 function HasCutFileLoaded(cutsceneName) end
 
+---@deprecated
+N_0xa1c996c2a744262e = HasCutFileLoaded
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x708BDD8CD795B043)  
 ---This native does not have an official description.
 ---@return boolean
 function HasCutsceneCutThisFrame() end
+
+---@deprecated
+N_0x708bdd8cd795b043 = HasCutsceneCutThisFrame
 
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7C0A893088881D57)  
@@ -159,6 +174,9 @@ function IsCutsceneActive() end
 ---@param flag integer
 ---@return boolean
 function IsCutscenePlaybackFlagSet(flag) end
+
+---@deprecated
+N_0x71b74d2ae19338d0 = IsCutscenePlaybackFlagSet
 
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD3C2E180A40F031E)  
@@ -278,6 +296,9 @@ function RegisterSynchronisedScriptSpeech() end
 ---@param cutsceneName string
 function RemoveCutFile(cutsceneName) end
 
+---@deprecated
+N_0xd00d76a7dfc9d852 = RemoveCutFile
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x440AF51A3462B86F)  
 ---This native does not have an official description.
@@ -290,6 +311,9 @@ function RemoveCutscene() end
 ---```
 ---@param cutsceneName string
 function RequestCutFile(cutsceneName) end
+
+---@deprecated
+N_0x06a3524161c502ba = RequestCutFile
 
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7A86743F475D9E09)  
@@ -310,6 +334,8 @@ function RequestCutscene(cutsceneName, flags) end
 function RequestCutsceneWithPlaybackList(cutsceneName, playbackFlags, flags) end
 
 ---@deprecated
+N_0xc23de0e91c30b58c = RequestCutsceneWithPlaybackList
+---@deprecated
 RequestCutsceneEx = RequestCutsceneWithPlaybackList
 
 ---**`CUTSCENE` `client`**  
@@ -318,6 +344,9 @@ RequestCutsceneEx = RequestCutsceneWithPlaybackList
 ---@param p0 boolean
 function SetCutsceneCanBeSkipped(p0) end
 
+---@deprecated
+N_0x41faa8fb2ece8720 = SetCutsceneCanBeSkipped
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4C61C75BEE8184C2)  
 ---Only used in networked environment with MP cutscenes
@@ -325,6 +354,9 @@ function SetCutsceneCanBeSkipped(p0) end
 ---@param p1 integer
 ---@param p2 integer
 function SetCutsceneEntityStreamingFlags(cutsceneEntName, p1, p2) end
+
+---@deprecated
+N_0x4c61c75bee8184c2 = SetCutsceneEntityStreamingFlags
 
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8093F23ABACCC7D4)  
@@ -357,6 +389,9 @@ function SetCutsceneOrigin(x, y, z, heading, p4) end
 ---@param p6 integer
 function SetCutsceneOriginAndOrientation(x1, y1, z1, x2, y2, z2, p6) end
 
+---@deprecated
+N_0x011883f41211432a = SetCutsceneOriginAndOrientation
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBA01E7B6DEEFBBC9)  
 ---See [`SET_PED_COMPONENT_VARIATION`](#\_0x262B14F48D29DE80)
@@ -377,6 +412,9 @@ function SetCutscenePedComponentVariation(cutsceneEntName, componentId, drawable
 ---@param modelHash integer | string
 function SetCutscenePedComponentVariationFromPed(cutsceneEntName, ped, modelHash) end
 
+---@deprecated
+N_0x2a56c06ebef2b0d9 = SetCutscenePedComponentVariationFromPed
+
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0546524ADE2E9723)  
 ---See [`SET_PED_PROP_INDEX`](#\_0x93376B65A266EB5F)
@@ -386,6 +424,9 @@ function SetCutscenePedComponentVariationFromPed(cutsceneEntName, ped, modelHash
 ---@param textureId integer
 ---@param modelHash integer | string
 function SetCutscenePedPropVariation(cutsceneEntName, componentId, drawableId, textureId, modelHash) end
+
+---@deprecated
+N_0x0546524ade2e9723 = SetCutscenePedPropVariation
 
 ---**`CUTSCENE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9896CE4721BE84BA)  
@@ -433,4 +474,3 @@ function StopCutsceneImmediately() end
 ---This native does not have an official description.
 ---@return boolean
 function WasCutsceneSkipped() end
-

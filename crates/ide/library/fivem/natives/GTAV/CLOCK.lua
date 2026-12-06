@@ -144,4 +144,3 @@ function SetClockDate(day, month, year) end
 ---@param minute integer
 ---@param second integer
 function SetClockTime(hour, minute, second) end
-

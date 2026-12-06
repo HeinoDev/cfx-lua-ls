@@ -53,6 +53,9 @@ function ApplyForceToEntityCenterOfMass(entity, forceType, x, y, z, nComponent, 
 ---@param p5 boolean
 function AttachEntityBoneToEntityBone(entity1, entity2, entityBone, entityBone2, p4, p5) end
 
+---@deprecated
+N_0x5c48b75732c8456c = AttachEntityBoneToEntityBone
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFD1695C5D3B05439)  
 ---This native does not have an official description.
@@ -63,6 +66,9 @@ function AttachEntityBoneToEntityBone(entity1, entity2, entityBone, entityBone2,
 ---@param p4 boolean
 ---@param p5 boolean
 function AttachEntityBoneToEntityBonePhysically(entity1, entity2, entityBone, entityBone2, p4, p5) end
+
+---@deprecated
+N_0xfd1695c5d3b05439 = AttachEntityBoneToEntityBonePhysically
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6B9BBD38AB0796DF)  
@@ -178,7 +184,8 @@ function CreateModelSwap(x, y, z, radius, originalModel, newModel, bSurviveMapRe
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAE3CBE5BF394C9C9)  
 ---Delete the specified entity, and invalidate the passed handle (i.e., the in/out argument).
 ---You might want to check if the entity exists before with [DOES_ENTITY_EXIST](#\_0x7239B21A38F536BA).
----@param entity integer
+---@param entity? integer
+---@return integer
 function DeleteEntity(entity) end
 
 ---**`ENTITY` `client`**  
@@ -244,6 +251,9 @@ function DoesEntityHaveSkeletonData(entity) end
 ---@param entity integer
 function EnableEntityUnk(entity) end
 
+---@deprecated
+N_0x6ce177d014502e8a = EnableEntityUnk
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x07F1BE2BCCAA27A7)  
 ---```
@@ -262,7 +272,7 @@ function EnableEntityUnk(entity) end
 ---@param animDictionary string
 ---@param animName string
 ---@param p2 string
----@return boolean, any, any
+---@return boolean, integer, integer
 function FindAnimEventPhase(animDictionary, animName, p2) end
 
 ---**`ENTITY` `client`**  
@@ -349,6 +359,9 @@ function GetEntityAttachedTo(entity) end
 ---@return integer
 function GetEntityBoneCount(entity) end
 
+---@deprecated
+N_0xb328dcc3a3aa401b = GetEntityBoneCount
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB71170B7E76ACBA)  
 ---```
@@ -415,6 +428,8 @@ function GetEntityBoneIndexByName(entity, boneName) end
 function GetEntityBonePosition_2(entity, boneIndex) end
 
 ---@deprecated
+N_0x46f8696933a63c9b = GetEntityBonePosition_2
+---@deprecated
 GetWorldPositionOfEntityBone_2 = GetEntityBonePosition_2
 
 ---**`ENTITY` `client`**  
@@ -427,6 +442,8 @@ GetWorldPositionOfEntityBone_2 = GetEntityBonePosition_2
 ---@return vector3
 function GetEntityBoneRotation(entity, boneIndex) end
 
+---@deprecated
+N_0xce6294a232d03786 = GetEntityBoneRotation
 ---@deprecated
 GetWorldRotationOfEntityBone = GetEntityBoneRotation
 
@@ -449,6 +466,9 @@ function GetEntityBoneRotationLocal(entity, boneIndex) end
 ---@return boolean
 function GetEntityCanBeDamaged(entity) end
 
+---@deprecated
+N_0xd95cc5d2ab15a09f = GetEntityCanBeDamaged
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCCF1E97BEFDAE480)  
 ---This native does not have an official description.
@@ -456,6 +476,8 @@ function GetEntityCanBeDamaged(entity) end
 ---@return boolean
 function GetEntityCollisionDisabled(entity) end
 
+---@deprecated
+N_0xccf1e97befdae480 = GetEntityCollisionDisabled
 ---@deprecated
 GetEntityCollisonDisabled = GetEntityCollisionDisabled
 
@@ -510,6 +532,8 @@ function GetEntityHeading(entity) end
 ---@return number
 function GetEntityHeadingFromEulers(entity) end
 
+---@deprecated
+N_0x846bf6291198a71e = GetEntityHeadingFromEulers
 ---@deprecated
 GetEntityPhysicsHeading = GetEntityHeadingFromEulers
 
@@ -682,8 +706,9 @@ function GetEntityRotationVelocity(entity) end
 ---All ambient entities in-world seem to have the same value for the second argument (Any *script), depending on when the scripthook was activated/re-activated. I've seen numbers from ~5 to almost 70 when the value was translated with to_string. The function return value seems to always be 0.  
 ---```
 ---@param entity integer
+---@param script? integer
 ---@return string, integer
-function GetEntityScript(entity) end
+function GetEntityScript(entity, script) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD5037BA82E12416F)  
@@ -903,6 +928,17 @@ function HasEntityBeenDamagedByEntity(entity, damager, bCheckDamagerVehicle) end
 function HasEntityClearLosToEntity(entity1, entity2, flags) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x0267D00AF114F17A)  
+---```
+---Has the entity1 got a clear line of sight to the other entity2 from the direction entity1 is facing.  
+---This is one of the most CPU demanding BOOL natives in the game; avoid calling this in things like nested for-loops  
+---```
+---@param entity1 integer
+---@param entity2 integer
+---@return boolean
+function HasEntityClearLosToEntityInFront(entity1, entity2) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x394BDE2A7BBA031E)  
 ---```
 ---NativeDB Introduced: v1868
@@ -913,16 +949,8 @@ function HasEntityClearLosToEntity(entity1, entity2, flags) end
 ---@return any
 function HasEntityClearLosToEntity_2(entity1, entity2, traceType) end
 
----**`ENTITY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x0267D00AF114F17A)  
----```
----Has the entity1 got a clear line of sight to the other entity2 from the direction entity1 is facing.  
----This is one of the most CPU demanding BOOL natives in the game; avoid calling this in things like nested for-loops  
----```
----@param entity1 integer
----@param entity2 integer
----@return boolean
-function HasEntityClearLosToEntityInFront(entity1, entity2) end
+---@deprecated
+N_0x394bde2a7bba031e = HasEntityClearLosToEntity_2
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8BAD02F0368D9E14)  
@@ -950,18 +978,25 @@ function IsAnEntity(handle) end
 function IsEntityAMissionEntity(entity) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x8D68C8FD0FACA94E)  
----This native does not have an official description.
----@param entity integer
----@return boolean
-function IsEntityAnObject(entity) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x524AC5ECEA15343E)  
 ---This native does not have an official description.
 ---@param entity integer
 ---@return boolean
 function IsEntityAPed(entity) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x6AC7003FA6E5575E)  
+---This native does not have an official description.
+---@param entity integer
+---@return boolean
+function IsEntityAVehicle(entity) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x8D68C8FD0FACA94E)  
+---This native does not have an official description.
+---@param entity integer
+---@return boolean
+function IsEntityAnObject(entity) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x20B60995556D004F)  
@@ -1042,13 +1077,6 @@ function IsEntityAttachedToAnyVehicle(entity) end
 ---@param to integer
 ---@return boolean
 function IsEntityAttachedToEntity(from, to) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x6AC7003FA6E5575E)  
----This native does not have an official description.
----@param entity integer
----@return boolean
-function IsEntityAVehicle(entity) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5F9532F3B5CC2551)  
@@ -1410,12 +1438,18 @@ function ResetEntityAlpha(entity) end
 ---@param toggle boolean
 function SetCanAutoVaultOnEntity(entity, toggle) end
 
+---@deprecated
+N_0xe12abe5e3a389a6c = SetCanAutoVaultOnEntity
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA80AE305E0A3044F)  
 ---This native does not have an official description.
 ---@param entity integer
 ---@param toggle boolean
 function SetCanClimbOnEntity(entity, toggle) end
+
+---@deprecated
+N_0xa80ae305e0a3044f = SetCanClimbOnEntity
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44A0870B7E92D7C0)  
@@ -1442,6 +1476,9 @@ function SetEntityAlwaysPrerender(entity, toggle) end
 ---@param y number
 ---@param z number
 function SetEntityAngularVelocity(entity, x, y, z) end
+
+---@deprecated
+N_0x8339643499d1222e = SetEntityAngularVelocity
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4487C259F0F70977)  
@@ -1477,7 +1514,8 @@ function SetEntityAsMissionEntity(entity, scriptHostObject, bGrabFromOtherScript
 ---Marks the specified entity (ped, vehicle or object) as no longer needed.  
 ---Entities marked as no longer needed, will be deleted as the engine sees fit.  
 ---```
----@param entity integer
+---@param entity? integer
+---@return integer
 function SetEntityAsNoLongerNeeded(entity) end
 
 ---**`ENTITY` `client`**  
@@ -1514,6 +1552,8 @@ function SetEntityCanBeTargetedWithoutLos(entity, toggle) end
 function SetEntityCleanupByEngine(entity, toggle) end
 
 ---@deprecated
+N_0x3910051ccecdb00c = SetEntityCleanupByEngine
+---@deprecated
 SetEntityRegister = SetEntityCleanupByEngine
 ---@deprecated
 SetEntitySomething = SetEntityCleanupByEngine
@@ -1534,6 +1574,8 @@ function SetEntityCollision(entity, toggle, keepPhysics) end
 ---@param keepPhysics boolean
 function SetEntityCompletelyDisableCollision(entity, toggle, keepPhysics) end
 
+---@deprecated
+N_0x9ebc85ed0fffe51c = SetEntityCompletelyDisableCollision
 ---@deprecated
 SetEntityCollision_2 = SetEntityCompletelyDisableCollision
 
@@ -1592,6 +1634,9 @@ SetEntityCoords_2 = SetEntityCoordsWithoutPlantsReset
 ---@param entity integer
 ---@param p1 boolean
 function SetEntityDecalsDisabled(entity, p1) end
+
+---@deprecated
+N_0x2c2e3dc128f44309 = SetEntityDecalsDisabled
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1718DE8E3F2823CA)  
@@ -1798,6 +1843,9 @@ function SetEntityRenderScorched(entity, toggle) end
 ---@param toggle boolean
 function SetEntityRequiresMoreExpensiveRiverCheck(entity, toggle) end
 
+---@deprecated
+N_0x694e00132f2823ed = SetEntityRequiresMoreExpensiveRiverCheck
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8524A8B0171D5E07)  
 ---Sets the rotation of a specified entity in the game world.
@@ -1856,7 +1904,8 @@ function SetEntityVisible(entity, toggle, unk) end
 ---```
 ---This is an alias of SET_ENTITY_AS_NO_LONGER_NEEDED.  
 ---```
----@param object integer
+---@param object? integer
+---@return integer
 function SetObjectAsNoLongerNeeded(object) end
 
 ---**`ENTITY` `client`**  
@@ -1864,7 +1913,8 @@ function SetObjectAsNoLongerNeeded(object) end
 ---```
 ---This is an alias of SET_ENTITY_AS_NO_LONGER_NEEDED.  
 ---```
----@param ped integer
+---@param ped? integer
+---@return integer
 function SetPedAsNoLongerNeeded(ped) end
 
 ---**`ENTITY` `client`**  
@@ -1878,12 +1928,16 @@ function SetPedAsNoLongerNeeded(ped) end
 ---@param toggle boolean
 function SetPickUpByCargobobDisabled(entity, toggle) end
 
+---@deprecated
+N_0xd7b80e7c3befc396 = SetPickUpByCargobobDisabled
+
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x629BFA74418D6239)  
 ---```
 ---This is an alias of SET_ENTITY_AS_NO_LONGER_NEEDED.  
 ---```
----@param vehicle integer
+---@param vehicle? integer
+---@return integer
 function SetVehicleAsNoLongerNeeded(vehicle) end
 
 ---**`ENTITY` `client`**  
@@ -1898,6 +1952,9 @@ function SetVehicleAsNoLongerNeeded(vehicle) end
 ---@param entity integer
 ---@param toggle boolean
 function SetWaitForCollisionsBeforeProbe(entity, toggle) end
+
+---@deprecated
+N_0xdc6f8601faf2e893 = SetWaitForCollisionsBeforeProbe
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x28004F88151E03E0)  
@@ -1944,4 +2001,3 @@ function StopSynchronizedMapEntityAnim(p0, p1, p2, p3, p4, p5) end
 ---@param p4 boolean
 ---@return boolean
 function WouldEntityBeOccluded(entityModelHash, x, y, z, p4) end
-

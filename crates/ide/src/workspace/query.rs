@@ -198,6 +198,60 @@ enum Arity {
 /// (most arguments, fewest required) of a function, `self` counted; `None`
 /// when it takes `...`. A parameter is required only when its doc type says so
 /// and the body does not test it for nil.
+/// What a sent value surely is: a literal string, number or boolean, or a
+/// table constructor.
+fn sent_kind(v: &cfx_lua_syntax::SyntaxNode) -> Option<&'static str> {
+    use cfx_lua_syntax::SyntaxKind::*;
+    match v.kind() {
+        TABLE_EXPR => Some("table"),
+        LITERAL_EXPR => match v.first_token()?.kind() {
+            STRING => Some("string"),
+            NUMBER => Some("number"),
+            TRUE_KW | FALSE_KW => Some("boolean"),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// Whether a value of `kind` fits a `---@param` type: None when the type has
+/// a member that is no basic type (a class, an alias, `any`).
+fn doc_accepts(t: &crate::luacats::DocType, kind: &str) -> Option<bool> {
+    use crate::luacats::DocType as D;
+    let mut stack = vec![t];
+    let mut fits = false;
+    while let Some(t) = stack.pop() {
+        let k = match t {
+            D::Union(ps) => {
+                stack.extend(ps);
+                continue;
+            }
+            D::Optional(i) => {
+                stack.push(i);
+                continue;
+            }
+            D::Str(..) => "string",
+            D::Int(_) => "number",
+            D::Bool(_) => "boolean",
+            D::Fun(_) => "function",
+            D::Table(_) | D::Array(_) | D::Tuple(_) => "table",
+            D::Generic(n, _) if n == "table" => "table",
+            D::Name(n) => match n.as_str() {
+                "integer" | "number" => "number",
+                "string" => "string",
+                "boolean" => "boolean",
+                "nil" => "nil",
+                "table" => "table",
+                "function" => "function",
+                _ => return None,
+            },
+            _ => return None,
+        };
+        fits |= k == kind;
+    }
+    Some(fits)
+}
+
 fn func_arity(f: &api::FuncDef) -> Option<(usize, usize)> {
     if f.params.iter().any(|p| p == "...") {
         return None;
@@ -1337,6 +1391,17 @@ fn ts_fun(params: &[(String, Option<String>, bool)]) -> DocType {
     DocType::Fun(Box::new(FunType { params, rets: Vec::new(), is_async: false }))
 }
 
+/// The builtin type a lowercase doc name is a typo of (`booleanab`, `strng`):
+/// one edit away, two for names of five letters or more.
+fn near_builtin_type(name: &str) -> Option<&'static str> {
+    const NAMES: &[&str] = &["boolean", "number", "integer", "string", "table", "function", "thread", "userdata", "unknown"];
+    if !name.starts_with(|c: char| c.is_ascii_lowercase()) || name.contains('.') {
+        return None;
+    }
+    let most = if name.len() >= 5 { 2 } else { 1 };
+    NAMES.iter().map(|b| (distance(name, b), *b)).filter(|(d, _)| (1..=most).contains(d)).min_by_key(|(d, _)| *d).map(|(_, b)| b)
+}
+
 /// Edit distance, for "did you mean" (short names only).
 pub(crate) fn distance(a: &str, b: &str) -> usize {
     let (a, b): (Vec<char>, Vec<char>) = (a.to_lowercase().chars().collect(), b.to_lowercase().chars().collect());
@@ -1700,13 +1765,12 @@ impl Workspace {
             }
         }
         // An escrow file of the resource or of one it depends on, or an import
-        // outside the workspace, may declare any class.
-        if text.contains("---") && !self.doc_types_hidden(path) {
+        // outside the workspace, may declare any class: then only a misspelt
+        // builtin (`booleanab`) or another language's name (`int`) is reported,
+        // which no file declares.
+        if text.contains("---") {
+            let hidden = self.doc_types_hidden(path);
             for (range, name, parent) in self.undefined_doc_names(&parse.syntax(), text, overlay) {
-                if parent {
-                    push("undefined-doc-class", range, format!("Undefined class `{name}`."), None);
-                    continue;
-                }
                 let lua = match name.as_str() {
                     "int" | "long" => Some("integer"),
                     "float" | "double" => Some("number"),
@@ -1716,9 +1780,18 @@ impl Workspace {
                     "func" | "callback" | "delegate" => Some("function"),
                     _ => None,
                 };
-                let message = match lua {
-                    Some(l) => format!("Undefined type or alias `{name}` (Lua's is `{l}`)."),
-                    None => format!("Undefined type or alias `{name}`."),
+                let near = near_builtin_type(&name);
+                if hidden && lua.is_none() && near.is_none() {
+                    continue;
+                }
+                if parent {
+                    push("undefined-doc-class", range, format!("Undefined class `{name}`."), None);
+                    continue;
+                }
+                let message = match (lua, near) {
+                    (Some(l), _) => format!("Undefined type or alias `{name}` (Lua's is `{l}`)."),
+                    (None, Some(b)) => format!("Undefined type or alias `{name}`. Did you mean `{b}`?"),
+                    (None, None) => format!("Undefined type or alias `{name}`."),
                 };
                 push("undefined-doc-name", range, message, None);
             }
@@ -1733,24 +1806,37 @@ impl Workspace {
                 push("circle-doc-class", range, "Circularly inherited classes.".to_string(), None);
             }
         }
-        if text.contains("@class") || text.contains("---@type") || text.contains("@enum") {
-            // undefined-field and inject-field: only for classes no other file declares.
-            let types = crate::types::FileTypes::from_root(parse.syntax(), names, text).with_config(config);
+        if text.contains("---@") {
+            // undefined-field: a class only this file declares, or one only
+            // other files of the resource or the resources it names declare
+            // (their declarations merged); none of those while a file of the
+            // resource cannot be read. inject-field: only the first kind.
+            let ext = if self.info(path).globals_unknown { Vec::new() } else { self.visible_classes(path, text, &[], &[]) };
+            let types = crate::types::FileTypes::from_root(parse.syntax(), names, text).with_config(config).with_classes(&ext);
             let found = types.undefined_fields(&parse.syntax());
             let injected = types.inject_fields();
-            // Field names other files of the resource write (`AdminPanel.schema = x`).
+            // Field names other files of the resource, or of the resources it
+            // names, write (`AdminPanel.schema = x`).
+            let related = cx.res.map(|r| self.related(r)).unwrap_or_default();
             let elsewhere: HashSet<&str> = if found.is_empty() && injected.is_empty() {
                 HashSet::new()
             } else {
                 self.files
                     .iter()
-                    .filter(|(f, e)| e.resource == cx.res && f.as_str() != k.as_str())
+                    .filter(|(f, e)| (e.resource == cx.res || e.resource.is_some_and(|r| related.contains(&r))) && f.as_str() != k.as_str())
                     .filter_map(|(f, _)| q.api(f))
                     .flat_map(|a| a.defs.iter().filter_map(|d| d.path.last().map(String::as_str)))
                     .collect()
             };
             for (range, chain) in found {
-                if !elsewhere.contains(&text[range]) && chain.iter().all(|c| q.class_files(c, cx.res).iter().all(|f| *f == k.as_str())) {
+                // Another file's class: not when a resource declaring it has
+                // files that cannot be read (escrow, a dynamic manifest).
+                let unread = |f: &&str| q.entry(f).and_then(|e| e.resource).is_some_and(|r| self.resources[r].escrow || self.resources[r].manifest.dynamic);
+                let checked = |c: &String| {
+                    let files = q.class_files(c, cx.res);
+                    files.iter().all(|f| *f == k.as_str()) || (!files.contains(&k.as_str()) && !files.iter().any(unread))
+                };
+                if !elsewhere.contains(&text[range]) && chain.iter().all(checked) {
                     push("undefined-field", range, format!("Undefined field `{}`.", &text[range]), None);
                 }
             }
@@ -2115,20 +2201,31 @@ impl Workspace {
                 Tag::Return { rets, .. } => rets.iter().for_each(|r| walk(&r.ty, &mut used)),
                 Tag::Type { tys } => tys.iter().for_each(|ty| walk(ty, &mut used)),
                 Tag::Cast { ops, .. } => ops.iter().for_each(|(_, ty)| walk(ty, &mut used)),
+                Tag::Generic { names } => names.iter().filter_map(|(_, b)| b.as_ref()).for_each(|b| walk(b, &mut used)),
                 _ => {}
             }
+            let mut seen: HashMap<&str, usize> = HashMap::new();
             for n in used {
+                // The n-th use of a name in the line is its n-th whole-word match.
+                let nth = {
+                    let c = seen.entry(n).or_insert(0);
+                    *c += 1;
+                    *c - 1
+                };
                 if BUILTIN.contains(&n) || generics.contains(n) || own.contains(n) || self.classes.contains_key(n) || self.doc_names.contains_key(n) || lib.contains(n) {
                     continue;
                 }
                 // The name's place in the line.
                 let line = &text[t.range];
-                let found = line.match_indices(n).find(|(i, _)| {
-                    let before = line[..*i].chars().next_back();
-                    let after = line[i + n.len()..].chars().next();
-                    let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '.'));
-                    !word(before) && !word(after)
-                });
+                let found = line
+                    .match_indices(n)
+                    .filter(|(i, _)| {
+                        let before = line[..*i].chars().next_back();
+                        let after = line[i + n.len()..].chars().next();
+                        let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '.'));
+                        !word(before) && !word(after)
+                    })
+                    .nth(nth);
                 let range = found.map_or(t.range, |(i, _)| {
                     crate::TextRange::at(t.range.start() + crate::TextSize::from(i as u32), crate::TextSize::of(n))
                 });
@@ -2205,6 +2302,9 @@ impl Workspace {
             files.push(k);
         }
         let mut found: Option<(usize, usize)> = None;
+        // Each handler's `---@param` types from what is sent on (None: a handler
+        // that is no documented function of the file).
+        let mut typed: Vec<Option<Vec<Option<crate::luacats::DocType>>>> = Vec::new();
         for file in files {
             let hcx = q.cx_of(file, FileSide::Unknown);
             let opposite =
@@ -2220,6 +2320,21 @@ impl Workspace {
             let fapi = q.api(file)?;
             for (_, handler, sender_first) in fapi.event_handlers.iter().filter(|(n, ..)| n == name) {
                 q.budget.set(BUDGET);
+                // ai-lib passes the sender's id before what was sent.
+                let shift = usize::from(*sender_first);
+                // A function, or a local holding one function (`local function buy`).
+                let func = match handler {
+                    Ref::Func(id) => fapi.funcs.get(*id as usize),
+                    Ref::Local(d) => match q.defs(&Anchor { base: Base::Local { file: hcx.file.clone(), decl: *d }, path: Vec::new() }, false).as_slice() {
+                        [(def, dcx)] => match &def.value {
+                            Ref::Func(id) => q.api(&dcx.file).and_then(|a| a.funcs.get(*id as usize)),
+                            _ => None,
+                        },
+                        _ => None,
+                    },
+                    _ => None,
+                };
+                typed.push(func.map(|f| f.param_types.iter().skip(shift).cloned().collect()));
                 let arity = match handler {
                     Ref::Func(id) => func_arity(fapi.funcs.get(*id as usize)?)?,
                     r => {
@@ -2239,8 +2354,6 @@ impl Workspace {
                         }
                     }
                 };
-                // ai-lib passes the sender's id before what was sent.
-                let shift = usize::from(*sender_first);
                 let arity = (arity.0.checked_sub(shift)?, arity.1.saturating_sub(shift));
                 if found.is_some_and(|f| f != arity) {
                     return None;
@@ -2273,6 +2386,17 @@ impl Workspace {
                 call.text_range(),
                 format!("The handlers of `{name}` require {min} argument(s), but {} are sent.", sent.len()),
             ));
+        }
+        // fivem/event-argument-type: a literal or table sent where every
+        // handler's `---@param` type surely takes no such value.
+        for (i, v) in sent.iter().enumerate() {
+            let Some(kind) = sent_kind(v) else { continue };
+            let wants: Vec<&crate::luacats::DocType> = typed.iter().filter_map(|t| t.as_ref()?.get(i)?.as_ref()).collect();
+            if wants.is_empty() || wants.len() != typed.len() || !wants.iter().all(|w| doc_accepts(w, kind) == Some(false)) {
+                continue;
+            }
+            let want = crate::luacats::view(wants[0]);
+            return Some(("fivem/event-argument-type", v.text_range(), format!("The handlers of `{name}` take `{want}` here, but a {kind} is sent.")));
         }
         None
     }
@@ -2609,6 +2733,33 @@ mod tests {
         write(&root, "qbx/h.lua", "AddEventHandler('QBCore:GetObject', function(cb) cb({}) end)\n");
         write(&root, "qbx/fxmanifest.lua", "server_scripts { 's.lua', 'h.lua' }\nprovide 'qb-core'\n");
         assert!(lints(&Workspace::scan(std::slice::from_ref(&root))).is_empty());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn event_argument_types() {
+        let root = std::env::temp_dir().join(format!("cfx-evtype-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        write(&root, "app/fxmanifest.lua", "server_script 's.lua'\nclient_script 'c.lua'\n");
+        write(
+            &root,
+            "app/s.lua",
+            "---@param amount integer\n---@param label? string\nlocal function buy(amount, label) print(amount, label) end\nRegisterNetEvent('app:buy', buy)\n---@param data table|string\nlocal function save(data) print(data) end\nRegisterNetEvent('app:save', save)\n---@param p Player\nlocal function hit(p) print(p) end\nRegisterNetEvent('app:hit', hit)\nRegisterNetEvent('app:raw', function(a) print(a) end)\n---@param n integer\nRegisterNetEvent('app:inline', function(n) print(n) end)\n",
+        );
+        let text = "TriggerServerEvent('app:buy', 'apple')\nTriggerServerEvent('app:buy', 2, 5)\nTriggerServerEvent('app:buy', 2, 'ok')\nTriggerServerEvent('app:save', {})\nTriggerServerEvent('app:save', true)\nTriggerServerEvent('app:hit', 'x')\nTriggerServerEvent('app:raw', 'x')\nlocal v = 'x'\nTriggerServerEvent('app:buy', v)\nTriggerServerEvent('app:inline', 'y')\n";
+        write(&root, "app/c.lua", text);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let path = root.join("app/c.lua");
+        let p = crate::parse(text);
+        let n = crate::names(&p, text);
+        let found: Vec<&str> = crate::workspace::lint_file(&ws, &path, &p, text, &n, &crate::lint::LintConfig::default())
+            .into_iter()
+            .filter(|l| l.code == "fivem/event-argument-type")
+            .map(|l| &text[l.range])
+            .collect();
+        // Left alone: a fitting value, a class type (`Player`), an undocumented
+        // handler, a value that is no literal.
+        assert_eq!(found, ["'apple'", "5", "true", "'y'"]);
         std::fs::remove_dir_all(&root).unwrap();
     }
 
@@ -3133,7 +3284,7 @@ Set('on', 'x')
         let _ = std::fs::remove_dir_all(&root);
         write(&root, "app/fxmanifest.lua", "server_scripts { 'types.lua', 's.lua' }\n");
         write(&root, "app/types.lua", "---@class Known\n---@alias Kind 'a'|'b'\n---@enum Colour\nColour = { red = 1 }\n");
-        let text = "---@generic T\n---@param a T\n---@param b Known|Kind?\n---@param c Colour[]\n---@param d table<string, Missing>\n---@param e int\n---@param f vector3\n---@param g fun(x: Other): boolean\n---@return Known, string\nlocal function f(a, b, c, d, e, f, g) end\n";
+        let text = "---@generic T\n---@param a T\n---@param b Known|Kind?\n---@param c Colour[]\n---@param d table<string, Missing>\n---@param e int\n---@param f vector3\n---@param g fun(x: Other): boolean\n---@param h fun(x: booleanab): booleanab\n---@generic U: strng\n---@return Known, string\nlocal function f(a, b, c, d, e, f, g, h) end\n";
         write(&root, "app/s.lua", text);
         // A resource with an escrow file may declare anything there.
         write(&root, "locked/fxmanifest.lua", "server_script 's.lua'\n");
@@ -3155,10 +3306,22 @@ Set('on', 'x')
             [
                 "Missing Undefined type or alias `Missing`.",
                 "int Undefined type or alias `int` (Lua's is `integer`).",
-                "Other Undefined type or alias `Other`."
+                "Other Undefined type or alias `Other`.",
+                "booleanab Undefined type or alias `booleanab`. Did you mean `boolean`?",
+                "booleanab Undefined type or alias `booleanab`. Did you mean `boolean`?",
+                "strng Undefined type or alias `strng`. Did you mean `string`?"
             ]
         );
-        assert_eq!(found("locked"), Vec::<String>::new());
+        // Only names no file declares: another language's, a misspelt builtin.
+        assert_eq!(
+            found("locked"),
+            [
+                "int Undefined type or alias `int` (Lua's is `integer`).",
+                "booleanab Undefined type or alias `booleanab`. Did you mean `boolean`?",
+                "booleanab Undefined type or alias `booleanab`. Did you mean `boolean`?",
+                "strng Undefined type or alias `strng`. Did you mean `string`?"
+            ]
+        );
         // A resource depending on one with escrow files.
         write(&root, "user/fxmanifest.lua", "dependency 'locked'
 server_script 's.lua'
@@ -3175,7 +3338,7 @@ server_script 's.lua'
                 .filter(|l| l.code == "undefined-doc-name")
                 .count()
         };
-        assert_eq!((found("user"), found("plain")), (0, 3));
+        assert_eq!((found("user"), found("plain")), (4, 6));
         // A class declared in the unsaved text itself, not yet in the index.
         let fresh = "---@class Fresh
 ---@alias FreshKind 'x'

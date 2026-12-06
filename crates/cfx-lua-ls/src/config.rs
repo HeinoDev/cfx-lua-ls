@@ -241,6 +241,21 @@ pub(crate) fn apply(d: &mut Diagnostics, v: &Value) {
             }
         }
     }
+    // `cfx.strict`: the checks TypeScript's `strict` stands for, where no other
+    // setting gives them: `no-unknown` (`noImplicitAny`), `incomplete-signature-doc`,
+    // nil checked against declared types, table shapes field by field.
+    if get(v, "cfx", "strict").and_then(Value::as_bool) == Some(true) {
+        for code in ["no-unknown", "incomplete-signature-doc"] {
+            if !d.lint.disable.contains(code) {
+                let level = cfx_lua_ide::lint::enabled_severity(code);
+                d.lint.severity.entry(code.to_string()).or_insert(Some(level));
+            }
+        }
+        d.lint.weak_nil_check.get_or_insert(false);
+        if get(v, "type", "checkTableShape").is_none() {
+            d.lint.check_table_shape = true;
+        }
+    }
     // Groups, as LuaLS's `getSeverity` / `getStatus`: a group's value wins over a
     // code's own unless that ends in `!`; `"Fallback"` leaves the codes' own.
     if let Some(map) = get(v, "diagnostics", "groupFileStatus").and_then(Value::as_object) {
@@ -479,6 +494,12 @@ mod tests {
         assert!(!d.lint.strict_nil());
         apply(&mut d, &serde_json::json!({ "runtime": { "special": { "xx.assert": "assert" } } }));
         assert_eq!(d.lint.special, [("xx.assert".to_string(), "assert".to_string())]);
+        // `cfx.strict` turns on what no other setting gives.
+        let mut d = Diagnostics::default();
+        apply(&mut d, &serde_json::json!({ "cfx.strict": true, "type.checkTableShape": false, "diagnostics.severity": { "no-unknown": "Hint" } }));
+        assert!(d.lint.strict_nil() && !d.lint.check_table_shape);
+        assert_eq!(d.lint.severity["no-unknown"], Some(cfx_lua_ide::lint::Severity::Hint));
+        assert!(d.lint.severity["incomplete-signature-doc"].is_some());
     }
 
     #[test]

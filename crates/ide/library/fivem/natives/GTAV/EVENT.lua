@@ -87,17 +87,17 @@ function SetDecisionMaker(ped, name) end
 function SuppressAgitationEventsNextFrame() end
 
 ---**`EVENT` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x2F9A292AD0A3BD89)  
----This native does not have an official description.
-function SuppressShockingEventsNextFrame() end
-
----**`EVENT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3FD2EC8BF1F1CF30)  
 ---```
 ---eventType: https://alloc8or.re/gta5/doc/enums/eEventType.txt
 ---```
 ---@param eventType integer
 function SuppressShockingEventTypeNextFrame(eventType) end
+
+---**`EVENT` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x2F9A292AD0A3BD89)  
+---This native does not have an official description.
+function SuppressShockingEventsNextFrame() end
 
 ---**`EVENT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD7CD9CF34F2C99E8)  
@@ -107,4 +107,3 @@ function SuppressShockingEventTypeNextFrame(eventType) end
 ---@param name integer | string
 ---@param eventType integer
 function UnblockDecisionMakerEvent(name, eventType) end
-

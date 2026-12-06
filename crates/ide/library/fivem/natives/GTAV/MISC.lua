@@ -30,6 +30,9 @@ function Acos(p0) end
 ---@param condensedCaptionString string
 function ActivityFeedCreate(captionString, condensedCaptionString) end
 
+---@deprecated
+N_0x4dcdf92bf64236cd = ActivityFeedCreate
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x918C7B2D2FF3928B)  
 ---To remove, see: [`REMOVE_DISPATCH_SPAWN_BLOCKING_AREA`](#\_0x264AC28B01B353A5).
@@ -45,6 +48,9 @@ function ActivityFeedCreate(captionString, condensedCaptionString) end
 ---@return any
 function AddDispatchSpawnBlockingAngledArea(x1, y1, z1, x2, y2, z2, width) end
 
+---@deprecated
+N_0x918c7b2d2ff3928b = AddDispatchSpawnBlockingAngledArea
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D4259F1FEB81DA9)  
 ---This native does not have an official description.
@@ -54,6 +60,9 @@ function AddDispatchSpawnBlockingAngledArea(x1, y1, z1, x2, y2, z2, width) end
 ---@param y2 number
 ---@return any
 function AddDispatchSpawnBlockingArea(x1, y1, x2, y2) end
+
+---@deprecated
+N_0x2d4259f1feb81da9 = AddDispatchSpawnBlockingArea
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1F464EF988465A81)  
@@ -97,6 +106,9 @@ function AddPoliceRestart(p0, p1, p2, p3, p4) end
 ---@return integer
 function AddPopMultiplierArea(x1, y1, z1, x2, y2, z2, p6, p7, p8) end
 
+---@deprecated
+N_0x67f6413d3220e18d = AddPopMultiplierArea
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x32C7A7E8C43A1F80)  
 ---```
@@ -113,11 +125,17 @@ function AddPopMultiplierArea(x1, y1, z1, x2, y2, z2, p6, p7, p8) end
 ---@return integer
 function AddPopMultiplierSphere(x, y, z, radius, pedMultiplier, vehicleMultiplier, p6, p7) end
 
+---@deprecated
+N_0x32c7a7e8c43a1f80 = AddPopMultiplierSphere
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x69FE6DC87BD2A5E9)  
 ---This native does not have an official description.
 ---@param value any
 function AddReplayStatValue(value) end
+
+---@deprecated
+N_0x69fe6dc87bd2a5e9 = AddReplayStatValue
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1A992DA297A4630C)  
@@ -205,17 +223,26 @@ function AddStuntJumpAngled(x1, y1, z1, x2, y2, z2, radius1, x3, y3, z3, x4, y4,
 ---@param z number
 function AddTacticalAnalysisPoint(x, y, z) end
 
+---@deprecated
+N_0xb8721407ee9c3ff6 = AddTacticalAnalysisPoint
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDEA36202FC3382DF)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function AllowMissionCreatorWarp(toggle) end
 
+---@deprecated
+N_0xdea36202fc3382df = AllowMissionCreatorWarp
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5AA3BEFA29F03AD4)  
 ---This native does not have an official description.
 ---@return boolean
 function AreProfileSettingsValid() end
+
+---@deprecated
+N_0x5aa3befa29f03ad4 = AreProfileSettingsValid
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0C515FAB3FF9EA92)  
@@ -261,6 +288,9 @@ function BeginReplayStats(p0, p1) end
 ---@param toggle boolean
 function BlockDispatchServiceResourceCreation(dispatchService, toggle) end
 
+---@deprecated
+N_0x9b2bd3773123ea2f = BlockDispatchServiceResourceCreation
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x58A39BE597CE99CD)  
 ---Closes the onscreen keyboard on console versions of the game.
@@ -268,6 +298,9 @@ function BlockDispatchServiceResourceCreation(dispatchService, toggle) end
 ---**NOTE:** Do not use this native in FiveM/PC, because [`UPDATE_ONSCREEN_KEYBOARD`](#\_0x0CF2B696BBF945AE) value doesn't get cleaned up and stays as `0`.
 ---You should use [`FORCE_CLOSE_TEXT_INPUT_BOX`](#\_0x8817605C2BA76200) instead.
 function CancelOnscreenKeyboard() end
+
+---@deprecated
+N_0x58a39be597ce99cd = CancelOnscreenKeyboard
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE6B7B0ACD4E4B75E)  
@@ -278,6 +311,9 @@ function CancelStuntJump() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC79AE21974B01FB2)  
 ---This native does not have an official description.
 function CleanupAsyncInstall() end
+
+---@deprecated
+N_0xc79ae21974b01fb2 = CleanupAsyncInstall
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x11DB3500F042A8AA)  
@@ -328,6 +364,8 @@ function ClearArea(X, Y, Z, radius, p4, ignoreCopCars, ignoreObjects, p7) end
 ---@param p7 boolean
 function ClearAreaLeaveVehicleHealth(x, y, z, radius, p4, p5, p6, p7) end
 
+---@deprecated
+N_0x957838aaf91bd12d = ClearAreaLeaveVehicleHealth
 ---@deprecated
 ClearAreaOfEverything = ClearAreaLeaveVehicleHealth
 
@@ -402,9 +440,9 @@ function ClearAreaOfVehicles(x, y, z, radius, p4, p5, p6, p7, p8) end
 ---To check if this bit has been enabled:
 ---MISC::IS_BIT_SET(bitAddress, 1); // will return 0 afterwards
 ---```
----@param address integer
 ---@param offset integer
-function ClearBit(address, offset) end
+---@return integer
+function ClearBit(offset) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x957E790EA1727B64)  
@@ -427,6 +465,8 @@ function ClearReplayStats() end
 function ClearRestartCustomPosition() end
 
 ---@deprecated
+N_0xa2716d40842eaf79 = ClearRestartCustomPosition
+---@deprecated
 SetNextRespawnToCustom = ClearRestartCustomPosition
 
 ---**`MISC` `client`**  
@@ -434,11 +474,17 @@ SetNextRespawnToCustom = ClearRestartCustomPosition
 ---This native does not have an official description.
 function ClearTacticalAnalysisPoints() end
 
+---@deprecated
+N_0xb3cd58cca6cda852 = ClearTacticalAnalysisPoints
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0CF97F497FE7D048)  
 ---Clears the active weather type after a specific amount of time determined by `transitionTimeInMs`.
 ---@param transitionTimeInMs integer
 function ClearWeatherTypeNowPersistNetwork(transitionTimeInMs) end
+
+---@deprecated
+N_0x0cf97f497fe7d048 = ClearWeatherTypeNowPersistNetwork
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCCC39339BEF76CF5)  
@@ -481,8 +527,11 @@ function CompareStrings(str1, str2, matchCase, maxLength) end
 ---This native does not have an official description.
 ---@param src any
 ---@param size integer
----@return any
+---@return integer
 function CopyMemory(src, size) end
+
+---@deprecated
+N_0x213aeb2b90cba7ac = CopyMemory
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F892CAF67444AE7)  
@@ -496,8 +545,9 @@ function CopyMemory(src, size) end
 ---@param z number
 ---@param numUnits integer
 ---@param radius number
+---@param outIncidentID? integer
 ---@return boolean, integer
-function CreateIncident(dispatchService, x, y, z, numUnits, radius) end
+function CreateIncident(dispatchService, x, y, z, numUnits, radius, outIncidentID) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x05983472F0494E60)  
@@ -509,8 +559,9 @@ function CreateIncident(dispatchService, x, y, z, numUnits, radius) end
 ---@param ped integer
 ---@param numUnits integer
 ---@param radius number
+---@param outIncidentID? integer
 ---@return boolean, integer
-function CreateIncidentWithEntity(dispatchService, ped, numUnits, radius) end
+function CreateIncidentWithEntity(dispatchService, ped, numUnits, radius, outIncidentID) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x556C1AA270D5A207)  
@@ -602,6 +653,8 @@ function DisplayOnscreenKeyboard(keyboardType, windowTitle, description, default
 function DisplayOnscreenKeyboardWithLongerInitialString(keyboardType, windowTitle, description, defaultText, defaultConcat1, defaultConcat2, defaultConcat3, defaultConcat4, defaultConcat5, defaultConcat6, defaultConcat7, maxInputLength) end
 
 ---@deprecated
+N_0xca78cfa0366592fe = DisplayOnscreenKeyboardWithLongerInitialString
+---@deprecated
 DisplayOnscreenKeyboard_2 = DisplayOnscreenKeyboardWithLongerInitialString
 
 ---**`MISC` `client`**  
@@ -616,12 +669,18 @@ function DoAutoSave() end
 ---@return boolean
 function DoesPopMultiplierAreaExist(id) end
 
+---@deprecated
+N_0x1327e2fe9746baee = DoesPopMultiplierAreaExist
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x171BAFB3C60389F4)  
 ---This native does not have an official description.
 ---@param id integer
 ---@return boolean
 function DoesPopMultiplierSphereExist(id) end
+
+---@deprecated
+N_0x171bafb3c60389f4 = DoesPopMultiplierSphereExist
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDC0F817884CDD856)  
@@ -655,6 +714,9 @@ function DoesPopMultiplierSphereExist(id) end
 ---@param dispatchService integer
 ---@param toggle boolean
 function EnableDispatchService(dispatchService, toggle) end
+
+---@deprecated
+N_0xdc0f817884cdd856 = EnableDispatchService
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE369A5783B866016)  
@@ -691,8 +753,9 @@ function EndReplayStats() end
 ---@param dirY number
 ---@param dirZ number
 ---@param distance number
+---@param spawnPoint? vector3
 ---@return boolean, vector3
-function FindSpawnPointInDirection(posX, posY, posZ, dirX, dirY, dirZ, distance) end
+function FindSpawnPointInDirection(posX, posY, posZ, dirX, dirY, dirZ, distance, spawnPoint) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC0AA53F866B3134D)  
@@ -744,8 +807,11 @@ function GetAngleBetween_2dVectors(x1, y1, x2, y2) end
 ---This native does not have an official description.
 ---@param p3 any
 ---@param p4 boolean
----@return boolean, any, any
+---@return boolean, integer, integer
 function GetBaseElementMetadata(p3, p4) end
+
+---@deprecated
+N_0xb335f761606db47c = GetBaseElementMetadata
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4750FC27570311EC)  
@@ -755,6 +821,9 @@ function GetBaseElementMetadata(p3, p4) end
 ---@return integer
 function GetBenchmarkIterationsFromCommandLine() end
 
+---@deprecated
+N_0x4750fc27570311ec = GetBenchmarkIterationsFromCommandLine
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B2366C3F2A5C8DF)  
 ---```
@@ -763,11 +832,17 @@ function GetBenchmarkIterationsFromCommandLine() end
 ---@return integer
 function GetBenchmarkPassFromCommandLine() end
 
+---@deprecated
+N_0x1b2366c3f2a5c8df = GetBenchmarkPassFromCommandLine
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE599A503B3837E1B)  
 ---This native does not have an official description.
 ---@return number
 function GetBenchmarkTime() end
+
+---@deprecated
+N_0xe599a503b3837e1b = GetBenchmarkTime
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x53158863FCC0893A)  
@@ -784,6 +859,9 @@ function GetBitsInRange(var, rangeStart, rangeEnd) end
 ---@return number
 function GetCloudHatOpacity() end
 
+---@deprecated
+N_0x20ac25e781ae4a84 = GetCloudHatOpacity
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8D7A43EC6A5FEA45)  
 ---This native does not have an official description.
@@ -799,6 +877,8 @@ function GetCloudHatOpacity() end
 function GetCoordsOfProjectileTypeInArea(x1, y1, z1, x2, y2, z2, projectileHash, ownedByPlayer) end
 
 ---@deprecated
+N_0x8d7a43ec6a5fea45 = GetCoordsOfProjectileTypeInArea
+---@deprecated
 GetIsProjectileTypeInArea = GetCoordsOfProjectileTypeInArea
 
 ---**`MISC` `client`**  
@@ -811,6 +891,8 @@ GetIsProjectileTypeInArea = GetCoordsOfProjectileTypeInArea
 ---@return boolean, vector3
 function GetCoordsOfProjectileTypeWithinDistance(ped, weaponHash, distance, ownedByPlayer) end
 
+---@deprecated
+N_0xdfb4138eefed7b81 = GetCoordsOfProjectileTypeWithinDistance
 ---@deprecated
 GetProjectileNearPedCoords = GetCoordsOfProjectileTypeWithinDistance
 
@@ -834,6 +916,9 @@ function GetDistanceBetweenCoords(x1, y1, z1, x2, y2, z2, useZ) end
 ---This native does not have an official description.
 ---@return integer
 function GetFakeWantedLevel() end
+
+---@deprecated
+N_0x4c9296cbcd1b971e = GetFakeWantedLevel
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC8202EFC642E6F2)  
@@ -864,6 +949,9 @@ function GetGameTimer() end
 ---@return string
 function GetGlobalCharBuffer() end
 
+---@deprecated
+N_0x24da7d7667fd7b09 = GetGlobalCharBuffer
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8BDC7BFC57A81E76)  
 ---Attempts to identify the highest ground Z-coordinate and determine the corresponding surface normal directly beneath a specified 3D coordinate.
@@ -877,6 +965,8 @@ function GetGlobalCharBuffer() end
 ---@return boolean, number, vector3
 function GetGroundZAndNormalFor_3dCoord(x, y, z) end
 
+---@deprecated
+N_0x8bdc7bfc57a81e76 = GetGroundZAndNormalFor_3dCoord
 ---@deprecated
 GetGroundZCoordWithOffsets = GetGroundZAndNormalFor_3dCoord
 
@@ -898,6 +988,8 @@ GetGroundZCoordWithOffsets = GetGroundZAndNormalFor_3dCoord
 ---@return boolean, number
 function GetGroundZExcludingObjectsFor_3dCoord(x, y, z, waterAsGround) end
 
+---@deprecated
+N_0x9e82f0f362881b29 = GetGroundZExcludingObjectsFor_3dCoord
 ---@deprecated
 GetGroundZFor_3dCoord_2 = GetGroundZExcludingObjectsFor_3dCoord
 
@@ -948,6 +1040,9 @@ function GetIndexOfCurrentLevel() end
 ---@return boolean
 function GetIsAutoSaveOff() end
 
+---@deprecated
+N_0x6e04f06094c87047 = GetIsAutoSaveOff
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9689123E3F213AA5)  
 ---```
@@ -955,6 +1050,9 @@ function GetIsAutoSaveOff() end
 ---```
 ---@return boolean
 function GetIsPlayerInAnimalForm() end
+
+---@deprecated
+N_0x9689123e3f213aa5 = GetIsPlayerInAnimalForm
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF56DFB7B61BE7276)  
@@ -975,8 +1073,12 @@ function GetIsPlayerInAnimalForm() end
 ---@param planeNormalX number
 ---@param planeNormalY number
 ---@param planeNormalZ number
+---@param intersectionParameter? number
 ---@return boolean, number
-function GetLinePlaneIntersection(x1, y1, z1, x2, y2, z2, planeX, planeY, planeZ, planeNormalX, planeNormalY, planeNormalZ) end
+function GetLinePlaneIntersection(x1, y1, z1, x2, y2, z2, planeX, planeY, planeZ, planeNormalX, planeNormalY, planeNormalZ, intersectionParameter) end
+
+---@deprecated
+N_0xf56dfb7b61be7276 = GetLinePlaneIntersection
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA33CDCCDA663159E)  
@@ -1005,22 +1107,14 @@ function GetNextWeatherTypeHashName() end
 GetNextWeatherType = GetNextWeatherTypeHashName
 
 ---**`MISC` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xFEAD16FC8F9DFC0F)  
----This native does not have an official description.
----@param stackSize integer
----@return integer
-function GetNumberOfFreeStacksOfThisSize(stackSize) end
-
----@deprecated
-GetFreeStackSlotsCount = GetNumberOfFreeStacksOfThisSize
-
----**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB4A0C2D56441717)  
 ---This native does not have an official description.
 ---@param dispatchService integer
 ---@return integer
 function GetNumDispatchedUnitsForPlayer(dispatchService) end
 
+---@deprecated
+N_0xeb4a0c2d56441717 = GetNumDispatchedUnitsForPlayer
 ---@deprecated
 GetNumberOfDispatchedUnitsForPlayer = GetNumDispatchedUnitsForPlayer
 
@@ -1029,6 +1123,19 @@ GetNumberOfDispatchedUnitsForPlayer = GetNumDispatchedUnitsForPlayer
 ---This native does not have an official description.
 ---@return integer
 function GetNumSuccessfulStuntJumps() end
+
+---@deprecated
+N_0x996dd1e1e02f1008 = GetNumSuccessfulStuntJumps
+
+---**`MISC` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xFEAD16FC8F9DFC0F)  
+---This native does not have an official description.
+---@param stackSize integer
+---@return integer
+function GetNumberOfFreeStacksOfThisSize(stackSize) end
+
+---@deprecated
+GetFreeStackSlotsCount = GetNumberOfFreeStacksOfThisSize
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8362B09B91893647)  
@@ -1045,6 +1152,9 @@ function GetOnscreenKeyboardResult() end
 ---```
 ---@return integer
 function GetPowerSavingModeDuration() end
+
+---@deprecated
+N_0xabb2fa71c83a1b72 = GetPowerSavingModeDuration
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x564B884A05EC45A3)  
@@ -1071,6 +1181,9 @@ function GetProfileSetting(profileSetting) end
 ---@param ownedByPlayer boolean
 ---@return boolean, vector3, integer
 function GetProjectileNearPed(ped, weaponHash, distance, ownedByPlayer) end
+
+---@deprecated
+N_0x82fde6a57ee4ee44 = GetProjectileNearPed
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x96695E368AD855F3)  
@@ -1117,11 +1230,17 @@ function GetRandomIntInRange_2(startRange, endRange) end
 ---@return integer
 function GetReplayStatAtIndex(index) end
 
+---@deprecated
+N_0x8098c8d6597aae18 = GetReplayStatAtIndex
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDC9274A7EF6B2867)  
 ---This native does not have an official description.
 ---@return integer
 function GetReplayStatCount() end
+
+---@deprecated
+N_0xdc9274a7ef6b2867 = GetReplayStatCount
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B626A0150E4D449)  
@@ -1129,12 +1248,18 @@ function GetReplayStatCount() end
 ---@return integer
 function GetReplayStatMissionType() end
 
+---@deprecated
+N_0x2b626a0150e4d449 = GetReplayStatMissionType
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA09F896CE912481F)  
 ---This native does not have an official description.
 ---@param p0 boolean
 ---@return integer
 function GetSizeOfSaveData(p0) end
+
+---@deprecated
+N_0xa09f896ce912481f = GetSizeOfSaveData
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC5868A966E5BE3AE)  
@@ -1148,6 +1273,9 @@ function GetSnowLevel() end
 ---@return integer
 function GetStatusOfMissionRepeatSave() end
 
+---@deprecated
+N_0x2b5e102e4a42f2bf = GetStatusOfMissionRepeatSave
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x17DF68D720AA77F8)  
 ---This native does not have an official description.
@@ -1155,11 +1283,17 @@ function GetStatusOfMissionRepeatSave() end
 ---@return boolean
 function GetTennisSwingAnimComplete(ped) end
 
+---@deprecated
+N_0x17df68d720aa77f8 = GetTennisSwingAnimComplete
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6856EC3D35C81EA4)  
 ---This native does not have an official description.
 ---@return integer
 function GetTotalSuccessfulStuntJumps() end
+
+---@deprecated
+N_0x6856ec3d35c81ea4 = GetTotalSuccessfulStuntJumps
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF3BBE884A14BB413)  
@@ -1186,6 +1320,9 @@ function GetWindSpeed() end
 ---```
 ---@return boolean
 function HasAsyncInstallFinished() end
+
+---@deprecated
+N_0x14832bf2aba53fc5 = HasAsyncInstallFinished
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9870ACFB89A90995)  
@@ -1226,6 +1363,9 @@ function HasBulletImpactedInBox(p0, p1, p2, p3, p4, p5, p6, p7) end
 ---@return boolean
 function HasButtonCombinationJustBeenEntered(hash, amount) end
 
+---@deprecated
+N_0x071e2a839de82d90 = HasButtonCombinationJustBeenEntered
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x557E43C447E700A8)  
 ---```
@@ -1244,6 +1384,9 @@ function HasButtonCombinationJustBeenEntered(hash, amount) end
 ---@return boolean
 function HasCheatStringJustBeenEntered(hash) end
 
+---@deprecated
+N_0x557e43c447e700a8 = HasCheatStringJustBeenEntered
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE8B9C0EC9E183F35)  
 ---```
@@ -1252,11 +1395,17 @@ function HasCheatStringJustBeenEntered(hash) end
 ---@return boolean
 function HasResumedFromSuspend() end
 
+---@deprecated
+N_0xe8b9c0ec9e183f35 = HasResumedFromSuspend
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x075F1D57402C93BA)  
 ---This native does not have an official description.
 ---@return boolean
 function HaveCreditsReachedEnd() end
+
+---@deprecated
+N_0x075f1d57402c93ba = HaveCreditsReachedEnd
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21FFB63D8C615361)  
@@ -1365,6 +1514,9 @@ function IsBulletInBox(x1, y1, z1, x2, y2, z2, ownedByPlayer) end
 ---@return boolean
 function IsCommandLineBenchmarkValueSet() end
 
+---@deprecated
+N_0xa049a5be0f04f2f8 = IsCommandLineBenchmarkValueSet
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4D982ADB1978442D)  
 ---This native does not have an official description.
@@ -1380,6 +1532,17 @@ function IsDurangoVersion() end
 function IsFrontendFading() end
 
 ---**`MISC` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x684A41975F077262)  
+---```
+---aka "constrained"
+---```
+---@return boolean
+function IsInPowerSavingMode() end
+
+---@deprecated
+N_0x684a41975f077262 = IsInPowerSavingMode
+
+---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC8BC6461E629BEAA)  
 ---```
 ---=======================================================  
@@ -1391,14 +1554,6 @@ function IsFrontendFading() end
 ---@param incidentId integer
 ---@return boolean
 function IsIncidentValid(incidentId) end
-
----**`MISC` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x684A41975F077262)  
----```
----aka "constrained"
----```
----@return boolean
-function IsInPowerSavingMode() end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB8C0BB75D8A77DB3)  
@@ -1550,6 +1705,8 @@ function IsProjectileTypeInArea(x1, y1, z1, x2, y2, z2, type, ownedByPlayer) end
 function IsProjectileTypeWithinDistance(x, y, z, projHash, radius, ownedByPlayer) end
 
 ---@deprecated
+N_0x34318593248c8fb2 = IsProjectileTypeWithinDistance
+---@deprecated
 IsProjectileTypeInRadius = IsProjectileTypeWithinDistance
 
 ---**`MISC` `client`**  
@@ -1614,6 +1771,9 @@ function IsStuntJumpInProgress() end
 ---@return boolean
 function IsStuntJumpMessageShowing() end
 
+---@deprecated
+N_0x2272b0a1343129f4 = IsStuntJumpMessageShowing
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5D5479D115290C3F)  
 ---This native does not have an official description.
@@ -1640,6 +1800,9 @@ function IsXbox360Version() end
 ---```
 ---@return boolean
 function LandingMenuIsActive() end
+
+---@deprecated
+N_0x3bbbd13e5041a79e = LandingMenuIsActive
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC4842A34657BFCB)  
@@ -1732,8 +1895,9 @@ function N_0x23227df0b2115469() end
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x31125FD509D9043F)  
 ---**This native does absolutely nothing, just a nullsub**
----@return any
-function N_0x31125fd509d9043f() end
+---@param p0? integer
+---@return integer
+function N_0x31125fd509d9043f(p0) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x39455BF4F4F55186)  
@@ -1771,7 +1935,7 @@ function N_0x397baa01068baa96() end
 ---MISC::_48F069265A0E4BEC(&a_0._f1EC4._f12[v_A/*6*/], &v_13); // where v_13 is "MPATMLOGSCRS0" thru "MPATMLOGSCRS15"
 ---```
 ---@param name string
----@return any
+---@return integer
 function N_0x48f069265a0e4bec(name) end
 
 ---**`MISC` `client`**  
@@ -1866,7 +2030,7 @@ function N_0x7f8f6405f4777af6(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9) end
 ---MISC::_8269816F6CFD40F8(&a_0._f4B4[v_1A/*8*/], &v_5); // where v_5 is "Name0" thru "Name9", gets saved in a struct called "OUTFIT_Name"
 ---```
 ---@param name string
----@return any
+---@return integer
 function N_0x8269816f6cfd40f8(name) end
 
 ---**`MISC` `client`**  
@@ -2000,8 +2164,9 @@ function N_0xeb2104e905c6f2e9() end
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEBD3205A207939ED)  
 ---**This native does absolutely nothing, just a nullsub**
----@return any
-function N_0xebd3205a207939ed() end
+---@param p0? integer
+---@return integer
+function N_0xebd3205a207939ed(p0) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA3FFB0EEBC288A3)  
@@ -2027,7 +2192,7 @@ function N_0xfa3ffb0eebc288a3(p0) end
 ---MISC::_FAA457EF263E8763(&a_0._f5B, "RADIO_STATION");
 ---```
 ---@param name string
----@return any
+---@return integer
 function N_0xfaa457ef263e8763(name) end
 
 ---**`MISC` `client`**  
@@ -2057,6 +2222,9 @@ function NetworkSetScriptIsSafeForNetworkGame() end
 ---```
 ---@param fontBitField integer
 function NextOnscreenKeyboardResultWillDisplayUsingTheseFonts(fontBitField) end
+
+---@deprecated
+N_0x3ed1438c1f5c6612 = NextOnscreenKeyboardResultWillDisplayUsingTheseFonts
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1162EA8AE9D24EEA)  
@@ -2090,6 +2258,9 @@ DisableAutomaticRespawn = PauseDeathArrestRestart
 ---@param p5 boolean
 function PlayTennisDiveAnim(ped, p1, p2, p3, p4, p5) end
 
+---@deprecated
+N_0x8fa9c42fc5d7c64b = PlayTennisDiveAnim
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE266ED23311F24D4)  
 ---This native does not have an official description.
@@ -2100,6 +2271,9 @@ function PlayTennisDiveAnim(ped, p1, p2, p3, p4, p5) end
 ---@param p4 number
 ---@param p5 boolean
 function PlayTennisSwingAnim(ped, animDict, animName, p3, p4, p5) end
+
+---@deprecated
+N_0xe266ed23311f24d4 = PlayTennisSwingAnim
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7472BB270D7B4F3E)  
@@ -2117,11 +2291,17 @@ function PopulateNow() end
 ---@param name string
 function PreloadCloudHat(name) end
 
+---@deprecated
+N_0x11b56fbbf7224868 = PreloadCloudHat
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x72DE52178C291CB5)  
 ---This native does not have an official description.
 ---@return boolean
 function QueueMissionRepeatLoad() end
+
+---@deprecated
+N_0x72de52178c291cb5 = QueueMissionRepeatLoad
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44A0BDC559B35F6E)  
@@ -2129,11 +2309,16 @@ function QueueMissionRepeatLoad() end
 ---@return boolean
 function QueueMissionRepeatSave() end
 
+---@deprecated
+N_0x44a0bdc559b35f6e = QueueMissionRepeatSave
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB6891F03362FB12)  
 ---Quits the game.
 function QuitGame() end
 
+---@deprecated
+N_0xeb6891f03362fb12 = QuitGame
 ---@deprecated
 ForceSocialClubUpdate = QuitGame
 
@@ -2141,35 +2326,38 @@ ForceSocialClubUpdate = QuitGame
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC8F4131414C835A1)  
 ---This native does not have an official description.
 ---@param name string
----@return any
+---@return integer
 function RegisterBoolToSave(name) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x10C2FA78D0E128A1)  
 ---This native does not have an official description.
 ---@param name string
----@return any
+---@return integer
 function RegisterEnumToSave(name) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7CAEC29ECB5DFEBB)  
 ---This native does not have an official description.
 ---@param name string
----@return any
+---@return integer
 function RegisterFloatToSave(name) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA735353C77334EA0)  
 ---This native does not have an official description.
 ---@param name string
----@return any
+---@return integer
 function RegisterInt64ToSave(name) end
+
+---@deprecated
+N_0xa735353c77334ea0 = RegisterInt64ToSave
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x34C9EE5986258415)  
 ---This native does not have an official description.
 ---@param name string
----@return any
+---@return integer
 function RegisterIntToSave(name) end
 
 ---**`MISC` `client`**  
@@ -2181,14 +2369,14 @@ function RegisterIntToSave(name) end
 ---@param p3 number
 ---@param p5 any
 ---@param p6 any
----@return any, any
+---@return any, integer
 function RegisterSaveHouse(p0, p1, p2, p3, p5, p6) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEDB1232C5BEAE62F)  
 ---This native does not have an official description.
 ---@param name string
----@return any
+---@return integer
 function RegisterTextLabelToSave(name) end
 
 ---**`MISC` `client`**  
@@ -2201,8 +2389,11 @@ function RegisterTextLabelToSave(name) end
 ---"tl" prefix sounds like "Text Label"
 ---```
 ---@param name string
----@return any
+---@return integer
 function RegisterTextLabelToSave_2(name) end
+
+---@deprecated
+N_0x6f7794f28c6b2535 = RegisterTextLabelToSave_2
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x264AC28B01B353A5)  
@@ -2217,12 +2408,18 @@ function RemoveDispatchSpawnBlockingArea(p0) end
 ---@param p1 boolean
 function RemovePopMultiplierArea(id, p1) end
 
+---@deprecated
+N_0xb129e447a2eda4bf = RemovePopMultiplierArea
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE6869BECDD8F2403)  
 ---This native does not have an official description.
 ---@param id integer
 ---@param p1 boolean
 function RemovePopMultiplierSphere(id, p1) end
+
+---@deprecated
+N_0xe6869becdd8f2403 = RemovePopMultiplierSphere
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA6A12939F16D85BE)  
@@ -2233,12 +2430,18 @@ function RemovePopMultiplierSphere(id, p1) end
 ---@param p1 boolean
 function RemoveStealthKill(hash, p1) end
 
+---@deprecated
+N_0xa6a12939f16d85be = RemoveStealthKill
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x437138B6A830166A)  
 ---```
 ---Begins with RESET_*. Next character in the name is either D or E.
 ---```
 function ResetBenchmarkRecording() end
+
+---@deprecated
+N_0x437138b6a830166a = ResetBenchmarkRecording
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77A84429DD9F0A15)  
@@ -2271,6 +2474,9 @@ function ResetDispatchTimeBetweenSpawnAttempts(p0) end
 ---After quitting, the game process is started again (as the name implies).
 function RestartGame() end
 
+---@deprecated
+N_0xe574a662acaefbb1 = RestartGame
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x37DEB0AA183FB6D8)  
 ---```
@@ -2278,12 +2484,18 @@ function RestartGame() end
 ---```
 function SaveBenchmarkRecording() end
 
+---@deprecated
+N_0x37deb0aa183fb6d8 = SaveBenchmarkRecording
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8EF5573A1F801A5C)  
 ---This native does not have an official description.
 ---@param player integer
 ---@return boolean, integer, integer
 function ScriptRaceGetPlayerSplitTime(player) end
+
+---@deprecated
+N_0x8ef5573a1f801a5c = ScriptRaceGetPlayerSplitTime
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A60017F841A54F2)  
@@ -2298,6 +2510,9 @@ function ScriptRaceGetPlayerSplitTime(player) end
 ---@param localPlayer integer
 function ScriptRaceInit(numCheckpoints, numLaps, numPlayers, localPlayer) end
 
+---@deprecated
+N_0x0a60017f841a54f2 = ScriptRaceInit
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1BB299305C3E8C13)  
 ---Records that a player has successfully passed a checkpoint during a scripted race in GTA:Online. This native should be used after initializing the race with [`SCRIPT_RACE_INIT`](#\_0x0A60017F841A54F2).
@@ -2311,16 +2526,25 @@ function ScriptRaceInit(numCheckpoints, numLaps, numPlayers, localPlayer) end
 ---@param time integer
 function ScriptRacePlayerHitCheckpoint(ped, checkpoint, lap, time) end
 
+---@deprecated
+N_0x1bb299305c3e8c13 = ScriptRacePlayerHitCheckpoint
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1FF6BF9A63E5757F)  
 ---This native does not have an official description.
 function ScriptRaceShutdown() end
+
+---@deprecated
+N_0x1ff6bf9a63e5757f = ScriptRaceShutdown
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x438822C279B73B93)  
 ---This native does not have an official description.
 ---@param player integer
 function SetBeastModeActive(player) end
+
+---@deprecated
+N_0x438822c279b73b93 = SetBeastModeActive
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x933D6A9EEC1BACD0)  
@@ -2333,9 +2557,9 @@ function SetBeastModeActive(player) end
 ---MISC::IS_BIT_SET(bitAddress, 1); // will return 1 afterwards
 ---Please note, this method may assign a value to [address] when used.
 ---```
----@param address integer
 ---@param offset integer
-function SetBit(address, offset) end
+---@return integer
+function SetBit(offset) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8EF07E15701D61ED)  
@@ -2347,15 +2571,6 @@ function SetBit(address, offset) end
 function SetBitsInRange(rangeStart, rangeEnd, p3) end
 
 ---**`MISC` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xF36199225D6D8C86)  
----Allows modification of the cloud opacity. It can also be used in other contexts, such as when the player is in a switch state [`IS_PLAYER_SWITCH_IN_PROGRESS`](#\_0xD9D2CFFF49FAB35F).
----@param opacity number
-function SetCloudsAlpha(opacity) end
-
----@deprecated
-SetCloudHatOpacity = SetCloudsAlpha
-
----**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02DEAAC8F8EA7FE7)  
 ---Overrides the cloud settings, which are normally controlled by the weather, with the specified named version. This native allows for custom cloud formations and behaviors that deviate from the default settings associated with the game's current weather conditions.
 ---
@@ -2364,6 +2579,20 @@ SetCloudHatOpacity = SetCloudsAlpha
 ---```
 ---@param overrideSettingsName string
 function SetCloudSettingsOverride(overrideSettingsName) end
+
+---@deprecated
+N_0x02deaac8f8ea7fe7 = SetCloudSettingsOverride
+
+---**`MISC` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xF36199225D6D8C86)  
+---Allows modification of the cloud opacity. It can also be used in other contexts, such as when the player is in a switch state [`IS_PLAYER_SWITCH_IN_PROGRESS`](#\_0xD9D2CFFF49FAB35F).
+---@param opacity number
+function SetCloudsAlpha(opacity) end
+
+---@deprecated
+N_0xf36199225d6d8c86 = SetCloudsAlpha
+---@deprecated
+SetCloudHatOpacity = SetCloudsAlpha
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB938B7E6D3C0620C)  
@@ -2384,6 +2613,9 @@ function SetDispatchIdealSpawnDistance(p0) end
 ---@param y number
 ---@param z number
 function SetDispatchSpawnLocation(x, y, z) end
+
+---@deprecated
+N_0xd10f442036302d50 = SetDispatchSpawnLocation
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44F7CBC1BEB3327D)  
@@ -2464,6 +2696,9 @@ function SetFireAmmoThisFrame(player) end
 ---@param player integer
 function SetForcePlayerToJump(player) end
 
+---@deprecated
+N_0xa1183bcfee0f93d1 = SetForcePlayerToJump
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x577D1284D6873711)  
 ---```
@@ -2494,6 +2729,9 @@ function SetGravityLevel(level) end
 ---@param numUnits integer
 function SetIncidentRequestedUnits(incidentId, dispatchService, numUnits) end
 
+---@deprecated
+N_0xb08b85d860e7ba3c = SetIncidentRequestedUnits
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD261BA3E7E998072)  
 ---```
@@ -2502,6 +2740,9 @@ function SetIncidentRequestedUnits(incidentId, dispatchService, numUnits) end
 ---@param incidentId integer
 ---@param p1 number
 function SetIncidentUnk(incidentId, p1) end
+
+---@deprecated
+N_0xd261ba3e7e998072 = SetIncidentUnk
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC5F0A8EBD3F361CE)  
@@ -2559,6 +2800,8 @@ function SetOverrideWeather(weatherType) end
 function SetPlayerIsInAnimalForm(toggle) end
 
 ---@deprecated
+N_0x4ebb7e87aa0dbed4 = SetPlayerIsInAnimalForm
+---@deprecated
 ShowPedInPauseMenu = SetPlayerIsInAnimalForm
 
 ---**`MISC` `client`**  
@@ -2568,6 +2811,9 @@ ShowPedInPauseMenu = SetPlayerIsInAnimalForm
 ---```
 ---@param toggle boolean
 function SetPlayerRockstarEditorDisabled(toggle) end
+
+---@deprecated
+N_0x9d8d44adbba61ef2 = SetPlayerRockstarEditorDisabled
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x643E26EA6E024D92)  
@@ -2614,6 +2860,8 @@ function SetRandomWeatherType() end
 function SetRestartCustomPosition(x, y, z, heading) end
 
 ---@deprecated
+N_0x706b5edcaa7fa663 = SetRestartCustomPosition
+---@deprecated
 SetCustomRespawnPosition = SetRestartCustomPosition
 
 ---**`MISC` `client`**  
@@ -2621,6 +2869,9 @@ SetCustomRespawnPosition = SetRestartCustomPosition
 ---Activates riot mode. All NPCs are being hostile to each other (including player). Also the game will give weapons (pistols, smgs) to random NPCs.
 ---@param toggle boolean
 function SetRiotModeEnabled(toggle) end
+
+---@deprecated
+N_0x2587a48bc88dfadf = SetRiotModeEnabled
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4F548CABEAE553BC)  
@@ -2651,6 +2902,9 @@ function SetSnowLevel(level) end
 ---This native does not have an official description.
 ---@param toggle boolean
 function SetStuntJumpsCanTrigger(toggle) end
+
+---@deprecated
+N_0xd79185689f8fd5df = SetStuntJumpsCanTrigger
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57FFF03E423A4C0B)  
@@ -2818,6 +3072,8 @@ function ShootSingleBulletBetweenCoords(x1, y1, z1, x2, y2, z2, damage, pureAccu
 function ShootSingleBulletBetweenCoordsIgnoreEntity(x1, y1, z1, x2, y2, z2, damage, p7, weaponHash, ownerPed, isAudible, isInvisible, speed, entity) end
 
 ---@deprecated
+N_0xe3a7742e0b7a2f8b = ShootSingleBulletBetweenCoordsIgnoreEntity
+---@deprecated
 ShootSingleBulletBetweenCoordsPresetParams = ShootSingleBulletBetweenCoordsIgnoreEntity
 
 ---**`MISC` `client`**  
@@ -2848,6 +3104,8 @@ ShootSingleBulletBetweenCoordsPresetParams = ShootSingleBulletBetweenCoordsIgnor
 function ShootSingleBulletBetweenCoordsIgnoreEntityNew(x1, y1, z1, x2, y2, z2, damage, p7, weaponHash, ownerPed, isAudible, isInvisible, speed, entity, p14, p15, p16, p17) end
 
 ---@deprecated
+N_0xbfe5756e7407064a = ShootSingleBulletBetweenCoordsIgnoreEntityNew
+---@deprecated
 ShootSingleBulletBetweenCoordsWithExtraParams = ShootSingleBulletBetweenCoordsIgnoreEntityNew
 
 ---**`MISC` `client`**  
@@ -2856,6 +3114,8 @@ ShootSingleBulletBetweenCoordsWithExtraParams = ShootSingleBulletBetweenCoordsIg
 ---@return boolean
 function ShouldUseMetricMeasurements() end
 
+---@deprecated
+N_0xd3d15555431ab793 = ShouldUseMetricMeasurements
 ---@deprecated
 IsGameUsingMetricMeasurementSystem = ShouldUseMetricMeasurements
 
@@ -2874,6 +3134,9 @@ IsGameUsingMetricMeasurementSystem = ShouldUseMetricMeasurements
 ---@return number, number, number, number
 function SlerpNearQuaternion(t, x, y, z, w, x1, y1, z1, w1) end
 
+---@deprecated
+N_0xf2f6a2fa49278625 = SlerpNearQuaternion
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x92790862E36C2ADA)  
 ---```
@@ -2881,12 +3144,15 @@ function SlerpNearQuaternion(t, x, y, z, w, x1, y1, z1, w1) end
 ---```
 function StartBenchmarkRecording() end
 
+---@deprecated
+N_0x92790862e36c2ada = StartBenchmarkRecording
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x60FE567DF1B1AF9D)  
 ---This native does not have an official description.
 ---@param size integer
 ---@param arrayName string
----@return any
+---@return integer
 function StartSaveArrayWithSize(size, arrayName) end
 
 ---@deprecated
@@ -2897,7 +3163,7 @@ StartSaveArray = StartSaveArrayWithSize
 ---This native does not have an official description.
 ---@param p1 any
 ---@param p2 boolean
----@return any
+---@return integer
 function StartSaveData(p1, p2) end
 
 ---**`MISC` `client`**  
@@ -2905,7 +3171,7 @@ function StartSaveData(p1, p2) end
 ---This native does not have an official description.
 ---@param size integer
 ---@param structName string
----@return any
+---@return integer
 function StartSaveStructWithSize(size, structName) end
 
 ---@deprecated
@@ -2917,6 +3183,9 @@ StartSaveStruct = StartSaveStructWithSize
 ---Begins with STOP_*. Next character in the name is either D or E.
 ---```
 function StopBenchmarkRecording() end
+
+---@deprecated
+N_0xc7db36c24634f52b = StopBenchmarkRecording
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x04456F95153C6BE4)  
@@ -2940,8 +3209,9 @@ function StopSaveStruct() end
 ---If all checks have passed successfully, the return value will be set to whatever strtol(string, 0i64, 10); returns.  
 ---```
 ---@param string string
+---@param outInteger? integer
 ---@return boolean, integer
-function StringToInt(string) end
+function StringToInt(string, outInteger) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1EAE0A6E978894A2)  
@@ -2963,6 +3233,9 @@ function StringToInt(string) end
 ---@param eventType integer
 ---@param enable boolean
 function SupressRandomEventThisFrame(eventType, enable) end
+
+---@deprecated
+N_0x1eae0a6e978894a2 = SupressRandomEventThisFrame
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x632106CC96E82E91)  
@@ -2987,12 +3260,17 @@ function TerminateAllScriptsWithThisName(scriptName) end
 ---@param toggle boolean
 function ToggleShowOptionalStuntJumpCamera(toggle) end
 
+---@deprecated
+N_0xfb80ab299d2ee1bd = ToggleShowOptionalStuntJumpCamera
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA2F2061875EED90)  
 ---Returns whether the In-Game Pause Menu Launched the Benchmark Tests.
 ---@return boolean
 function UiStartedEndUserBenchmark() end
 
+---@deprecated
+N_0xea2f2061875eed90 = UiStartedEndUserBenchmark
 ---@deprecated
 UiIsSingleplayerPauseMenuActive = UiStartedEndUserBenchmark
 
@@ -3005,6 +3283,9 @@ UiIsSingleplayerPauseMenuActive = UiStartedEndUserBenchmark
 ---@param name string
 ---@param p1 number
 function UnloadCloudHat(name, p1) end
+
+---@deprecated
+N_0xa74802fb8d0b7814 = UnloadCloudHat
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0CF2B696BBF945AE)  
@@ -3035,11 +3316,17 @@ function UsingMissionCreator(toggle) end
 ---@param p0 number
 function WaterOverrideFadeIn(p0) end
 
+---@deprecated
+N_0xa8434f1dff41d6e7 = WaterOverrideFadeIn
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC3C221ADDDE31A11)  
 ---This native does not have an official description.
 ---@param p0 number
 function WaterOverrideFadeOut(p0) end
+
+---@deprecated
+N_0xc3c221addde31a11 = WaterOverrideFadeOut
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x31727907B2C43C55)  
@@ -3047,11 +3334,17 @@ function WaterOverrideFadeOut(p0) end
 ---@param minAmplitude number
 function WaterOverrideSetOceannoiseminamplitude(minAmplitude) end
 
+---@deprecated
+N_0x31727907b2c43c55 = WaterOverrideSetOceannoiseminamplitude
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x405591EC8FD9096D)  
 ---This native does not have an official description.
 ---@param amplitude number
 function WaterOverrideSetOceanwaveamplitude(amplitude) end
+
+---@deprecated
+N_0x405591ec8fd9096d = WaterOverrideSetOceanwaveamplitude
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB3E6360DDE733E82)  
@@ -3059,11 +3352,17 @@ function WaterOverrideSetOceanwaveamplitude(amplitude) end
 ---@param maxAmplitude number
 function WaterOverrideSetOceanwavemaxamplitude(maxAmplitude) end
 
+---@deprecated
+N_0xb3e6360dde733e82 = WaterOverrideSetOceanwavemaxamplitude
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF751B16FB32ABC1D)  
 ---This native does not have an official description.
 ---@param minAmplitude number
 function WaterOverrideSetOceanwaveminamplitude(minAmplitude) end
+
+---@deprecated
+N_0xf751b16fb32abc1d = WaterOverrideSetOceanwaveminamplitude
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7C9C0B1EEB1F9072)  
@@ -3071,11 +3370,17 @@ function WaterOverrideSetOceanwaveminamplitude(minAmplitude) end
 ---@param bumpiness number
 function WaterOverrideSetRipplebumpiness(bumpiness) end
 
+---@deprecated
+N_0x7c9c0b1eeb1f9072 = WaterOverrideSetRipplebumpiness
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB9854DFDE0D833D6)  
 ---This native does not have an official description.
 ---@param disturb number
 function WaterOverrideSetRippledisturb(disturb) end
+
+---@deprecated
+N_0xb9854dfde0d833d6 = WaterOverrideSetRippledisturb
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9F5E6BB6B34540DA)  
@@ -3083,11 +3388,17 @@ function WaterOverrideSetRippledisturb(disturb) end
 ---@param maxBumpiness number
 function WaterOverrideSetRipplemaxbumpiness(maxBumpiness) end
 
+---@deprecated
+N_0x9f5e6bb6b34540da = WaterOverrideSetRipplemaxbumpiness
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6216B116083A7CB4)  
 ---This native does not have an official description.
 ---@param minBumpiness number
 function WaterOverrideSetRippleminbumpiness(minBumpiness) end
+
+---@deprecated
+N_0x6216b116083a7cb4 = WaterOverrideSetRippleminbumpiness
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB8F87EAD7533B176)  
@@ -3095,17 +3406,26 @@ function WaterOverrideSetRippleminbumpiness(minBumpiness) end
 ---@param amplitude number
 function WaterOverrideSetShorewaveamplitude(amplitude) end
 
+---@deprecated
+N_0xb8f87ead7533b176 = WaterOverrideSetShorewaveamplitude
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA7A1127490312C36)  
 ---This native does not have an official description.
 ---@param maxAmplitude number
 function WaterOverrideSetShorewavemaxamplitude(maxAmplitude) end
 
+---@deprecated
+N_0xa7a1127490312c36 = WaterOverrideSetShorewavemaxamplitude
+
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC3EAD29AB273ECE8)  
 ---This native does not have an official description.
 ---@param minAmplitude number
 function WaterOverrideSetShorewaveminamplitude(minAmplitude) end
+
+---@deprecated
+N_0xc3ead29ab273ece8 = WaterOverrideSetShorewaveminamplitude
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC54A08C85AE4D410)  
@@ -3118,3 +3438,5 @@ function WaterOverrideSetShorewaveminamplitude(minAmplitude) end
 ---@param strength number
 function WaterOverrideSetStrength(strength) end
 
+---@deprecated
+N_0xc54a08c85ae4d410 = WaterOverrideSetStrength

@@ -1,6 +1,8 @@
-//! The embedded library: Lua 5.4's standard library (LuaLS meta) and FiveM's
-//! natives and runtime (overextended/fivem-lls-addon), generated into
-//! `crates/ide/library` by `tools/gen_library.lua`.
+//! The embedded library: Lua 5.4's standard library (LuaLS meta), FiveM's
+//! runtime and RDR3 natives (overextended/fivem-lls-addon), generated into
+//! `crates/ide/library` by `tools/gen_library.lua`, and the GTA V and CFX
+//! natives from docs.fivem.net's data (`tools/gen_natives.py`, refreshed weekly
+//! by the `natives` workflow).
 //!
 //! Parsed once, on first use, into a name index: each global or `A.b` field the
 //! library defines, with the game and side it exists on and its doc comment.
@@ -251,6 +253,48 @@ pub fn returns(item: &LibItem) -> Vec<crate::luacats::DocType> {
         .collect()
 }
 
+/// Facts about GTA V and CFX natives from docs.fivem.net's data
+/// (`tools/gen_native_facts.py`).
+pub struct NativeFacts {
+    /// Old name or hash name (`N_0x...`) -> the native's name; FiveM keeps the
+    /// old one as a global too.
+    pub renamed: HashMap<String, String>,
+    /// Natives that only work in FiveM for GTA V Enhanced, with their side. A
+    /// server one may share its name with a GTA V client native that works on
+    /// every build (`SetVehicleEngineHealth`).
+    pub enhanced: HashMap<String, Side>,
+    /// Client natives FiveM for GTA V Enhanced also has on the server.
+    pub enhanced_server: std::collections::HashSet<String>,
+}
+
+pub fn native_facts() -> &'static NativeFacts {
+    static FACTS: OnceLock<NativeFacts> = OnceLock::new();
+    FACTS.get_or_init(|| {
+        let mut f = NativeFacts { renamed: HashMap::new(), enhanced: HashMap::new(), enhanced_server: Default::default() };
+        for line in include_str!("../../data/native_facts.txt").lines().filter(|l| !l.starts_with('#')) {
+            let mut w = line.split_whitespace();
+            match (w.next(), w.next(), w.next()) {
+                (Some("renamed"), Some(old), Some(new)) => {
+                    f.renamed.insert(old.to_string(), new.to_string());
+                }
+                (Some("enhanced"), Some(n), Some(side)) => {
+                    let side = match side {
+                        "client" => Side::Client,
+                        "server" => Side::Server,
+                        _ => Side::Shared,
+                    };
+                    f.enhanced.insert(n.to_string(), side);
+                }
+                (Some("enhanced-server"), Some(n), None) => {
+                    f.enhanced_server.insert(n.to_string());
+                }
+                _ => {}
+            }
+        }
+        f
+    })
+}
+
 pub fn library() -> &'static Library {
     static LIB: OnceLock<Library> = OnceLock::new();
     LIB.get_or_init(build)
@@ -294,6 +338,8 @@ impl Library {
     /// Whether `name` is a global of the library for that game.
     pub fn has_global(&self, name: &str, game: Game) -> bool {
         self.get(name).iter().any(|i| i.game == Game::Any || i.game == game)
+            // An alias FiveM defines next to the native's name (`N_0x...` hash names).
+            || (game == Game::Gta5 && native_facts().renamed.contains_key(name))
     }
 
     /// The names the library defines, for completion.

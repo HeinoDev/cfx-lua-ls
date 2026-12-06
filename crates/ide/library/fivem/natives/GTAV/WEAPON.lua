@@ -17,6 +17,8 @@ function AddAmmoToPed(ped, weaponHash, ammo) end
 function AddAmmoToPedByType(ped, ammoType, ammo) end
 
 ---@deprecated
+N_0x2472622ce1f2d45f = AddAmmoToPedByType
+---@deprecated
 AddPedAmmo = AddAmmoToPedByType
 
 ---**`WEAPON` `client`**  
@@ -58,6 +60,8 @@ function ClearPedLastWeaponDamage(ped) end
 function CreateAirDefenceAngledArea(srcCoord1X, srcCoord1Y, srcCoord1Z, srcCoord2X, srcCoord2Y, srcCoord2Z, fWidth, weaponPositionX, weaponPositionY, weaponPositionZ, weaponHash) end
 
 ---@deprecated
+N_0x9da58cdbf6bdbc08 = CreateAirDefenceAngledArea
+---@deprecated
 CreateAirDefenseArea = CreateAirDefenceAngledArea
 
 ---**`WEAPON` `client`**  
@@ -76,6 +80,8 @@ CreateAirDefenseArea = CreateAirDefenceAngledArea
 ---@return integer
 function CreateAirDefenceSphere(x, y, z, radius, weaponPositionX, weaponPositionY, weaponPositionZ, weaponHash) end
 
+---@deprecated
+N_0x91ef34584710be99 = CreateAirDefenceSphere
 ---@deprecated
 CreateAirDefenseSphere = CreateAirDefenceSphere
 
@@ -104,6 +110,9 @@ function CreateWeaponObject(weaponHash, ammoCount, x, y, z, bCreateDefaultCompon
 ---@param zoneId integer
 ---@return boolean
 function DoesAirDefenseZoneExist(zoneId) end
+
+---@deprecated
+N_0xcd79a550999d7d4f = DoesAirDefenseZoneExist
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5CEE3DF569CECAB0)  
@@ -141,13 +150,17 @@ function ExplodeProjectiles(ped, weaponHash, p2) end
 ---@param z number
 function FireAirDefenseWeapon(zoneId, x, y, z) end
 
+---@deprecated
+N_0x44f1012b69313374 = FireAirDefenseWeapon
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E1202248937775C)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@param weaponHash integer | string
+---@param ammo? integer
 ---@return boolean, integer
-function GetAmmoInClip(ped, weaponHash) end
+function GetAmmoInClip(ped, weaponHash, ammo) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x015A522136D7F951)  
@@ -186,8 +199,9 @@ function GetBestPedWeapon(ped, ignoreAmmoCount) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1017582BCD3832DC)  
 ---This native does not have an official description.
 ---@param ped integer
+---@param weaponHash? integer | string
 ---@return boolean, integer
-function GetCurrentPedVehicleWeapon(ped) end
+function GetCurrentPedVehicleWeapon(ped, weaponHash) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3A87E44BB9A01D54)  
@@ -227,6 +241,8 @@ function GetIsPedGadgetEquipped(ped, gadgetHash) end
 function GetLockonDistanceOfCurrentPedWeapon(ped) end
 
 ---@deprecated
+N_0x840f03e9041e2c9c = GetLockonDistanceOfCurrentPedWeapon
+---@deprecated
 GetLockonRangeOfCurrentPedWeapon = GetLockonDistanceOfCurrentPedWeapon
 
 ---**`WEAPON` `client`**  
@@ -234,17 +250,21 @@ GetLockonRangeOfCurrentPedWeapon = GetLockonDistanceOfCurrentPedWeapon
 ---This native does not have an official description.
 ---@param ped integer
 ---@param weaponHash integer | string
+---@param ammo? integer
 ---@return boolean, integer
-function GetMaxAmmo(ped, weaponHash) end
+function GetMaxAmmo(ped, weaponHash, ammo) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x585847C5E4E11709)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@param ammoType integer | string
+---@param ammo? integer
 ---@return boolean, integer
-function GetMaxAmmoByType(ped, ammoType) end
+function GetMaxAmmoByType(ped, ammoType, ammo) end
 
+---@deprecated
+N_0x585847c5e4e11709 = GetMaxAmmoByType
 ---@deprecated
 GetMaxAmmo_2 = GetMaxAmmoByType
 
@@ -311,8 +331,9 @@ function GetPedAmmoTypeFromWeapon_2(ped, weaponHash) end
 ---The return will determine whether there was a coord found or not.  
 ---```
 ---@param ped integer
+---@param coords? vector3
 ---@return boolean, vector3
-function GetPedLastWeaponImpactCoord(ped) end
+function GetPedLastWeaponImpactCoord(ped, coords) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF0A60040BE558F2D)  
@@ -322,6 +343,9 @@ function GetPedLastWeaponImpactCoord(ped) end
 ---@param camoComponentHash integer | string
 ---@return integer
 function GetPedWeaponLiveryColor(ped, weaponHash, camoComponentHash) end
+
+---@deprecated
+N_0xf0a60040be558f2d = GetPedWeaponLiveryColor
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B9EEDC07BD06B9F)  
@@ -391,8 +415,9 @@ function GetWeaponClipSize(weaponHash) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB3CAF387AE12E9F8)  
 ---This native does not have an official description.
 ---@param componentHash integer | string
+---@param outData? integer
 ---@return boolean, integer
-function GetWeaponComponentHudStats(componentHash) end
+function GetWeaponComponentHudStats(componentHash, outData) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0DB57B41EC1DB083)  
@@ -408,6 +433,9 @@ function GetWeaponComponentTypeModel(componentHash) end
 ---@return integer
 function GetWeaponComponentVariantExtraComponentCount(componentHash) end
 
+---@deprecated
+N_0x6558ac7c17bfef58 = GetWeaponComponentVariantExtraComponentCount
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4D1CB8DC40208A17)  
 ---This native does not have an official description.
@@ -416,6 +444,9 @@ function GetWeaponComponentVariantExtraComponentCount(componentHash) end
 ---@return integer
 function GetWeaponComponentVariantExtraComponentModel(componentHash, extraComponentIndex) end
 
+---@deprecated
+N_0x4d1cb8dc40208a17 = GetWeaponComponentVariantExtraComponentModel
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3133B907D8B32053)  
 ---This native does not return damages of weapons from the melee and explosive group.
@@ -423,6 +454,9 @@ function GetWeaponComponentVariantExtraComponentModel(componentHash, extraCompon
 ---@param componentHash integer | string
 ---@return number
 function GetWeaponDamage(weaponHash, componentHash) end
+
+---@deprecated
+N_0x3133b907d8b32053 = GetWeaponDamage
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3BE0BB12D25FB305)  
@@ -465,8 +499,9 @@ function GetWeaponDamageType(weaponHash) end
 ---}  
 ---```
 ---@param weaponHash integer | string
----@return boolean, any
-function GetWeaponHudStats(weaponHash) end
+---@param outData? integer
+---@return boolean, integer
+function GetWeaponHudStats(weaponHash, outData) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCAE1DC9A0E22A16D)  
@@ -487,6 +522,9 @@ function GetWeaponObjectFromPed(ped, p1) end
 ---@return integer
 function GetWeaponObjectLiveryColor(weaponObject, camoComponentHash) end
 
+---@deprecated
+N_0xb3ea4feabf41464b = GetWeaponObjectLiveryColor
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCD183314F7CD2E57)  
 ---This native does not have an official description.
@@ -500,6 +538,9 @@ function GetWeaponObjectTintIndex(weapon) end
 ---@param weaponHash integer | string
 ---@return number
 function GetWeaponTimeBetweenShots(weaponHash) end
+
+---@deprecated
+N_0x065d2aacad8cf7a4 = GetWeaponTimeBetweenShots
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5DCF6C5CAB2E9BF7)  
@@ -600,6 +641,9 @@ function GiveDelayedWeaponToPed(ped, weaponHash, ammoCount, bForceInHand) end
 ---@param ped integer
 ---@param loadoutHash integer | string
 function GiveLoadoutToPed(ped, loadoutHash) end
+
+---@deprecated
+N_0x68f8be6af5cdf8a6 = GiveLoadoutToPed
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD966D51AA5B28BB9)  
@@ -741,9 +785,12 @@ function HidePedWeaponForScriptedCutscene(ped, toggle) end
 ---@param y number
 ---@param z number
 ---@param radius number
+---@param SphereIndex? integer
 ---@return boolean, integer
-function IsAnyAirDefenseZoneInsideSphere(x, y, z, radius) end
+function IsAnyAirDefenseZoneInsideSphere(x, y, z, radius, SphereIndex) end
 
+---@deprecated
+N_0xdab963831dbfd3f4 = IsAnyAirDefenseZoneInsideSphere
 ---@deprecated
 IsAirDefenseZoneInsideSphere = IsAnyAirDefenseZoneInsideSphere
 
@@ -871,10 +918,16 @@ PedSkipNextReloading = RefillAmmoInstantly
 ---@return boolean
 function RemoveAirDefenseZone(zoneId) end
 
+---@deprecated
+N_0x0abf535877897560 = RemoveAirDefenseZone
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1E45B34ADEBEE48E)  
 ---This native does not have an official description.
 function RemoveAllAirDefenseZones() end
+
+---@deprecated
+N_0x1e45b34adebee48e = RemoveAllAirDefenseZones
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF25DF915FA38C5F3)  
@@ -972,6 +1025,9 @@ function SetAmmoInVehicleWeaponClip(vehicle, seat, ammo) end
 ---@param toggle boolean
 function SetCanPedEquipAllWeapons(ped, toggle) end
 
+---@deprecated
+N_0xeff296097ff1e509 = SetCanPedEquipAllWeapons
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB4771B9AAF4E68E4)  
 ---Disables selecting the given weapon. Ped isn't forced to put the gun away. However you can't reselect the weapon if you holster then unholster. Weapon is also grayed out on the weapon wheel.
@@ -980,6 +1036,8 @@ function SetCanPedEquipAllWeapons(ped, toggle) end
 ---@param toggle boolean
 function SetCanPedEquipWeapon(ped, weaponHash, toggle) end
 
+---@deprecated
+N_0xb4771b9aaf4e68e4 = SetCanPedEquipWeapon
 ---@deprecated
 SetCanPedSelectWeapon = SetCanPedEquipWeapon
 
@@ -1068,6 +1126,9 @@ function SetPedCurrentWeaponVisible(ped, visible, deselectWeapon, p3, p4) end
 ---@param ped integer
 function SetPedCycleVehicleWeaponsOnly(ped) end
 
+---@deprecated
+N_0x50276ef8172f5f12 = SetPedCycleVehicleWeaponsOnly
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x208A1888007FC0E6)  
 ---This native does not have an official description.
@@ -1128,6 +1189,9 @@ function SetPedInfiniteAmmoClip(ped, toggle) end
 ---@return integer
 function SetPedShootOrdnanceWeapon(ped, p1) end
 
+---@deprecated
+N_0xb4c8d77c80c0421e = SetPedShootOrdnanceWeapon
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9FE5633880ECD8ED)  
 ---This native does not have an official description.
@@ -1136,6 +1200,9 @@ function SetPedShootOrdnanceWeapon(ped, p1) end
 ---@param camoComponentHash integer | string
 ---@param colorIndex integer
 function SetPedWeaponLiveryColor(ped, weaponHash, camoComponentHash, colorIndex) end
+
+---@deprecated
+N_0x9fe5633880ecd8ed = SetPedWeaponLiveryColor
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x50969B9B89ED5738)  
@@ -1196,6 +1263,9 @@ function SetPedWeaponTintIndex(ped, weaponHash, tintIndex) end
 ---@param p0 number
 function SetPickupAmmoAmountScaler(p0) end
 
+---@deprecated
+N_0xe620fd3512a04f18 = SetPickupAmmoAmountScaler
+
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xECDC202B25E5CF48)  
 ---This native does not have an official description.
@@ -1203,6 +1273,9 @@ function SetPickupAmmoAmountScaler(p0) end
 ---@param zoneId integer
 ---@param enable boolean
 function SetPlayerAirDefenseZoneFlag(player, zoneId, enable) end
+
+---@deprecated
+N_0xecdc202b25e5cf48 = SetPlayerAirDefenseZoneFlag
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1055AC3A667F09D9)  
@@ -1261,6 +1334,8 @@ function SetWeaponAnimationOverride(ped, animStyle) end
 function SetWeaponDamageModifier(weaponHash, damageMultiplier) end
 
 ---@deprecated
+N_0x4757f00bc6323cfe = SetWeaponDamageModifier
+---@deprecated
 SetWeaponDamageModifierThisFrame = SetWeaponDamageModifier
 
 ---**`WEAPON` `client`**  
@@ -1279,6 +1354,9 @@ function SetWeaponExplosionRadiusMultiplier(weaponHash, multiplier) end
 ---@param camoComponentHash integer | string
 ---@param colorIndex integer
 function SetWeaponObjectLiveryColor(weaponObject, camoComponentHash, colorIndex) end
+
+---@deprecated
+N_0x5da825a85d0ea6e6 = SetWeaponObjectLiveryColor
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF827589017D4E4A9)  
@@ -1299,4 +1377,3 @@ function SetWeaponObjectTintIndex(weapon, tintIndex) end
 ---@param ped integer
 ---@return boolean
 function TriggerVehicleWeaponReload(vehicle, seat, ped) end
-

@@ -10,6 +10,8 @@
 function ActivateInteriorEntitySet(interior, entitySetName) end
 
 ---@deprecated
+N_0x55e86af2712b36a1 = ActivateInteriorEntitySet
+---@deprecated
 EnableInteriorProp = ActivateInteriorEntitySet
 
 ---**`INTERIOR` `client`**  
@@ -49,6 +51,9 @@ function ClearRoomForEntity(entity) end
 ---This native does not have an official description.
 function ClearRoomForGameViewport() end
 
+---@deprecated
+N_0x23b59d8912f94246 = ClearRoomForGameViewport
+
 ---**`INTERIOR` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x420BD37289EEE162)  
 ---This native does not have an official description.
@@ -56,6 +61,8 @@ function ClearRoomForGameViewport() end
 ---@param entitySetName string
 function DeactivateInteriorEntitySet(interior, entitySetName) end
 
+---@deprecated
+N_0x420bd37289eee162 = DeactivateInteriorEntitySet
 ---@deprecated
 DisableInteriorProp = DeactivateInteriorEntitySet
 
@@ -79,6 +86,8 @@ function DisableInterior(interiorID, toggle) end
 function EnableExteriorCullModelThisFrame(mapObjectHash) end
 
 ---@deprecated
+N_0xa97f257d0151a6ab = EnableExteriorCullModelThisFrame
+---@deprecated
 HideMapObjectThisFrame = EnableExteriorCullModelThisFrame
 
 ---**`INTERIOR` `client`**  
@@ -86,6 +95,9 @@ HideMapObjectThisFrame = EnableExteriorCullModelThisFrame
 ---This native does not have an official description.
 ---@param mapObjectHash integer | string
 function EnableScriptCullModelThisFrame(mapObjectHash) end
+
+---@deprecated
+N_0x50c375537449f369 = EnableScriptCullModelThisFrame
 
 ---**`INTERIOR` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x52923C4710DD9907)  
@@ -103,6 +115,9 @@ function ForceRoomForEntity(entity, interior, roomHashKey) end
 ---@param interiorID integer
 ---@param roomHashKey integer | string
 function ForceRoomForGameViewport(interiorID, roomHashKey) end
+
+---@deprecated
+N_0x920d853f3e17f1da = ForceRoomForGameViewport
 
 ---**`INTERIOR` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB0F7F8663821D9C3)  
@@ -132,6 +147,9 @@ function GetInteriorAtCoords(x, y, z) end
 ---@return integer
 function GetInteriorAtCoordsWithType(x, y, z, interiorType) end
 
+---@deprecated
+N_0x05b7a89bd78797fc = GetInteriorAtCoordsWithType
+
 ---**`INTERIOR` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF0F77ADB9F67E79D)  
 ---```
@@ -144,6 +162,8 @@ function GetInteriorAtCoordsWithType(x, y, z, interiorType) end
 ---@return integer
 function GetInteriorAtCoordsWithTypehash(x, y, z, typeHash) end
 
+---@deprecated
+N_0xf0f77adb9f67e79d = GetInteriorAtCoordsWithTypehash
 ---@deprecated
 UnkGetInteriorAtCoords = GetInteriorAtCoordsWithTypehash
 
@@ -173,6 +193,8 @@ function GetInteriorFromEntity(entity) end
 ---@return integer
 function GetInteriorFromPrimaryView() end
 
+---@deprecated
+N_0xe7d267ec6ca966c3 = GetInteriorFromPrimaryView
 ---@deprecated
 GetInteriorFromGameplayCam = GetInteriorFromPrimaryView
 
@@ -204,6 +226,8 @@ function GetInteriorHeading(interior) end
 function GetInteriorLocationAndNamehash(interior) end
 
 ---@deprecated
+N_0x252bdc06b73fa6ea = GetInteriorLocationAndNamehash
+---@deprecated
 GetInteriorInfo = GetInteriorLocationAndNamehash
 
 ---**`INTERIOR` `client`**  
@@ -232,6 +256,8 @@ function GetOffsetFromInteriorInWorldCoords(interior, x, y, z) end
 function GetRoomKeyForGameViewport() end
 
 ---@deprecated
+N_0xa6575914d2a0b450 = GetRoomKeyForGameViewport
+---@deprecated
 GetRoomKeyFromGameplayCam = GetRoomKeyForGameViewport
 
 ---**`INTERIOR` `client`**  
@@ -252,6 +278,8 @@ function GetRoomKeyFromEntity(entity) end
 ---@return boolean
 function IsCollisionMarkedOutside(x, y, z) end
 
+---@deprecated
+N_0xeea5ac2eda7c33e8 = IsCollisionMarkedOutside
 ---@deprecated
 AreCoordsCollidingWithExterior = IsCollisionMarkedOutside
 
@@ -277,6 +305,8 @@ function IsInteriorDisabled(interior) end
 ---@return boolean
 function IsInteriorEntitySetActive(interior, entitySetName) end
 
+---@deprecated
+N_0x35f7dd45e8c0a16d = IsInteriorEntitySetActive
 ---@deprecated
 IsInteriorPropEnabled = IsInteriorEntitySetActive
 
@@ -380,6 +410,8 @@ function N_0xaf348afcb575a441(roomName) end
 function PinInteriorInMemory(interior) end
 
 ---@deprecated
+N_0x2ca429c029ccf247 = PinInteriorInMemory
+---@deprecated
 LoadInterior = PinInteriorInMemory
 
 ---**`INTERIOR` `client`**  
@@ -407,4 +439,3 @@ SetInteriorPropColor = SetInteriorEntitySetColor
 ---```
 ---@param interior integer
 function UnpinInterior(interior) end
-

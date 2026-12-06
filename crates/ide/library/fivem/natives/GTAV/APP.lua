@@ -109,4 +109,3 @@ function AppSetInt(property, value) end
 ---@param property string
 ---@param value string
 function AppSetString(property, value) end
-

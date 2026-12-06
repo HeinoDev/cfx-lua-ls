@@ -1,0 +1,48 @@
+# Every Monday (and by hand): the GTA V and CFX natives and the native facts (old names,
+# Enhanced-only natives) are regenerated from the data docs.fivem.net shows
+# (static.cfx.re/natives). When anything changed, a pull request carries it.
+#
+# A pull request opened with the default GITHUB_TOKEN does not start the ci workflow:
+# set a NATIVES_TOKEN secret (a token with contents and pull-request write access) for
+# that, or close and reopen the pull request. The repository must allow GitHub Actions
+# to create pull requests (Settings > Actions > General).
+name: natives
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The push to an open pull request starts ci only with a token of its own.
+          token: ${{ secrets.NATIVES_TOKEN || github.token }}
+      - run: python3 -I tools/gen_natives.py
+      - run: python3 -I tools/gen_native_facts.py
+      - name: Pull request when the natives changed
+        env:
+          GH_TOKEN: ${{ secrets.NATIVES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "No change."
+            exit 0
+          fi
+          branch=natives/refresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add crates/ide/library/fivem/natives crates/ide/data/native_facts.txt crates/ide/src/library/files.rs
+          git commit -m "fix(library): natives refreshed from docs.fivem.net"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$branch" --title "fix(library): natives refreshed from docs.fivem.net" \
+              --body "The GTA V and CFX natives and the native facts, regenerated from static.cfx.re/natives (tools/gen_natives.py, tools/gen_native_facts.py)."
+          fi

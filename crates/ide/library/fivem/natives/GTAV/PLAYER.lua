@@ -140,6 +140,8 @@ function EnableSpecialAbility(player, toggle) end
 function ExtendWorldBoundaryForPlayer(x, y, z) end
 
 ---@deprecated
+N_0x5006d96c995a5827 = ExtendWorldBoundaryForPlayer
+---@deprecated
 ExpandWorldLimits = ExtendWorldBoundaryForPlayer
 
 ---**`PLAYER` `client`**  
@@ -177,6 +179,8 @@ function ForceCleanupForThreadWithThisId(id, cleanupFlags) end
 function GetAchievementProgress(achievement) end
 
 ---@deprecated
+N_0x1c186837d0619335 = GetAchievementProgress
+---@deprecated
 GetAchievementProgression = GetAchievementProgress
 
 ---**`PLAYER` `client`**  
@@ -187,6 +191,8 @@ function GetAreCameraControlsDisabled() end
 
 ---@deprecated
 IsPlayerCamControlDisabled = GetAreCameraControlsDisabled
+---@deprecated
+N_0x7c814d2fb49f40c0 = GetAreCameraControlsDisabled
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A41CF4674A12272)  
@@ -201,8 +207,9 @@ function GetCauseOfMostRecentForceCleanup() end
 ---Returns false if no entity found.  
 ---```
 ---@param player integer
+---@param entity? integer
 ---@return boolean, integer
-function GetEntityPlayerIsFreeAimingAt(player) end
+function GetEntityPlayerIsFreeAimingAt(player, entity) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5FC472C501CCADB3)  
@@ -210,6 +217,9 @@ function GetEntityPlayerIsFreeAimingAt(player) end
 ---@param playerId integer
 ---@return boolean
 function GetIsPlayerDrivingOnHighway(playerId) end
+
+---@deprecated
+N_0x5fc472c501ccadb3 = GetIsPlayerDrivingOnHighway
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x462E0DB9B137DC5F)  
@@ -252,6 +262,9 @@ function GetPlayerCurrentStealthNoise(player) end
 ---@return integer
 function GetPlayerFakeWantedLevel(player) end
 
+---@deprecated
+N_0x56105e599cab0efa = GetPlayerFakeWantedLevel
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0D127585F77030AF)  
 ---```
@@ -274,6 +287,9 @@ function GetPlayerHasReserveParachute(player) end
 ---@param player integer
 ---@return number
 function GetPlayerHealthRechargeLimit(player) end
+
+---@deprecated
+N_0x8bc515bae4aaf8ff = GetPlayerHealthRechargeLimit
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA5EDC40EF369B48D)  
@@ -319,8 +335,9 @@ function GetPlayerParachuteModelOverride(player) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E9C742F340CE5A2)  
 ---This native does not have an official description.
 ---@param player integer
+---@param tintIndex? integer
 ---@return integer
-function GetPlayerParachutePackTintIndex(player) end
+function GetPlayerParachutePackTintIndex(player, tintIndex) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEF56DBABD3CD4887)  
@@ -350,8 +367,9 @@ function GetPlayerParachuteSmokeTrailColor(player) end
 ---Sunrise = 13,  
 ---```
 ---@param player integer
+---@param tintIndex? integer
 ---@return integer
-function GetPlayerParachuteTintIndex(player) end
+function GetPlayerParachuteTintIndex(player, tintIndex) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x43A66C31C68491C0)  
@@ -401,8 +419,9 @@ function GetPlayerReserveParachuteModelOverride(player) end
 ---Sunrise = 13,  
 ---```
 ---@param player integer
+---@param index? integer
 ---@return integer
-function GetPlayerReserveParachuteTintIndex(player) end
+function GetPlayerReserveParachuteTintIndex(player, index) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE902EF951DCE178F)  
@@ -410,18 +429,6 @@ function GetPlayerReserveParachuteTintIndex(player) end
 ---@param player integer
 ---@return integer, integer, integer
 function GetPlayerRgbColour(player) end
-
----**`PLAYER` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xB6997A7EB3F5C8C0)  
----### Warning
----
----This native will return `0` if the last vehicle the player was in was destroyed.
----
----### Alternative
----
----You can use [GET_VEHICLE_PED_IS_IN](#\_0x9A9112A0FE9A4713), which will actually get the last vehicle, even if it was destroyed.
----@return integer
-function GetPlayersLastVehicle() end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F9F16F8E65A7ED7)  
@@ -444,8 +451,9 @@ function GetPlayerSprintTimeRemaining(player) end
 ---Returns false if no entity found.  
 ---```
 ---@param player integer
+---@param entity? integer
 ---@return boolean, integer
-function GetPlayerTargetEntity(player) end
+function GetPlayerTargetEntity(player, entity) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x37039302F4E0A008)  
@@ -477,6 +485,18 @@ function GetPlayerWantedCentrePosition(player) end
 ---@param player integer
 ---@return integer
 function GetPlayerWantedLevel(player) end
+
+---**`PLAYER` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xB6997A7EB3F5C8C0)  
+---### Warning
+---
+---This native will return `0` if the last vehicle the player was in was destroyed.
+---
+---### Alternative
+---
+---You can use [GET_VEHICLE_PED_IS_IN](#\_0x9A9112A0FE9A4713), which will actually get the last vehicle, even if it was destroyed.
+---@return integer
+function GetPlayersLastVehicle() end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5063F92F07C2A316)  
@@ -538,6 +558,9 @@ function GetTimeSincePlayerHitVehicle(player) end
 ---@return integer
 function GetWantedLevelParoleDuration() end
 
+---@deprecated
+N_0xa72200f51875fea4 = GetWantedLevelParoleDuration
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x085DEB493BE80812)  
 ---```
@@ -596,6 +619,9 @@ function HasForceCleanupOccurred(cleanupFlags) end
 ---@return boolean
 function HasPlayerBeenShotByCop(player, ms, p2) end
 
+---@deprecated
+N_0xbc0753c9ca14b506 = HasPlayerBeenShotByCop
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD705740BB0A1CF4C)  
 ---This native does not have an official description.
@@ -653,6 +679,9 @@ function IntToPlayerindex(value) end
 ---@return boolean
 function IsPlayerBattleAware(player) end
 
+---@deprecated
+N_0x38d28da81e4e9bf9 = IsPlayerBattleAware
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x388A47C51ABDAC8E)  
 ---```
@@ -671,6 +700,9 @@ function IsPlayerBeingArrested(player, atArresting) end
 ---@param player integer
 ---@return boolean
 function IsPlayerBluetoothEnable(player) end
+
+---@deprecated
+N_0x65faee425de637b0 = IsPlayerBluetoothEnable
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95E8F73DC65EFB9C)  
@@ -718,6 +750,9 @@ function IsPlayerDead(player) end
 ---@param type integer
 ---@return boolean
 function IsPlayerDrivingDangerously(player, type) end
+
+---@deprecated
+N_0xf10b44fd479d69f3 = IsPlayerDrivingDangerously
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E397FD2ECD37C87)  
@@ -1306,6 +1341,9 @@ function ReportCrime(player, crimeType, wantedLvlThresh) end
 ---@param player integer
 function ReportPoliceSpottedPlayer(player) end
 
+---@deprecated
+N_0xdc64d2c53493ed12 = ReportPoliceSpottedPlayer
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D03E13C460760D6)  
 ---This native does not have an official description.
@@ -1354,6 +1392,8 @@ function RestorePlayerStamina(player, percentage) end
 function SetAchievementProgress(achievement, progress) end
 
 ---@deprecated
+N_0xc2afffdabbdc2c5c = SetAchievementProgress
+---@deprecated
 SetAchievementProgression = SetAchievementProgress
 
 ---**`PLAYER` `client`**  
@@ -1393,6 +1433,9 @@ function SetAutoGiveParachuteWhenEnterPlane(player, toggle) end
 ---@param player integer
 ---@param toggle boolean
 function SetAutoGiveScubaGearWhenExitVehicle(player, toggle) end
+
+---@deprecated
+N_0xd2b315b6689d537d = SetAutoGiveScubaGearWhenExitVehicle
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E8AABFA40A84F8C)  
@@ -1434,6 +1477,9 @@ function SetMaxWantedLevel(maxWantedLevel) end
 ---@param player integer
 ---@param state boolean
 function SetPlayerBluetoothState(player, state) end
+
+---@deprecated
+N_0x5dc40a8869c22141 = SetPlayerBluetoothState
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD5E460AD7020A246)  
@@ -1522,6 +1568,16 @@ function SetPlayerControl(player, bHasControl, flags) end
 ---@param distance number
 function SetPlayerFallDistance(player, distance) end
 
+---@deprecated
+N_0xefd79fa81dfba9cb = SetPlayerFallDistance
+
+---**`PLAYER` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x7651BC64AE59E128)  
+---This native does not have an official description.
+---@param player integer
+---@param toggle boolean
+function SetPlayerForceSkipAimIntro(player, toggle) end
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0FEE4F80AC44A726)  
 ---This native does not have an official description.
@@ -1537,13 +1593,6 @@ function SetPlayerForcedAim(player, toggle) end
 function SetPlayerForcedZoom(player, toggle) end
 
 ---**`PLAYER` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x7651BC64AE59E128)  
----This native does not have an official description.
----@param player integer
----@param toggle boolean
-function SetPlayerForceSkipAimIntro(player, toggle) end
-
----**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7DDAB28D31FAC363)  
 ---This native does not have an official description.
 ---@param player integer
@@ -1555,6 +1604,9 @@ function SetPlayerHasReserveParachute(player) end
 ---@param player integer
 ---@param limit number
 function SetPlayerHealthRechargeLimit(player, limit) end
+
+---@deprecated
+N_0xc388a0f065f5bc34 = SetPlayerHealthRechargeLimit
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5DB660B38DD98A31)  
@@ -1572,6 +1624,9 @@ function SetPlayerHealthRechargeMultiplier(player, regenRate) end
 ---@param p1 boolean
 function SetPlayerHomingRocketDisabled(player, p1) end
 
+---@deprecated
+N_0xee4ebdd2593ba844 = SetPlayerHomingRocketDisabled
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x239528EACDC3E7DE)  
 ---Make the player impervious to all forms of damage.
@@ -1586,12 +1641,18 @@ function SetPlayerInvincible(player, bInvincible) end
 ---@param toggle boolean
 function SetPlayerInvincibleKeepRagdollEnabled(player, toggle) end
 
+---@deprecated
+N_0x6bc97f4f4bb3c04b = SetPlayerInvincibleKeepRagdollEnabled
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF300C7649724A0B)  
 ---This native does not have an official description.
 ---@param player integer
 ---@param toggle boolean
 function SetPlayerLeavePedBehind(player, toggle) end
+
+---@deprecated
+N_0xff300c7649724a0b = SetPlayerLeavePedBehind
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5C8B2F450EE4328E)  
@@ -1820,6 +1881,15 @@ function SetPlayerSprint(player, toggle) end
 function SetPlayerStealthPerceptionModifier(player, value) end
 
 ---**`PLAYER` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x5702B917B99DB1CD)  
+---This native does not have an official description.
+---@param targetLevel integer
+function SetPlayerTargetLevel(targetLevel) end
+
+---@deprecated
+N_0x5702b917b99db1cd = SetPlayerTargetLevel
+
+---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB1906895227793F3)  
 ---```
 ---Sets your targeting mode.
@@ -1830,12 +1900,6 @@ function SetPlayerStealthPerceptionModifier(player, value) end
 ---```
 ---@param targetMode integer
 function SetPlayerTargetingMode(targetMode) end
-
----**`PLAYER` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x5702B917B99DB1CD)  
----This native does not have an official description.
----@param targetLevel integer
-function SetPlayerTargetLevel(targetLevel) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0299FA38396A4940)  
@@ -1855,6 +1919,9 @@ function SetPlayerTeam(player, team) end
 ---@param percentage number
 ---@return any
 function SetPlayerUnderwaterTimeRemaining(player, percentage) end
+
+---@deprecated
+N_0xa0d3e4f7aafb7e78 = SetPlayerUnderwaterTimeRemaining
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA50E117CDDF82F0C)  
@@ -1885,10 +1952,10 @@ function SetPlayerVehicleDefenseModifier(player, modifier) end
 ---P2: Not set by any call  
 ---```
 ---@param player integer
----@param position vector3
 ---@param p2 boolean
 ---@param p3 boolean
-function SetPlayerWantedCentrePosition(player, position, p2, p3) end
+---@return vector3
+function SetPlayerWantedCentrePosition(player, p2, p3) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x39FF19C64EF7DA5B)  
@@ -1938,6 +2005,9 @@ function SetPlayerWeaponDefenseModifier(player, modifier) end
 ---@param modifier number
 function SetPlayerWeaponDefenseModifier_2(player, modifier) end
 
+---@deprecated
+N_0xbcfde9ede4cf27dc = SetPlayerWeaponDefenseModifier_2
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x32C62AA929C2DA6A)  
 ---```
@@ -1979,6 +2049,9 @@ function SetRunSprintMultiplierForPlayer(player, multiplier) end
 ---@param p1 integer
 function SetSpecialAbility(player, p1) end
 
+---@deprecated
+N_0xb214d570ead7f81a = SetSpecialAbility
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA49C426ED0CA4AB7)  
 ---This native does not have an official description.
@@ -2016,6 +2089,9 @@ function SetWantedLevelDifficulty(player, difficulty) end
 ---@param lossTime integer
 function SetWantedLevelHiddenEvasionTime(player, wantedLevel, lossTime) end
 
+---@deprecated
+N_0x49b856b1360c47c7 = SetWantedLevelHiddenEvasionTime
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x020E5F00CDA207BA)  
 ---This native does not have an official description.
@@ -2042,6 +2118,9 @@ function SimulatePlayerInputGait(player, amount, gaitType, rotationSpeed, p4, p5
 ---```
 ---@param player any
 function SpecialAbilityActivate(player) end
+
+---@deprecated
+N_0x821fdc827d6f4090 = SpecialAbilityActivate
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB7B0870EB531D08D)  
@@ -2124,6 +2203,9 @@ ResetSpecialAbilityControlsCinematic = SpecialAbilityChargeNormalized
 ---@param player integer
 function SpecialAbilityChargeOnMissionFailed(player) end
 
+---@deprecated
+N_0xc9a763d8fe87436a = SpecialAbilityChargeOnMissionFailed
+
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E7B9B683481687D)  
 ---```
@@ -2161,6 +2243,9 @@ function SpecialAbilityDeactivateFast(player) end
 ---```
 ---@param p0 any
 function SpecialAbilityDeplete(p0) end
+
+---@deprecated
+N_0x17f7471eaca78290 = SpecialAbilityDeplete
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1D506DBBBC51E64B)  
@@ -2254,6 +2339,8 @@ function StopPlayerTeleport() end
 function SuppressCrimeThisFrame(player, crimeType) end
 
 ---@deprecated
+N_0x9a987297ed8bd838 = SuppressCrimeThisFrame
+---@deprecated
 SwitchCrimeType = SuppressCrimeThisFrame
 
 ---**`PLAYER` `client`**  
@@ -2264,5 +2351,6 @@ SwitchCrimeType = SuppressCrimeThisFrame
 function UpdatePlayerTeleport(player) end
 
 ---@deprecated
+N_0xe23d5873c2394c61 = UpdatePlayerTeleport
+---@deprecated
 HasPlayerTeleportFinished = UpdatePlayerTeleport
-

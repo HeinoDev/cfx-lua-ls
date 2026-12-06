@@ -9,12 +9,16 @@
 ---@return boolean
 function DoesShopPedApparelHaveRestrictionTag(componentHash, restrictionTagHash, componentId) end
 
+---@deprecated
+N_0x341de7ed1d2a1bfd = DoesShopPedApparelHaveRestrictionTag
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x33468EDC08E371F6)  
 ---The Second item in the struct `*(Hash *)(outData + 1)` is the vehicle hash.
 ---@param dlcVehicleIndex integer
----@return boolean, any
-function GetDlcVehicleData(dlcVehicleIndex) end
+---@param outData? integer
+---@return boolean, integer
+function GetDlcVehicleData(dlcVehicleIndex, outData) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5549EE11FA22FCF2)  
@@ -24,6 +28,16 @@ function GetDlcVehicleData(dlcVehicleIndex) end
 function GetDlcVehicleFlags(dlcVehicleIndex) end
 
 ---**`FILES` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xC098810437312FFF)  
+---This native does not have an official description.
+---@param hash integer | string
+---@return integer
+function GetDlcVehicleModLockHash(hash) end
+
+---@deprecated
+N_0xc098810437312fff = GetDlcVehicleModLockHash
+
+---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xECC01B7C5763333C)  
 ---```
 ---dlcVehicleIndex is 0 to GET_NUM_DLC_VEHICLS()  
@@ -31,13 +45,6 @@ function GetDlcVehicleFlags(dlcVehicleIndex) end
 ---@param dlcVehicleIndex integer
 ---@return integer
 function GetDlcVehicleModel(dlcVehicleIndex) end
-
----**`FILES` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xC098810437312FFF)  
----This native does not have an official description.
----@param hash integer | string
----@return integer
-function GetDlcVehicleModLockHash(hash) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6CF598A2957C2BF8)  
@@ -63,8 +70,9 @@ function GetDlcVehicleModLockHash(hash) end
 ---```
 ---@param dlcWeaponIndex integer
 ---@param dlcWeapCompIndex integer
+---@param ComponentDataPtr? integer
 ---@return boolean, integer
-function GetDlcWeaponComponentData(dlcWeaponIndex, dlcWeapCompIndex) end
+function GetDlcWeaponComponentData(dlcWeaponIndex, dlcWeapCompIndex, ComponentDataPtr) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x31D5E073B6F93CDC)  
@@ -75,8 +83,9 @@ function GetDlcWeaponComponentData(dlcWeaponIndex, dlcWeapCompIndex) end
 ---```
 ---@param dlcWeaponIndex integer
 ---@param dlcWeapCompIndex integer
+---@param ComponentDataPtr? integer
 ---@return boolean, integer
-function GetDlcWeaponComponentDataSp(dlcWeaponIndex, dlcWeapCompIndex) end
+function GetDlcWeaponComponentDataSp(dlcWeaponIndex, dlcWeapCompIndex, ComponentDataPtr) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x79923CD21BECE14E)  
@@ -105,8 +114,9 @@ function GetDlcWeaponComponentDataSp(dlcWeaponIndex, dlcWeapCompIndex) end
 ---};  
 ---```
 ---@param dlcWeaponIndex integer
+---@param outData? integer
 ---@return boolean, integer
-function GetDlcWeaponData(dlcWeaponIndex) end
+function GetDlcWeaponData(dlcWeaponIndex, outData) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x310836EE7129BA33)  
@@ -116,8 +126,9 @@ function GetDlcWeaponData(dlcWeaponIndex) end
 ---NativeDB Introduced: v2060
 ---```
 ---@param dlcWeaponIndex integer
+---@param outData? integer
 ---@return boolean, integer
-function GetDlcWeaponDataSp(dlcWeaponIndex) end
+function GetDlcWeaponDataSp(dlcWeaponIndex, outData) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6C93ED8C2F74859B)  
@@ -134,6 +145,9 @@ function GetForcedComponent(componentHash, forcedComponentIndex) end
 ---@param forcedPropIndex integer
 ---@return integer, integer, integer
 function GetForcedProp(componentHash, forcedPropIndex) end
+
+---@deprecated
+N_0xe1ca84ebf72e691d = GetForcedProp
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0368B3A838070348)  
@@ -214,6 +228,8 @@ function GetNumDlcWeaponsSp() end
 function GetNumTattooShopDlcItems(character) end
 
 ---@deprecated
+N_0x278f76c3b0a8f109 = GetNumTattooShopDlcItems
+---@deprecated
 GetNumDecorations = GetNumTattooShopDlcItems
 
 ---**`FILES` `client`**  
@@ -237,12 +253,18 @@ GetNumForcedComponents = GetShopPedApparelForcedComponentCount
 ---@return integer
 function GetShopPedApparelForcedPropCount(componentHash) end
 
+---@deprecated
+N_0x017568a8182d98a6 = GetShopPedApparelForcedPropCount
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC17AD0E5752BECDA)  
 ---This native does not have an official description.
 ---@param componentHash integer | string
 ---@return integer
 function GetShopPedApparelVariantComponentCount(componentHash) end
+
+---@deprecated
+N_0xc17ad0e5752becda = GetShopPedApparelVariantComponentCount
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD40AAC51E8E4C663)  
@@ -251,29 +273,35 @@ function GetShopPedApparelVariantComponentCount(componentHash) end
 ---@return integer
 function GetShopPedApparelVariantPropCount(propHash) end
 
+---@deprecated
+N_0xd40aac51e8e4c663 = GetShopPedApparelVariantPropCount
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74C0E2A57EC66760)  
 ---```
 ---More info here: https://gist.github.com/root-cause/3b80234367b0c856d60bf5cb4b826f86
 ---```
 ---@param componentHash integer | string
----@return any
-function GetShopPedComponent(componentHash) end
+---@param outComponent? integer
+---@return integer
+function GetShopPedComponent(componentHash, outComponent) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB7952076E444979D)  
 ---This native does not have an official description.
 ---@param p0 any
----@return any
-function GetShopPedOutfit(p0) end
+---@param p1? integer
+---@return integer
+function GetShopPedOutfit(p0, p1) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x19F2A026EDF0013F)  
 ---This native does not have an official description.
 ---@param outfit integer | string
 ---@param slot integer
----@return boolean, any
-function GetShopPedOutfitComponentVariant(outfit, slot) end
+---@param outComponentVariant? integer
+---@return boolean, integer
+function GetShopPedOutfitComponentVariant(outfit, slot, outComponentVariant) end
 
 ---@deprecated
 GetPropFromOutfit = GetShopPedOutfitComponentVariant
@@ -285,27 +313,39 @@ GetPropFromOutfit = GetShopPedOutfitComponentVariant
 ---@return integer
 function GetShopPedOutfitLocate(p0) end
 
+---@deprecated
+N_0x073ca26b079f956e = GetShopPedOutfitLocate
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9F9C2E0FDE11CBB)  
 ---This native does not have an official description.
 ---@param outfitHash integer | string
 ---@param variantIndex integer
----@return boolean, any
-function GetShopPedOutfitPropVariant(outfitHash, variantIndex) end
+---@param outPropVariant? integer
+---@return boolean, integer
+function GetShopPedOutfitPropVariant(outfitHash, variantIndex, outPropVariant) end
+
+---@deprecated
+N_0xa9f9c2e0fde11cbb = GetShopPedOutfitPropVariant
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5D5CAFF661DDF6FC)  
 ---This native does not have an official description.
 ---@param componentHash integer | string
----@return any
-function GetShopPedProp(componentHash) end
+---@param outProp? integer
+---@return integer
+function GetShopPedProp(componentHash, outProp) end
+
+---@deprecated
+N_0x5d5caff661ddf6fc = GetShopPedProp
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x249E310B2D920699)  
 ---This native does not have an official description.
 ---@param componentId integer
+---@param outComponent? integer
 ---@return integer
-function GetShopPedQueryComponent(componentId) end
+function GetShopPedQueryComponent(componentId, outComponent) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D793F03A631FE56)  
@@ -318,15 +358,17 @@ function GetShopPedQueryComponent(componentId) end
 ---};  
 ---```
 ---@param outfitIndex integer
----@return any
-function GetShopPedQueryOutfit(outfitIndex) end
+---@param outfit? integer
+---@return integer
+function GetShopPedQueryOutfit(outfitIndex, outfit) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDE44A00999B2837D)  
 ---This native does not have an official description.
 ---@param componentId integer
----@return any
-function GetShopPedQueryProp(componentId) end
+---@param outProp? integer
+---@return integer
+function GetShopPedQueryProp(componentId, outProp) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF56381874F82086)  
@@ -370,9 +412,12 @@ function GetShopPedQueryProp(componentId) end
 ---```
 ---@param characterType integer
 ---@param decorationIndex integer
----@return boolean, any
-function GetTattooShopDlcItemData(characterType, decorationIndex) end
+---@param outComponent? integer
+---@return boolean, integer
+function GetTattooShopDlcItemData(characterType, decorationIndex, outComponent) end
 
+---@deprecated
+N_0xff56381874f82086 = GetTattooShopDlcItemData
 ---@deprecated
 GetTattooCollectionData = GetTattooShopDlcItemData
 
@@ -386,6 +431,9 @@ GetTattooCollectionData = GetTattooShopDlcItemData
 ---@param preset integer
 ---@return integer
 function GetTattooShopDlcItemIndex(character, collection, preset) end
+
+---@deprecated
+N_0x10144267dd22866c = GetTattooShopDlcItemIndex
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E11F282F11863B6)  
@@ -403,17 +451,22 @@ function GetVariantComponent(componentHash, variantComponentIndex) end
 ---@return integer, integer, integer
 function GetVariantProp(componentHash, variantPropIndex) end
 
+---@deprecated
+N_0xd81b7f27bc773e66 = GetVariantProp
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1E8C308FD312C036)  
 ---This native does not have an official description.
+---@param outComponent? integer
 ---@return integer
-function InitShopPedComponent() end
+function InitShopPedComponent(outComponent) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB0A2B758F7B850F)  
 ---This native does not have an official description.
+---@param outProp? integer
 ---@return integer
-function InitShopPedProp() end
+function InitShopPedProp(outProp) end
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4D7B033C3AA243C)  
@@ -433,6 +486,9 @@ IsDlcDataEmpty = IsContentItemLocked
 ---@param hash integer | string
 ---@return boolean
 function IsDlcVehicleMod(hash) end
+
+---@deprecated
+N_0x0564b9ff9631b82c = IsDlcVehicleMod
 
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6BEDF5769AC2DC07)  
@@ -481,6 +537,9 @@ function N_0x96e2929292a4db77(componentHash) end
 ---@return integer
 function SetupShopPedApparelQuery(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x50f457823ce6eb5f = SetupShopPedApparelQuery
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9BDF59818B1E38C1)  
 ---```
@@ -519,6 +578,9 @@ GetNumPropsFromOutfit = SetupShopPedApparelQueryTu
 ---@return integer
 function SetupShopPedOutfitQuery(character, p1) end
 
+---@deprecated
+N_0xf3fbe2d50a6a8c28 = SetupShopPedOutfitQuery
+
 ---**`FILES` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3C1978285B036B25)  
 ---```
@@ -531,4 +593,3 @@ function SetupShopPedOutfitQuery(character, p1) end
 ---```
 ---@param hash integer | string
 function UnloadContentChangeSetGroup(hash) end
-

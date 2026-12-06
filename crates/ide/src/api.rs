@@ -864,6 +864,22 @@ impl Builder<'_> {
                     }
                 }
             }
+            // `---@param` above `RegisterNetEvent('e', function(a) ... end)`:
+            // the doc block is the call's one function argument's (LuaLS).
+            CALL_STAT if n.first_token().is_some_and(|t| t.kind() == COMMENT) => {
+                let funcs: Vec<SyntaxNode> = n
+                    .first_child()
+                    .and_then(|c| c.children().find(|a| a.kind() == ARG_LIST))
+                    .map(|a| a.children().filter(|v| v.kind() == FUNCTION_EXPR).collect())
+                    .unwrap_or_default();
+                if let [v] = funcs.as_slice()
+                    && let Some(body) = v.children().find(|c| c.kind() == FUNC_BODY)
+                {
+                    let f = self.func(&body, false, v.text_range().start());
+                    let tags = self.stat_tags(n);
+                    self.func_tags(f, &tags);
+                }
+            }
             CALL_EXPR => self.call(n),
             _ => {}
         }

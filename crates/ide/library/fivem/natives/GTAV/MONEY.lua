@@ -11,6 +11,9 @@
 ---@return boolean
 function CanPayGoon() end
 
+---@deprecated
+N_0x9777734dad16992f = CanPayGoon
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE260E0BB9CD995AC)  
 ---```
@@ -19,6 +22,9 @@ function CanPayGoon() end
 ---@param amount integer
 ---@return boolean
 function DepositVc(amount) end
+
+---@deprecated
+N_0xe260e0bb9cd995ac = DepositVc
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x08E8EEADFD0DC4A0)  
@@ -536,6 +542,9 @@ function NetworkBuyBounty(amount, victim, p2, p3) end
 ---@param p4 boolean
 function NetworkBuyContraband(p0, p1, p2, p3, p4) end
 
+---@deprecated
+N_0x30fd873ece50e9f6 = NetworkBuyContraband
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A7B3952DD64D2B5)  
 ---```
@@ -549,6 +558,9 @@ function NetworkBuyContraband(p0, p1, p2, p3, p4) end
 ---@param p2 boolean
 ---@param p3 boolean
 function NetworkBuyFairgroundRide(amountSpent, p1, p2, p3) end
+
+---@deprecated
+N_0x8a7b3952dd64d2b5 = NetworkBuyFairgroundRide
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD9B067E55253E3DD)  
@@ -621,6 +633,9 @@ function NetworkBuySmokes(p0, p1, p2) end
 ---@return boolean
 function NetworkCanBet(amount) end
 
+---@deprecated
+N_0x3a54e33660ded67f = NetworkCanBet
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC62DD18375C99130)  
 ---```
@@ -646,6 +661,9 @@ function NetworkCanReceivePlayerCash(p0, p1, p2, p3) end
 ---@return boolean
 function NetworkCanShareJobCash() end
 
+---@deprecated
+N_0x1c2473301b1c66ba = NetworkCanShareJobCash
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAB3CAA6B422164DA)  
 ---```
@@ -658,6 +676,9 @@ function NetworkCanShareJobCash() end
 ---@param p4 any
 ---@return boolean
 function NetworkCanSpendMoney(p0, p1, p2, p3, p4) end
+
+---@deprecated
+N_0xab3caa6b422164da = NetworkCanSpendMoney
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7303E27CC6532080)  
@@ -673,8 +694,11 @@ function NetworkCanSpendMoney(p0, p1, p2, p3, p4) end
 ---@param p2 boolean
 ---@param p3 boolean
 ---@param p5 any
----@return boolean, any
+---@return boolean, integer
 function NetworkCanSpendMoney_2(p0, p1, p2, p3, p5) end
+
+---@deprecated
+N_0x7303e27cc6532080 = NetworkCanSpendMoney_2
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF62F6D9528358FE4)  
@@ -757,6 +781,9 @@ function NetworkCasinoSellChips(p0, p1) end
 ---@param characterSlot integer
 function NetworkClearCharacterWallet(characterSlot) end
 
+---@deprecated
+N_0xa921ded15fdf28f5 = NetworkClearCharacterWallet
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x18B7AE224B087E26)  
 ---```
@@ -788,6 +815,9 @@ function NetworkDeleteCharacter(characterSlot, p1, p2) end
 ---@param p2 any
 function NetworkEarnBoss(p0, p1, p2) end
 
+---@deprecated
+N_0x08b0ca7a6ab3ac32 = NetworkEarnBoss
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0CB1BE0633C024A8)  
 ---This native does not have an official description.
@@ -797,6 +827,9 @@ function NetworkEarnBoss(p0, p1, p2) end
 ---@param p3 any
 function NetworkEarnBossAgency(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x0cb1be0633c024a8 = NetworkEarnBossAgency
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF6B170F9A02E9E87)  
 ---```
@@ -804,6 +837,9 @@ function NetworkEarnBossAgency(p0, p1, p2, p3) end
 ---```
 ---@param p0 any
 function NetworkEarnBountyHunterReward(p0) end
+
+---@deprecated
+N_0xf6b170f9a02e9e87 = NetworkEarnBountyHunterReward
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x72E7C7B9615FA3C3)  
@@ -848,6 +884,9 @@ function NetworkEarnCollectableCompletedCollection(amount, p1) end
 ---@param p0 any
 function NetworkEarnFmbbWageBonus(p0) end
 
+---@deprecated
+N_0xfffba1b1f7c0b6f4 = NetworkEarnFmbbWageBonus
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x515B4A22E4D3C6D7)  
 ---```
@@ -857,6 +896,9 @@ function NetworkEarnFmbbWageBonus(p0) end
 ---@param p1 any
 function NetworkEarnFromAiTargetKill(p0, p1) end
 
+---@deprecated
+N_0x515b4a22e4d3c6d7 = NetworkEarnFromAiTargetKill
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB6DB092FBAE29E6)  
 ---```
@@ -864,8 +906,12 @@ function NetworkEarnFromAiTargetKill(p0, p1) end
 ---```
 ---@param p0 integer
 ---@param p1 string
----@return any
-function NetworkEarnFromAmbientJob(p0, p1) end
+---@param p2? integer
+---@return integer
+function NetworkEarnFromAmbientJob(p0, p1, p2) end
+
+---@deprecated
+N_0xfb6db092fbae29e6 = NetworkEarnFromAmbientJob
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F99F70C61F14619)  
@@ -905,6 +951,9 @@ function NetworkEarnFromArenaWar(amount, p1, p2, p3) end
 ---@param amount integer
 function NetworkEarnFromArmourTruck(amount) end
 
+---@deprecated
+N_0xf514621e8ea463d0 = NetworkEarnFromArmourTruck
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA700D8A9905F78A)  
 ---```
@@ -930,6 +979,9 @@ function NetworkEarnFromAssassinateTargetKilled_2(amount) end
 ---@param p1 any
 function NetworkEarnFromAutoshopBusiness(p0, p1) end
 
+---@deprecated
+N_0x36a7fd5a7194b03e = NetworkEarnFromAutoshopBusiness
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC66D1CF99ED7FE25)  
 ---```
@@ -937,6 +989,9 @@ function NetworkEarnFromAutoshopBusiness(p0, p1) end
 ---```
 ---@param p0 any
 function NetworkEarnFromAutoshopIncome(p0) end
+
+---@deprecated
+N_0xc66d1cf99ed7fe25 = NetworkEarnFromAutoshopIncome
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFDD8D2440DAF1590)  
@@ -962,6 +1017,8 @@ function NetworkEarnFromBbEventCargo(amount) end
 function NetworkEarnFromBendJob(amount, heistHash) end
 
 ---@deprecated
+N_0x61326ee6df15b0ca = NetworkEarnFromBendJob
+---@deprecated
 NetworkEarnFromMissionH = NetworkEarnFromBendJob
 
 ---**`MONEY` `client`**  
@@ -970,14 +1027,6 @@ NetworkEarnFromMissionH = NetworkEarnFromBendJob
 ---@param amount integer
 ---@param p1 string
 function NetworkEarnFromBetting(amount, p1) end
-
----**`MONEY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x71BEC32FA466E105)  
----```
----NativeDB Introduced: v2699
----```
----@param p0 any
-function NetworkEarnFromBikerIncome(p0) end
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2C5809EB9DF57257)  
@@ -989,11 +1038,19 @@ function NetworkEarnFromBikerIncome(p0) end
 function NetworkEarnFromBikeShopBusiness(p0, p1) end
 
 ---**`MONEY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x71BEC32FA466E105)  
+---```
+---NativeDB Introduced: v2699
+---```
+---@param p0 any
+function NetworkEarnFromBikerIncome(p0) end
+
+---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x131BB5DA15453ACF)  
 ---This native does not have an official description.
 ---@param amount integer
 ---@param p3 any
----@return integer, any
+---@return integer, integer
 function NetworkEarnFromBounty(amount, p3) end
 
 ---**`MONEY` `client`**  
@@ -1004,6 +1061,9 @@ function NetworkEarnFromBounty(amount, p3) end
 ---@param p0 any
 function NetworkEarnFromBusinessBattle(p0) end
 
+---@deprecated
+N_0x42fce14f50f27291 = NetworkEarnFromBusinessBattle
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0B39CF0D53F1C883)  
 ---```
@@ -1013,6 +1073,9 @@ function NetworkEarnFromBusinessBattle(p0) end
 ---@param p1 any
 ---@param p2 any
 function NetworkEarnFromBusinessHubSell(p0, p1, p2) end
+
+---@deprecated
+N_0x0b39cf0d53f1c883 = NetworkEarnFromBusinessHubSell
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x59498BC8B1C8B15C)  
@@ -1034,6 +1097,9 @@ function NetworkEarnFromBusinessHubSource(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkEarnFromBusinessProduct(amount, p1, p2, p3) end
 
+---@deprecated
+N_0x8586789730b10caf = NetworkEarnFromBusinessProduct
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBC6227792A188E2E)  
 ---```
@@ -1041,6 +1107,9 @@ function NetworkEarnFromBusinessProduct(amount, p1, p2, p3) end
 ---```
 ---@param p0 any
 function NetworkEarnFromCarclubMembership(p0) end
+
+---@deprecated
+N_0xbc6227792a188e2e = NetworkEarnFromCarclubMembership
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEFE9C9A1651B81E6)  
@@ -1088,8 +1157,11 @@ function NetworkEarnFromCasinoStoryMissionReward(amount) end
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p2 boolean
----@return any
+---@return integer
 function NetworkEarnFromChallengeWin(p0, p2) end
+
+---@deprecated
+N_0x2b171e6b2f64d8df = NetworkEarnFromChallengeWin
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA75EAC69F59E96E7)  
@@ -1098,6 +1170,9 @@ function NetworkEarnFromChallengeWin(p0, p2) end
 ---```
 ---@param p0 any
 function NetworkEarnFromClubManagementParticipation(p0) end
+
+---@deprecated
+N_0xa75eac69f59e96e7 = NetworkEarnFromClubManagementParticipation
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5517F90043466049)  
@@ -1131,11 +1206,17 @@ function NetworkEarnFromCompleteCollection(amount) end
 ---@param p1 any
 function NetworkEarnFromContraband(amount, p1) end
 
+---@deprecated
+N_0xeca658ce2a4e5a72 = NetworkEarnFromContraband
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB1CC1B9EC3007A2A)  
 ---This native does not have an official description.
 ---@param amount integer
 function NetworkEarnFromCrateDrop(amount) end
+
+---@deprecated
+N_0xb1cc1b9ec3007a2a = NetworkEarnFromCrateDrop
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA009A62990671D4)  
@@ -1146,6 +1227,9 @@ function NetworkEarnFromCrateDrop(amount) end
 ---@param p1 any
 ---@param p2 any
 function NetworkEarnFromCriminalMastermindBonus(p0, p1, p2) end
+
+---@deprecated
+N_0xd20d79671a598594 = NetworkEarnFromCriminalMastermindBonus
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5128DF14A5BB86FC)  
@@ -1164,6 +1248,8 @@ function NetworkEarnFromDailyObjectiveEvent(amount) end
 function NetworkEarnFromDailyObjectives(p0, p1, p2) end
 
 ---@deprecated
+N_0x6ea318c91c1a8786 = NetworkEarnFromDailyObjectives
+---@deprecated
 NetworkEarnFromDailyObjective = NetworkEarnFromDailyObjectives
 
 ---**`MONEY` `client`**  
@@ -1180,6 +1266,9 @@ function NetworkEarnFromDarChallenge(amount, p1) end
 ---This native does not have an official description.
 ---@param p0 any
 function NetworkEarnFromDestroyingContraband(p0) end
+
+---@deprecated
+N_0x84c0116d012e8fc2 = NetworkEarnFromDestroyingContraband
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x128A747F4A230952)  
@@ -1198,6 +1287,9 @@ function NetworkEarnFromDoomsdayFinaleBonus(amount, vehicleHash) end
 ---@param p0 any
 function NetworkEarnFromFmbbBossWork(p0) end
 
+---@deprecated
+N_0x1fda0aa679c9919b = NetworkEarnFromFmbbBossWork
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC5156361F26E2212)  
 ---```
@@ -1205,6 +1297,18 @@ function NetworkEarnFromFmbbBossWork(p0) end
 ---```
 ---@param p0 any
 function NetworkEarnFromFmbbPhonecallMission(p0) end
+
+---@deprecated
+N_0xc5156361f26e2212 = NetworkEarnFromFmbbPhonecallMission
+
+---**`MONEY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xA03D4ACE0A3284CE)  
+---This native does not have an official description.
+---@param amount integer
+function NetworkEarnFromGangPickup(amount) end
+
+---@deprecated
+N_0xa03d4ace0a3284ce = NetworkEarnFromGangPickup
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9A31475F530DFDA)  
@@ -1271,12 +1375,6 @@ function NetworkEarnFromGangopsWages(amount, p1) end
 function NetworkEarnFromGangopsWagesBonus(amount, p1) end
 
 ---**`MONEY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA03D4ACE0A3284CE)  
----This native does not have an official description.
----@param amount integer
-function NetworkEarnFromGangPickup(amount) end
-
----**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE8815FE993896AD3)  
 ---```
 ---NativeDB Introduced: v1493
@@ -1313,8 +1411,11 @@ function NetworkEarnFromJob(amount, p1) end
 ---NativeDB Introduced: v323
 ---```
 ---@param p0 any
----@return any, any
+---@return integer, integer
 function NetworkEarnFromJobBonus(p0) end
+
+---@deprecated
+N_0x6816fb4416760775 = NetworkEarnFromJobBonus
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDEBBF584665411D0)  
@@ -1331,6 +1432,9 @@ function NetworkEarnFromJobX2(amount, p1) end
 ---@param amount integer
 function NetworkEarnFromNotBadsport(amount) end
 
+---@deprecated
+N_0x4337511fa8221d36 = NetworkEarnFromNotBadsport
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F4D00167E41E0AD)  
 ---This native does not have an official description.
@@ -1345,6 +1449,9 @@ function NetworkEarnFromNotBadsport(amount) end
 ---@param p8 any
 function NetworkEarnFromPersonalVehicle(p0, p1, p2, p3, p4, p5, p6, p7, p8) end
 
+---@deprecated
+N_0x3f4d00167e41e0ad = NetworkEarnFromPersonalVehicle
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xED1517D3AF17C698)  
 ---This native does not have an official description.
@@ -1357,6 +1464,9 @@ function NetworkEarnFromPickup(amount) end
 ---@param amount integer
 ---@param p1 string
 function NetworkEarnFromPremiumJob(amount, p1) end
+
+---@deprecated
+N_0xc8407624cef2354b = NetworkEarnFromPremiumJob
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x849648349D77F5C5)  
@@ -1403,6 +1513,9 @@ function NetworkEarnFromSellBase(amount, baseNameHash) end
 ---@param amount integer
 ---@param bunkerHash integer | string
 function NetworkEarnFromSellBunker(amount, bunkerHash) end
+
+---@deprecated
+N_0x9251b6abf2d0a5b4 = NetworkEarnFromSellBunker
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8BCB27A057DF7B7F)  
@@ -1471,6 +1584,9 @@ function NetworkEarnFromTimeTrialWin(amount) end
 ---@param p2 any
 function NetworkEarnFromTunerAward(p0, p1, p2) end
 
+---@deprecated
+N_0xb846f547d3792df6 = NetworkEarnFromTunerAward
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBCB266247193AC61)  
 ---```
@@ -1483,6 +1599,9 @@ function NetworkEarnFromTunerAward(p0, p1, p2) end
 ---@param p4 any
 function NetworkEarnFromTunerFinale(p0, p1, p2, p3, p4) end
 
+---@deprecated
+N_0xbcb266247193ac61 = NetworkEarnFromTunerFinale
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC10322A8D3E061EE)  
 ---```
@@ -1491,6 +1610,9 @@ function NetworkEarnFromTunerFinale(p0, p1, p2, p3, p4) end
 ---@param p0 any
 ---@param p1 any
 function NetworkEarnFromUpgradeAutoshopLocation(p0, p1) end
+
+---@deprecated
+N_0xc10322a8d3e061ee = NetworkEarnFromUpgradeAutoshopLocation
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB539BD8A4C1EECF8)  
@@ -1514,6 +1636,9 @@ function NetworkEarnFromVehicle(p0, p1, p2, p3, p4, p5, p6, p7) end
 ---@param p1 any
 function NetworkEarnFromVehicleAutoshop(p0, p1) end
 
+---@deprecated
+N_0x533073e8a596008c = NetworkEarnFromVehicleAutoshop
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFE65AFE7308E32B2)  
 ---```
@@ -1522,6 +1647,9 @@ function NetworkEarnFromVehicleAutoshop(p0, p1) end
 ---@param p0 any
 function NetworkEarnFromVehicleAutoshopBonus(p0) end
 
+---@deprecated
+N_0xfe65afe7308e32b2 = NetworkEarnFromVehicleAutoshopBonus
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEDEAD9A91EC768B3)  
 ---This native does not have an official description.
@@ -1529,6 +1657,9 @@ function NetworkEarnFromVehicleAutoshopBonus(p0) end
 ---@param p1 any
 ---@param p2 any
 function NetworkEarnFromVehicleExport(amount, p1, p2) end
+
+---@deprecated
+N_0xedead9a91ec768b3 = NetworkEarnFromVehicleExport
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x35F8DA0E8A31EF1B)  
@@ -1554,6 +1685,9 @@ function NetworkEarnFromWagePaymentBonus(amount) end
 ---```
 function NetworkEarnFromWarehouse() end
 
+---@deprecated
+N_0x3e4adaff1830f146 = NetworkEarnFromWarehouse
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCDA1C62BE2777802)  
 ---This native does not have an official description.
@@ -1561,6 +1695,9 @@ function NetworkEarnFromWarehouse() end
 ---@param p1 any
 ---@param p2 any
 function NetworkEarnGoon(p0, p1, p2) end
+
+---@deprecated
+N_0xcda1c62be2777802 = NetworkEarnGoon
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD21D111C46BA9F15)  
@@ -1585,6 +1722,9 @@ function NetworkEarnIslandHeist(p0, p1, p2, p3, p4, p5) end
 ---@param p2 any
 function NetworkEarnJobBonusFirstTimeBonus(p0, p1, p2) end
 
+---@deprecated
+N_0x11b0a20c493f7e36 = NetworkEarnJobBonusFirstTimeBonus
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D4FDBB035229669)  
 ---```
@@ -1594,6 +1734,9 @@ function NetworkEarnJobBonusFirstTimeBonus(p0, p1, p2) end
 ---@param p1 any
 ---@param p2 any
 function NetworkEarnJobBonusHeistAward(p0, p1, p2) end
+
+---@deprecated
+N_0x9d4fdbb035229669 = NetworkEarnJobBonusHeistAward
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5D1E75F91C07DEE5)  
@@ -1656,6 +1799,8 @@ NetworkGetRemainingVcDailyTransfers_2 = NetworkGetRemainingTransferBalance
 function NetworkGetStringBankBalance() end
 
 ---@deprecated
+N_0xa6fa3979bed01b81 = NetworkGetStringBankBalance
+---@deprecated
 NetworkGetBankBalanceString = NetworkGetStringBankBalance
 
 ---**`MONEY` `client`**  
@@ -1681,11 +1826,17 @@ function NetworkGetStringWalletBalance(characterSlot) end
 ---@return integer
 function NetworkGetVcBalance() end
 
+---@deprecated
+N_0x5cbad97e059e1b94 = NetworkGetVcBalance
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x76EF28DA05EA395A)  
 ---This native does not have an official description.
 ---@return integer
 function NetworkGetVcBankBalance() end
+
+---@deprecated
+N_0x76ef28da05ea395a = NetworkGetVcBankBalance
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA31FD6A0865B6D14)  
@@ -1708,12 +1859,18 @@ function NetworkGetVcBankBalanceIsNotLessThan(amount) end
 ---@return boolean
 function NetworkGetVcBankWalletBalanceIsNotLessThan(amount, characterSlot) end
 
+---@deprecated
+N_0xdc18531d7019a535 = NetworkGetVcBankWalletBalanceIsNotLessThan
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA40F9C2623F6A8B5)  
 ---This native does not have an official description.
 ---@param characterSlot integer
 ---@return integer
 function NetworkGetVcWalletBalance(characterSlot) end
+
+---@deprecated
+N_0xa40f9c2623f6a8b5 = NetworkGetVcWalletBalance
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xED5AB8860415BABA)  
@@ -1731,8 +1888,9 @@ function NetworkGetVcWalletBalanceIsNotLessThan(amount, characterSlot) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB18DF9CB95E0105)  
 ---This native does not have an official description.
 ---@param amount integer
+---@param networkHandle? integer
 ---@return integer
-function NetworkGivePlayerJobshareCash(amount) end
+function NetworkGivePlayerJobshareCash(amount, networkHandle) end
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3DA5ECD1A56CBA6D)  
@@ -1741,11 +1899,17 @@ function NetworkGivePlayerJobshareCash(amount) end
 ---@param bank integer
 function NetworkInitializeCash(wallet, bank) end
 
+---@deprecated
+N_0x3da5ecd1a56cba6d = NetworkInitializeCash
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x821418C727FCACD7)  
 ---This native does not have an official description.
 ---@param characterSlot integer
 function NetworkManualDeleteCharacter(characterSlot) end
+
+---@deprecated
+N_0x821418c727fcacd7 = NetworkManualDeleteCharacter
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x81404F3DC124FE5B)  
@@ -1756,6 +1920,9 @@ function NetworkManualDeleteCharacter(characterSlot) end
 ---@return boolean
 function NetworkMoneyCanBet(amount, p1, p2) end
 
+---@deprecated
+N_0x81404f3dc124fe5b = NetworkMoneyCanBet
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5FD5ED82CBBE9989)  
 ---This native does not have an official description.
@@ -1763,6 +1930,9 @@ function NetworkMoneyCanBet(amount, p1, p2) end
 ---@param p1 boolean
 ---@param p2 boolean
 function NetworkPayEmployeeWage(p0, p1, p2) end
+
+---@deprecated
+N_0x5fd5ed82cbbe9989 = NetworkPayEmployeeWage
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9346E14F2AF74D46)  
@@ -1773,6 +1943,9 @@ function NetworkPayEmployeeWage(p0, p1, p2) end
 ---@param p3 boolean
 function NetworkPayMatchEntryFee(amount, matchId, p2, p3) end
 
+---@deprecated
+N_0x9346e14f2af74d46 = NetworkPayMatchEntryFee
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAFE08B35EC0C9EAE)  
 ---This native does not have an official description.
@@ -1781,12 +1954,16 @@ function NetworkPayMatchEntryFee(amount, matchId, p2, p3) end
 ---@param p2 boolean
 function NetworkPayUtilityBill(amount, p1, p2) end
 
+---@deprecated
+N_0xafe08b35ec0c9eae = NetworkPayUtilityBill
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x56A3B51944C50598)  
 ---This native does not have an official description.
 ---@param value integer
+---@param networkHandle? integer
 ---@return integer
-function NetworkReceivePlayerJobshareCash(value) end
+function NetworkReceivePlayerJobshareCash(value, networkHandle) end
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF9C812CD7C46E817)  
@@ -1829,6 +2006,9 @@ function NetworkReceivePlayerJobshareCash(value) end
 ---@param reason string
 ---@param unk boolean
 function NetworkRefundCash(index, context, reason, unk) end
+
+---@deprecated
+N_0xf9c812cd7c46e817 = NetworkRefundCash
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B882107C23A9022)  
@@ -1922,6 +2102,9 @@ function NetworkSpentArrestBail(p0, p1, p2) end
 ---@param p4 any
 function NetworkSpentAutoshopModifications(p0, p1, p2, p3, p4) end
 
+---@deprecated
+N_0x9bea350d7c48061b = NetworkSpentAutoshopModifications
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB40F96D6D252839B)  
 ---```
@@ -1933,23 +2116,8 @@ function NetworkSpentAutoshopModifications(p0, p1, p2, p3, p4) end
 ---@param p3 any
 function NetworkSpentAutoshopPropertyUtilityFee(p0, p1, p2, p3) end
 
----**`MONEY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x5D97630A8A0EF123)  
----This native does not have an official description.
----@param amount integer
----@param p1 boolean
----@param p2 boolean
-function NetworkSpentBallisticEquipment(amount, p1, p2) end
-
----**`MONEY` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xCA230C9682556CF1)  
----```
----NativeDB Introduced: v323
----```
----@param p0 integer
----@param p1 boolean
----@param p2 boolean
-function NetworkSpentBankInterest(p0, p1, p2) end
+---@deprecated
+N_0xb40f96d6d252839b = NetworkSpentAutoshopPropertyUtilityFee
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD7CCCBA28C4ECAF0)  
@@ -1960,6 +2128,30 @@ function NetworkSpentBankInterest(p0, p1, p2) end
 ---@param p3 any
 ---@param p4 any
 function NetworkSpentBaService(p0, p1, p2, p3, p4) end
+
+---@deprecated
+N_0xd7cccba28c4ecaf0 = NetworkSpentBaService
+
+---**`MONEY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x5D97630A8A0EF123)  
+---This native does not have an official description.
+---@param amount integer
+---@param p1 boolean
+---@param p2 boolean
+function NetworkSpentBallisticEquipment(amount, p1, p2) end
+
+---@deprecated
+N_0x5d97630a8a0ef123 = NetworkSpentBallisticEquipment
+
+---**`MONEY` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xCA230C9682556CF1)  
+---```
+---NativeDB Introduced: v323
+---```
+---@param p0 integer
+---@param p1 boolean
+---@param p2 boolean
+function NetworkSpentBankInterest(p0, p1, p2) end
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x54ABA22FA6371249)  
@@ -2008,6 +2200,9 @@ function NetworkSpentBoatPickup(p0, p1, p2) end
 ---@return boolean
 function NetworkSpentBoss() end
 
+---@deprecated
+N_0xffbe02cd385356bd = NetworkSpentBoss
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x29B260B84947DFCC)  
 ---This native does not have an official description.
@@ -2043,6 +2238,9 @@ function NetworkSpentBullShark(p0, p1, p2) end
 ---@param p3 any
 function NetworkSpentBusiness(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x0035bb914316f1e3 = NetworkSpentBusiness
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x40D5DA9550B7CB46)  
 ---```
@@ -2065,6 +2263,9 @@ function NetworkSpentBuyArena(amount, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentBuyAutoshop(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xeeb7e5d1feb20869 = NetworkSpentBuyAutoshop
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4EA3F425C7744D21)  
 ---```
@@ -2085,6 +2286,9 @@ function NetworkSpentBuyBase(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentBuyBunker(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x12d148d26538d0f9 = NetworkSpentBuyBunker
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x34A6FC4D06C4DA0F)  
 ---```
@@ -2093,8 +2297,9 @@ function NetworkSpentBuyBunker(p0, p1, p2, p3) end
 ---@param amount integer
 ---@param p1 boolean
 ---@param p2 boolean
----@return any
-function NetworkSpentBuyCasino(amount, p1, p2) end
+---@param data? integer
+---@return integer
+function NetworkSpentBuyCasino(amount, p1, p2, data) end
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA628A745E2275C5D)  
@@ -2140,13 +2345,16 @@ function NetworkSpentBuyTiltrotor(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentBuyTruck(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xac272c0ae01b4bd8 = NetworkSpentBuyTruck
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE1B13771A843C4F6)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p2 boolean
 ---@param p3 boolean
----@return any
+---@return integer
 function NetworkSpentBuyWantedlevel(p0, p2, p3) end
 
 ---**`MONEY` `client`**  
@@ -2155,7 +2363,7 @@ function NetworkSpentBuyWantedlevel(p0, p2, p3) end
 ---@param p0 any
 ---@param p2 boolean
 ---@param p3 boolean
----@return any
+---@return integer
 function NetworkSpentCallPlayer(p0, p2, p3) end
 
 ---**`MONEY` `client`**  
@@ -2169,6 +2377,9 @@ function NetworkSpentCallPlayer(p0, p2, p3) end
 ---@param p3 any
 function NetworkSpentCarclub(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x925227803a0eaa1b = NetworkSpentCarclub
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1464E17207CD36E2)  
 ---```
@@ -2181,6 +2392,9 @@ function NetworkSpentCarclub(p0, p1, p2, p3) end
 ---@param p4 any
 function NetworkSpentCarclubMembership(p0, p1, p2, p3, p4) end
 
+---@deprecated
+N_0x1464e17207cd36e2 = NetworkSpentCarclubMembership
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD1E46824E6FB92B5)  
 ---```
@@ -2191,6 +2405,9 @@ function NetworkSpentCarclubMembership(p0, p1, p2, p3, p4) end
 ---@param p2 any
 ---@param p3 any
 function NetworkSpentCarclubTakeover(p0, p1, p2, p3) end
+
+---@deprecated
+N_0xd1e46824e6fb92b5 = NetworkSpentCarclubTakeover
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x948705F6F9C50824)  
@@ -2322,6 +2539,9 @@ function NetworkSpentEmployAssassins(p0, p1, p2, p3) end
 ---@param p3 boolean
 function NetworkSpentFromBank(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xb9f7a469460e7a4a = NetworkSpentFromBank
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6A445B64ED7ABEB5)  
 ---This native does not have an official description.
@@ -2329,6 +2549,9 @@ function NetworkSpentFromBank(p0, p1, p2, p3) end
 ---@param p1 boolean
 ---@param p2 boolean
 function NetworkSpentFromRockstar(bank, p1, p2) end
+
+---@deprecated
+N_0x6a445b64ed7abeb5 = NetworkSpentFromRockstar
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x771ADB0E7635B7BF)  
@@ -2451,6 +2674,9 @@ function NetworkSpentHoldups(p0, p1, p2) end
 ---@param p3 any
 function NetworkSpentImAbility(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x93aa4165cb67e925 = NetworkSpentImAbility
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC1952F3773BA18FE)  
 ---This native does not have an official description.
@@ -2458,6 +2684,9 @@ function NetworkSpentImAbility(p0, p1, p2, p3) end
 ---@param p1 any
 ---@param p2 any
 function NetworkSpentImportExportRepair(p0, p1, p2) end
+
+---@deprecated
+N_0xc1952f3773ba18fe = NetworkSpentImportExportRepair
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEE99784E4467689C)  
@@ -2467,6 +2696,9 @@ function NetworkSpentImportExportRepair(p0, p1, p2) end
 ---@param p2 any
 ---@param p3 boolean
 function NetworkSpentInStripclub(p0, p1, p2, p3) end
+
+---@deprecated
+N_0xee99784e4467689c = NetworkSpentInStripclub
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE86689E5F82DE429)  
@@ -2499,6 +2731,9 @@ function NetworkSpentJobSkip(amount, matchId, p2, p3) end
 ---@param p3 any
 function NetworkSpentJukebox(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x5bcde0f640c773d2 = NetworkSpentJukebox
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE5F5A060439C2F5D)  
 ---```
@@ -2516,6 +2751,9 @@ function NetworkSpentMakeItRain(amount, p1, p2) end
 ---@param p1 boolean
 ---@param p2 boolean
 function NetworkSpentMoveYacht(amount, p1, p2) end
+
+---@deprecated
+N_0xe7df4e0545dfb56e = NetworkSpentMoveYacht
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD21B016E4289465)  
@@ -2548,6 +2786,9 @@ function NetworkSpentNightclubEntryFee(player, amount, p1, p2, p3) end
 ---@param p2 boolean
 function NetworkSpentNoCops(p0, p1, p2) end
 
+---@deprecated
+N_0xd5bb406f4e04019f = NetworkSpentNoCops
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE8B0B270B6E7C76E)  
 ---This native does not have an official description.
@@ -2556,6 +2797,9 @@ function NetworkSpentNoCops(p0, p1, p2) end
 ---@param p2 any
 ---@param p3 any
 function NetworkSpentOrderBodyguardVehicle(p0, p1, p2, p3) end
+
+---@deprecated
+N_0xe8b0b270b6e7c76e = NetworkSpentOrderBodyguardVehicle
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x05F04155A226FBBF)  
@@ -2566,6 +2810,9 @@ function NetworkSpentOrderBodyguardVehicle(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentOrderWarehouseVehicle(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x05f04155a226fbbf = NetworkSpentOrderWarehouseVehicle
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB49ECA122467D05F)  
 ---This native does not have an official description.
@@ -2574,6 +2821,9 @@ function NetworkSpentOrderWarehouseVehicle(p0, p1, p2, p3) end
 ---@param p2 any
 ---@param p3 any
 function NetworkSpentPaServiceDancer(p0, p1, p2, p3) end
+
+---@deprecated
+N_0xb49eca122467d05f = NetworkSpentPaServiceDancer
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0FE8E1FCD2B86B33)  
@@ -2584,6 +2834,9 @@ function NetworkSpentPaServiceDancer(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentPaServiceHeliPickup(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x0fe8e1fcd2b86b33 = NetworkSpentPaServiceHeliPickup
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDBC966A01C02BCA7)  
 ---This native does not have an official description.
@@ -2592,6 +2845,9 @@ function NetworkSpentPaServiceHeliPickup(p0, p1, p2, p3) end
 ---@param p2 any
 function NetworkSpentPayBoss(p0, p1, p2) end
 
+---@deprecated
+N_0xdbc966a01c02bca7 = NetworkSpentPayBoss
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x08A1B82B91900682)  
 ---This native does not have an official description.
@@ -2599,6 +2855,9 @@ function NetworkSpentPayBoss(p0, p1, p2) end
 ---@param p1 integer
 ---@param amount integer
 function NetworkSpentPayGoon(p0, p1, amount) end
+
+---@deprecated
+N_0x08a1b82b91900682 = NetworkSpentPayGoon
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9FF28D88C766E3E8)  
@@ -2627,6 +2886,9 @@ function NetworkSpentPayVehicleInsurancePremium(amount, vehicleModel, notBankrup
 ---@param p3 boolean
 function NetworkSpentPlayerHealthcare(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x7c99101f7fce2ee5 = NetworkSpentPlayerHealthcare
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB21B89501CFAC79E)  
 ---This native does not have an official description.
@@ -2654,6 +2916,9 @@ function NetworkSpentPurchaseHangar(p0, p1, p2, p3) end
 ---@param p2 boolean
 ---@param p3 boolean
 function NetworkSpentPurchaseWarehouse(amount, data, p2, p3) end
+
+---@deprecated
+N_0x33981d6804e62f49 = NetworkSpentPurchaseWarehouse
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE284D46FFDB82E36)  
@@ -2684,6 +2949,9 @@ function NetworkSpentRehireDj(amount, p1, p2, p3) end
 ---@param p2 any
 function NetworkSpentRenameOrganization(p0, p1, p2) end
 
+---@deprecated
+N_0xfc4ee00a7b3bfb76 = NetworkSpentRenameOrganization
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D26502BB97BFE62)  
 ---This native does not have an official description.
@@ -2691,6 +2959,9 @@ function NetworkSpentRenameOrganization(p0, p1, p2) end
 ---@param p1 boolean
 ---@param p2 boolean
 function NetworkSpentRequestHeist(p0, p1, p2) end
+
+---@deprecated
+N_0x9d26502bb97bfe62 = NetworkSpentRequestHeist
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8204DA7934DF3155)  
@@ -2700,6 +2971,9 @@ function NetworkSpentRequestHeist(p0, p1, p2) end
 ---@param p2 boolean
 function NetworkSpentRequestJob(p0, p1, p2) end
 
+---@deprecated
+N_0x8204da7934df3155 = NetworkSpentRequestJob
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x995A65F15F581359)  
 ---This native does not have an official description.
@@ -2707,6 +2981,9 @@ function NetworkSpentRequestJob(p0, p1, p2) end
 ---@param p1 boolean
 ---@param p2 boolean
 function NetworkSpentRobbedByMugger(amount, p1, p2) end
+
+---@deprecated
+N_0x995a65f15f581359 = NetworkSpentRobbedByMugger
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7E2F4E8F44CAF4E0)  
@@ -2780,6 +3057,9 @@ function NetworkSpentUpgradeArena(amount, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentUpgradeAutoshop(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xdd829aa198fdc46c = NetworkSpentUpgradeAutoshop
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3DD3F33A5D55EA6F)  
 ---```
@@ -2800,6 +3080,9 @@ function NetworkSpentUpgradeBase(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentUpgradeBunker(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x0c82d21a77c22d49 = NetworkSpentUpgradeBunker
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4740D62BC1B4EBEA)  
 ---```
@@ -2808,8 +3091,9 @@ function NetworkSpentUpgradeBunker(p0, p1, p2, p3) end
 ---@param amount integer
 ---@param p1 boolean
 ---@param p2 boolean
----@return any
-function NetworkSpentUpgradeCasino(amount, p1, p2) end
+---@param data? integer
+---@return integer
+function NetworkSpentUpgradeCasino(amount, p1, p2, data) end
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x615EB504B0788DAF)  
@@ -2833,6 +3117,9 @@ function NetworkSpentUpgradeHangar(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentUpgradeSub(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x89049a84065ce68e = NetworkSpentUpgradeSub
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x165E135D6DFA2907)  
 ---```
@@ -2853,6 +3140,9 @@ function NetworkSpentUpgradeTiltrotor(p0, p1, p2, p3) end
 ---@param p3 any
 function NetworkSpentUpgradeTruck(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x365e877c61d6988b = NetworkSpentUpgradeTruck
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA75CCF58A60A5FD1)  
 ---This native does not have an official description.
@@ -2867,6 +3157,9 @@ function NetworkSpentUpgradeTruck(p0, p1, p2, p3) end
 ---@param p8 any
 ---@param p9 any
 function NetworkSpentVehicleExportMods(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9) end
+
+---@deprecated
+N_0xa75ccf58a60a5fd1 = NetworkSpentVehicleExportMods
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02D24A35A9CC3503)  
@@ -2888,6 +3181,9 @@ function NetworkSpentVehicleRequested(p0, p1, p2, p3, p4) end
 ---@param p2 any
 function NetworkSpentVipUtilityCharges(p0, p1, p2) end
 
+---@deprecated
+N_0x5182a339a3474510 = NetworkSpentVipUtilityCharges
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD99DB210089617FE)  
 ---This native does not have an official description.
@@ -2896,12 +3192,18 @@ function NetworkSpentVipUtilityCharges(p0, p1, p2) end
 ---@param amount integer
 function NetworkSpentWager(p0, p1, amount) end
 
+---@deprecated
+N_0xd99db210089617fe = NetworkSpentWager
+
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x20194D48EAEC9A41)  
 ---This native does not have an official description.
 ---@param p2 string
 ---@return string, integer, integer
 function ProcessCashGift(p2) end
+
+---@deprecated
+N_0x20194d48eaec9a41 = ProcessCashGift
 
 ---**`MONEY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF70EFA14FE091429)  
@@ -2912,3 +3214,5 @@ function ProcessCashGift(p2) end
 ---@return integer
 function WithdrawVc(amount) end
 
+---@deprecated
+N_0xf70efa14fe091429 = WithdrawVc

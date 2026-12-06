@@ -54,6 +54,8 @@ SetPedDecoration = AddPedDecorationFromHashes
 function AddPedDecorationFromHashesInCorona(ped, collection, overlay) end
 
 ---@deprecated
+N_0x5619bfa07cfd7833 = AddPedDecorationFromHashesInCorona
+---@deprecated
 SetPedFacialDecoration = AddPedDecorationFromHashesInCorona
 
 ---**`PED` `client`**  
@@ -62,8 +64,9 @@ SetPedFacialDecoration = AddPedDecorationFromHashesInCorona
 ---Can't select void. This function returns nothing. The hash of the created relationship group is output in the second parameter.  
 ---```
 ---@param name string
+---@param groupHash? integer | string
 ---@return any, integer
-function AddRelationshipGroup(name) end
+function AddRelationshipGroup(name, groupHash) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B5C85C612E5256E)  
@@ -119,8 +122,12 @@ function ApplyPedBlood(ped, boneIndex, xRot, yRot, zRot, woundType) end
 ---@param p1 any
 ---@param p2 number
 ---@param p3 number
----@return any
-function ApplyPedBloodByZone(ped, p1, p2, p3) end
+---@param p4? integer
+---@return integer
+function ApplyPedBloodByZone(ped, p1, p2, p3, p4) end
+
+---@deprecated
+N_0x3311e47b91edcbbc = ApplyPedBloodByZone
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x816F6981C60BF53B)  
@@ -131,6 +138,9 @@ function ApplyPedBloodByZone(ped, p1, p2, p3) end
 ---@param p3 number
 ---@param p4 any
 function ApplyPedBloodDamageByZone(ped, p1, p2, p3, p4) end
+
+---@deprecated
+N_0x816f6981c60bf53b = ApplyPedBloodDamageByZone
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEF0D582CBF2D9B0F)  
@@ -149,6 +159,9 @@ function ApplyPedBloodDamageByZone(ped, p1, p2, p3, p4) end
 ---@param preAge number
 ---@param bloodName string
 function ApplyPedBloodSpecific(ped, component, u, v, rotation, scale, forcedFrame, preAge, bloodName) end
+
+---@deprecated
+N_0xef0d582cbf2d9b0f = ApplyPedBloodSpecific
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x397C38AA7B4A5F83)  
@@ -226,6 +239,9 @@ function AttachSynchronizedSceneToEntity(sceneID, entity, boneIndex) end
 ---@param toggle boolean
 function BlockPedDeadBodyShockingEvents(ped, toggle) end
 
+---@deprecated
+N_0xe43a13c9e4cccbcf = BlockPedDeadBodyShockingEvents
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEACEEDA81751915C)  
 ---This native does not have an official description.
@@ -285,6 +301,8 @@ function CanPedRagdoll(ped) end
 function CanPedSeeHatedPed(ped1, ped2) end
 
 ---@deprecated
+N_0x6cd5a433374d4cfb = CanPedSeeHatedPed
+---@deprecated
 CanPedSeePed = CanPedSeeHatedPed
 
 ---**`PED` `client`**  
@@ -299,6 +317,9 @@ function ClearAllPedProps(ped) end
 ---@param ped integer
 function ClearAllPedVehicleForcedSeatUsage(ped) end
 
+---@deprecated
+N_0xe6ca85e7259ce16b = ClearAllPedVehicleForcedSeatUsage
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x637822DC2AFEEBF8)  
 ---```
@@ -306,6 +327,9 @@ function ClearAllPedVehicleForcedSeatUsage(ped) end
 ---```
 ---@param ped integer
 function ClearFacialClipsetOverride(ped) end
+
+---@deprecated
+N_0x637822dc2afeebf8 = ClearFacialClipsetOverride
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x726256CC1EEB182F)  
@@ -343,6 +367,9 @@ function ClearPedBloodDamage(ped) end
 ---@param p1 integer
 function ClearPedBloodDamageByZone(ped, p1) end
 
+---@deprecated
+N_0x56e3b78c5408d9f4 = ClearPedBloodDamageByZone
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC79196DCB36F6121)  
 ---```
@@ -350,6 +377,9 @@ function ClearPedBloodDamageByZone(ped, p1) end
 ---```
 ---@param ped integer
 function ClearPedCoverClipsetOverride(ped) end
+
+---@deprecated
+N_0xc79196dcb36f6121 = ClearPedCoverClipsetOverride
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x523C79AEEFCC4A2A)  
@@ -361,6 +391,9 @@ function ClearPedCoverClipsetOverride(ped) end
 ---@param p1 integer
 ---@param p2 string
 function ClearPedDamageDecalByZone(ped, p1, p2) end
+
+---@deprecated
+N_0x523c79aeefcc4a2a = ClearPedDamageDecalByZone
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0E5173C163976E38)  
@@ -375,6 +408,8 @@ function ClearPedDecorations(ped) end
 function ClearPedDecorationsLeaveScars(ped) end
 
 ---@deprecated
+N_0xe3b27e70ceab9f0c = ClearPedDecorationsLeaveScars
+---@deprecated
 ClearPedFacialDecorations = ClearPedDecorationsLeaveScars
 
 ---**`PED` `client`**  
@@ -388,6 +423,9 @@ function ClearPedDriveByClipsetOverride(ped) end
 ---This native does not have an official description.
 ---@param ped integer
 function ClearPedEnvDirt(ped) end
+
+---@deprecated
+N_0x6585d955a68452a5 = ClearPedEnvDirt
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8EF6B7AC68E2F01B)  
@@ -406,6 +444,9 @@ function ClearPedNonCreationArea() end
 ---@param ped integer
 function ClearPedParachutePackVariation(ped) end
 
+---@deprecated
+N_0x1280804f7cfd2d6c = ClearPedParachutePackVariation
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0943E5B8E078E76E)  
 ---This native does not have an official description.
@@ -420,6 +461,8 @@ function ClearPedProp(ped, propId) end
 function ClearPedScubaGearVariation(ped) end
 
 ---@deprecated
+N_0xb50eb4ccb29704ac = ClearPedScubaGearVariation
+---@deprecated
 RemovePedScubaGearNow = ClearPedScubaGearVariation
 
 ---**`PED` `client`**  
@@ -427,6 +470,9 @@ RemovePedScubaGearNow = ClearPedScubaGearVariation
 ---This native does not have an official description.
 ---@param ped integer
 function ClearPedStoredHatProp(ped) end
+
+---@deprecated
+N_0x687c0b594907d2e8 = ClearPedStoredHatProp
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9C720776DAA43E7E)  
@@ -445,6 +491,8 @@ function ClearPedWetness(ped) end
 ---@param flags integer
 function ClearRagdollBlockingFlags(ped, flags) end
 
+---@deprecated
+N_0xd86d101fcfd00a4b = ClearRagdollBlockingFlags
 ---@deprecated
 ResetPedRagdollBlockingFlags = ClearRagdollBlockingFlags
 
@@ -492,6 +540,8 @@ function ClonePed(ped, isNetwork, bScriptHostPed, copyHeadBlendFlag) end
 function ClonePedEx(ped, heading, isNetwork, bScriptHostPed, p4) end
 
 ---@deprecated
+N_0x668fd40bcba5de48 = ClonePedEx
+---@deprecated
 ClonePed_2 = ClonePedEx
 
 ---**`PED` `client`**  
@@ -513,6 +563,9 @@ AssignPlayerToPed = ClonePedToTarget
 ---@param targetPed integer
 ---@param p2 any
 function ClonePedToTargetEx(ped, targetPed, p2) end
+
+---@deprecated
+N_0x148b08c2d2acb884 = ClonePedToTargetEx
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90370EBE0FEE1A3D)  
@@ -547,6 +600,8 @@ function CreateNmMessage(startImmediately, messageId) end
 ---@return integer
 function CreateParachuteBagObject(ped, p1, p2) end
 
+---@deprecated
+N_0x8c4f3bf23b6237db = CreateParachuteBagObject
 ---@deprecated
 CreateParachuteObject = CreateParachuteBagObject
 
@@ -632,12 +687,16 @@ function CreateSynchronizedScene(x, y, z, roll, pitch, yaw, p6) end
 ---@return integer
 function CreateSynchronizedScene_2(x, y, z, radius, object) end
 
+---@deprecated
+N_0x62ec273d00187dca = CreateSynchronizedScene_2
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9614299DCB53E54B)  
 ---```
 ---Deletes the specified ped, then sets the handle pointed to by the pointer to NULL.  
 ---```
----@param ped integer
+---@param ped? integer
+---@return integer
 function DeletePed(ped) end
 
 ---**`PED` `client`**  
@@ -652,11 +711,17 @@ function DetachSynchronizedScene(sceneID) end
 ---@param ped integer
 function DisableHeadBlendPaletteColor(ped) end
 
+---@deprecated
+N_0xa21c118553bbdf02 = DisableHeadBlendPaletteColor
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x600048C60D5C2C51)  
 ---This native does not have an official description.
 ---@param ped integer
 function DisablePedHeatscaleOverride(ped) end
+
+---@deprecated
+N_0x600048c60d5c2c51 = DisablePedHeatscaleOverride
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7C6B0C22F9F40BBE)  
@@ -672,6 +737,9 @@ function DoesGroupExist(groupId) end
 ---@return boolean
 function DoesRelationshipGroupExist(groupHash) end
 
+---@deprecated
+N_0xcc6e3b6bb69501f1 = DoesRelationshipGroupExist
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A24B067D175A7BD)  
 ---This native does not have an official description.
@@ -684,11 +752,17 @@ function DoesRelationshipGroupExist(groupHash) end
 ---@return boolean
 function DoesScenarioBlockingAreaExist(x1, y1, z1, x2, y2, z2) end
 
+---@deprecated
+N_0x8a24b067d175a7bd = DoesScenarioBlockingAreaExist
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAFF4710E2A0A6C12)  
 ---This native does not have an official description.
 ---@param ped integer
 function DropAmbientProp(ped) end
+
+---@deprecated
+N_0xaff4710e2a0a6c12 = DropAmbientProp
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D05CED3A38D0F3A)  
@@ -709,6 +783,9 @@ function ExplodePedHead(ped, weaponHash) end
 ---@param ped integer
 function FinalizeHeadBlend(ped) end
 
+---@deprecated
+N_0x4668d80430d6c299 = FinalizeHeadBlend
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2208438012482A1A)  
 ---Forces an instant ped AI and Animation update. Use this if your transitions between animations (especially secondary upper body animations) are janky or not smooth.
@@ -717,6 +794,9 @@ function FinalizeHeadBlend(ped) end
 ---@param forceAiPreCameraUpdate boolean
 ---@param forceZeroTimestep boolean
 function ForcePedAiAndAnimationUpdate(ped, forceAiPreCameraUpdate, forceZeroTimestep) end
+
+---@deprecated
+N_0x2208438012482a1a = ForcePedAiAndAnimationUpdate
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF28965D04F570DCA)  
@@ -768,6 +848,9 @@ function ForcePedToOpenParachute(ped) end
 ---This native does not have an official description.
 ---@param ped integer
 function FreezePedCameraRotation(ped) end
+
+---@deprecated
+N_0xff287323b0e2c69a = FreezePedCameraRotation
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBE22B26DD764C040)  
@@ -896,7 +979,7 @@ function GetDeadPedPickupCoords(ped, p1, p2) end
 ---p1 may be a BOOL representing whether or not the group even exists  
 ---```
 ---@param groupID integer
----@return any, integer
+---@return integer, integer
 function GetGroupSize(groupID) end
 
 ---**`PED` `client`**  
@@ -928,6 +1011,23 @@ function GetMeleeTargetForPed(ped) end
 ---@param ped integer
 ---@return integer
 function GetMount(ped) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xE5C0CF872C2AD150)  
+---```
+---Used for freemode (online) characters.  
+---```
+---@return integer
+function GetNumHairColors() end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xD1F7CA1535D22818)  
+---This native does not have an official description.
+---@return integer
+function GetNumMakeupColors() end
+
+---@deprecated
+N_0xd1f7ca1535d22818 = GetNumMakeupColors
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x27561561732A7842)  
@@ -964,20 +1064,6 @@ function GetNumberOfPedPropTextureVariations(ped, propId, drawableId) end
 ---@param drawableId integer
 ---@return integer
 function GetNumberOfPedTextureVariations(ped, componentId, drawableId) end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xE5C0CF872C2AD150)  
----```
----Used for freemode (online) characters.  
----```
----@return integer
-function GetNumHairColors() end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xD1F7CA1535D22818)  
----This native does not have an official description.
----@return integer
-function GetNumMakeupColors() end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x37F4AD56ECBC0CD6)  
@@ -1458,12 +1544,8 @@ function GetPedConfigFlag(ped, flagId, p2) end
 ---@return boolean, number, number
 function GetPedCurrentMovementSpeed(ped) end
 
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x71EAB450D86954A1)  
----This native does not have an official description.
----@param ped integer
----@return integer
-function GetPedDecorationsState(ped) end
+---@deprecated
+N_0xf60165e1d2c5370b = GetPedCurrentMovementSpeed
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9FD452BFBE7A7A8B)  
@@ -1487,6 +1569,16 @@ function GetPedDecorationZoneFromHashes(collection, overlay) end
 
 ---@deprecated
 GetTattooZone = GetPedDecorationZoneFromHashes
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x71EAB450D86954A1)  
+---This native does not have an official description.
+---@param ped integer
+---@return integer
+function GetPedDecorationsState(ped) end
+
+---@deprecated
+N_0x71eab450d86954a1 = GetPedDecorationsState
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3C06B8786DD94CD1)  
@@ -1535,6 +1627,8 @@ function GetPedDrawableVariation(ped, componentId) end
 function GetPedEmissiveIntensity(ped) end
 
 ---@deprecated
+N_0x1461b28a06717d68 = GetPedEmissiveIntensity
+---@deprecated
 GetPedIlluminatedClothingGlowIntensity = GetPedEmissiveIntensity
 
 ---**`PED` `client`**  
@@ -1551,8 +1645,9 @@ function GetPedEnveffScale(ped) end
 ---```
 ---@param ped integer
 ---@param eventType integer
----@return boolean, any
-function GetPedEventData(ped, eventType) end
+---@param outData? integer
+---@return boolean, integer
+function GetPedEventData(ped, eventType, outData) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE0AF41401ADF87E3)  
@@ -1572,6 +1667,9 @@ function GetPedExtractedDisplacement(ped, worldSpace) end
 ---@param ped integer
 ---@return integer
 function GetPedEyeColor(ped) end
+
+---@deprecated
+N_0x76bba2cee66d47e9 = GetPedEyeColor
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF162E133B4E7A675)  
@@ -1595,6 +1693,8 @@ function GetPedGroupIndex(ped) end
 function GetPedHairRgbColor(hairColorIndex) end
 
 ---@deprecated
+N_0x4852fc386e2e1bb5 = GetPedHairRgbColor
+---@deprecated
 GetHairRgbColor = GetPedHairRgbColor
 
 ---**`PED` `client`**  
@@ -1610,8 +1710,9 @@ GetHairRgbColor = GetPedHairRgbColor
 ---} headBlendData;  
 ---```
 ---@param ped integer
----@return boolean, any
-function GetPedHeadBlendData(ped) end
+---@param headBlendData? integer
+---@return boolean, integer
+function GetPedHeadBlendData(ped, headBlendData) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x68D353AB88B97E0C)  
@@ -1662,20 +1763,14 @@ GetNumHeadOverlayValues = GetPedHeadOverlayNum
 function GetPedHeadOverlayValue(ped, overlayID) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDB4EACD4AD0A5D6B)  
----```
----gtaforums.com/topic/885580-ped-headshotmugshot-txd/  
----```
----@param id integer
----@return string
-function GetPedheadshotTxdString(id) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x451294E859ECC018)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@return integer
 function GetPedHelmetStoredHatPropIndex(ped) end
+
+---@deprecated
+N_0x451294e859ecc018 = GetPedHelmetStoredHatPropIndex
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D728C1E12BF5518)  
@@ -1684,12 +1779,16 @@ function GetPedHelmetStoredHatPropIndex(ped) end
 ---@return integer
 function GetPedHelmetStoredHatTexIndex(ped) end
 
+---@deprecated
+N_0x9d728c1e12bf5518 = GetPedHelmetStoredHatTexIndex
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD75960F6BD9EA49C)  
 ---This native does not have an official description.
 ---@param ped integer
+---@param outBone? integer
 ---@return boolean, integer
-function GetPedLastDamageBone(ped) end
+function GetPedLastDamageBone(ped, outBone) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x013E5CFC38CD5387)  
@@ -1703,6 +1802,8 @@ function GetPedLastDamageBone(ped) end
 ---@return integer, integer, integer
 function GetPedMakeupRgbColor(makeupColorIndex) end
 
+---@deprecated
+N_0x013e5cfc38cd5387 = GetPedMakeupRgbColor
 ---@deprecated
 GetMakeupRgbColor = GetPedMakeupRgbColor
 
@@ -1760,8 +1861,9 @@ function GetPedNearbyPeds(ped, ignore) end
 ---pastebin.com/SsFej963  
 ---```
 ---@param ped integer
+---@param sizeAndVehs? integer
 ---@return integer, integer
-function GetPedNearbyVehicles(ped) end
+function GetPedNearbyVehicles(ped, sizeAndVehs) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE3DD5F2A84B42281)  
@@ -1803,8 +1905,9 @@ function GetPedParachuteState(ped) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEAF5F7E5AE7C6C9D)  
 ---This native does not have an official description.
 ---@param ped integer
+---@param outTintIndex? integer
 ---@return integer
-function GetPedParachuteTintIndex(ped) end
+function GetPedParachuteTintIndex(ped, outTintIndex) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x898CC20EA75BACD8)  
@@ -1853,13 +1956,6 @@ function GetPedRelationshipGroupHash(ped) end
 function GetPedResetFlag(ped, flagId) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x9B128DC36C1E04CF)  
----This native does not have an official description.
----@param ped integer
----@return integer
-function GetPedsJacker(ped) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x93C8B64DEB84728C)  
 ---```
 ---Returns the Entity (Ped, Vehicle, or ?Object?) that killed the 'ped'  
@@ -1891,6 +1987,9 @@ function GetPedStealthMovement(ped) end
 ---@return integer
 function GetPedTaskCombatTarget(ped, p1) end
 
+---@deprecated
+N_0x32c27a11307b01cc = GetPedTaskCombatTarget
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x04A355E041E004E6)  
 ---This native does not have an official description.
@@ -1905,6 +2004,9 @@ function GetPedTextureVariation(ped, componentId) end
 ---@param ped integer
 ---@return integer
 function GetPedTimeOfDeath(ped) end
+
+---@deprecated
+N_0x1e98817b311ae98a = GetPedTimeOfDeath
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF059E1E4C01E63C)  
@@ -1957,6 +2059,22 @@ function GetPedType(ped) end
 ---@param ped integer
 ---@return number
 function GetPedVisualFieldCenterAngle(ped) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xDB4EACD4AD0A5D6B)  
+---```
+---gtaforums.com/topic/885580-ped-headshotmugshot-txd/  
+---```
+---@param id integer
+---@return string
+function GetPedheadshotTxdString(id) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x9B128DC36C1E04CF)  
+---This native does not have an official description.
+---@param ped integer
+---@return integer
+function GetPedsJacker(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6A3975DEA89F9A17)  
@@ -2064,6 +2182,9 @@ function GetSynchronizedSceneRate(sceneID) end
 ---@return integer
 function GetTimeOfLastPedWeaponDamage(ped, weaponHash) end
 
+---@deprecated
+N_0x36b77bb84687c318 = GetTimeOfLastPedWeaponDamage
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF92691AED837A5FC)  
 ---This native does not have an official description.
@@ -2078,7 +2199,7 @@ SetExclusivePhoneRelationships = GetVehiclePedIsEntering
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A9112A0FE9A4713)  
 ---Retrieves the vehicle the specified ped is currently in, or the last vehicle they were in.
 ---@param ped integer
----@param lastVehicle? boolean [default: false]
+---@param lastVehicle boolean
 ---@return integer
 function GetVehiclePedIsIn(ped, lastVehicle) end
 
@@ -2170,23 +2291,14 @@ function HasActionModeAssetLoaded(asset) end
 function HasPedHeadBlendFinished(ped) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x876928DDDFCCC9CD)  
----This native does not have an official description.
----@return boolean
-function HasPedheadshotImgUploadFailed() end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xE8A169E666CBC541)  
----This native does not have an official description.
----@return boolean
-function HasPedheadshotImgUploadSucceeded() end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x784002A632822099)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@return boolean
 function HasPedPreloadPropDataFinished(ped) end
+
+---@deprecated
+N_0x784002a632822099 = HasPedPreloadPropDataFinished
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x66680A92700F43DF)  
@@ -2195,6 +2307,9 @@ function HasPedPreloadPropDataFinished(ped) end
 ---@return boolean
 function HasPedPreloadVariationDataFinished(ped) end
 
+---@deprecated
+N_0x66680a92700f43df = HasPedPreloadVariationDataFinished
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8507BCB710FA6DC0)  
 ---This native does not have an official description.
@@ -2202,6 +2317,24 @@ function HasPedPreloadVariationDataFinished(ped) end
 ---@param eventId integer
 ---@return boolean
 function HasPedReceivedEvent(ped, eventId) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x876928DDDFCCC9CD)  
+---This native does not have an official description.
+---@return boolean
+function HasPedheadshotImgUploadFailed() end
+
+---@deprecated
+N_0x876928dddfccc9cd = HasPedheadshotImgUploadFailed
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xE8A169E666CBC541)  
+---This native does not have an official description.
+---@return boolean
+function HasPedheadshotImgUploadSucceeded() end
+
+---@deprecated
+N_0xe8a169e666cbc541 = HasPedheadshotImgUploadSucceeded
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE977FC5B08AF3441)  
@@ -2218,6 +2351,8 @@ function HasStealthModeAssetLoaded(asset) end
 function HaveAllStreamingRequestsCompleted(ped) end
 
 ---@deprecated
+N_0x7350823473013c02 = HaveAllStreamingRequestsCompleted
+---@deprecated
 HasStreamedPedAssetsLoaded = HaveAllStreamingRequestsCompleted
 
 ---**`PED` `client`**  
@@ -2228,10 +2363,16 @@ HasStreamedPedAssetsLoaded = HaveAllStreamingRequestsCompleted
 ---@param p2 boolean
 function HidePedBloodDamageByZone(ped, p1, p2) end
 
+---@deprecated
+N_0x62ab793144de75dc = HidePedBloodDamageByZone
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4759CC730F947C81)  
 ---This native does not have an official description.
 function InstantlyFillPedPopulation() end
+
+---@deprecated
+N_0x4759cc730f947c81 = InstantlyFillPedPopulation
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x68772DB2B2526F9F)  
@@ -2243,6 +2384,9 @@ function InstantlyFillPedPopulation() end
 ---@param radius number
 ---@return boolean
 function IsAnyHostilePedNearPoint(ped, x, y, z, radius) end
+
+---@deprecated
+N_0x68772db2b2526f9f = IsAnyHostilePedNearPoint
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x083961498679DC9F)  
@@ -2290,13 +2434,6 @@ function IsConversationPedDead(ped) end
 function IsCopPedInArea_3d(x1, y1, z1, x2, y2, z2) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x3998B1276A3300E5)  
----This native does not have an official description.
----@param ped integer
----@return boolean
-function IsPedAimingFromCover(ped) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x12534C348C6CB68B)  
 ---```
 ---Returns true if the given ped has a valid pointer to CPlayerInfo in its CPed class. That's all.
@@ -2304,6 +2441,13 @@ function IsPedAimingFromCover(ped) end
 ---@param ped integer
 ---@return boolean
 function IsPedAPlayer(ped) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x3998B1276A3300E5)  
+---This native does not have an official description.
+---@param ped integer
+---@return boolean
+function IsPedAimingFromCover(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A497FE2DF198913)  
@@ -2336,12 +2480,18 @@ function IsPedBeingStunned(ped, p1) end
 ---@return boolean
 function IsPedBlushColorValid(colorID) end
 
+---@deprecated
+N_0x604e810189ee3a59 = IsPedBlushColorValid
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF41B5D290C99A3D6)  
 ---This native does not have an official description.
 ---@param colorId integer
 ---@return boolean
 function IsPedBlushColorValid_2(colorId) end
+
+---@deprecated
+N_0xf41b5d290c99a3d6 = IsPedBlushColorValid_2
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x09E7ECA981D9B210)  
@@ -2351,6 +2501,9 @@ function IsPedBlushColorValid_2(colorId) end
 ---@param colorID integer
 ---@return boolean
 function IsPedBodyBlemishValid(colorID) end
+
+---@deprecated
+N_0x09e7eca981d9b210 = IsPedBodyBlemishValid
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x53E8CB4F48BFE623)  
@@ -2389,6 +2542,9 @@ function IsPedDeadOrDying(ped, checkMeleeDeathFlags) end
 ---@return boolean
 function IsPedDefensiveAreaActive(ped, p1) end
 
+---@deprecated
+N_0xba63d9fe45412247 = IsPedDefensiveAreaActive
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5527B8246FEF9B11)  
 ---This native does not have an official description.
@@ -2402,6 +2558,9 @@ function IsPedDiving(ped) end
 ---@param ped integer
 ---@return boolean
 function IsPedDoingBeastJump(ped) end
+
+---@deprecated
+N_0x451d05012ccec234 = IsPedDoingBeastJump
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB2C086CC1BF8F2BF)  
@@ -2426,8 +2585,9 @@ function IsPedDucking(ped) end
 ---        if (ENTITY::IS_ENTITY_A_VEHICLE(num3) != 0)
 ---```
 ---@param ped integer
+---@param evadingEntity? integer
 ---@return boolean, integer
-function IsPedEvasiveDiving(ped) end
+function IsPedEvasiveDiving(ped, evadingEntity) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD71649DB0A545AA3)  
@@ -2493,12 +2653,18 @@ function IsPedGroupMember(ped, groupId) end
 ---@return boolean
 function IsPedHairColorValid(colorID) end
 
+---@deprecated
+N_0xe0d36e5d9e99cc21 = IsPedHairColorValid
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xED6D8E27A43B8CDE)  
 ---This native does not have an official description.
 ---@param colorId integer
 ---@return boolean
 function IsPedHairColorValid_2(colorId) end
+
+---@deprecated
+N_0xed6d8e27a43b8cde = IsPedHairColorValid_2
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1C86D8AEF8254B78)  
@@ -2518,29 +2684,8 @@ function IsPedHangingOnToVehicle(ped) end
 ---@return boolean
 function IsPedHeadingTowardsPosition(ped, x, y, z, p4) end
 
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xEBB376779A760AA8)  
----This native does not have an official description.
----@return boolean
-function IsPedheadshotImgUploadAvailable() end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x7085228842B13A67)  
----```
----gtaforums.com/topic/885580-ped-headshotmugshot-txd/  
----```
----@param id integer
----@return boolean
-function IsPedheadshotReady(id) end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA0A9668F158129A2)  
----```
----gtaforums.com/topic/885580-ped-headshotmugshot-txd/  
----```
----@param id integer
----@return boolean
-function IsPedheadshotValid(id) end
+---@deprecated
+N_0xfcf37a457cb96dc0 = IsPedHeadingTowardsPosition
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x813A0A7C9D2E831F)  
@@ -2564,6 +2709,9 @@ function IsPedHeadtrackingPed(ped1, ped2) end
 ---@param ped integer
 ---@return boolean
 function IsPedHelmetUnk(ped) end
+
+---@deprecated
+N_0xb9496ce47546db2c = IsPedHelmetUnk
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB980061DA992779D)  
@@ -2637,7 +2785,7 @@ function IsPedInAnyTrain(ped) end
 ---Returns whether the specified ped is in any vehicle. If `atGetIn` is set to true, also returns true if the ped is
 ---currently in the process of entering a vehicle (a specific stage check for `CTaskEnterVehicle`).
 ---@param ped integer
----@param atGetIn? boolean [default: false]
+---@param atGetIn boolean
 ---@return boolean
 function IsPedInAnyVehicle(ped, atGetIn) end
 
@@ -2688,23 +2836,9 @@ function IsPedInGroup(ped) end
 function IsPedInHighCover(ped) end
 
 ---@deprecated
+N_0x6a03bf943d767c93 = IsPedInHighCover
+---@deprecated
 IsPedStandingInCover = IsPedInHighCover
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x84A2DD9AC37C35C1)  
----Indicates whether this ped's health is below its injured threshold.
----The default threshold is 100, these are stored in the `pedhealth.meta` file located in `common:\data\`
----
----### Below are some of the values
----
----| InjuredHealthThreshold | Name      |
----|------------------------|-----------|
----| 100.000000             | Strong    |
----| 100.000000             | Average   |
----| 100.000000             | Weak      |
----@param ped integer
----@return boolean
-function IsPedInjured(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E209B2C1EAD5159)  
@@ -2760,6 +2894,22 @@ function IsPedInSphereAreaOfAnyEnemyPeds(ped, x, y, z, range) end
 function IsPedInVehicle(ped, vehicle, atGetIn) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x84A2DD9AC37C35C1)  
+---Indicates whether this ped's health is below its injured threshold.
+---The default threshold is 100, these are stored in the `pedhealth.meta` file located in `common:\data\`
+---
+---### Below are some of the values
+---
+---| InjuredHealthThreshold | Name      |
+---|------------------------|-----------|
+---| 100.000000             | Strong    |
+---| 100.000000             | Average   |
+---| 100.000000             | Weak      |
+---@param ped integer
+---@return boolean
+function IsPedInjured(ped) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4AE4FF911DFB61DA)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -2787,12 +2937,18 @@ function IsPedJumpingOutOfVehicle(ped) end
 ---@return boolean
 function IsPedLipstickColorValid(colorID) end
 
+---@deprecated
+N_0x0525a2c2562f3cd4 = IsPedLipstickColorValid
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3E802F11FBE27674)  
 ---This native does not have an official description.
 ---@param colorId integer
 ---@return boolean
 function IsPedLipstickColorValid_2(colorId) end
+
+---@deprecated
+N_0x3e802f11fbe27674 = IsPedLipstickColorValid_2
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D9F5FAA7488BA46)  
@@ -2864,6 +3020,9 @@ function IsPedOnVehicle(ped) end
 ---@return boolean
 function IsPedOpeningADoor(ped) end
 
+---@deprecated
+N_0x26af0e8e30bd2a2c = IsPedOpeningADoor
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEBD0EDBA5BE957CF)  
 ---This native does not have an official description.
@@ -2871,12 +3030,18 @@ function IsPedOpeningADoor(ped) end
 ---@return boolean
 function IsPedPerformingDependentComboLimit(ped) end
 
+---@deprecated
+N_0xebd0edba5be957cf = IsPedPerformingDependentComboLimit
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDCCA191DF9980FD7)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@return boolean
 function IsPedPerformingMeleeAction(ped) end
+
+---@deprecated
+N_0xdcca191df9980fd7 = IsPedPerformingMeleeAction
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFD4CCDBCC59941B7)  
@@ -2932,6 +3097,9 @@ function IsPedRespondingToEvent(ped, event) end
 ---@return boolean
 function IsPedRunningMeleeTask(ped) end
 
+---@deprecated
+N_0xd1871251f3b5acd7 = IsPedRunningMeleeTask
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2AFE52F782F25775)  
 ---This native does not have an official description.
@@ -2953,6 +3121,9 @@ function IsPedRunningRagdollTask(ped) end
 ---@return boolean
 function IsPedShaderEffectValid(ped) end
 
+---@deprecated
+N_0x81aa517fbba05d39 = IsPedShaderEffectValid
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB8B52E498014F5B0)  
 ---Returns whether the specified ped is currently sheltered.
@@ -2960,6 +3131,9 @@ function IsPedShaderEffectValid(ped) end
 ---@param ped integer
 ---@return boolean
 function IsPedSheltered(ped) end
+
+---@deprecated
+N_0xb8b52e498014f5b0 = IsPedSheltered
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x34616828CD07F1A1)  
@@ -3022,6 +3196,9 @@ function IsPedStopped(ped) end
 ---@return boolean
 function IsPedSwappingWeapon(Ped) end
 
+---@deprecated
+N_0x3795688a307e1eb6 = IsPedSwappingWeapon
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9DE327631295B4C2)  
 ---This native does not have an official description.
@@ -3042,6 +3219,9 @@ function IsPedSwimmingUnderWater(ped) end
 ---@param ped integer
 ---@return boolean
 function IsPedTakingOffHelmet(ped) end
+
+---@deprecated
+N_0x14590ddbedb1ec85 = IsPedTakingOffHelmet
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4C5E1F087CD10BB7)  
@@ -3096,6 +3276,33 @@ function IsPedVaulting(ped) end
 function IsPedWearingHelmet(ped) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xEBB376779A760AA8)  
+---This native does not have an official description.
+---@return boolean
+function IsPedheadshotImgUploadAvailable() end
+
+---@deprecated
+N_0xebb376779a760aa8 = IsPedheadshotImgUploadAvailable
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x7085228842B13A67)  
+---```
+---gtaforums.com/topic/885580-ped-headshotmugshot-txd/  
+---```
+---@param id integer
+---@return boolean
+function IsPedheadshotReady(id) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xA0A9668F158129A2)  
+---```
+---gtaforums.com/topic/885580-ped-headshotmugshot-txd/  
+---```
+---@param id integer
+---@return boolean
+function IsPedheadshotValid(id) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6EC47A344923E1ED)  
 ---[Animations list](https://alexguirre.github.io/animations-list/)
 ---@param ped integer
@@ -3119,6 +3326,9 @@ function IsScubaGearLightEnabled(ped) end
 ---@param sceneID integer
 ---@return boolean
 function IsSynchronizedSceneHoldLastFrame(sceneID) end
+
+---@deprecated
+N_0x7f2f4f13ac5257ef = IsSynchronizedSceneHoldLastFrame
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x62522002E0C391BA)  
@@ -3298,8 +3508,9 @@ function N_0x2b694afcf64e6994(ped, p1) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DFC81C9B9608549)  
 ---This native does not have an official description.
 ---@param ped integer
+---@param p1? integer
 ---@return boolean, integer
-function N_0x2dfc81c9b9608549(ped) end
+function N_0x2dfc81c9b9608549(ped, p1) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2F074C904D85129E)  
@@ -3463,13 +3674,14 @@ function N_0x9a77dfd295e29b09(ped, toggle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9C6A6C19B6C0C496)  
 ---This native does not have an official description.
 ---@param ped integer
+---@param p1? integer
 ---@return boolean, integer
-function N_0x9c6a6c19b6c0c496(ped) end
+function N_0x9c6a6c19b6c0c496(ped, p1) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9E30E91FB03A2CAF)  
 ---This native does not have an official description.
----@return boolean, any, any
+---@return boolean, integer, integer
 function N_0x9e30e91fb03a2caf() end
 
 ---**`PED` `client`**  
@@ -3737,13 +3949,6 @@ function RegisterHatedTargetsAroundPed(ped, radius) end
 function RegisterPedheadshot(ped) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xBA8805A1108A2515)  
----This native does not have an official description.
----@param ped integer
----@return integer
-function RegisterPedheadshot_3(ped) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x953563CE563143AF)  
 ---Similar to REGISTER_PEDHEADSHOT but creates a transparent background instead of black.
 ---
@@ -3753,6 +3958,19 @@ function RegisterPedheadshot_3(ped) end
 ---@param ped integer
 ---@return integer
 function RegisterPedheadshotTransparent(ped) end
+
+---@deprecated
+N_0x953563ce563143af = RegisterPedheadshotTransparent
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xBA8805A1108A2515)  
+---This native does not have an official description.
+---@param ped integer
+---@return integer
+function RegisterPedheadshot_3(ped) end
+
+---@deprecated
+N_0xba8805a1108a2515 = RegisterPedheadshot_3
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2F25D9AEFA34FBA2)  
@@ -3765,22 +3983,31 @@ function RegisterPedheadshotTransparent(ped) end
 function RegisterTarget(ped, target) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x5D517B27CF6ECD04)  
----This native does not have an official description.
----@param id integer
-function ReleasePedheadshotImgUpload(id) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF79F9DEF0AADE61A)  
 ---This native does not have an official description.
 ---@param ped integer
 function ReleasePedPreloadPropData(ped) end
+
+---@deprecated
+N_0xf79f9def0aade61a = ReleasePedPreloadPropData
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5AAB586FFEC0FD96)  
 ---This native does not have an official description.
 ---@param ped integer
 function ReleasePedPreloadVariationData(ped) end
+
+---@deprecated
+N_0x5aab586ffec0fd96 = ReleasePedPreloadVariationData
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x5D517B27CF6ECD04)  
+---This native does not have an official description.
+---@param id integer
+function ReleasePedheadshotImgUpload(id) end
+
+---@deprecated
+N_0x5d517b27cf6ecd04 = ReleasePedheadshotImgUpload
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x13E940F88470FA51)  
@@ -3808,7 +4035,8 @@ function RemovePedDefensiveArea(ped, toggle) end
 ---```
 ---Judging purely from a quick disassembly, if the ped is in a vehicle, the ped will be deleted immediately. If not, it'll be marked as no longer needed. 
 ---```
----@param ped integer
+---@param ped? integer
+---@return integer
 function RemovePedElegantly(ped) end
 
 ---**`PED` `client`**  
@@ -3829,6 +4057,9 @@ function RemovePedHelmet(ped, instantly) end
 ---This native does not have an official description.
 ---@param ped integer
 function RemovePedPreferredCoverSet(ped) end
+
+---@deprecated
+N_0xfddb234cf74073d9 = RemovePedPreferredCoverSet
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB6BA2444AB393DA2)  
@@ -3861,13 +4092,6 @@ function RemoveStealthModeAsset(asset) end
 function RequestActionModeAsset(asset) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xF0DAEF2F545BEE25)  
----This native does not have an official description.
----@param id integer
----@return boolean
-function RequestPedheadshotImgUpload(id) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2BC338A7B21F4608)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -3882,6 +4106,19 @@ GetPedFloodInvincibility = RequestPedVehicleVisibilityTracking
 ---This native does not have an official description.
 ---@param ped integer
 function RequestPedVisibilityTracking(ped) end
+
+---@deprecated
+N_0x7d7a2e43e74e2eb8 = RequestPedVisibilityTracking
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xF0DAEF2F545BEE25)  
+---This native does not have an official description.
+---@param id integer
+---@return boolean
+function RequestPedheadshotImgUpload(id) end
+
+---@deprecated
+N_0xf0daef2f545bee25 = RequestPedheadshotImgUpload
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A0A62FCDEE16D4F)  
@@ -3989,6 +4226,9 @@ function SetAiWeaponDamageModifier(value) end
 ---@param p0 boolean
 function SetAmbientPedsDropMoney(p0) end
 
+---@deprecated
+N_0x6b0e6172c9a4d902 = SetAmbientPedsDropMoney
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC73EFFC5E043A8BA)  
 ---Prevents ambient peds from dropping their weapons for the current frame.
@@ -4073,6 +4313,9 @@ function SetDriverAggressiveness(driver, aggressiveness) end
 ---@param modifier number
 function SetDriverRacingModifier(driver, modifier) end
 
+---@deprecated
+N_0xded5af5a0ea4b297 = SetDriverRacingModifier
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC52E0F855C58FC2E)  
 ---Used with [SET_ENABLE_HANDCUFFS](#\_0xDF1AF8B5D56542FA) in decompiled scripts. From my observations, I have noticed that while being ragdolled you are not able to get up but you can still run. Your legs can also bend.
@@ -4134,6 +4377,9 @@ function SetEnableScubaGearLight(ped, toggle) end
 ---@param animDict string
 function SetFacialClipsetOverride(ped, animDict) end
 
+---@deprecated
+N_0x5687c7f05b39e401 = SetFacialClipsetOverride
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFFC24B988B938B38)  
 ---This native does not have an official description.
@@ -4149,6 +4395,9 @@ function SetFacialIdleAnimOverride(ped, animName, animDict) end
 ---@param toggle boolean
 function SetForceFootstepUpdate(ped, toggle) end
 
+---@deprecated
+N_0x129466ed55140f8d = SetForceFootstepUpdate
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB968B53FC7F916D)  
 ---This native does not have an official description.
@@ -4157,6 +4406,9 @@ function SetForceFootstepUpdate(ped, toggle) end
 ---@param type integer
 ---@param p3 integer
 function SetForceStepType(ped, p1, type, p3) end
+
+---@deprecated
+N_0xcb968b53fc7f916d = SetForceStepType
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE2F5FC3AF7E8C1E)  
@@ -4202,6 +4454,9 @@ function SetGroupSeparationRange(groupHandle, separationRange) end
 ---@param b integer
 ---@param id integer
 function SetHeadBlendPaletteColor(ped, r, g, b, id) end
+
+---@deprecated
+N_0xcc9682b8951c5229 = SetHeadBlendPaletteColor
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC32779C16FCEECD9)  
@@ -4273,6 +4528,9 @@ function SetIkTarget(ped, ikIndex, entityLookAt, boneLookAt, offsetX, offsetY, o
 ---@param name string
 function SetMovementModeOverride(ped, name) end
 
+---@deprecated
+N_0x781de8fa214e87d2 = SetMovementModeOverride
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7AEFB85C1D49DEB6)  
 ---```
@@ -4292,18 +4550,18 @@ function SetPedAccuracy(ped, accuracy) end
 function SetPedAlertness(ped, value) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDA1F1B7BE1A8766F)  
----This native does not have an official description.
----@param ped integer
----@param toggle boolean
-function SetPedAllowedToDuck(ped, toggle) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3C028C636A414ED9)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@param toggle boolean
 function SetPedAllowVehiclesOverride(ped, toggle) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xDA1F1B7BE1A8766F)  
+---This native does not have an official description.
+---@param ped integer
+---@param toggle boolean
+function SetPedAllowedToDuck(ped, toggle) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90A43CC281FFAB46)  
@@ -4357,6 +4615,9 @@ function SetPedAngledDefensiveArea(ped, p1, p2, p3, p4, p5, p6, p7, p8, p9) end
 ---@param ped integer
 ---@param toggle boolean
 function SetPedAoBlobRendering(ped, toggle) end
+
+---@deprecated
+N_0x2b5aa717a181fb4c = SetPedAoBlobRendering
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCEA04D83135264CC)  
@@ -4415,6 +4676,9 @@ function SetPedBlendFromParents(ped, father, mother, fathersSide, mothersSide) e
 ---@param ped integer
 ---@param toggle boolean
 function SetPedBlocksPathingWhenDead(ped, toggle) end
+
+---@deprecated
+N_0x576594e8d64375e2 = SetPedBlocksPathingWhenDead
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4F5F651ACCC9C4CF)  
@@ -4534,6 +4798,9 @@ function SetPedCanLegIk(ped, toggle) end
 ---@param p2 integer
 function SetPedCanLosePropsOnDamage(ped, loseProps, p2) end
 
+---@deprecated
+N_0xe861d0b05c7662b8 = SetPedCanLosePropsOnDamage
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC514825C507E3736)  
 ---This native does not have an official description.
@@ -4568,6 +4835,9 @@ function SetPedCanPlayGestureAnims(ped, toggle) end
 ---@param ped integer
 ---@param p1 boolean
 function SetPedCanPlayInjuredAnims(ped, p1) end
+
+---@deprecated
+N_0x33a60d8bdd6e508c = SetPedCanPlayInjuredAnims
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF833DDBA3B104D43)  
@@ -4633,12 +4903,18 @@ function SetPedCanTorsoIk(ped, toggle) end
 ---@param p1 boolean
 function SetPedCanTorsoReactIk(ped, p1) end
 
+---@deprecated
+N_0xf5846edb26a98a24 = SetPedCanTorsoReactIk
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6647C5F6F5792496)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@param p1 boolean
 function SetPedCanTorsoVehicleIk(ped, p1) end
+
+---@deprecated
+N_0x6647c5f6f5792496 = SetPedCanTorsoVehicleIk
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC4686EC06434678)  
@@ -4665,12 +4941,18 @@ function SetPedCapsule(ped, value) end
 ---@param p1 integer
 function SetPedClothPackageIndex(ped, p1) end
 
+---@deprecated
+N_0x78c4e9961db3eb5b = SetPedClothPackageIndex
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x82A3D6D9CC2CB8E3)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
 function SetPedClothProne(p0, p1) end
+
+---@deprecated
+N_0x82a3d6d9cc2cb8e3 = SetPedClothProne
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7622C0D36B2FDA8)  
@@ -5451,6 +5733,9 @@ function SetPedCoordsNoGang(ped, posX, posY, posZ) end
 ---@param p1 string
 function SetPedCoverClipsetOverride(ped, p1) end
 
+---@deprecated
+N_0x9dba107b4937f809 = SetPedCoverClipsetOverride
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA549131166868ED3)  
 ---```
@@ -5506,6 +5791,9 @@ function SetPedDefensiveAreaDirection(ped, p1, p2, p3, p4) end
 ---@param p6 boolean
 function SetPedDefensiveSphereAttachedToPed(ped, target, xOffset, yOffset, zOffset, radius, p6) end
 
+---@deprecated
+N_0xf9b8f91aad3b953e = SetPedDefensiveSphereAttachedToPed
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE4723DB6E736CCFF)  
 ---This native does not have an official description.
@@ -5517,6 +5805,9 @@ function SetPedDefensiveSphereAttachedToPed(ped, target, xOffset, yOffset, zOffs
 ---@param radius number
 ---@param p6 boolean
 function SetPedDefensiveSphereAttachedToVehicle(ped, target, xOffset, yOffset, zOffset, radius, p6) end
+
+---@deprecated
+N_0xe4723db6e736ccff = SetPedDefensiveSphereAttachedToVehicle
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95E3D6257B166CF2)  
@@ -5539,13 +5830,6 @@ function SetPedDesiredHeading(ped, heading) end
 function SetPedDiesInSinkingVehicle(ped, toggle) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xEEB64139BA29A7CF)  
----This native does not have an official description.
----@param ped integer
----@param toggle boolean
-function SetPedDiesInstantlyInWater(ped, toggle) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A30922C90C9B42C)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -5558,6 +5842,13 @@ function SetPedDiesInVehicle(ped, toggle) end
 ---@param ped integer
 ---@param toggle boolean
 function SetPedDiesInWater(ped, toggle) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xEEB64139BA29A7CF)  
+---This native does not have an official description.
+---@param ped integer
+---@param toggle boolean
+function SetPedDiesInstantlyInWater(ped, toggle) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5BA7919BED300023)  
@@ -5611,6 +5902,8 @@ function SetPedDucking(ped, toggle) end
 function SetPedEmissiveIntensity(ped, intensity) end
 
 ---@deprecated
+N_0x4e90d746056e273d = SetPedEmissiveIntensity
+---@deprecated
 SetPedIlluminatedClothingGlowIntensity = SetPedEmissiveIntensity
 
 ---**`PED` `client`**  
@@ -5631,6 +5924,9 @@ function SetPedEnableWeaponBlocking(ped, toggle) end
 ---@param g integer
 ---@param b integer
 function SetPedEnveffColorModulator(ped, r, g, b) end
+
+---@deprecated
+N_0xd69411aa0cebf9e9 = SetPedEnveffColorModulator
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBF29516833893561)  
@@ -5903,6 +6199,9 @@ function SetPedHearingRange(ped, value) end
 ---@param heatScale number
 function SetPedHeatscaleOverride(ped, heatScale) end
 
+---@deprecated
+N_0xc1f6ebf9a3d55538 = SetPedHeatscaleOverride
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x560A43136EB58105)  
 ---Sets whether a pedestrian should wear a helmet.
@@ -5942,6 +6241,9 @@ function SetPedHelmetTextureIndex(ped, textureIndex) end
 ---@param p3 integer
 function SetPedHelmetUnk(ped, p1, p2, p3) end
 
+---@deprecated
+N_0x3f7325574e41b44d = SetPedHelmetUnk
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x52D59AB61DDC05DD)  
 ---This native does not have an official description.
@@ -5949,26 +6251,15 @@ function SetPedHelmetUnk(ped, p1, p2, p3) end
 ---@param toggle boolean
 function SetPedHighlyPerceptive(ped, toggle) end
 
+---@deprecated
+N_0x52d59ab61ddc05dd = SetPedHighlyPerceptive
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF107E836A70DCE05)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@param value number
 function SetPedIdRange(ped, value) end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x570389D1C3DE3C6B)  
----This native does not have an official description.
----@param ped integer
-function SetPedIncreasedAvoidanceRadius(ped) end
-
----**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xF75B0D629E1C063D)  
----This native does not have an official description.
----@param ped integer
----@param vehicle integer
----@param seatIndex integer
-function SetPedIntoVehicle(ped, vehicle, seatIndex) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x530071295899A8C6)  
@@ -5985,6 +6276,23 @@ function SetPedIntoVehicle(ped, vehicle, seatIndex) end
 ---@param ped integer
 ---@param context integer | string
 function SetPedInVehicleContext(ped, context) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x570389D1C3DE3C6B)  
+---This native does not have an official description.
+---@param ped integer
+function SetPedIncreasedAvoidanceRadius(ped) end
+
+---@deprecated
+N_0x570389d1c3de3c6b = SetPedIncreasedAvoidanceRadius
+
+---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xF75B0D629E1C063D)  
+---This native does not have an official description.
+---@param ped integer
+---@param vehicle integer
+---@param seatIndex integer
+function SetPedIntoVehicle(ped, vehicle, seatIndex) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x971D38760FBC02EF)  
@@ -6087,6 +6395,22 @@ function SetPedMotionBlur(ped, toggle) end
 function SetPedMoveAnimsBlendOut(ped) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x085BF80FA50A39D1)  
+---```
+---Min: 0.00  
+---Max: 10.00  
+---Can be used in combo with fast run cheat.  
+---When value is set to 10.00:  
+---Sprinting without fast run cheat: 66 m/s  
+---Sprinting with fast run cheat: 77 m/s  
+---Needs to be looped!  
+---Note: According to IDA for the Xbox360 xex, when they check bgt they seem to have the min to 0.0f, but the max set to 1.15f not 10.0f.  
+---```
+---@param ped integer
+---@param value number
+function SetPedMoveRateOverride(ped, value) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAF8A94EDE7712BEF)  
 ---```
 ---List of movement clipsets:
@@ -6144,22 +6468,6 @@ function SetPedMoveAnimsBlendOut(ped) end
 function SetPedMovementClipset(ped, clipSet, transitionSpeed) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x085BF80FA50A39D1)  
----```
----Min: 0.00  
----Max: 10.00  
----Can be used in combo with fast run cheat.  
----When value is set to 10.00:  
----Sprinting without fast run cheat: 66 m/s  
----Sprinting with fast run cheat: 77 m/s  
----Needs to be looped!  
----Note: According to IDA for the Xbox360 xex, when they check bgt they seem to have the min to 0.0f, but the max set to 1.15f not 10.0f.  
----```
----@param ped integer
----@param value number
-function SetPedMoveRateOverride(ped, value) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x98EFA132A4117BE1)  
 ---```
 ---NOTE: Debugging functions are not present in the retail version of the game.  
@@ -6199,6 +6507,9 @@ function SetPedNonCreationArea(x1, y1, z1, x2, y2, z2) end
 ---@return any
 function SetPedPanicExitScenario(ped, x, y, z) end
 
+---@deprecated
+N_0xfe07ff6495d52e2a = SetPedPanicExitScenario
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x333FC8DB079B7186)  
 ---This native does not have an official description.
@@ -6226,6 +6537,9 @@ function SetPedParachuteTintIndex(ped, tintIndex) end
 ---@param ped integer
 ---@param index integer
 function SetPedPhonePaletteIdx(ped, index) end
+
+---@deprecated
+N_0x83a169eabcdb10a2 = SetPedPhonePaletteIdx
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAAD6D1ACF08F4612)  
@@ -6256,6 +6570,9 @@ function SetPedPlaysHeadOnHornAnimWhenDiesInVehicle(ped, toggle) end
 ---@param itemSet any
 function SetPedPreferredCoverSet(ped, itemSet) end
 
+---@deprecated
+N_0x8421eb4da7e391b9 = SetPedPreferredCoverSet
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B16A3BFF1FBCE49)  
 ---This native does not have an official description.
@@ -6266,6 +6583,8 @@ function SetPedPreferredCoverSet(ped, itemSet) end
 ---@return boolean
 function SetPedPreloadPropData(ped, componentId, drawableId, textureId) end
 
+---@deprecated
+N_0x2b16a3bff1fbce49 = SetPedPreloadPropData
 ---@deprecated
 IsPedPropValid = SetPedPreloadPropData
 
@@ -6282,6 +6601,9 @@ IsPedPropValid = SetPedPreloadPropData
 ---@param textureId integer
 ---@return any
 function SetPedPreloadVariationData(ped, slot, drawableId, textureId) end
+
+---@deprecated
+N_0x39d55a620fcb6a3a = SetPedPreloadVariationData
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCD17B554996A8D9E)  
@@ -6400,6 +6722,9 @@ function SetPedResetFlag(ped, flagId, doReset) end
 ---@param ped integer
 function SetPedScubaGearVariation(ped) end
 
+---@deprecated
+N_0x36c6984c3ed0c911 = SetPedScubaGearVariation
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF29CF591C4BF6CEE)  
 ---This native does not have an official description.
@@ -6439,6 +6764,9 @@ function SetPedShootsAtCoord(ped, x, y, z, toggle) end
 ---@return boolean
 function SetPedShouldPlayDirectedScenarioExit(ped, x, y, z) end
 
+---@deprecated
+N_0xec6935ebe0847b90 = SetPedShouldPlayDirectedScenarioExit
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEEED8FAFEC331A70)  
 ---This native does not have an official description.
@@ -6449,17 +6777,26 @@ function SetPedShouldPlayDirectedScenarioExit(ped, x, y, z) end
 ---@return any
 function SetPedShouldPlayFleeScenarioExit(ped, p1, p2, p3) end
 
+---@deprecated
+N_0xeeed8fafec331a70 = SetPedShouldPlayFleeScenarioExit
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1C03A5352243A30)  
 ---This native does not have an official description.
 ---@param ped integer
 function SetPedShouldPlayImmediateScenarioExit(ped) end
 
+---@deprecated
+N_0xf1c03a5352243a30 = SetPedShouldPlayImmediateScenarioExit
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA3A9299C4F2ADB98)  
 ---This native does not have an official description.
 ---@param ped integer
 function SetPedShouldPlayNormalScenarioExit(ped) end
+
+---@deprecated
+N_0xa3a9299c4f2adb98 = SetPedShouldPlayNormalScenarioExit
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D3151A373974804)  
@@ -6653,6 +6990,9 @@ function SetPedUsingActionMode(ped, p1, p2, action) end
 ---@param flags integer
 function SetPedVehicleForcedSeatUsage(ped, vehicle, seatIndex, flags) end
 
+---@deprecated
+N_0x952f06beecd775cc = SetPedVehicleForcedSeatUsage
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3B6405E8AB34A907)  
 ---This native does not have an official description.
@@ -6735,6 +7075,9 @@ function SetPedWetnessHeight(ped, height) end
 ---@param max number
 function SetPopControlSphereThisFrame(x, y, z, min, max) end
 
+---@deprecated
+N_0xd8c3be3ee94caf2d = SetPopControlSphereThisFrame
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26695EC767728D84)  
 ---```
@@ -6749,6 +7092,8 @@ function SetPopControlSphereThisFrame(x, y, z, min, max) end
 ---@param flags integer
 function SetRagdollBlockingFlags(ped, flags) end
 
+---@deprecated
+N_0x26695ec767728d84 = SetRagdollBlockingFlags
 ---@deprecated
 SetPedRagdollBlockingFlags = SetRagdollBlockingFlags
 
@@ -6779,6 +7124,9 @@ function SetRelationshipBetweenGroups(relationship, group1, group2) end
 ---@param group integer | string
 ---@param p1 boolean
 function SetRelationshipGroupDontAffectWantedLevel(group, p1) end
+
+---@deprecated
+N_0x5615e0c5eb2bc6e2 = SetRelationshipGroupDontAffectWantedLevel
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7A556143A1C03898)  
@@ -6828,6 +7176,8 @@ function SetScriptedConversionCoordThisFrame(x, y, z) end
 function SetSynchronizedSceneHoldLastFrame(sceneID, toggle) end
 
 ---@deprecated
+N_0x394b9cd12435c981 = SetSynchronizedSceneHoldLastFrame
+---@deprecated
 SetSynchronizedSceneOcclusionPortal = SetSynchronizedSceneHoldLastFrame
 
 ---**`PED` `client`**  
@@ -6869,11 +7219,17 @@ function SetSynchronizedSceneRate(sceneID, rate) end
 ---This native does not have an official description.
 function SpawnpointsCancelSearch() end
 
+---@deprecated
+N_0xfee4a5459472a9f8 = SpawnpointsCancelSearch
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA635C11B8C44AFC2)  
 ---This native does not have an official description.
 ---@return integer
 function SpawnpointsGetNumSearchResults() end
+
+---@deprecated
+N_0xa635c11b8c44afc2 = SpawnpointsGetNumSearchResults
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x280C7E3AC7F56E90)  
@@ -6882,12 +7238,19 @@ function SpawnpointsGetNumSearchResults() end
 ---@return number, number, number
 function SpawnpointsGetSearchResult(randomInt) end
 
+---@deprecated
+N_0x280c7e3ac7f56e90 = SpawnpointsGetSearchResult
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB782F8238512BAD5)  
 ---This native does not have an official description.
 ---@param p0 any
----@return any
-function SpawnpointsGetSearchResultFlags(p0) end
+---@param p1? integer
+---@return integer
+function SpawnpointsGetSearchResultFlags(p0, p1) end
+
+---@deprecated
+N_0xb782f8238512bad5 = SpawnpointsGetSearchResultFlags
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3C67506996001F5E)  
@@ -6895,17 +7258,26 @@ function SpawnpointsGetSearchResultFlags(p0) end
 ---@return boolean
 function SpawnpointsIsSearchActive() end
 
+---@deprecated
+N_0x3c67506996001f5e = SpawnpointsIsSearchActive
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA586FBEB32A53DBB)  
 ---This native does not have an official description.
 ---@return boolean
 function SpawnpointsIsSearchComplete() end
 
+---@deprecated
+N_0xa586fbeb32a53dbb = SpawnpointsIsSearchComplete
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF445DE8DA80A1792)  
 ---This native does not have an official description.
 ---@return boolean
 function SpawnpointsIsSearchFailed() end
+
+---@deprecated
+N_0xf445de8da80a1792 = SpawnpointsIsSearchFailed
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DF9038C90AD5264)  
@@ -6919,6 +7291,9 @@ function SpawnpointsIsSearchFailed() end
 ---@param scale number
 ---@param duration integer
 function SpawnpointsStartSearch(p0, p1, p2, p3, p4, interiorFlags, scale, duration) end
+
+---@deprecated
+N_0x2df9038c90ad5264 = SpawnpointsStartSearch
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB2AFF10216DEFA2F)  
@@ -6935,6 +7310,9 @@ function SpawnpointsStartSearch(p0, p1, p2, p3, p4, interiorFlags, scale, durati
 ---@param duration integer
 function SpawnpointsStartSearchInAngledArea(x, y, z, p3, p4, p5, p6, interiorFlags, scale, duration) end
 
+---@deprecated
+N_0xb2aff10216defa2f = SpawnpointsStartSearchInAngledArea
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF9ACF4A08098EA25)  
 ---Kicks the ped from the current vehicle and keeps the rendering-focus on this ped (also disables its collision). If doing this for your player ped, you'll still be able to drive the vehicle.\
@@ -6942,6 +7320,9 @@ function SpawnpointsStartSearchInAngledArea(x, y, z, p3, p4, p5, p6, interiorFla
 ---@param ped integer
 ---@param noCollisionUntilClear boolean
 function SpecialFunctionDoNotUse(ped, noCollisionUntilClear) end
+
+---@deprecated
+N_0xf9acf4a08098ea25 = SpecialFunctionDoNotUse
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB47BD05FA66B40CF)  
@@ -6960,6 +7341,8 @@ function StopPedWeaponFiringWhenDropped(ped) end
 ---@param scene integer
 function TakeOwnershipOfSynchronizedScene(scene) end
 
+---@deprecated
+N_0xcd9cc7e200a52a6f = TakeOwnershipOfSynchronizedScene
 ---@deprecated
 DisposeSynchronizedScene = TakeOwnershipOfSynchronizedScene
 
@@ -7001,6 +7384,9 @@ function WasPedKilledByTakedown(ped) end
 ---@return boolean
 function WasPedKnockedOut(ped) end
 
+---@deprecated
+N_0x61767f73eaceed21 = WasPedKnockedOut
+
 ---**`PED` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x11B499C1E0FF8559)  
 ---```
@@ -7009,4 +7395,3 @@ function WasPedKnockedOut(ped) end
 ---@param ped integer
 ---@return boolean
 function WasPedSkeletonUpdated(ped) end
-

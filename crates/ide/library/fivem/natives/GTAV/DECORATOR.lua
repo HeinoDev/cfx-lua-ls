@@ -112,4 +112,3 @@ function DecorSetInt(entity, propertyName, value) end
 ---@param timestamp integer
 ---@return boolean
 function DecorSetTime(entity, propertyName, timestamp) end
-

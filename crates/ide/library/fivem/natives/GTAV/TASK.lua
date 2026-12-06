@@ -143,7 +143,8 @@ function ClearPedTasksImmediately(ped) end
 ---#### NOTE
 ---
 ---If you fail to call [`CLOSE_SEQUENCE_TASK`](#\_0x39E72BC99E6360CB) and `CLEAR_SEQUENCE_TASK` the sequence system can get stuck in a broken state until you restart your client.
----@param taskSequenceId integer
+---@param taskSequenceId? integer
+---@return integer
 function ClearSequenceTask(taskSequenceId) end
 
 ---**`TASK` `client`**  
@@ -155,6 +156,9 @@ function ClearSequenceTask(taskSequenceId) end
 ---```
 ---@param vehicle integer
 function ClearVehicleTasks(vehicle) end
+
+---@deprecated
+N_0xdbbc7a2432524127 = ClearVehicleTasks
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB043ECA801B8CBC1)  
@@ -362,13 +366,6 @@ function GetPhoneGestureAnimCurrentTime(ped) end
 function GetPhoneGestureAnimTotalTime(ped) end
 
 ---**`TASK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x594A1028FC2A3E85)  
----This native does not have an official description.
----@param coverpoint integer
----@return vector3
-function GetScriptedCoverPointCoords(coverpoint) end
-
----**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77F1BEB8863288D5)  
 ---Gets the status of a spesifed script-assigned task on the given ped. The return value is always an int between 0-7.
 ---
@@ -392,6 +389,13 @@ function GetScriptedCoverPointCoords(coverpoint) end
 function GetScriptTaskStatus(ped, taskHash) end
 
 ---**`TASK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x594A1028FC2A3E85)  
+---This native does not have an official description.
+---@param coverpoint integer
+---@return vector3
+function GetScriptedCoverPointCoords(coverpoint) end
+
+---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x00A9010CFE1E3533)  
 ---```
 ---returned values:
@@ -410,6 +414,9 @@ function GetSequenceProgress(ped) end
 ---@return boolean
 function GetTaskMoveNetworkEvent(ped, eventName) end
 
+---@deprecated
+N_0xb4f47213df45a64c = GetTaskMoveNetworkEvent
+
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA7FFBA498E4AAF67)  
 ---This native does not have an official description.
@@ -417,6 +424,9 @@ function GetTaskMoveNetworkEvent(ped, eventName) end
 ---@param signalName string
 ---@return boolean
 function GetTaskMoveNetworkSignalBool(ped, signalName) end
+
+---@deprecated
+N_0xa7ffba498e4aaf67 = GetTaskMoveNetworkSignalBool
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44AB0B3AFECCE242)  
@@ -434,6 +444,9 @@ function GetTaskMoveNetworkSignalFloat(ped, signalName) end
 ---@param ped integer
 ---@return string
 function GetTaskMoveNetworkState(ped) end
+
+---@deprecated
+N_0x717e4d1f2048376d = GetTaskMoveNetworkState
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9824CFF8FC66E159)  
@@ -542,6 +555,9 @@ function IsPedInWrithe(ped) end
 ---@param ped integer
 ---@return boolean
 function IsPedPlayingBaseClipInScenario(ped) end
+
+---@deprecated
+N_0x621c6e4729388e41 = IsPedPlayingBaseClipInScenario
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC5286FFC176F28A2)  
@@ -664,12 +680,18 @@ function IsScenarioTypeEnabled(scenarioType) end
 ---@return boolean
 function IsTaskMoveNetworkActive(ped) end
 
+---@deprecated
+N_0x921ce12c489c4c41 = IsTaskMoveNetworkActive
+
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30ED88D5E0C56A37)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@return boolean
 function IsTaskMoveNetworkReadyForTransition(ped) end
+
+---@deprecated
+N_0x30ed88d5e0c56a37 = IsTaskMoveNetworkReadyForTransition
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE03B3F2D3DC59B64)  
@@ -854,8 +876,9 @@ function OpenPatrolRoute(patrolRoute) end
 ---If this returns 0 that means it failed to get a sequence id.
 ---
 ---If you fail to call [`CLOSE_SEQUENCE_TASK`](#\_0x39E72BC99E6360CB) and [`CLEAR_SEQUENCE_TASK`](#\_0x3841422E9C488D8C) the sequence system can get stuck in a broken state until you restart your client.
+---@param taskSequenceId? integer
 ---@return integer
-function OpenSequenceTask() end
+function OpenSequenceTask(taskSequenceId) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x295E3CCEC879CCD7)  
@@ -878,7 +901,7 @@ function PlayAnimOnRunningScenario(ped, animDict, animName) end
 ---@param p0 any
 ---@param p4 number
 ---@param p5 number
----@return any, any, any
+---@return integer, integer, integer
 function PlayEntityScriptedAnim(p0, p4, p5) end
 
 ---**`TASK` `client`**  
@@ -905,6 +928,9 @@ function RemoveWaypointRecording(name) end
 ---@param name string
 ---@return boolean
 function RequestTaskMoveNetworkStateTransition(ped, name) end
+
+---@deprecated
+N_0xd01015c7316ae176 = RequestTaskMoveNetworkStateTransition
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9EEFB62EB27B5792)  
@@ -951,6 +977,8 @@ function SetAnimLooped(p0, p1, p2, p3) end
 function SetAnimPhase(entity, p1, p2, p3) end
 
 ---@deprecated
+N_0xddf3cb5a0a4c0b49 = SetAnimPhase
+---@deprecated
 SetAnimPlaybackTime = SetAnimPhase
 
 ---**`TASK` `client`**  
@@ -971,19 +999,6 @@ function SetAnimRate(p0, p1, p2, p3) end
 ---@param p3 any
 ---@param p4 boolean
 function SetAnimWeight(p0, p1, p2, p3, p4) end
-
----**`TASK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xE5B302114D8162EE)  
----```
----For p1 & p2 (Ped, Vehicle). I could be wrong, as the only time this native is called in scripts is once and both are 0, but I assume this native will work like SET_MOUNTED_WEAPON_TARGET in which has the same exact amount of parameters and the 1st and last 3 parameters are right and the same for both natives.  
----```
----@param shootingPed integer
----@param targetPed integer
----@param targetVehicle integer
----@param x number
----@param y number
----@param z number
-function SetDrivebyTaskTarget(shootingPed, targetPed, targetVehicle, x, y, z) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5C9B84BD7D31D908)  
@@ -1053,6 +1068,19 @@ function SetDriveTaskDrivingStyle(ped, drivingStyle) end
 ---@param p0 any
 ---@param p1 number
 function SetDriveTaskMaxCruiseSpeed(p0, p1) end
+
+---**`TASK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xE5B302114D8162EE)  
+---```
+---For p1 & p2 (Ped, Vehicle). I could be wrong, as the only time this native is called in scripts is once and both are 0, but I assume this native will work like SET_MOUNTED_WEAPON_TARGET in which has the same exact amount of parameters and the 1st and last 3 parameters are right and the same for both natives.  
+---```
+---@param shootingPed integer
+---@param targetPed integer
+---@param targetVehicle integer
+---@param x number
+---@param y number
+---@param z number
+function SetDrivebyTaskTarget(shootingPed, targetPed, targetVehicle, x, y, z) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x535E97E1F7FC0C6A)  
@@ -1134,6 +1162,9 @@ function SetParachuteTaskThrust(ped, thrust) end
 ---@param bRemoveIdleClipIfPlaying boolean
 function SetPedCanPlayAmbientIdles(ped, bBlockIdleClips, bRemoveIdleClipIfPlaying) end
 
+---@deprecated
+N_0x8fd89a6240813fd0 = SetPedCanPlayAmbientIdles
+
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1E982AC8716912C5)  
 ---This native does not have an official description.
@@ -1177,6 +1208,9 @@ function SetPedPathCanUseLadders(ped, Toggle) end
 ---@param ped integer
 ---@param modifier number
 function SetPedPathClimbCostModifier(ped, modifier) end
+
+---@deprecated
+N_0x88e32db8c1a4aa4b = SetPedPathClimbCostModifier
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF35425A4204367EC)  
@@ -1257,8 +1291,8 @@ function SetScenarioTypeEnabled(scenarioType, toggle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x58C70CF3A41E4AE7)  
 ---This native does not have an official description.
 ---@param taskSequenceId integer
----@param _repeat boolean
-function SetSequenceToRepeat(taskSequenceId, _repeat) end
+---@param repeat_ boolean
+function SetSequenceToRepeat(taskSequenceId, repeat_) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB0A6CFD2C69C1088)  
@@ -1268,6 +1302,8 @@ function SetSequenceToRepeat(taskSequenceId, _repeat) end
 ---@param value boolean
 function SetTaskMoveNetworkSignalBool(ped, signalName, value) end
 
+---@deprecated
+N_0xb0a6cfd2c69c1088 = SetTaskMoveNetworkSignalBool
 ---@deprecated
 SetTaskPropertyBool = SetTaskMoveNetworkSignalBool
 
@@ -1285,6 +1321,8 @@ SetTaskPropertyBool = SetTaskMoveNetworkSignalBool
 ---@param value number
 function SetTaskMoveNetworkSignalFloat(ped, signalName, value) end
 
+---@deprecated
+N_0xd5bb4025ae449a4e = SetTaskMoveNetworkSignalFloat
 ---@deprecated
 SetTaskPropertyFloat = SetTaskMoveNetworkSignalFloat
 
@@ -1357,6 +1395,9 @@ function TaskAchieveHeading(ped, heading, timeout) end
 ---@param ped integer
 ---@param ped2 integer
 function TaskAgitatedAction(ped, ped2) end
+
+---@deprecated
+N_0x19d1b791cb3670fe = TaskAgitatedAction
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6671F3EEC681BDA1)  
@@ -2054,6 +2095,42 @@ function TaskGoToCoordWhileAimingAtEntity(ped, x, y, z, entityToAimAt, moveSpeed
 function TaskGoToEntity(entity, target, duration, distance, speed, p5, p6) end
 
 ---**`TASK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x04701832B739DCE5)  
+---This native does not have an official description.
+---@param p0 any
+---@param p1 any
+---@param p2 number
+---@param p3 number
+---@param p4 number
+---@param p5 number
+---@param p6 boolean
+---@param p7 number
+---@param p8 number
+---@param p9 boolean
+---@param p10 boolean
+---@param p11 any
+function TaskGoToEntityWhileAimingAtCoord(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11) end
+
+---**`TASK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x97465886D35210E9)  
+---```
+---shootatEntity:  
+---If true, peds will shoot at Entity till it is dead.  
+---If false, peds will just walk till they reach the entity and will cease shooting.  
+---```
+---@param ped integer
+---@param entityToWalkTo integer
+---@param entityToAimAt integer
+---@param speed number
+---@param shootatEntity boolean
+---@param p5 number
+---@param p6 number
+---@param p7 boolean
+---@param p8 boolean
+---@param firingPattern integer | string
+function TaskGoToEntityWhileAimingAtEntity(ped, entityToWalkTo, entityToAimAt, speed, shootatEntity, p5, p6, p7, p8, firingPattern) end
+
+---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9DA48FAB8A76C12)  
 ---```
 ---eg
@@ -2100,42 +2177,6 @@ function TaskGotoEntityOffset(ped, entity, duration, seekRadius, seekAngleDeg, m
 ---@param moveBlendRatio number
 ---@param gotoEntityOffsetFlags integer
 function TaskGotoEntityOffsetXy(ped, entity, duration, targetRadius, offsetX, offsetY, moveBlendRatio, gotoEntityOffsetFlags) end
-
----**`TASK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x04701832B739DCE5)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 number
----@param p3 number
----@param p4 number
----@param p5 number
----@param p6 boolean
----@param p7 number
----@param p8 number
----@param p9 boolean
----@param p10 boolean
----@param p11 any
-function TaskGoToEntityWhileAimingAtCoord(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11) end
-
----**`TASK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x97465886D35210E9)  
----```
----shootatEntity:  
----If true, peds will shoot at Entity till it is dead.  
----If false, peds will just walk till they reach the entity and will cease shooting.  
----```
----@param ped integer
----@param entityToWalkTo integer
----@param entityToAimAt integer
----@param speed number
----@param shootatEntity boolean
----@param p5 number
----@param p6 number
----@param p7 boolean
----@param p8 boolean
----@param firingPattern integer | string
-function TaskGoToEntityWhileAimingAtEntity(ped, entityToWalkTo, entityToAimAt, speed, shootatEntity, p5, p6, p7, p8, firingPattern) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2A207EEBDF9889B)  
@@ -2364,6 +2405,8 @@ function TaskLookAtEntity(ped, lookAt, duration, unknown1, unknown2) end
 function TaskMoveNetworkAdvancedByName(ped, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, animDict, flags) end
 
 ---@deprecated
+N_0xd5b35bea41919acb = TaskMoveNetworkAdvancedByName
+---@deprecated
 TaskMoveNetworkAdvanced = TaskMoveNetworkAdvancedByName
 
 ---**`TASK` `client`**  
@@ -2380,6 +2423,8 @@ TaskMoveNetworkAdvanced = TaskMoveNetworkAdvancedByName
 ---@param flags integer
 function TaskMoveNetworkByName(ped, task, multiplier, p3, animDict, flags) end
 
+---@deprecated
+N_0x2d537ba194896636 = TaskMoveNetworkByName
 ---@deprecated
 TaskMoveNetwork = TaskMoveNetworkByName
 
@@ -2400,7 +2445,7 @@ TaskMoveNetwork = TaskMoveNetworkByName
 ---@param p4 boolean
 ---@param animDict string
 ---@param flags integer
----@return any
+---@return integer
 function TaskMoveNetworkByNameWithInitParams(ped, p1, p3, p4, animDict, flags) end
 
 ---@deprecated
@@ -2525,6 +2570,9 @@ function TaskPerformSequenceFromProgress(ped, taskIndex, progress1, progress2) e
 ---@param taskSequenceId integer
 function TaskPerformSequenceLocally(ped, taskSequenceId) end
 
+---@deprecated
+N_0x8c33220c8d78ca0d = TaskPerformSequenceLocally
+
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D2386F273FF7A25)  
 ---This native does not have an official description.
@@ -2624,6 +2672,9 @@ function TaskPlaneMission(ped, vehicle, targetVehicle, targetPed, fTargetCoordX,
 ---@param fCruiseSpeed number
 ---@param fTargetReachedDist number
 function TaskPlaneTaxi(pilot, aircraft, xPos, yPos, zPos, fCruiseSpeed, fTargetReachedDist) end
+
+---@deprecated
+N_0x92c360b5f15d2302 = TaskPlaneTaxi
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x965FEC691D55E9BF)  
@@ -2790,6 +2841,9 @@ function TaskPutPedDirectlyIntoMelee(ped, meleeTarget, p2, p3, p4, p5) end
 ---@param p10 any
 function TaskRappelDownWall(ped, x1, y1, z1, x2, y2, z2, minZ, ropeId, clipset, p10) end
 
+---@deprecated
+N_0xeaf66acddc794793 = TaskRappelDownWall
+
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x09693B0312F91649)  
 ---```
@@ -2863,7 +2917,7 @@ function TaskReloadWeapon(ped, unused) end
 ---@param ped integer
 ---@param p4 number
 ---@param p5 number
----@return any, any, any
+---@return integer, integer, integer
 function TaskScriptedAnimation(ped, p4, p5) end
 
 ---**`TASK` `client`**  
@@ -3194,7 +3248,7 @@ function TaskSweepAimEntity(ped, anim, p2, p3, p4, p5, vehicle, p7, p8) end
 ---@param p8 number
 ---@param p9 number
 ---@param p10 number
----@return any, any, any, any
+---@return integer, integer, integer, integer
 function TaskSweepAimPosition(p0, p5, p6, p7, p8, p9, p10) end
 
 ---**`TASK` `client`**  
@@ -3951,6 +4005,9 @@ function WaypointPlaybackStartShootingAtCoord(p0, p1, p2, p3, p4, p5) end
 ---@param p3 any
 function WaypointPlaybackStartShootingAtPed(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xe70ba7b90f8390dc = WaypointPlaybackStartShootingAtPed
+
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x47EFA040EBB8E2EA)  
 ---This native does not have an official description.
@@ -3972,8 +4029,9 @@ function WaypointPlaybackUseDefaultSpeed(p0) end
 ---@param x number
 ---@param y number
 ---@param z number
+---@param point? integer
 ---@return boolean, integer
-function WaypointRecordingGetClosestWaypoint(name, x, y, z) end
+function WaypointRecordingGetClosestWaypoint(name, x, y, z, point) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2FB897405C90B361)  
@@ -3982,8 +4040,9 @@ function WaypointRecordingGetClosestWaypoint(name, x, y, z) end
 ---```
 ---@param name string
 ---@param point integer
+---@param coord? vector3
 ---@return boolean, vector3
-function WaypointRecordingGetCoord(name, point) end
+function WaypointRecordingGetCoord(name, point, coord) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5343532C01A07234)  
@@ -3991,8 +4050,9 @@ function WaypointRecordingGetCoord(name, point) end
 ---For a full list of the points, see here: goo.gl/wIH0vn
 ---```
 ---@param name string
+---@param points? integer
 ---@return boolean, integer
-function WaypointRecordingGetNumPoints(name) end
+function WaypointRecordingGetNumPoints(name, points) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x005622AEBC33ACA9)  
@@ -4001,4 +4061,3 @@ function WaypointRecordingGetNumPoints(name) end
 ---@param point integer
 ---@return number
 function WaypointRecordingGetSpeedAtPoint(name, point) end
-

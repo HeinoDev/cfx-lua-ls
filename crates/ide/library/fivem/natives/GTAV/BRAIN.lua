@@ -120,4 +120,3 @@ function RegisterObjectScriptBrain(scriptName, modelHash, p2, activationRange, p
 ---@param activationRange number
 ---@param p2 integer
 function RegisterWorldPointScriptBrain(scriptName, activationRange, p2) end
-

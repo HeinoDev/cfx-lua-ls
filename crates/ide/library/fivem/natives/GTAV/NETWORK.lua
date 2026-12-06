@@ -14,6 +14,9 @@ function ActivateDamageTrackerOnNetworkId(netID, toggle) end
 ---@param toggle boolean
 function ActivateDamageTrackerOnPlayer(player, toggle) end
 
+---@deprecated
+N_0xbec0816ff5acbcda = ActivateDamageTrackerOnPlayer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC5E3AF5289DCA81)  
 ---This native does not have an official description.
@@ -21,6 +24,9 @@ function ActivateDamageTrackerOnPlayer(player, toggle) end
 ---@param amountReceived integer
 ---@return boolean, integer
 function BadSportPlayerLeftDetected(event, amountReceived) end
+
+---@deprecated
+N_0xec5e3af5289dca81 = BadSportPlayerLeftDetected
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x69778E7564BADE6D)  
@@ -65,6 +71,9 @@ function CanRegisterMissionVehicles(amount) end
 ---**This native does absolutely nothing, just a nullsub**
 function ClearLaunchParams() end
 
+---@deprecated
+N_0x966dd84fb6a46017 = ClearLaunchParams
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4F18196C8D38768D)  
 ---```
@@ -72,6 +81,8 @@ function ClearLaunchParams() end
 ---```
 function CloudCheckAvailability() end
 
+---@deprecated
+N_0x4f18196c8d38768d = CloudCheckAvailability
 ---@deprecated
 DownloadCheck = CloudCheckAvailability
 
@@ -82,12 +93,18 @@ DownloadCheck = CloudCheckAvailability
 ---@return integer
 function CloudDeleteMemberFile(p0) end
 
+---@deprecated
+N_0xc64ded7ef0d2fe37 = CloudDeleteMemberFile
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3A3D5568AF297CD5)  
 ---This native does not have an official description.
 ---@param handle integer
 ---@return boolean
 function CloudDidRequestSucceed(handle) end
+
+---@deprecated
+N_0x3a3d5568af297cd5 = CloudDidRequestSucceed
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0B0CC10720653F3B)  
@@ -97,6 +114,8 @@ function CloudGetAvailabilityCheckResult() end
 
 ---@deprecated
 NetworkEnableMotionDrugged = CloudGetAvailabilityCheckResult
+---@deprecated
+N_0x0b0cc10720653f3b = CloudGetAvailabilityCheckResult
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4C61B39930D045DA)  
@@ -105,11 +124,17 @@ NetworkEnableMotionDrugged = CloudGetAvailabilityCheckResult
 ---@return boolean
 function CloudHasRequestCompleted(handle) end
 
+---@deprecated
+N_0x4c61b39930d045da = CloudHasRequestCompleted
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7ABAC5DE675EE3B)  
 ---This native does not have an official description.
 ---@return boolean
 function CloudIsCheckingAvailability() end
+
+---@deprecated
+N_0xc7abac5de675ee3b = CloudIsCheckingAvailability
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAC97AF97FA68E5D5)  
@@ -126,8 +151,9 @@ function CloudIsCheckingAvailability() end
 ---};
 ---```
 ---@param posixTime integer
----@return any
-function ConvertPosixTime(posixTime) end
+---@param timeStructure? integer
+---@return integer
+function ConvertPosixTime(posixTime, timeStructure) end
 
 ---@deprecated
 GetDateAndTimeFromUnixEpoch = ConvertPosixTime
@@ -138,11 +164,17 @@ GetDateAndTimeFromUnixEpoch = ConvertPosixTime
 ---@return boolean
 function FacebookDoUnkCheck() end
 
+---@deprecated
+N_0xa75e2b6733da5142 = FacebookDoUnkCheck
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x43865688AE10F0D7)  
 ---This native does not have an official description.
 ---@return boolean
 function FacebookIsAvailable() end
+
+---@deprecated
+N_0x43865688ae10f0d7 = FacebookIsAvailable
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x62B9FEC9A11F10EF)  
@@ -150,11 +182,17 @@ function FacebookIsAvailable() end
 ---@return boolean
 function FacebookIsSendingData() end
 
+---@deprecated
+N_0x62b9fec9a11f10ef = FacebookIsSendingData
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDC48473142545431)  
 ---This native does not have an official description.
 ---@return boolean
 function FacebookSetCreateCharacterComplete() end
+
+---@deprecated
+N_0xdc48473142545431 = FacebookSetCreateCharacterComplete
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x098AB65B9ED9A9EC)  
@@ -164,6 +202,9 @@ function FacebookSetCreateCharacterComplete() end
 ---@param xpEarned integer
 ---@return boolean
 function FacebookSetHeistComplete(heistName, cashEarned, xpEarned) end
+
+---@deprecated
+N_0x098ab65b9ed9a9ec = FacebookSetHeistComplete
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0AE1F1653B554AB9)  
@@ -180,6 +221,9 @@ function FacebookSetHeistComplete(heistName, cashEarned, xpEarned) end
 ---@param milestoneId integer
 ---@return boolean
 function FacebookSetMilestoneComplete(milestoneId) end
+
+---@deprecated
+N_0x0ae1f1653b554ab9 = FacebookSetMilestoneComplete
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x416DBD4CD6ED8DD2)  
@@ -202,7 +246,7 @@ function FilloutPmPlayerList(p1, p2) end
 ---This native does not have an official description.
 ---@param p2 any
 ---@param p3 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function FilloutPmPlayerListWithNames(p2, p3) end
 
 ---**`NETWORK` `client`**  
@@ -213,6 +257,9 @@ function FilloutPmPlayerListWithNames(p2, p3) end
 ---@return integer
 function GetCloudTimeAsInt() end
 
+---@deprecated
+N_0x9a73240b49945c76 = GetCloudTimeAsInt
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF12E6CD06C73D69E)  
 ---```
@@ -220,6 +267,9 @@ function GetCloudTimeAsInt() end
 ---```
 ---@return string
 function GetCloudTimeAsString() end
+
+---@deprecated
+N_0xf12e6cd06c73d69e = GetCloudTimeAsString
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F44CBF56D79FAC0)  
@@ -231,12 +281,18 @@ function GetCloudTimeAsString() end
 ---@return string
 function GetCommerceItemCat(index, index2) end
 
+---@deprecated
+N_0x6f44cbf56d79fac0 = GetCommerceItemCat
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x662635855957C411)  
 ---This native does not have an official description.
 ---@param index integer
 ---@return string
 function GetCommerceItemId(index) end
+
+---@deprecated
+N_0x662635855957c411 = GetCommerceItemId
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB4271092CA7EDF48)  
@@ -245,12 +301,18 @@ function GetCommerceItemId(index) end
 ---@return string
 function GetCommerceItemName(index) end
 
+---@deprecated
+N_0xb4271092ca7edf48 = GetCommerceItemName
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A7776C709904AB0)  
 ---This native does not have an official description.
 ---@param index integer
 ---@return integer
 function GetCommerceItemNumCats(index) end
+
+---@deprecated
+N_0x2a7776c709904ab0 = GetCommerceItemNumCats
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x722F5D28B61C5EA8)  
@@ -261,6 +323,9 @@ function GetCommerceItemNumCats(index) end
 ---@return string
 function GetCommerceItemTexturename(index) end
 
+---@deprecated
+N_0x722f5d28b61c5ea8 = GetCommerceItemTexturename
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCA94551B50B4932C)  
 ---This native does not have an official description.
@@ -268,11 +333,17 @@ function GetCommerceItemTexturename(index) end
 ---@return string
 function GetCommerceProductPrice(index) end
 
+---@deprecated
+N_0xca94551b50b4932c = GetCommerceProductPrice
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7BE335216B5EC7C)  
 ---This native does not have an official description.
 ---@return integer
 function GetMaxNumNetworkObjects() end
+
+---@deprecated
+N_0xc7be335216b5ec7c = GetMaxNumNetworkObjects
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0C1F7D49C39D2289)  
@@ -280,17 +351,26 @@ function GetMaxNumNetworkObjects() end
 ---@return integer
 function GetMaxNumNetworkPeds() end
 
+---@deprecated
+N_0x0c1f7d49c39d2289 = GetMaxNumNetworkPeds
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA72835064DD63E4C)  
 ---This native does not have an official description.
 ---@return integer
 function GetMaxNumNetworkPickups() end
 
+---@deprecated
+N_0xa72835064dd63e4c = GetMaxNumNetworkPickups
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0AFCE529F69B21FF)  
 ---This native does not have an official description.
 ---@return integer
 function GetMaxNumNetworkVehicles() end
+
+---@deprecated
+N_0x0afce529f69b21ff = GetMaxNumNetworkVehicles
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7A5487FE9FAA6B48)  
@@ -306,11 +386,17 @@ function GetNetworkTime() end
 ---@return integer
 function GetNetworkTimeAccurate() end
 
+---@deprecated
+N_0x89023fbbf9200e9f = GetNetworkTimeAccurate
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF2EAC213D5EA0623)  
 ---This native does not have an official description.
 ---@return integer
 function GetNumCommerceItems() end
+
+---@deprecated
+N_0xf2eac213d5ea0623 = GetNumCommerceItems
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x12B6281B6C6706C0)  
@@ -319,6 +405,9 @@ function GetNumCommerceItems() end
 ---@return integer
 function GetNumCreatedMissionObjects(p0) end
 
+---@deprecated
+N_0x12b6281b6c6706c0 = GetNumCreatedMissionObjects
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB215C4B56A7FAE7)  
 ---This native does not have an official description.
@@ -326,12 +415,18 @@ function GetNumCreatedMissionObjects(p0) end
 ---@return integer
 function GetNumCreatedMissionPeds(p0) end
 
+---@deprecated
+N_0xcb215c4b56a7fae7 = GetNumCreatedMissionPeds
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0CD9AB83489430EA)  
 ---This native does not have an official description.
 ---@param p0 boolean
 ---@return integer
 function GetNumCreatedMissionVehicles(p0) end
+
+---@deprecated
+N_0x0cd9ab83489430ea = GetNumCreatedMissionVehicles
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAA81B5F10BC43AC2)  
@@ -398,6 +493,9 @@ GetGameVersion = GetOnlineVersion
 ---@return integer
 function GetStatusOfTextureDownload(p0) end
 
+---@deprecated
+N_0x8bd6c6dea20e82c6 = GetStatusOfTextureDownload
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9E23B1777A927DAD)  
 ---This native does not have an official description.
@@ -434,17 +532,26 @@ function GetTimeOffset(timeA, timeB) end
 ---@return boolean
 function HasNetworkTimeStarted() end
 
+---@deprecated
+N_0x46718aceedeafc84 = HasNetworkTimeStarted
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA14EEF5B7CD2C30)  
 ---This native does not have an official description.
 ---@return boolean
 function IsCommerceDataValid() end
 
+---@deprecated
+N_0xea14eef5b7cd2c30 = IsCommerceDataValid
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2EAC52B4019E2782)  
 ---This native does not have an official description.
 ---@return boolean
 function IsCommerceStoreOpen() end
+
+---@deprecated
+N_0x2eac52b4019e2782 = IsCommerceStoreOpen
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E192E33AD436366)  
@@ -460,6 +567,9 @@ function IsDamageTrackerActiveOnNetworkId(netID) end
 ---@return boolean
 function IsDamageTrackerActiveOnPlayer(player) end
 
+---@deprecated
+N_0xb2092a1eaa7fd45f = IsDamageTrackerActiveOnPlayer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21D04D7BC538C146)  
 ---This native does not have an official description.
@@ -467,6 +577,8 @@ function IsDamageTrackerActiveOnPlayer(player) end
 ---@return boolean
 function IsEntityGhostedToLocalPlayer(entity) end
 
+---@deprecated
+N_0x21d04d7bc538c146 = IsEntityGhostedToLocalPlayer
 ---@deprecated
 IsEntityAGhost = IsEntityGhostedToLocalPlayer
 
@@ -477,6 +589,8 @@ IsEntityAGhost = IsEntityGhostedToLocalPlayer
 ---@return boolean
 function IsNetworkIdOwnedByParticipant(netId) end
 
+---@deprecated
+N_0xa1607996431332df = IsNetworkIdOwnedByParticipant
 ---@deprecated
 NetworkCanNetworkIdBeSeen = IsNetworkIdOwnedByParticipant
 
@@ -513,6 +627,9 @@ function IsSphereVisibleToPlayer(p0, p1, p2, p3, p4) end
 ---This native does not have an official description.
 ---@return boolean
 function IsStoreAvailableToUser() end
+
+---@deprecated
+N_0x883d79c4071e18b3 = IsStoreAvailableToUser
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF5BC95857BD6D512)  
@@ -604,7 +721,7 @@ function N_0x0cf6cc51aa18f0f8(p0, p1, p2) end
 ---```
 ---NETWORK_SET_*
 ---```
----@return any, any
+---@return integer, integer
 function N_0x0d77a82dc2d0da59() end
 
 ---**`NETWORK` `client`**  
@@ -634,7 +751,7 @@ function N_0x1153fa02a659051c() end
 ---This native does not have an official description.
 ---@param p2 any
 ---@param p3 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function N_0x1171a97a3d3981b6(p2, p3) end
 
 ---**`NETWORK` `client`**  
@@ -821,8 +938,9 @@ function N_0x2d5dc831176d0114(p0) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DA41ED6E1FCD7A5)  
 ---This native does not have an official description.
 ---@param p0 any
+---@param TypeOfWeapon? integer
 ---@return any, integer
-function N_0x2da41ed6e1fcd7a5(p0) end
+function N_0x2da41ed6e1fcd7a5(p0, TypeOfWeapon) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E0BF682CC778D49)  
@@ -1012,7 +1130,7 @@ function N_0x4df7cfff471a7fb1(p0) end
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function N_0x5324a0e3e4ce3570(p0, p1) end
 
 ---**`NETWORK` `client`**  
@@ -1038,8 +1156,9 @@ function N_0x5539c3ebf104a53a(p0) end
 ---```
 ---NativeDB Introduced: v2699
 ---```
----@return boolean, any
-function N_0x559ebf901a8c68e0() end
+---@param gamerHandle? integer
+---@return boolean, integer
+function N_0x559ebf901a8c68e0(gamerHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x560B423D73015E77)  
@@ -1054,8 +1173,9 @@ function N_0x560b423d73015e77(p0) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x584770794D758C18)  
 ---This native does not have an official description.
 ---@param p0 any
----@return boolean, any
-function N_0x584770794d758c18(p0) end
+---@param p1? integer
+---@return boolean, integer
+function N_0x584770794d758c18(p0, p1) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x59328EB08C5CEB2B)  
@@ -1163,7 +1283,7 @@ function N_0x68103e2247887242() end
 ---@param p2 any
 ---@param p4 any
 ---@param p5 boolean
----@return boolean, any
+---@return boolean, integer
 function N_0x692d58df40657e8c(p0, p1, p2, p4, p5) end
 
 ---**`NETWORK` `client`**  
@@ -1319,8 +1439,9 @@ function N_0x7fcc39c46c3c03bd(p0) end
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
+---@param damageDealt? integer
 ---@return any, integer
-function N_0x83660b734994124d(p0, p1) end
+function N_0x83660b734994124d(p0, p1, damageDealt) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x83FE8D7229593017)  
@@ -1466,7 +1587,7 @@ function N_0xa6fceccf4721d679(p0) end
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function N_0xa7862bc5ed1dfd7e(p0, p1) end
 
 ---**`NETWORK` `client`**  
@@ -1542,7 +1663,7 @@ function N_0xb606e6cc59664972(p0) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB746D20B17F2A229)  
 ---This native does not have an official description.
----@return boolean, any, any
+---@return boolean, integer, integer
 function N_0xb746d20b17f2a229() end
 
 ---**`NETWORK` `client`**  
@@ -1598,8 +1719,9 @@ function N_0xc42dd763159f3461() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC434133D9BA52777)  
 ---This native does not have an official description.
 ---@param p0 any
+---@param TypeOfWeapon? integer
 ---@return any, integer
-function N_0xc434133d9ba52777(p0) end
+function N_0xc434133d9ba52777(p0, TypeOfWeapon) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC571D0E77D8BBC29)  
@@ -1777,8 +1899,9 @@ function N_0xfae628f1e9adb239(p0, p1, p2) end
 ---p0 is always 0. p1 is pointing to a global.  
 ---```
 ---@param p0 integer
----@return any, any
-function N_0xfb1f9381e80fa13f(p0) end
+---@param p1? integer
+---@return any, integer
+function N_0xfb1f9381e80fa13f(p0, p1) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB680D403909DC70)  
@@ -1837,6 +1960,9 @@ function NetToVeh(netHandle) end
 ---@return boolean
 function NetworkAcceptInvite() end
 
+---@deprecated
+N_0x62a0296c1bb1ceb3 = NetworkAcceptInvite
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA91550DF9318B22)  
 ---This native does not have an official description.
@@ -1852,6 +1978,9 @@ function NetworkAcceptPresenceInvite(p0) end
 ---@return boolean
 function NetworkAccessTunableBool(tunableContext, tunableName) end
 
+---@deprecated
+N_0xaa6a47a573abb75a = NetworkAccessTunableBool
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA16B69D93D71A45)  
 ---This native does not have an official description.
@@ -1860,43 +1989,65 @@ function NetworkAccessTunableBool(tunableContext, tunableName) end
 ---@return boolean
 function NetworkAccessTunableBoolHash(tunableContext, tunableName) end
 
+---@deprecated
+N_0xea16b69d93d71a45 = NetworkAccessTunableBoolHash
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE5608CA7BC163A5F)  
 ---This native does not have an official description.
 ---@param tunableContext string
 ---@param tunableName string
+---@param value? number
 ---@return boolean, number
-function NetworkAccessTunableFloat(tunableContext, tunableName) end
+function NetworkAccessTunableFloat(tunableContext, tunableName, value) end
+
+---@deprecated
+N_0xe5608ca7bc163a5f = NetworkAccessTunableFloat
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x972BC203BBC4C4D5)  
 ---This native does not have an official description.
 ---@param tunableContext integer | string
 ---@param tunableName integer | string
+---@param value? number
 ---@return boolean, number
-function NetworkAccessTunableFloatHash(tunableContext, tunableName) end
+function NetworkAccessTunableFloatHash(tunableContext, tunableName, value) end
+
+---@deprecated
+N_0x972bc203bbc4c4d5 = NetworkAccessTunableFloatHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8BE1146DFD5D4468)  
 ---This native does not have an official description.
 ---@param tunableContext string
 ---@param tunableName string
+---@param value? integer
 ---@return boolean, integer
-function NetworkAccessTunableInt(tunableContext, tunableName) end
+function NetworkAccessTunableInt(tunableContext, tunableName, value) end
+
+---@deprecated
+N_0x8be1146dfd5d4468 = NetworkAccessTunableInt
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x40FCE03E50E8DBE8)  
 ---This native does not have an official description.
 ---@param tunableContext integer | string
 ---@param tunableName integer | string
+---@param value? integer
 ---@return boolean, integer
-function NetworkAccessTunableIntHash(tunableContext, tunableName) end
+function NetworkAccessTunableIntHash(tunableContext, tunableName, value) end
+
+---@deprecated
+N_0x40fce03e50e8dbe8 = NetworkAccessTunableIntHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC88156EBB786F8D5)  
 ---This native does not have an official description.
 ---@return any
 function NetworkActionFollowInvite() end
+
+---@deprecated
+N_0xc88156ebb786f8d5 = NetworkActionFollowInvite
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x376C6375BA60293A)  
@@ -1912,6 +2063,9 @@ function NetworkActionFollowInvite() end
 ---@param width number
 ---@return any
 function NetworkAddEntityAngledArea(x1, y1, z1, x2, y2, z2, width) end
+
+---@deprecated
+N_0x376c6375ba60293a = NetworkAddEntityAngledArea
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x494C8FB299290269)  
@@ -1937,6 +2091,9 @@ function NetworkAddEntityArea(p0, p1, p2, p3, p4, p5) end
 ---@return any
 function NetworkAddEntityDisplayedBoundaries(p0, p1, p2, p3, p4, p5) end
 
+---@deprecated
+N_0x25b99872d588a101 = NetworkAddEntityDisplayedBoundaries
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF2404D68CBC855FA)  
 ---Adds an entity to a network synchronised scene.
@@ -1957,6 +2114,9 @@ function NetworkAddEntityToSynchronisedScene(entity, netScene, animDict, animNam
 ---@param p1 integer
 ---@return integer
 function NetworkAddFollowers(p1) end
+
+---@deprecated
+N_0x236406f60cf216d6 = NetworkAddFollowers
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8E02D73914064223)  
@@ -1986,6 +2146,9 @@ function NetworkAddFriend(message) end
 ---@param blendOutSpeed number
 ---@param flags integer
 function NetworkAddMapEntityToSynchronisedScene(netScene, modelHash, x, y, z, animDict, animName, blendInSpeed, blendOutSpeed, flags) end
+
+---@deprecated
+N_0x45f35c0edc33b03b = NetworkAddMapEntityToSynchronisedScene
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x742A637471BCECD9)  
@@ -2048,6 +2211,9 @@ function NetworkAddPedToSynchronisedScene(ped, netScene, animDict, animClip, ble
 ---@param ikFlags integer
 function NetworkAddPedToSynchronisedSceneWithIk(ped, netSceneID, animDict, animClip, blendIn, blendOut, sceneFlags, ragdollFlags, moverBlendInDelta, ikFlags) end
 
+---@deprecated
+N_0xa5eafe473e45c442 = NetworkAddPedToSynchronisedSceneWithIk
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCF8BD3B0BD6D42D7)  
 ---This native does not have an official description.
@@ -2056,11 +2222,17 @@ function NetworkAddPedToSynchronisedSceneWithIk(ped, netSceneID, animDict, animC
 ---@param animName string
 function NetworkAddSynchronisedSceneCamera(netScene, animDict, animName) end
 
+---@deprecated
+N_0xcf8bd3b0bd6d42d7 = NetworkAddSynchronisedSceneCamera
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFAFC23AEE23868DB)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkAllocateTunablesRegistrationDataMap() end
+
+---@deprecated
+N_0xfafc23aee23868db = NetworkAllocateTunablesRegistrationDataMap
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x267C78C60E806B9A)  
@@ -2072,13 +2244,16 @@ function NetworkAllocateTunablesRegistrationDataMap() end
 function NetworkAllowRemoteAttachmentModification(entity, toggle) end
 
 ---@deprecated
+N_0x267c78c60e806b9a = NetworkAllowRemoteAttachmentModification
+---@deprecated
 NetworkAllowLocalEntityAttachment = NetworkAllowRemoteAttachmentModification
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x15337C7C268A27B2)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkAmIBlockedByGamer() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkAmIBlockedByGamer(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x87F395D957D4353D)  
@@ -2090,8 +2265,9 @@ function NetworkAmIBlockedByPlayer(player) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDF02A2C93F1F26DA)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkAmIMutedByGamer() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkAmIMutedByGamer(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D6981DFC91A8604)  
@@ -2109,6 +2285,8 @@ function NetworkAmIMutedByPlayer(player) end
 function NetworkApplyCachedPlayerHeadBlendData(ped, player) end
 
 ---@deprecated
+N_0x99b72c7abde5c910 = NetworkApplyCachedPlayerHeadBlendData
+---@deprecated
 NetworkCopyPedBlendData = NetworkApplyCachedPlayerHeadBlendData
 
 ---**`NETWORK` `client`**  
@@ -2118,12 +2296,18 @@ NetworkCopyPedBlendData = NetworkApplyCachedPlayerHeadBlendData
 ---@param p1 integer
 function NetworkApplyPedScarData(ped, p1) end
 
+---@deprecated
+N_0xe66c690248f11150 = NetworkApplyPedScarData
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x521638ADA1BA0D18)  
 ---This native does not have an official description.
 ---@param p0 integer
 ---@param p1 integer
 function NetworkApplyTransitionParameter(p0, p1) end
+
+---@deprecated
+N_0x521638ada1ba0d18 = NetworkApplyTransitionParameter
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEBEFC2E77084F599)  
@@ -2132,6 +2316,9 @@ function NetworkApplyTransitionParameter(p0, p1) end
 ---@param string string
 ---@param p2 boolean
 function NetworkApplyTransitionParameterString(p0, string, p2) end
+
+---@deprecated
+N_0xebefc2e77084f599 = NetworkApplyTransitionParameterString
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDBD2056652689917)  
@@ -2168,12 +2355,18 @@ function NetworkAreHandlesTheSame() end
 ---@return boolean
 function NetworkAreSocialClubPoliciesCurrent() end
 
+---@deprecated
+N_0xba9775570db788cf = NetworkAreSocialClubPoliciesCurrent
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2615AA2A695930C1)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return boolean
 function NetworkAreTransitionDetailsValid(p0) end
+
+---@deprecated
+N_0x2615aa2a695930c1 = NetworkAreTransitionDetailsValid
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x478DCBD2A98B705A)  
@@ -2221,6 +2414,8 @@ function NetworkBlockInvites(toggle) end
 function NetworkBlockJoinQueueInvites(toggle) end
 
 ---@deprecated
+N_0xcfeb8af24fc1d0bb = NetworkBlockJoinQueueInvites
+---@deprecated
 NetworkBlockInvites_2 = NetworkBlockJoinQueueInvites
 
 ---**`NETWORK` `client`**  
@@ -2229,10 +2424,16 @@ NetworkBlockInvites_2 = NetworkBlockJoinQueueInvites
 ---@param p0 boolean
 function NetworkBlockKickedPlayers(p0) end
 
+---@deprecated
+N_0x6b07b9ce4d390375 = NetworkBlockKickedPlayers
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD0BE0BFC927EAC1)  
 ---This native does not have an official description.
 function NetworkCacheLocalPlayerHeadBlendData() end
+
+---@deprecated
+N_0xbd0be0bfc927eac1 = NetworkCacheLocalPlayerHeadBlendData
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAF50DA1A3F8B1BA4)  
@@ -2241,8 +2442,12 @@ function NetworkCacheLocalPlayerHeadBlendData() end
 ---12 - Need to download background script.  
 ---Returns 1 if the multiplayer is loaded, otherwhise 0.  
 ---```
+---@param loadingState? integer
 ---@return boolean, integer
-function NetworkCanAccessMultiplayer() end
+function NetworkCanAccessMultiplayer(loadingState) end
+
+---@deprecated
+N_0xaf50da1a3f8b1ba4 = NetworkCanAccessMultiplayer
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x580CE4438479CC61)  
@@ -2251,15 +2456,11 @@ function NetworkCanAccessMultiplayer() end
 function NetworkCanBail() end
 
 ---**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xFB8F2A6F3DF08CBE)  
----This native does not have an official description.
-function NetworkCancelRespawnSearch() end
-
----**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA150A4F065806B1F)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkCanCommunicateWithGamer() end
+function NetworkCanCommunicateWithGamer(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8F5D1AD832AEB06C)  
@@ -2268,8 +2469,12 @@ function NetworkCanCommunicateWithGamer() end
 ---
 ---NETWORK_CAN_*
 ---```
----@return boolean, any
-function NetworkCanCommunicateWithGamer_2() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkCanCommunicateWithGamer_2(networkHandle) end
+
+---@deprecated
+N_0x8f5d1ad832aeb06c = NetworkCanCommunicateWithGamer_2
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7E782A910C362C25)  
@@ -2280,14 +2485,22 @@ function NetworkCanEnterMultiplayer() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x135F9B7B7ADD2185)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkCanGamerPlayMultiplayerWithMe() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkCanGamerPlayMultiplayerWithMe(networkHandle) end
+
+---@deprecated
+N_0x135f9b7b7add2185 = NetworkCanGamerPlayMultiplayerWithMe
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x07DD29D5E22763F1)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkCanPlayMultiplayerWithGamer() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkCanPlayMultiplayerWithGamer(networkHandle) end
+
+---@deprecated
+N_0x07dd29d5e22763f1 = NetworkCanPlayMultiplayerWithGamer
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4EEBC3694E49C572)  
@@ -2304,8 +2517,20 @@ function NetworkCanSetWaypoint() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB57A49545BA53CE7)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkCanViewGamerUserContent() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkCanViewGamerUserContent(networkHandle) end
+
+---@deprecated
+N_0xb57a49545ba53ce7 = NetworkCanViewGamerUserContent
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xFB8F2A6F3DF08CBE)  
+---This native does not have an official description.
+function NetworkCancelRespawnSearch() end
+
+---@deprecated
+N_0xfb8f2a6f3df08cbe = NetworkCancelRespawnSearch
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEEEDA5E6D7080987)  
@@ -2313,6 +2538,9 @@ function NetworkCanViewGamerUserContent() end
 ---@param p0 any
 ---@param p1 any
 function NetworkChangeTransitionSlots(p0, p1) end
+
+---@deprecated
+N_0xeeeda5e6d7080987 = NetworkChangeTransitionSlots
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x83F28CE49FBBFFBA)  
@@ -2323,12 +2551,19 @@ function NetworkChangeTransitionSlots(p0, p1) end
 ---@return boolean
 function NetworkCheckCommunicationPrivileges(p0, p1, p2) end
 
+---@deprecated
+N_0x83f28ce49fbbffba = NetworkCheckCommunicationPrivileges
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44B37CDCAE765AAE)  
 ---Checks if the friendDataIndex in the friend data manager contains the data for the specified networkHandle
 ---@param friendDataIndex integer
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkCheckDataManagerSucceededForHandle(friendDataIndex) end
+function NetworkCheckDataManagerSucceededForHandle(friendDataIndex, networkHandle) end
+
+---@deprecated
+N_0x44b37cdcae765aae = NetworkCheckDataManagerSucceededForHandle
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x595F028698072DD9)  
@@ -2338,6 +2573,9 @@ function NetworkCheckDataManagerSucceededForHandle(friendDataIndex) end
 ---@param p2 boolean
 ---@return boolean
 function NetworkCheckUserContentPrivileges(p0, p1, p2) end
+
+---@deprecated
+N_0x595f028698072dd9 = NetworkCheckUserContentPrivileges
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x729E3401F0430686)  
@@ -2349,6 +2587,9 @@ function NetworkCheckUserContentPrivileges(p0, p1, p2) end
 ---@return boolean
 function NetworkClanAnimation(animDict, animName) end
 
+---@deprecated
+N_0x729e3401f0430686 = NetworkClanAnimation
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB3F64A6A91432477)  
 ---This native does not have an official description.
@@ -2356,27 +2597,33 @@ function NetworkClanAnimation(animDict, animName) end
 function NetworkClanAnyDownloadMembershipPending() end
 
 ---@deprecated
+N_0xb3f64a6a91432477 = NetworkClanAnyDownloadMembershipPending
+---@deprecated
 NetworkIsClanMembershipFinishedDownloading = NetworkClanAnyDownloadMembershipPending
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA989044E70010ABE)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkClanDownloadMembership() end
+function NetworkClanDownloadMembership(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B9E023DC6EBEDC0)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkClanDownloadMembershipPending() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkClanDownloadMembershipPending(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5835D9CD92E83184)  
 ---This native does not have an official description.
 ---@param txdName string
----@return boolean, any
+---@return boolean, integer
 function NetworkClanGetEmblemTxdName(txdName) end
 
+---@deprecated
+N_0x5835d9cd92e83184 = NetworkClanGetEmblemTxdName
 ---@deprecated
 NetworkGetPlayerCrewEmblemTxdName = NetworkClanGetEmblemTxdName
 
@@ -2386,6 +2633,8 @@ NetworkGetPlayerCrewEmblemTxdName = NetworkClanGetEmblemTxdName
 ---@return integer
 function NetworkClanGetLocalMembershipsCount() end
 
+---@deprecated
+N_0x1f471b79acc90bef = NetworkClanGetLocalMembershipsCount
 ---@deprecated
 GetNumMembershipDesc = NetworkClanGetLocalMembershipsCount
 ---@deprecated
@@ -2404,8 +2653,9 @@ function NetworkClanGetMembership(membershipIndex) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAAB11F6C4ADBC2C1)  
 ---This native does not have an official description.
+---@param p0? integer
 ---@return integer, integer
-function NetworkClanGetMembershipCount() end
+function NetworkClanGetMembershipCount(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x48DE78AF2C8885B8)  
@@ -2431,12 +2681,19 @@ function NetworkClanGetMembershipValid(membershipIndex) end
 ---@return integer
 function NetworkClanGetUiFormattedTag(bufferSize, formattedTag) end
 
+---@deprecated
+N_0xf45352426ff3a4f0 = NetworkClanGetUiFormattedTag
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA134777FF7F33331)  
 ---This native does not have an official description.
 ---@param p0 any
----@return boolean, any
-function NetworkClanIsEmblemReady(p0) end
+---@param p1? integer
+---@return boolean, integer
+function NetworkClanIsEmblemReady(p0, p1) end
+
+---@deprecated
+N_0xa134777ff7f33331 = NetworkClanIsEmblemReady
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7543BB439F63792B)  
@@ -2446,6 +2703,9 @@ function NetworkClanIsEmblemReady(p0) end
 ---@param bufferSize integer
 ---@return boolean, integer
 function NetworkClanIsRockstarClan(bufferSize) end
+
+---@deprecated
+N_0x7543bb439f63792b = NetworkClanIsRockstarClan
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9FAAA4F4FC71F87F)  
@@ -2469,8 +2729,9 @@ function NetworkClanPlayerGetDesc(bufferSize) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB124B57F571D8F18)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkClanPlayerIsActive() end
+function NetworkClanPlayerIsActive(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x113E6E3E50E286B0)  
@@ -2478,11 +2739,15 @@ function NetworkClanPlayerIsActive() end
 ---@param p0 any
 function NetworkClanReleaseEmblem(p0) end
 
+---@deprecated
+N_0x113e6e3e50e286b0 = NetworkClanReleaseEmblem
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBB6E6FEE99D866B2)  
 ---This native does not have an official description.
+---@param p0? integer
 ---@return boolean, integer
-function NetworkClanRemoteMembershipsAreInCache() end
+function NetworkClanRemoteMembershipsAreInCache(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x13518FF1C6B28938)  
@@ -2490,6 +2755,9 @@ function NetworkClanRemoteMembershipsAreInCache() end
 ---@param p0 any
 ---@return boolean
 function NetworkClanRequestEmblem(p0) end
+
+---@deprecated
+N_0x13518ff1c6b28938 = NetworkClanRequestEmblem
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x579CCED0265D4896)  
@@ -2505,16 +2773,25 @@ NetworkPlayerIsInClan = NetworkClanServiceIsValid
 ---This native does not have an official description.
 function NetworkClearClockTimeOverride() end
 
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x058F43EC59A8631A)  
----This native does not have an official description.
-function NetworkClearFollowers() end
+---@deprecated
+N_0xd972df67326f966e = NetworkClearClockTimeOverride
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x439BFDE3CD0610F6)  
 ---This native does not have an official description.
 ---@return any
 function NetworkClearFollowInvite() end
+
+---@deprecated
+N_0x439bfde3cd0610f6 = NetworkClearFollowInvite
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x058F43EC59A8631A)  
+---This native does not have an official description.
+function NetworkClearFollowers() end
+
+---@deprecated
+N_0x058f43ec59a8631a = NetworkClearFollowers
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D14CCEE1B40381A)  
@@ -2526,15 +2803,24 @@ function NetworkClearFoundGamers() end
 ---This native does not have an official description.
 function NetworkClearGetGamerStatus() end
 
+---@deprecated
+N_0x86e0660e4f5c956d = NetworkClearGetGamerStatus
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1888694923EF4591)  
 ---This native does not have an official description.
 function NetworkClearGroupActivity() end
 
+---@deprecated
+N_0x1888694923ef4591 = NetworkClearGroupActivity
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC2B82527CA77053E)  
 ---This native does not have an official description.
 function NetworkClearPropertyId() end
+
+---@deprecated
+N_0xc2b82527ca77053e = NetworkClearPropertyId
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB3272229A82C759)  
@@ -2546,15 +2832,24 @@ function NetworkClearTransitionCreatorHandle() end
 ---This native does not have an official description.
 function NetworkClearVoiceChannel() end
 
+---@deprecated
+N_0xe036a705f989e049 = NetworkClearVoiceChannel
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF03755696450470C)  
 ---This native does not have an official description.
 function NetworkClearVoiceProximityOverride() end
 
+---@deprecated
+N_0xf03755696450470c = NetworkClearVoiceProximityOverride
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x43F4DBA69710E01E)  
 ---This native does not have an official description.
 function NetworkCloseTransitionMatchmaking() end
+
+---@deprecated
+N_0x43f4dba69710e01e = NetworkCloseTransitionMatchmaking
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1632BE0AC1E62876)  
@@ -2608,11 +2903,17 @@ function NetworkCreateSynchronisedScene(x, y, z, xRot, yRot, zRot, rotationOrder
 ---@return boolean
 function NetworkDidFindGamersSucceed() end
 
+---@deprecated
+N_0xf9b83b77929d8863 = NetworkDidFindGamersSucceed
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5AE17C6B0134B7F1)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkDidGetGamerStatusSucceed() end
+
+---@deprecated
+N_0x5ae17c6b0134b7f1 = NetworkDidGetGamerStatusSucceed
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9DD368BF06983221)  
@@ -2621,11 +2922,17 @@ function NetworkDidGetGamerStatusSucceed() end
 ---@param toggle boolean
 function NetworkDisableInvincibleFlashing(player, toggle) end
 
+---@deprecated
+N_0x9dd368bf06983221 = NetworkDisableInvincibleFlashing
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC505036A35AFD01B)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkDisableLeaveRemotePedBehind(toggle) end
+
+---@deprecated
+N_0xc505036a35afd01b = NetworkDisableLeaveRemotePedBehind
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x407091CF6037118E)  
@@ -2633,14 +2940,106 @@ function NetworkDisableLeaveRemotePedBehind(toggle) end
 ---@param netID integer
 function NetworkDisableProximityMigration(netID) end
 
+---@deprecated
+N_0x407091cf6037118e = NetworkDisableProximityMigration
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD66C9E72B3CC4982)  
 ---```
 ---Hardcoded to return -1.
 ---```
 ---@param p1 any
----@return integer, any
+---@return integer, integer
 function NetworkDisplaynamesFromHandlesStart(p1) end
+
+---@deprecated
+N_0xd66c9e72b3cc4982 = NetworkDisplaynamesFromHandlesStart
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x71FB0EBCD4915D56)  
+---```
+---NativeDB Added Parameter 5: Any p4
+---NativeDB Added Parameter 6: Any p5
+---```
+---@param p0 any
+---@param p1 any
+---@param p2 any
+---@param p3 any
+---@return boolean
+function NetworkDoTransitionQuickmatch(p0, p1, p2, p3) end
+
+---@deprecated
+N_0x71fb0ebcd4915d56 = NetworkDoTransitionQuickmatch
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xA091A5E44F0072E5)  
+---```
+---NativeDB Added Parameter 5: Any p4
+---NativeDB Added Parameter 6: Any p5
+---```
+---@param p0 any
+---@param p1 any
+---@param p2 any
+---@param p3 any
+---@return boolean
+function NetworkDoTransitionQuickmatchAsync(p0, p1, p2, p3) end
+
+---@deprecated
+N_0xa091a5e44f0072e5 = NetworkDoTransitionQuickmatchAsync
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x9C4AB58491FDC98A)  
+---```
+---NativeDB Added Parameter 7: Any p6
+---NativeDB Added Parameter 8: Any p7
+---```
+---@param p0 any
+---@param p1 any
+---@param p2 any
+---@param p3 any
+---@param p5 any
+---@return boolean, integer
+function NetworkDoTransitionQuickmatchWithGroup(p0, p1, p2, p3, p5) end
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x3AAD8B2FCA1E289F)  
+---```
+---p2 is true 3/4 of the occurrences I found.  
+---'players' is the number of players for a session. On PS3/360 it's always 18. On PC it's 32.  
+---```
+---@param p1 any
+---@param p2 boolean
+---@param players integer
+---@param p4 boolean
+---@return boolean, integer
+function NetworkDoTransitionToFreemode(p1, p2, players, p4) end
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x3E9BB38102A589B0)  
+---This native does not have an official description.
+---@param p0 boolean
+---@param maxPlayers integer
+---@return boolean
+function NetworkDoTransitionToGame(p0, maxPlayers) end
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x9E80A5BA8109F974)  
+---This native does not have an official description.
+---@param players integer
+---@param p3 boolean
+---@param p4 boolean
+---@param p5 boolean
+---@return boolean, integer, integer
+function NetworkDoTransitionToNewFreemode(players, p3, p4, p5) end
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x4665F51EFED00034)  
+---This native does not have an official description.
+---@param p0 boolean
+---@param maxPlayers integer
+---@param p2 boolean
+---@return boolean
+function NetworkDoTransitionToNewGame(p0, maxPlayers, p2) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x18A47D074708FD68)  
@@ -2672,85 +3071,8 @@ function NetworkDoesTunableExist(tunableContext, tunableName) end
 ---@return boolean
 function NetworkDoesTunableExistHash(tunableContext, tunableName) end
 
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x71FB0EBCD4915D56)  
----```
----NativeDB Added Parameter 5: Any p4
----NativeDB Added Parameter 6: Any p5
----```
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@return boolean
-function NetworkDoTransitionQuickmatch(p0, p1, p2, p3) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA091A5E44F0072E5)  
----```
----NativeDB Added Parameter 5: Any p4
----NativeDB Added Parameter 6: Any p5
----```
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@return boolean
-function NetworkDoTransitionQuickmatchAsync(p0, p1, p2, p3) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x9C4AB58491FDC98A)  
----```
----NativeDB Added Parameter 7: Any p6
----NativeDB Added Parameter 8: Any p7
----```
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p5 any
----@return boolean, any
-function NetworkDoTransitionQuickmatchWithGroup(p0, p1, p2, p3, p5) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x3AAD8B2FCA1E289F)  
----```
----p2 is true 3/4 of the occurrences I found.  
----'players' is the number of players for a session. On PS3/360 it's always 18. On PC it's 32.  
----```
----@param p1 any
----@param p2 boolean
----@param players integer
----@param p4 boolean
----@return boolean, any
-function NetworkDoTransitionToFreemode(p1, p2, players, p4) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x3E9BB38102A589B0)  
----This native does not have an official description.
----@param p0 boolean
----@param maxPlayers integer
----@return boolean
-function NetworkDoTransitionToGame(p0, maxPlayers) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x9E80A5BA8109F974)  
----This native does not have an official description.
----@param players integer
----@param p3 boolean
----@param p4 boolean
----@param p5 boolean
----@return boolean, any, any
-function NetworkDoTransitionToNewFreemode(players, p3, p4, p5) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x4665F51EFED00034)  
----This native does not have an official description.
----@param p0 boolean
----@param maxPlayers integer
----@param p2 boolean
----@return boolean
-function NetworkDoTransitionToNewGame(p0, maxPlayers, p2) end
+---@deprecated
+N_0xe4e53e1419d81127 = NetworkDoesTunableExistHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD0AFAFF5A51D72F7)  
@@ -2764,12 +3086,18 @@ function NetworkEndTutorialSession() end
 ---@return boolean
 function NetworkEntityAreaDoesExist(areaHandle) end
 
+---@deprecated
+N_0xe64a3ca08dfa37a9 = NetworkEntityAreaDoesExist
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4A2D4E8BF4265B0F)  
 ---This native does not have an official description.
 ---@param areaHandle integer
 ---@return boolean
 function NetworkEntityAreaIsOccupied(areaHandle) end
+
+---@deprecated
+N_0x4a2d4e8bf4265b0f = NetworkEntityAreaIsOccupied
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A5E0621DD815A9A)  
@@ -2779,6 +3107,9 @@ function NetworkEntityAreaIsOccupied(areaHandle) end
 ---@param isInvisible boolean
 ---@param netScriptEntityId integer
 function NetworkExplodeHeli(heli, isAudible, isInvisible, netScriptEntityId) end
+
+---@deprecated
+N_0x2a5e0621dd815a9a = NetworkExplodeHeli
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x301A42153C9AD707)  
@@ -2835,6 +3166,8 @@ function NetworkFadeOutEntity(entity, normal, slow) end
 function NetworkFindGamersInCrew(p0) end
 
 ---@deprecated
+N_0xe532d6811b3a4d2a = NetworkFindGamersInCrew
+---@deprecated
 NetworkXAffectsGamers = NetworkFindGamersInCrew
 
 ---**`NETWORK` `client`**  
@@ -2847,10 +3180,16 @@ NetworkXAffectsGamers = NetworkFindGamersInCrew
 ---@return boolean
 function NetworkFindMatchedGamers(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xf7b2cfde5c9f700d = NetworkFindMatchedGamers
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x64F62AFB081E260D)  
 ---This native does not have an official description.
 function NetworkFinishBroadcastingData() end
+
+---@deprecated
+N_0x64f62afb081e260d = NetworkFinishBroadcastingData
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC9B43A33D09CADA7)  
@@ -2858,11 +3197,15 @@ function NetworkFinishBroadcastingData() end
 ---@param sceneId integer
 function NetworkForceLocalUseOfSyncedSceneCamera(sceneId) end
 
+---@deprecated
+N_0xc9b43a33d09cada7 = NetworkForceLocalUseOfSyncedSceneCamera
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF2FD55CB574BCC55)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkGamerHasHeadset() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkGamerHasHeadset(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB071E27958EF4CF0)  
@@ -2873,8 +3216,9 @@ function NetworkGamertagFromHandlePending() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9F0C0A981D73FA56)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkGamertagFromHandleStart() end
+function NetworkGamertagFromHandleStart(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFD00798DBA7523DD)  
@@ -2895,6 +3239,9 @@ function NetworkGetActivityPlayerNum(p0) end
 ---@return integer
 function NetworkGetAgeGroup() end
 
+---@deprecated
+N_0x9614b71f8adb982b = NetworkGetAgeGroup
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD414BE129BB81B32)  
 ---```
@@ -2903,6 +3250,9 @@ function NetworkGetAgeGroup() end
 ---@param player integer
 ---@return number
 function NetworkGetAverageLatencyForPlayer(player) end
+
+---@deprecated
+N_0xd414be129bb81b32 = NetworkGetAverageLatencyForPlayer
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0E3A041ED6AC2B45)  
@@ -2917,6 +3267,9 @@ function NetworkGetAverageLatencyForPlayer(player) end
 ---@return number
 function NetworkGetAverageLatencyForPlayer_2(player) end
 
+---@deprecated
+N_0x0e3a041ed6ac2b45 = NetworkGetAverageLatencyForPlayer_2
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x350C23949E43686C)  
 ---```
@@ -2928,13 +3281,19 @@ function NetworkGetAverageLatencyForPlayer_2(player) end
 ---@return number
 function NetworkGetAveragePacketLossForPlayer(player) end
 
+---@deprecated
+N_0x350c23949e43686c = NetworkGetAveragePacketLossForPlayer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x97A770BEEF227E2B)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function NetworkGetBackgroundLoadingRecipients(p0, p1) end
+
+---@deprecated
+N_0x97a770beef227e2b = NetworkGetBackgroundLoadingRecipients
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x187382F8A3E0A6C3)  
@@ -2949,22 +3308,28 @@ function NetworkGetBackgroundLoadingRecipients(p0, p1) end
 function NetworkGetContentModifierListId(contentHash) end
 
 ---@deprecated
+N_0x187382f8a3e0a6c3 = NetworkGetContentModifierListId
+---@deprecated
 GetTunablesContentModifierId = NetworkGetContentModifierListId
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74881E6BCAE2327C)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkGetCurrentlySelectedGamerHandleFromInviteMenu() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkGetCurrentlySelectedGamerHandleFromInviteMenu(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4CACA84440FA26F6)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
+---@param weaponHash? integer | string
 ---@return boolean, integer
-function NetworkGetDestroyerOfEntity(p0, p1) end
+function NetworkGetDestroyerOfEntity(p0, p1, weaponHash) end
 
+---@deprecated
+N_0x4caca84440fa26f6 = NetworkGetDestroyerOfEntity
 ---@deprecated
 NetworkGetDesroyerOfEntity = NetworkGetDestroyerOfEntity
 
@@ -2972,8 +3337,9 @@ NetworkGetDesroyerOfEntity = NetworkGetDestroyerOfEntity
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7A1ADEEF01740A24)  
 ---This native does not have an official description.
 ---@param netId integer
+---@param weaponHash? integer | string
 ---@return integer, integer
-function NetworkGetDestroyerOfNetworkId(netId) end
+function NetworkGetDestroyerOfNetworkId(netId, weaponHash) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x58CC181719256197)  
@@ -2983,6 +3349,9 @@ function NetworkGetDestroyerOfNetworkId(netId) end
 ---@param p2 any
 ---@return integer
 function NetworkGetDisplaynamesFromHandles(p0, p1, p2) end
+
+---@deprecated
+N_0x58cc181719256197 = NetworkGetDisplaynamesFromHandles
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE4E5D9B0A4FF560)  
@@ -3007,12 +3376,16 @@ function NetworkGetEntityIsLocal(entity) end
 ---@return boolean
 function NetworkGetEntityIsNetworked(entity) end
 
+---@deprecated
+N_0xc7827959479dcc78 = NetworkGetEntityIsNetworked
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42B2DAA6B596F5F8)  
 ---This native does not have an official description.
 ---@param player integer
+---@param weaponHash? integer | string
 ---@return integer, integer
-function NetworkGetEntityKillerOfPlayer(player) end
+function NetworkGetEntityKillerOfPlayer(player, weaponHash) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x815F18AD865F057F)  
@@ -3021,11 +3394,14 @@ function NetworkGetEntityKillerOfPlayer(player) end
 ---@return integer
 function NetworkGetEntityNetScriptId(entity) end
 
+---@deprecated
+N_0x815f18ad865f057f = NetworkGetEntityNetScriptId
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9DCFF2AFB68B3476)  
 ---This native does not have an official description.
 ---@param p1 any
----@return boolean, any
+---@return boolean, integer
 function NetworkGetFoundGamer(p1) end
 
 ---**`NETWORK` `client`**  
@@ -3054,18 +3430,25 @@ function NetworkGetFriendNameFromIndex(friendIndex) end
 ---@return boolean
 function NetworkGetGamerStatusFromQueue() end
 
+---@deprecated
+N_0x2cc848a861d01493 = NetworkGetGamerStatusFromQueue
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02A8BEC6FD9AF660)  
 ---This native does not have an official description.
 ---@param p1 any
----@return boolean, any
+---@return boolean, integer
 function NetworkGetGamerStatusResult(p1) end
+
+---@deprecated
+N_0x02a8bec6fd9af660 = NetworkGetGamerStatusResult
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x426141162EBE5CDB)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return string, integer
-function NetworkGetGamertagFromHandle() end
+function NetworkGetGamertagFromHandle(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D03BFBD643B2A02)  
@@ -3073,6 +3456,8 @@ function NetworkGetGamertagFromHandle() end
 ---@return integer, integer, integer
 function NetworkGetGlobalMultiplayerClock() end
 
+---@deprecated
+N_0x6d03bfbd643b2a02 = NetworkGetGlobalMultiplayerClock
 ---@deprecated
 NetworkGetServerTime = NetworkGetGlobalMultiplayerClock
 
@@ -3103,6 +3488,9 @@ function NetworkGetHostOfThisScript() end
 ---@return integer
 function NetworkGetInstanceIdOfThisScript() end
 
+---@deprecated
+N_0x638a3a81733086db = NetworkGetInstanceIdOfThisScript
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x33DE49EDF4DDE77A)  
 ---```
@@ -3111,6 +3499,9 @@ function NetworkGetInstanceIdOfThisScript() end
 ---@param entity integer
 ---@return vector3
 function NetworkGetLastVelocityReceived(entity) end
+
+---@deprecated
+N_0x33de49edf4dde77a = NetworkGetLastVelocityReceived
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE86051786B66CD8E)  
@@ -3129,6 +3520,8 @@ function NetworkGetLocalHandle(bufferSize) end
 ---@return integer
 function NetworkGetLocalSceneFromNetworkId(netSceneId) end
 
+---@deprecated
+N_0x02c40bf885c567b6 = NetworkGetLocalSceneFromNetworkId
 ---@deprecated
 NetworkUnlinkNetworkedSynchronisedScene = NetworkGetLocalSceneFromNetworkId
 ---@deprecated
@@ -3175,6 +3568,9 @@ function NetworkGetNetworkIdFromEntity(entity) end
 ---@return integer
 function NetworkGetNumBodyTrackers() end
 
+---@deprecated
+N_0xd38c4a6d047c019d = NetworkGetNumBodyTrackers
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA4A79DD2D9600654)  
 ---```
@@ -3201,13 +3597,19 @@ function NetworkGetNumParticipants() end
 ---@return integer
 function NetworkGetNumPresenceInvites() end
 
+---@deprecated
+N_0xcefa968912d0f78d = NetworkGetNumPresenceInvites
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3658E8CD94FC121A)  
 ---This native does not have an official description.
 ---@param p1 any
 ---@param p2 any
----@return integer, any
+---@return integer, integer
 function NetworkGetNumScriptParticipants(p1, p2) end
+
+---@deprecated
+N_0x3658e8cd94fc121a = NetworkGetNumScriptParticipants
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF8FCF9FFC458A1C)  
@@ -3240,14 +3642,20 @@ function NetworkGetParticipantIndex(index) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x120364DE2845DAF8)  
 ---This native does not have an official description.
 ---@param dataSize integer
----@return integer, any
+---@return integer, integer
 function NetworkGetPlatformPartyMembers(dataSize) end
+
+---@deprecated
+N_0x120364de2845daf8 = NetworkGetPlatformPartyMembers
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x01ABCE5E7CBDA196)  
 ---This native does not have an official description.
 ---@return integer
 function NetworkGetPlatformPartyUnk() end
+
+---@deprecated
+N_0x01abce5e7cbda196 = NetworkGetPlatformPartyUnk
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x125E6D638B8605D4)  
@@ -3258,11 +3666,15 @@ function NetworkGetPlatformPartyUnk() end
 ---@return vector3
 function NetworkGetPlayerCoords(player) end
 
+---@deprecated
+N_0x125e6d638b8605d4 = NetworkGetPlayerCoords
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE5F689CF5A0A49D)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return integer, integer
-function NetworkGetPlayerFromGamerHandle() end
+function NetworkGetPlayerFromGamerHandle(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x24FB80D107371267)  
@@ -3280,6 +3692,9 @@ function NetworkGetPlayerIndex(player) end
 ---@return integer
 function NetworkGetPlayerIndexFromPed(ped) end
 
+---@deprecated
+N_0x6c0e2e0125610278 = NetworkGetPlayerIndexFromPed
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21A1684A25C2867F)  
 ---This native does not have an official description.
@@ -3294,12 +3709,18 @@ function NetworkGetPlayerLoudness(player) end
 ---@return boolean
 function NetworkGetPlayerOwnsWaypoint(player) end
 
+---@deprecated
+N_0x82377b65e943f72d = NetworkGetPlayerOwnsWaypoint
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3B39236746714134)  
 ---This native does not have an official description.
 ---@param player integer
 ---@return integer
 function NetworkGetPlayerTutorialSessionInstance(player) end
+
+---@deprecated
+N_0x3b39236746714134 = NetworkGetPlayerTutorialSessionInstance
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x257ED0FADF750BCF)  
@@ -3309,12 +3730,18 @@ function NetworkGetPlayerTutorialSessionInstance(player) end
 ---@return any
 function NetworkGetPositionHashOfThisScript() end
 
+---@deprecated
+N_0x257ed0fadf750bcf = NetworkGetPositionHashOfThisScript
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x24409FC4C55CB22D)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return string
 function NetworkGetPresenceInviteContentId(p0) end
+
+---@deprecated
+N_0x24409fc4c55cb22d = NetworkGetPresenceInviteContentId
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3DBF2DF0AEB7D289)  
@@ -3323,12 +3750,16 @@ function NetworkGetPresenceInviteContentId(p0) end
 ---@return boolean
 function NetworkGetPresenceInviteFromAdmin(p0) end
 
+---@deprecated
+N_0x3dbf2df0aeb7d289 = NetworkGetPresenceInviteFromAdmin
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x38D5B0FEBB086F75)  
 ---This native does not have an official description.
 ---@param p0 any
----@return boolean, any
-function NetworkGetPresenceInviteHandle(p0) end
+---@param p1? integer
+---@return boolean, integer
+function NetworkGetPresenceInviteHandle(p0, p1) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFF09646E12EC386)  
@@ -3337,12 +3768,18 @@ function NetworkGetPresenceInviteHandle(p0) end
 ---@return any
 function NetworkGetPresenceInviteId(p0) end
 
+---@deprecated
+N_0xdff09646e12ec386 = NetworkGetPresenceInviteId
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4962CC4AA2F345B7)  
 ---Returns the Name of the inviter of the specific selected Invite.
 ---@param inviteIndex integer
 ---@return string
 function NetworkGetPresenceInviteInviter(inviteIndex) end
+
+---@deprecated
+N_0x4962cc4aa2f345b7 = NetworkGetPresenceInviteInviter
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8806CEBFABD3CE05)  
@@ -3351,12 +3788,18 @@ function NetworkGetPresenceInviteInviter(inviteIndex) end
 ---@return boolean
 function NetworkGetPresenceInviteIsTournament(p0) end
 
+---@deprecated
+N_0x8806cebfabd3ce05 = NetworkGetPresenceInviteIsTournament
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x728C4CC7920CD102)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return any
 function NetworkGetPresenceInvitePlaylistCurrent(p0) end
+
+---@deprecated
+N_0x728c4cc7920cd102 = NetworkGetPresenceInvitePlaylistCurrent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD39B3FFF8FFDD5BF)  
@@ -3365,6 +3808,9 @@ function NetworkGetPresenceInvitePlaylistCurrent(p0) end
 ---@return any
 function NetworkGetPresenceInvitePlaylistLength(p0) end
 
+---@deprecated
+N_0xd39b3fff8ffdd5bf = NetworkGetPresenceInvitePlaylistLength
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26E1CD96B0903D60)  
 ---The Native returns a hash of the session id as string from the specific invite index!
@@ -3372,10 +3818,16 @@ function NetworkGetPresenceInvitePlaylistLength(p0) end
 ---@return integer
 function NetworkGetPresenceInviteSessionId(inviteIndex) end
 
+---@deprecated
+N_0x26e1cd96b0903d60 = NetworkGetPresenceInviteSessionId
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x042E4B70B93E6054)  
 ---This native does not have an official description.
 function NetworkGetPrimaryClanDataCancel() end
+
+---@deprecated
+N_0x042e4b70b93e6054 = NetworkGetPrimaryClanDataCancel
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9AA46BADAD0E27ED)  
@@ -3383,10 +3835,13 @@ function NetworkGetPrimaryClanDataCancel() end
 ---@return any
 function NetworkGetPrimaryClanDataClear() end
 
+---@deprecated
+N_0x9aa46badad0e27ed = NetworkGetPrimaryClanDataClear
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC080FF658B2E41DA)  
 ---This native does not have an official description.
----@return boolean, any, any
+---@return boolean, integer, integer
 function NetworkGetPrimaryClanDataNew() end
 
 ---**`NETWORK` `client`**  
@@ -3395,11 +3850,14 @@ function NetworkGetPrimaryClanDataNew() end
 ---@return any
 function NetworkGetPrimaryClanDataPending() end
 
+---@deprecated
+N_0xb5074db804e28ce7 = NetworkGetPrimaryClanDataPending
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE86D8191B762107)  
 ---This native does not have an official description.
 ---@param p1 any
----@return boolean, any
+---@return boolean, integer
 function NetworkGetPrimaryClanDataStart(p1) end
 
 ---**`NETWORK` `client`**  
@@ -3408,11 +3866,17 @@ function NetworkGetPrimaryClanDataStart(p1) end
 ---@return any
 function NetworkGetPrimaryClanDataSuccess() end
 
+---@deprecated
+N_0x5b4f04f19376a0ba = NetworkGetPrimaryClanDataSuccess
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x599E4FA1F87EB5FF)  
 ---This native does not have an official description.
 ---@return integer
 function NetworkGetRandomInt() end
+
+---@deprecated
+N_0x599e4fa1f87eb5ff = NetworkGetRandomInt
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE30CF56F1EFA5F43)  
@@ -3424,6 +3888,8 @@ function NetworkGetRandomInt() end
 ---@return integer
 function NetworkGetRandomIntRanged(rangeStart, rangeEnd) end
 
+---@deprecated
+N_0xe30cf56f1efa5f43 = NetworkGetRandomIntRanged
 ---@deprecated
 NetworkGetRandomIntInRange = NetworkGetRandomIntRanged
 
@@ -3443,11 +3909,17 @@ function NetworkGetRespawnResult(randomInt) end
 ---@return any
 function NetworkGetRespawnResultFlags(p0) end
 
+---@deprecated
+N_0x6c34f1208b8923fd = NetworkGetRespawnResultFlags
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x593570C289A77688)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkGetRosPrivilege_24() end
+
+---@deprecated
+N_0x593570c289a77688 = NetworkGetRosPrivilege_24
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x91B87C55093DE351)  
@@ -3455,11 +3927,17 @@ function NetworkGetRosPrivilege_24() end
 ---@return boolean
 function NetworkGetRosPrivilege_25() end
 
+---@deprecated
+N_0x91b87c55093de351 = NetworkGetRosPrivilege_25
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x66B59CFFD78467AF)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkGetRosPrivilege_9() end
+
+---@deprecated
+N_0x66b59cffd78467af = NetworkGetRosPrivilege_9
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57D158647A6BFABF)  
@@ -3479,6 +3957,9 @@ function NetworkGetTalkerProximity() end
 ---@return integer
 function NetworkGetTargetingMode() end
 
+---@deprecated
+N_0xdffa5be8381c3314 = NetworkGetTargetingMode
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2910669969E9535E)  
 ---This native does not have an official description.
@@ -3491,17 +3972,24 @@ function NetworkGetThisScriptIsNetworkScript() end
 ---@return integer
 function NetworkGetTimeoutTime() end
 
+---@deprecated
+N_0x5ed0356a0ce3a34f = NetworkGetTimeoutTime
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCF61D4B4702EE9EB)  
 ---This native does not have an official description.
 ---@return integer
 function NetworkGetTotalNumPlayers() end
 
+---@deprecated
+N_0xcf61d4b4702ee9eb = NetworkGetTotalNumPlayers
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x65042B9774C4435E)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkGetTransitionHost() end
+function NetworkGetTransitionHost(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x73B000F7FBC55829)  
@@ -3509,7 +3997,7 @@ function NetworkGetTransitionHost() end
 ---Returns count.
 ---```
 ---@param dataCount integer
----@return integer, any
+---@return integer, integer
 function NetworkGetTransitionMembers(dataCount) end
 
 ---**`NETWORK` `client`**  
@@ -3520,6 +4008,8 @@ function NetworkGetTransitionMembers(dataCount) end
 ---@return integer
 function NetworkGetTunableCloudCrc() end
 
+---@deprecated
+N_0x10bd227a753b0d84 = NetworkGetTunableCloudCrc
 ---@deprecated
 NetworkGetTunablesVersion = NetworkGetTunableCloudCrc
 
@@ -3533,6 +4023,9 @@ NetworkGetTunablesVersion = NetworkGetTunableCloudCrc
 ---@param player integer
 ---@return integer
 function NetworkGetUnreliableResendCountForPlayer(player) end
+
+---@deprecated
+N_0x3765c3a3e8192e10 = NetworkGetUnreliableResendCountForPlayer
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD45CB817D7E177D2)  
@@ -3592,12 +4085,18 @@ function NetworkHandleFromUserId(userId, bufferSize) end
 ---@return boolean
 function NetworkHasAgeRestrictedProfile() end
 
+---@deprecated
+N_0x1353f87e89946207 = NetworkHasAgeRestrictedProfile
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x237D5336A9A54108)  
 ---This native does not have an official description.
 ---@param player integer
 ---@return boolean
 function NetworkHasCachedPlayerHeadBlendData(player) end
+
+---@deprecated
+N_0x237d5336a9a54108 = NetworkHasCachedPlayerHeadBlendData
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB3C68ADB06195DF)  
@@ -3634,11 +4133,17 @@ function NetworkHasControlOfPickup(pickup) end
 ---@return boolean
 function NetworkHasEntityBeenRegisteredWithThisThread(entity) end
 
+---@deprecated
+N_0xb07d3185e11657a5 = NetworkHasEntityBeenRegisteredWithThisThread
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x76D9B976C4C09FDE)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkHasFollowInvite() end
+
+---@deprecated
+N_0x76d9b976c4c09fde = NetworkHasFollowInvite
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x659CF2EF7F550C4F)  
@@ -3649,6 +4154,9 @@ function NetworkHasFollowInvite() end
 ---@return boolean
 function NetworkHasGameBeenAltered() end
 
+---@deprecated
+N_0x659cf2ef7f550c4f = NetworkHasGameBeenAltered
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE870F9F1F7B4F1FA)  
 ---This native does not have an official description.
@@ -3656,35 +4164,28 @@ function NetworkHasGameBeenAltered() end
 function NetworkHasHeadset() end
 
 ---**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x58575AC3CF2CA8EC)  
----This native does not have an official description.
----@return integer, integer
-function NetworkHashFromGamerHandle() end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xBC1D768F2F5D6C05)  
----This native does not have an official description.
----@param player integer
----@return integer
-function NetworkHashFromPlayerHandle(player) end
-
----**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x71DC455F5CD1C2B1)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkHasInviteBeenAcked() end
+function NetworkHasInviteBeenAcked(networkHandle) end
+
+---@deprecated
+N_0x71dc455f5cd1c2b1 = NetworkHasInviteBeenAcked
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4D86CD31E8976ECE)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkHasInvitedGamer() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkHasInvitedGamer(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7284A47B3540E6CF)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkHasInvitedGamerToTransition() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkHasInvitedGamerToTransition(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAC8C7B9B88C4A668)  
@@ -3705,6 +4206,9 @@ function NetworkHasPlayerStartedTransition(player) end
 ---@return boolean
 function NetworkHasReceivedHostBroadcastData() end
 
+---@deprecated
+N_0x5d10b3795f3fc886 = NetworkHasReceivedHostBroadcastData
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA699957E60D80214)  
 ---```
@@ -3714,6 +4218,9 @@ function NetworkHasReceivedHostBroadcastData() end
 ---@return boolean
 function NetworkHasRosPrivilege(index) end
 
+---@deprecated
+N_0xa699957e60d80214 = NetworkHasRosPrivilege
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC22912B1D85F26B1)  
 ---This native does not have an official description.
@@ -3721,6 +4228,8 @@ function NetworkHasRosPrivilege(index) end
 ---@return boolean, integer, vector3
 function NetworkHasRosPrivilegeEndDate(privilege) end
 
+---@deprecated
+N_0xc22912b1d85f26b1 = NetworkHasRosPrivilegeEndDate
 ---@deprecated
 NetworkGetBanData = NetworkHasRosPrivilegeEndDate
 
@@ -3730,17 +4239,27 @@ NetworkGetBanData = NetworkHasRosPrivilegeEndDate
 ---@return boolean
 function NetworkHasSocialClubAccount() end
 
+---@deprecated
+N_0x67a5589628e0cff6 = NetworkHasSocialClubAccount
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x76BF03FADBF154F5)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkHasSocialNetworkingSharingPriv() end
 
+---@deprecated
+N_0x76bf03fadbf154f5 = NetworkHasSocialNetworkingSharingPriv
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F9990BF5F22759C)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkHasTransitionInviteBeenAcked() end
+function NetworkHasTransitionInviteBeenAcked(networkHandle) end
+
+---@deprecated
+N_0x3f9990bf5f22759c = NetworkHasTransitionInviteBeenAcked
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x85443FF4C328F53B)  
@@ -3751,6 +4270,8 @@ function NetworkHasTransitionInviteBeenAcked() end
 function NetworkHasValidRosCredentials() end
 
 ---@deprecated
+N_0x85443ff4c328f53b = NetworkHasValidRosCredentials
+---@deprecated
 NetworkAreRosAvailable = NetworkHasValidRosCredentials
 ---@deprecated
 NetworkHaveJustUploadLater = NetworkHasValidRosCredentials
@@ -3758,8 +4279,32 @@ NetworkHaveJustUploadLater = NetworkHasValidRosCredentials
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCCA4318E1AB03F1F)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkHasViewGamerUserContentResult() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkHasViewGamerUserContentResult(networkHandle) end
+
+---@deprecated
+N_0xcca4318e1ab03f1f = NetworkHasViewGamerUserContentResult
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x58575AC3CF2CA8EC)  
+---This native does not have an official description.
+---@param networkHandle? integer
+---@return integer, integer
+function NetworkHashFromGamerHandle(networkHandle) end
+
+---@deprecated
+N_0x58575ac3cf2ca8ec = NetworkHashFromGamerHandle
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xBC1D768F2F5D6C05)  
+---This native does not have an official description.
+---@param player integer
+---@return integer
+function NetworkHashFromPlayerHandle(player) end
+
+---@deprecated
+N_0xbc1d768f2f5d6c05 = NetworkHashFromPlayerHandle
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAEEF48CDF5B6CE7C)  
@@ -3769,11 +4314,17 @@ function NetworkHasViewGamerUserContentResult() end
 ---@return boolean
 function NetworkHaveCommunicationPrivileges(p0, player) end
 
+---@deprecated
+N_0xaeef48cdf5b6ce7c = NetworkHaveCommunicationPrivileges
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5EA784D197556507)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkHaveOnlinePrivilege_2() end
+
+---@deprecated
+N_0x5ea784d197556507 = NetworkHaveOnlinePrivilege_2
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x25CB5A9F37BFD063)  
@@ -3810,6 +4361,8 @@ NetworkHaveSocialClubPrivilege = NetworkHaveRosCreateTicketPriv
 function NetworkHaveRosLeaderboardWritePriv() end
 
 ---@deprecated
+N_0x422d396f80a96547 = NetworkHaveRosLeaderboardWritePriv
+---@deprecated
 NetworkGetRosPrivilege_4 = NetworkHaveRosLeaderboardWritePriv
 
 ---**`NETWORK` `client`**  
@@ -3832,6 +4385,8 @@ NetworkGetRosPrivilege_3 = NetworkHaveRosMultiplayerPriv
 function NetworkHaveRosSocialClubPriv() end
 
 ---@deprecated
+N_0x606e4d3e3cccf3eb = NetworkHaveRosSocialClubPriv
+---@deprecated
 NetworkGetRosPrivilege_10 = NetworkHaveRosSocialClubPriv
 
 ---**`NETWORK` `client`**  
@@ -3840,6 +4395,9 @@ NetworkGetRosPrivilege_10 = NetworkHaveRosSocialClubPriv
 ---@param p0 integer
 ---@return boolean
 function NetworkHaveUserContentPrivileges(p0) end
+
+---@deprecated
+N_0x72d918c99bcacc54 = NetworkHaveUserContentPrivileges
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA60BB5CE242BB254)  
@@ -3865,14 +4423,14 @@ function NetworkHostTransition(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D80CD1D0E6327DE)  
 ---This native does not have an official description.
 ---@param p1 any
----@return boolean, any, any, any
+---@return boolean, integer, integer, integer
 function NetworkInviteGamers(p1) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4A595C32F77DFF76)  
 ---This native does not have an official description.
 ---@param p1 any
----@return boolean, any
+---@return boolean, integer
 function NetworkInviteGamersToTransition(p1) end
 
 ---**`NETWORK` `client`**  
@@ -3890,8 +4448,9 @@ function NetworkIsActivitySpectator() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2763BBAA72A7BCB9)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsActivitySpectatorFromHandle() end
+function NetworkIsActivitySpectatorFromHandle(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6EA101606F6E4D81)  
@@ -3905,6 +4464,9 @@ function NetworkIsAddingFriend() end
 ---@return boolean
 function NetworkIsCableConnected() end
 
+---@deprecated
+N_0xeffb25453d8600f9 = NetworkIsCableConnected
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8DE9945BCC9AEC52)  
 ---```
@@ -3912,14 +4474,18 @@ function NetworkIsCableConnected() end
 ---1) It only becomes true if said person is speaking in that party at the time.  
 ---2) It will never, become true unless you are in that party with said person.  
 ---```
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsChattingInPlatformParty() end
+function NetworkIsChattingInPlatformParty(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD7C95D322FF57522)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsClockTimeOverridden() end
+
+---@deprecated
+N_0xd7c95d322ff57522 = NetworkIsClockTimeOverridden
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A4CF4F48AD77302)  
@@ -3933,6 +4499,8 @@ function NetworkIsCloudAvailable() end
 ---@return boolean
 function NetworkIsCloudBackgroundScriptRequestPending() end
 
+---@deprecated
+N_0x8132c0eb8b2b3293 = NetworkIsCloudBackgroundScriptRequestPending
 ---@deprecated
 HasBgScriptBeenDownloaded = NetworkIsCloudBackgroundScriptRequestPending
 ---@deprecated
@@ -3949,6 +4517,9 @@ NetworkIsCloudBackgroundScriptsRequestPending = NetworkIsCloudBackgroundScriptRe
 ---@return boolean
 function NetworkIsConnectionEndpointRelayServer(player) end
 
+---@deprecated
+N_0x16d3d49902f697bb = NetworkIsConnectionEndpointRelayServer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC01E93FAC20C3346)  
 ---This native does not have an official description.
@@ -3956,6 +4527,8 @@ function NetworkIsConnectionEndpointRelayServer(player) end
 ---@return boolean
 function NetworkIsDoorNetworked(doorHash) end
 
+---@deprecated
+N_0xc01e93fac20c3346 = NetworkIsDoorNetworked
 ---@deprecated
 NetworkHasControlOfPavementStats = NetworkIsDoorNetworked
 
@@ -3973,6 +4546,9 @@ function NetworkIsEntityConcealed(entity) end
 ---@return boolean
 function NetworkIsEntityFading(entity) end
 
+---@deprecated
+N_0x422f32cc7e56abad = NetworkIsEntityFading
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDDDF64C91BFCF0AA)  
 ---This native does not have an official description.
@@ -3982,24 +4558,21 @@ function NetworkIsFindingGamers() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1A24A179F9B31654)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsFriend() end
+function NetworkIsFriend(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x87EB7A3FFCB314DB)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsFriendHandleOnline() end
+function NetworkIsFriendHandleOnline(networkHandle) end
 
 ---@deprecated
+N_0x87eb7a3ffcb314db = NetworkIsFriendHandleOnline
+---@deprecated
 NetworkIsFriendOnline_2 = NetworkIsFriendHandleOnline
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xBAD8F2A42B844821)  
----This native does not have an official description.
----@param friendIndex integer
----@return boolean
-function NetworkIsFriendIndexOnline(friendIndex) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57005C18827F3A28)  
@@ -4018,6 +4591,16 @@ function NetworkIsFriendInMultiplayer(friendName) end
 function NetworkIsFriendInSameTitle(friendName) end
 
 ---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xBAD8F2A42B844821)  
+---This native does not have an official description.
+---@param friendIndex integer
+---@return boolean
+function NetworkIsFriendIndexOnline(friendIndex) end
+
+---@deprecated
+N_0xbad8f2a42b844821 = NetworkIsFriendIndexOnline
+
+---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x425A44533437B64D)  
 ---This native does not have an official description.
 ---@param name string
@@ -4033,32 +4616,39 @@ function NetworkIsGameInProgress() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE944C4F5AF1B5883)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkIsGamerBlockedByMe() end
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkIsGamerBlockedByMe(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F10B05DDF8D16E9)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsGamerInMySession() end
+function NetworkIsGamerInMySession(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE60DE011B6C7978)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsGamerMutedByMe() end
+function NetworkIsGamerMutedByMe(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x71C33B22606CD88A)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsGamerTalking() end
+function NetworkIsGamerTalking(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x94A8394D150B013A)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsGettingGamerStatus() end
+
+---@deprecated
+N_0x94a8394d150b013a = NetworkIsGettingGamerStatus
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F79B93B0A8E4133)  
@@ -4080,13 +4670,6 @@ function NetworkIsHost() end
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsHostOfThisScript() end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x7E58745504313A2E)  
----Checks if the networkHandle is the same as any other user that is signed in on the local machine.
----For example, if your console has two or more users signed in (on different controllers), the profile that is not controlling the game would be "inactive".
----@return boolean, integer
-function NetworkIsInactiveProfile() end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6CC27C9FA2040220)  
@@ -4115,6 +4698,9 @@ function NetworkIsInParty() end
 ---@return boolean
 function NetworkIsInPlatformParty() end
 
+---@deprecated
+N_0x2fc5650b0271cb57 = NetworkIsInPlatformParty
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFD8B834A8BA05048)  
 ---```
@@ -4122,6 +4708,9 @@ function NetworkIsInPlatformParty() end
 ---```
 ---@return boolean
 function NetworkIsInPlatformPartyChat() end
+
+---@deprecated
+N_0xfd8b834a8ba05048 = NetworkIsInPlatformPartyChat
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCA97246103B63917)  
@@ -4148,6 +4737,14 @@ function NetworkIsInTransition() end
 function NetworkIsInTutorialSession() end
 
 ---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x7E58745504313A2E)  
+---Checks if the networkHandle is the same as any other user that is signed in on the local machine.
+---For example, if your console has two or more users signed in (on different controllers), the profile that is not controlling the game would be "inactive".
+---@param networkHandle? integer
+---@return boolean, integer
+function NetworkIsInactiveProfile(networkHandle) end
+
+---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A8694B48715B000)  
 ---This native does not have an official description.
 ---@return boolean
@@ -4159,11 +4756,17 @@ function NetworkIsLocalPlayerInvincible() end
 ---@return boolean
 function NetworkIsLocalTalking() end
 
+---@deprecated
+N_0xc0d2af00bcc234ca = NetworkIsLocalTalking
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9747292807126EDA)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsMultiplayerDisabled() end
+
+---@deprecated
+N_0x9747292807126eda = NetworkIsMultiplayerDisabled
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7242F8B741CE1086)  
@@ -4172,11 +4775,17 @@ function NetworkIsMultiplayerDisabled() end
 ---@return boolean
 function NetworkIsNetworkIdAClone(netId) end
 
+---@deprecated
+N_0x7242f8b741ce1086 = NetworkIsNetworkIdAClone
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74698374C45701D2)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsOfflineInvitePending() end
+
+---@deprecated
+N_0x74698374c45701d2 = NetworkIsOfflineInvitePending
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6FF8FF40B6357D45)  
@@ -4195,8 +4804,9 @@ function NetworkIsParticipantActive(p0) end
 ---https://i.imgur.com/1CIH2VT.png
 ---https://i.imgur.com/6QTCRj2.png
 ---```
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsPartyMember() end
+function NetworkIsPartyMember(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0BE73DA6984A6E33)  
@@ -4206,13 +4816,6 @@ function NetworkIsPartyMember() end
 ---@param p0 any
 ---@return any
 function NetworkIsPendingFriend(p0) end
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xB8DFD30D6973E135)  
----This native does not have an official description.
----@param player integer
----@return boolean
-function NetworkIsPlayerActive(player) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3CA58F6CB7CBD784)  
@@ -4229,6 +4832,16 @@ function NetworkIsPlayerAParticipant(player) end
 ---@param player2 integer
 ---@return boolean
 function NetworkIsPlayerAParticipantOnScript(player1, script, player2) end
+
+---@deprecated
+N_0x1ad5b71586b94820 = NetworkIsPlayerAParticipantOnScript
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xB8DFD30D6973E135)  
+---This native does not have an official description.
+---@param player integer
+---@return boolean
+function NetworkIsPlayerActive(player) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57AF1F8E27483721)  
@@ -4261,12 +4874,18 @@ function NetworkIsPlayerConnected(player) end
 ---@return boolean
 function NetworkIsPlayerEqualToIndex(player, index) end
 
+---@deprecated
+N_0x9de986fc9a87c474 = NetworkIsPlayerEqualToIndex
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x631DC5DFF4B110E3)  
 ---This native does not have an official description.
 ---@param player integer
 ---@return boolean
 function NetworkIsPlayerFading(player) end
+
+---@deprecated
+N_0x631dc5dff4b110e3 = NetworkIsPlayerFading
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x63F9EE203C3619F2)  
@@ -4296,6 +4915,9 @@ function NetworkIsPlayerTalking(player) end
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsPsnAvailable() end
+
+---@deprecated
+N_0x8d11e61a4abf49cc = NetworkIsPsnAvailable
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D40DF90FAD26098)  
@@ -4375,6 +4997,8 @@ function NetworkIsTextChatActive() end
 function NetworkIsThisScriptMarked(p0, p1, p2) end
 
 ---@deprecated
+N_0xd1110739eeadb592 = NetworkIsThisScriptMarked
+---@deprecated
 NetworkSetThisScriptMarked = NetworkIsThisScriptMarked
 
 ---**`NETWORK` `client`**  
@@ -4389,11 +5013,17 @@ function NetworkIsTransitionBusy() end
 ---@return boolean
 function NetworkIsTransitionClosedCrew() end
 
+---@deprecated
+N_0x0dbd5d7e3c5bec3b = NetworkIsTransitionClosedCrew
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6512765E3BE78C50)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsTransitionClosedFriends() end
+
+---@deprecated
+N_0x6512765e3be78c50 = NetworkIsTransitionClosedFriends
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0B824797C9BF2159)  
@@ -4404,8 +5034,9 @@ function NetworkIsTransitionHost() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6B5C83BA3EFE6A10)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkIsTransitionHostFromHandle() end
+function NetworkIsTransitionHostFromHandle(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x292564C735375EDF)  
@@ -4413,11 +5044,17 @@ function NetworkIsTransitionHostFromHandle() end
 ---@return boolean
 function NetworkIsTransitionMatchmaking() end
 
+---@deprecated
+N_0x292564c735375edf = NetworkIsTransitionMatchmaking
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x37A4494483B9F5C9)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsTransitionOpenToMatchmaking() end
+
+---@deprecated
+N_0x37a4494483b9f5c9 = NetworkIsTransitionOpenToMatchmaking
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5A6AA44FF8E931E6)  
@@ -4425,11 +5062,17 @@ function NetworkIsTransitionOpenToMatchmaking() end
 ---@return boolean
 function NetworkIsTransitionPrivate() end
 
+---@deprecated
+N_0x5a6aa44ff8e931e6 = NetworkIsTransitionPrivate
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5DC577201723960A)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsTransitionSolo() end
+
+---@deprecated
+N_0x5dc577201723960a = NetworkIsTransitionSolo
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x53FA83401D9C07FE)  
@@ -4449,12 +5092,17 @@ function NetworkIsTransitionToGame() end
 ---@return boolean
 function NetworkIsTransitionVisibilityLocked() end
 
+---@deprecated
+N_0xd0a484cb2f829fbe = NetworkIsTransitionVisibilityLocked
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0467C11ED88B7D28)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkIsTunableCloudRequestPending() end
 
+---@deprecated
+N_0x0467c11ed88b7d28 = NetworkIsTunableCloudRequestPending
 ---@deprecated
 HasTunablesBeenDownloaded = NetworkIsTunableCloudRequestPending
 
@@ -4464,11 +5112,17 @@ HasTunablesBeenDownloaded = NetworkIsTunableCloudRequestPending
 ---@return boolean
 function NetworkIsTutorialSessionChangePending() end
 
+---@deprecated
+N_0x35f0b98a8387274d = NetworkIsTutorialSessionChangePending
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA06509A691D12BE4)  
 ---This native does not have an official description.
 ---@return any
 function NetworkJoinGroupActivity() end
+
+---@deprecated
+N_0xa06509a691d12be4 = NetworkJoinGroupActivity
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x59DF79317F85A7E0)  
@@ -4476,11 +5130,17 @@ function NetworkJoinGroupActivity() end
 ---@return boolean
 function NetworkJoinPreviouslyFailedSession() end
 
+---@deprecated
+N_0x59df79317f85a7e0 = NetworkJoinPreviouslyFailedSession
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFFE1E5B792D92B34)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkJoinPreviouslyFailedTransition() end
+
+---@deprecated
+N_0xffe1e5b792d92b34 = NetworkJoinPreviouslyFailedTransition
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D060B08CD63321A)  
@@ -4510,19 +5170,24 @@ function NetworkLeaveTransition() end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5728BB6D63E3FF1D)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkMarkTransitionGamerAsFullyJoined() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkMarkTransitionGamerAsFullyJoined(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC82630132081BB6F)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return string, integer
-function NetworkMemberIdFromGamerHandle() end
+function NetworkMemberIdFromGamerHandle(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B3A8F7CA3A38FDE)  
 ---This native does not have an official description.
 function NetworkOpenTransitionMatchmaking() end
+
+---@deprecated
+N_0x2b3a8f7ca3a38fde = NetworkOpenTransitionMatchmaking
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3039AE5AD2C9C0C4)  
@@ -4532,6 +5197,9 @@ function NetworkOpenTransitionMatchmaking() end
 ---@param player integer
 ---@param toggle boolean
 function NetworkOverrideChatRestrictions(player, toggle) end
+
+---@deprecated
+N_0x3039ae5ad2c9c0c4 = NetworkOverrideChatRestrictions
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42BF1D2E723B6D7E)  
@@ -4561,6 +5229,9 @@ function NetworkOverrideClockTime(hours, minutes, seconds) end
 ---@param heading number
 function NetworkOverrideCoordsAndHeading(entity, x, y, z, heading) end
 
+---@deprecated
+N_0xa7e30de9272b6d49 = NetworkOverrideCoordsAndHeading
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDDF73E2B1FEC5AB4)  
 ---```
@@ -4571,6 +5242,9 @@ function NetworkOverrideCoordsAndHeading(entity, x, y, z, heading) end
 ---@param toggle boolean
 function NetworkOverrideReceiveRestrictions(player, toggle) end
 
+---@deprecated
+N_0xddf73e2b1fec5ab4 = NetworkOverrideReceiveRestrictions
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0FF2862B61A58AF9)  
 ---```
@@ -4578,6 +5252,9 @@ function NetworkOverrideReceiveRestrictions(player, toggle) end
 ---```
 ---@param toggle boolean
 function NetworkOverrideReceiveRestrictionsAll(toggle) end
+
+---@deprecated
+N_0x0ff2862b61a58af9 = NetworkOverrideReceiveRestrictionsAll
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x97DD4C5944CC2E6A)  
@@ -4589,12 +5266,17 @@ function NetworkOverrideReceiveRestrictionsAll(toggle) end
 ---@param toggle boolean
 function NetworkOverrideSendRestrictions(player, toggle) end
 
+---@deprecated
+N_0x97dd4c5944cc2e6a = NetworkOverrideSendRestrictions
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57B192B4D4AD23D5)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkOverrideSendRestrictionsAll(toggle) end
 
+---@deprecated
+N_0x57b192b4d4ad23d5 = NetworkOverrideSendRestrictionsAll
 ---@deprecated
 NetworkChatMute = NetworkOverrideSendRestrictionsAll
 
@@ -4605,11 +5287,17 @@ NetworkChatMute = NetworkOverrideSendRestrictionsAll
 ---@param toggle boolean
 function NetworkOverrideTeamRestrictions(team, toggle) end
 
+---@deprecated
+N_0x6f697a66ce78674e = NetworkOverrideTeamRestrictions
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAF66059A131AA269)  
 ---This native does not have an official description.
 ---@param p0 boolean
 function NetworkOverrideTransitionChat(p0) end
+
+---@deprecated
+N_0xaf66059a131aa269 = NetworkOverrideTransitionChat
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF0BC9BCD24A511D5)  
@@ -4619,12 +5307,17 @@ function NetworkOverrideTransitionChat(p0) end
 ---@param ped integer
 function NetworkPedForceGameStateUpdate(ped) end
 
+---@deprecated
+N_0xf0bc9bcd24a511d5 = NetworkPedForceGameStateUpdate
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x172F75B6EE2233BA)  
 ---This native does not have an official description.
 ---@return integer
 function NetworkPlayerGetCheaterReason() end
 
+---@deprecated
+N_0x172f75b6ee2233ba = NetworkPlayerGetCheaterReason
 ---@deprecated
 NetworkPlayerIsUnk = NetworkPlayerGetCheaterReason
 
@@ -4643,8 +5336,9 @@ function NetworkPlayerGetName(player) end
 ---Takes a 24 char buffer. Returns the buffer or "**Invalid**" if CPlayerInfo of the given player cannot be retrieved or the player doesn't exist.
 ---```
 ---@param player integer
+---@param userID? integer
 ---@return string, integer
-function NetworkPlayerGetUserid(player) end
+function NetworkPlayerGetUserid(player, userID) end
 
 ---@deprecated
 NetworkPlayerGetUserId = NetworkPlayerGetUserid
@@ -4663,6 +5357,8 @@ function NetworkPlayerHasHeadset(player) end
 ---@return boolean
 function NetworkPlayerIndexIsCheater(player) end
 
+---@deprecated
+N_0x565e430db3b05bec = NetworkPlayerIndexIsCheater
 ---@deprecated
 NetworkPlayerSomething = NetworkPlayerIndexIsCheater
 
@@ -4694,15 +5390,22 @@ function NetworkPlayerIsRockstarDev(player) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3C891A251567DFCE)  
 ---This native does not have an official description.
----@return any, any
-function NetworkQueryRespawnResults() end
+---@param p0? integer
+---@return any, integer
+function NetworkQueryRespawnResults(p0) end
+
+---@deprecated
+N_0x3c891a251567dfce = NetworkQueryRespawnResults
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x85A0EF54A500882C)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkQueueGamerForStatus() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkQueueGamerForStatus(p0) end
 
+---@deprecated
+N_0x85a0ef54a500882c = NetworkQueueGamerForStatus
 ---@deprecated
 NetworkGetGamerStatus = NetworkQueueGamerForStatus
 
@@ -4712,11 +5415,17 @@ NetworkGetGamerStatus = NetworkQueueGamerForStatus
 ---Doesn't work in singleplayer.
 function NetworkQuitMpToDesktop() end
 
+---@deprecated
+N_0x45a83257ed02d9bc = NetworkQuitMpToDesktop
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x06FAACD625D80CAA)  
 ---This native does not have an official description.
 ---@param entity integer
 function NetworkRegisterEntityAsNetworked(entity) end
+
+---@deprecated
+N_0x06faacd625d80caa = NetworkRegisterEntityAsNetworked
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3E9B2F01C50DF595)  
@@ -4737,29 +5446,44 @@ function NetworkRegisterPlayerBroadcastVariables(numVars) end
 ---This native does not have an official description.
 ---@param contextHash integer | string
 ---@param nameHash integer | string
+---@param value? boolean
 ---@return boolean, boolean
-function NetworkRegisterTunableBoolHash(contextHash, nameHash) end
+function NetworkRegisterTunableBoolHash(contextHash, nameHash, value) end
+
+---@deprecated
+N_0x697f508861875b42 = NetworkRegisterTunableBoolHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1950DAE9848A4739)  
 ---This native does not have an official description.
 ---@param contextHash integer | string
 ---@param nameHash integer | string
+---@param value? number
 ---@return boolean, number
-function NetworkRegisterTunableFloatHash(contextHash, nameHash) end
+function NetworkRegisterTunableFloatHash(contextHash, nameHash, value) end
+
+---@deprecated
+N_0x1950dae9848a4739 = NetworkRegisterTunableFloatHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3A8B55FDA4C8DDEF)  
 ---This native does not have an official description.
 ---@param contextHash integer | string
 ---@param nameHash integer | string
+---@param value? integer
 ---@return boolean, integer
-function NetworkRegisterTunableIntHash(contextHash, nameHash) end
+function NetworkRegisterTunableIntHash(contextHash, nameHash, value) end
+
+---@deprecated
+N_0x3a8b55fda4c8ddef = NetworkRegisterTunableIntHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x726E0375C7A26368)  
 ---This native does not have an official description.
 function NetworkRemoveAllTransitionInvite() end
+
+---@deprecated
+N_0x726e0375c7a26368 = NetworkRemoveAllTransitionInvite
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x93CF869BAA0C4874)  
@@ -4775,16 +5499,23 @@ function NetworkRemoveEntityArea(p0) end
 ---@return boolean
 function NetworkRemovePresenceInvite(p0) end
 
+---@deprecated
+N_0xf0210268db0974b1 = NetworkRemovePresenceInvite
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7524B431B2E6F7EE)  
 ---This native does not have an official description.
----@return any
-function NetworkRemoveTransitionInvite() end
+---@param p0? integer
+---@return integer
+function NetworkRemoveTransitionInvite(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5626D9D6810730D5)  
 ---This native does not have an official description.
 function NetworkReportMyself() end
+
+---@deprecated
+N_0x5626d9d6810730d5 = NetworkReportMyself
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x924426BFFD82E915)  
@@ -4792,10 +5523,16 @@ function NetworkReportMyself() end
 ---@return boolean
 function NetworkRequestCloudBackgroundScripts() end
 
+---@deprecated
+N_0x924426bffd82e915 = NetworkRequestCloudBackgroundScripts
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42FB3B532D526E6C)  
 ---This native does not have an official description.
 function NetworkRequestCloudTunables() end
+
+---@deprecated
+N_0x42fb3b532d526e6c = NetworkRequestCloudTunables
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x870DDFD5A4A796E4)  
@@ -4835,6 +5572,9 @@ function NetworkResetBodyTracker() end
 ---@param p4 boolean
 ---@param p5 boolean
 function NetworkRespawnCoords(player, x, y, z, p4, p5) end
+
+---@deprecated
+N_0x9769f811d1785b03 = NetworkRespawnCoords
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA23C49EAA83ACFB)  
@@ -4939,14 +5679,19 @@ function NetworkResurrectLocalPlayer(x, y, z, heading, nInvincibilityTime, bLeav
 ---@param seed integer
 function NetworkSeedRandomNumberGenerator(seed) end
 
+---@deprecated
+N_0xf1b84178f8674195 = NetworkSeedRandomNumberGenerator
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC3C7A6AFDB244624)  
 ---This native does not have an official description.
 ---@param p2 any
 ---@param p3 any
----@return boolean, integer, any
+---@return boolean, integer, integer
 function NetworkSendInviteViaPresence(p2, p3) end
 
+---@deprecated
+N_0xc3c7a6afdb244624 = NetworkSendInviteViaPresence
 ---@deprecated
 NetworkSendPresenceInvite = NetworkSendInviteViaPresence
 
@@ -4957,8 +5702,11 @@ NetworkSendPresenceInvite = NetworkSendInviteViaPresence
 ---```
 ---@param p2 any
 ---@param p3 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function NetworkSendPresenceTransitionInvite(p2, p3) end
+
+---@deprecated
+N_0xc116ff9b4d488291 = NetworkSendPresenceTransitionInvite
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3A214F2EC889B100)  
@@ -4966,8 +5714,9 @@ function NetworkSendPresenceTransitionInvite(p2, p3) end
 ---Message is limited to 64 characters.
 ---```
 ---@param message string
+---@param networkHandle? integer
 ---@return boolean, integer
-function NetworkSendTextMessage(message) end
+function NetworkSendTextMessage(message, networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x31D1D2B858D25E6B)  
@@ -4992,17 +5741,26 @@ function NetworkSendTransitionGamerInstruction(p1, p2, p3, p4) end
 ---@return boolean
 function NetworkSessionActivityQuickmatch(p0, p1, p2, p3) end
 
+---@deprecated
+N_0xbe3e347a87aceb82 = NetworkSessionActivityQuickmatch
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCAE55F48D3D7875C)  
 ---This native does not have an official description.
 ---@param groupId integer
 function NetworkSessionAddActiveMatchmakingGroup(groupId) end
 
+---@deprecated
+N_0xcae55f48d3d7875c = NetworkSessionAddActiveMatchmakingGroup
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA73667484D7037C3)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkSessionBlockJoinRequests(toggle) end
+
+---@deprecated
+N_0xa73667484d7037c3 = NetworkSessionBlockJoinRequests
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2FBF47B1B36D36F9)  
@@ -5016,6 +5774,9 @@ function NetworkSessionCancelInvite() end
 ---@param p1 boolean
 function NetworkSessionChangeSlots(p0, p1) end
 
+---@deprecated
+N_0xb4ab419e0d86acae = NetworkSessionChangeSlots
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x94BC51E9449D917F)  
 ---This native does not have an official description.
@@ -5026,6 +5787,9 @@ function NetworkSessionChangeSlots(p0, p1) end
 ---@param p4 boolean
 ---@return boolean
 function NetworkSessionCrewMatchmaking(p0, p1, p2, maxPlayers, p4) end
+
+---@deprecated
+N_0x94bc51e9449d917f = NetworkSessionCrewMatchmaking
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA02E59562D711006)  
@@ -5067,6 +5831,9 @@ function NetworkSessionEnter(p0, p1, p2, maxPlayers, p4, p5) end
 ---This native does not have an official description.
 function NetworkSessionForceCancelInvite() end
 
+---@deprecated
+N_0xa29177f7703b5644 = NetworkSessionForceCancelInvite
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2CFC76E0D087C994)  
 ---This native does not have an official description.
@@ -5077,11 +5844,15 @@ function NetworkSessionForceCancelInvite() end
 ---@return boolean
 function NetworkSessionFriendMatchmaking(p0, p1, maxPlayers, p3) end
 
+---@deprecated
+N_0x2cfc76e0d087c994 = NetworkSessionFriendMatchmaking
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE57397B4A3429DD0)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return integer
-function NetworkSessionGetInviter() end
+function NetworkSessionGetInviter(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD6D09A6F32F49EF1)  
@@ -5103,6 +5874,8 @@ NetworkSessionIsPlayerVotedToKick = NetworkSessionGetKickVote
 function NetworkSessionGetMatchmakingGroupFree(p0) end
 
 ---@deprecated
+N_0x56ce820830ef040b = NetworkSessionGetMatchmakingGroupFree
+---@deprecated
 NetworkSessionGetUnk = NetworkSessionGetMatchmakingGroupFree
 
 ---**`NETWORK` `client`**  
@@ -5110,6 +5883,9 @@ NetworkSessionGetUnk = NetworkSessionGetMatchmakingGroupFree
 ---This native does not have an official description.
 ---@return integer
 function NetworkSessionGetPrivateSlots() end
+
+---@deprecated
+N_0x53afd64c6758f2f9 = NetworkSessionGetPrivateSlots
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F3D4ED9BEE4E61D)  
@@ -5129,6 +5905,9 @@ function NetworkSessionHost(p0, maxPlayers, p2) end
 ---@param maxPlayers integer
 ---@return boolean
 function NetworkSessionHostClosed(p0, maxPlayers) end
+
+---@deprecated
+N_0xed34c0c02c098bb7 = NetworkSessionHostClosed
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB9CFD27A5D578D83)  
@@ -5157,11 +5936,17 @@ function NetworkSessionHostSinglePlayer(p0) end
 ---@return boolean
 function NetworkSessionIsClosedCrew() end
 
+---@deprecated
+N_0x74732c6ca90da2b4 = NetworkSessionIsClosedCrew
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFBCFA2EA2E206890)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkSessionIsClosedFriends() end
+
+---@deprecated
+N_0xfbcfa2ea2e206890 = NetworkSessionIsClosedFriends
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x855BC38818F6F684)  
@@ -5169,11 +5954,17 @@ function NetworkSessionIsClosedFriends() end
 ---@return boolean
 function NetworkSessionIsInVoiceSession() end
 
+---@deprecated
+N_0x855bc38818f6f684 = NetworkSessionIsInVoiceSession
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCEF70AA5B3F89BA1)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkSessionIsPrivate() end
+
+---@deprecated
+N_0xcef70aa5b3f89ba1 = NetworkSessionIsPrivate
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF3929C2379B60CCE)  
@@ -5181,17 +5972,26 @@ function NetworkSessionIsPrivate() end
 ---@return boolean
 function NetworkSessionIsSolo() end
 
+---@deprecated
+N_0xf3929c2379b60cce = NetworkSessionIsSolo
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBA416D68C631496A)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkSessionIsVisible() end
 
+---@deprecated
+N_0xba416d68c631496a = NetworkSessionIsVisible
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEF0912DDF7C4CB4B)  
 ---This native does not have an official description.
 ---@return boolean
 function NetworkSessionIsVoiceSessionBusy() end
+
+---@deprecated
+N_0xef0912ddf7c4cb4b = NetworkSessionIsVoiceSessionBusy
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC6F8AB8A4189CF3A)  
@@ -5220,12 +6020,17 @@ function NetworkSessionLeaveSinglePlayer() end
 ---@param toggle boolean
 function NetworkSessionMarkVisible(toggle) end
 
+---@deprecated
+N_0x271cc6ab59ebf9a5 = NetworkSessionMarkVisible
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x49EC8030F5015F8B)  
 ---This native does not have an official description.
 ---@param matchmakingGroup integer
 function NetworkSessionSetMatchmakingGroup(matchmakingGroup) end
 
+---@deprecated
+N_0x49ec8030f5015f8b = NetworkSessionSetMatchmakingGroup
 ---@deprecated
 NetworkSctvSlots = NetworkSessionSetMatchmakingGroup
 
@@ -5242,6 +6047,8 @@ NetworkSctvSlots = NetworkSessionSetMatchmakingGroup
 function NetworkSessionSetMatchmakingGroupMax(playerType, playerCount) end
 
 ---@deprecated
+N_0x8b6a4dd0af9ce215 = NetworkSessionSetMatchmakingGroupMax
+---@deprecated
 NetworkSessionSetMaxPlayers = NetworkSessionSetMatchmakingGroupMax
 
 ---**`NETWORK` `client`**  
@@ -5250,11 +6057,17 @@ NetworkSessionSetMaxPlayers = NetworkSessionSetMatchmakingGroupMax
 ---@param p0 any
 function NetworkSessionSetMatchmakingMentalState(p0) end
 
+---@deprecated
+N_0xf1eea2dda9ffa69d = NetworkSessionSetMatchmakingMentalState
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F52E880AAF6C8CA)  
 ---This native does not have an official description.
 ---@param p0 boolean
 function NetworkSessionSetMatchmakingPropertyId(p0) end
+
+---@deprecated
+N_0x3f52e880aaf6c8ca = NetworkSessionSetMatchmakingPropertyId
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC19F6C8E7865A6FF)  
@@ -5262,6 +6075,8 @@ function NetworkSessionSetMatchmakingPropertyId(p0) end
 ---@param p0 boolean
 function NetworkSessionValidateJoin(p0) end
 
+---@deprecated
+N_0xc19f6c8e7865a6ff = NetworkSessionValidateJoin
 ---@deprecated
 NetworkSessionHosted = NetworkSessionValidateJoin
 
@@ -5284,9 +6099,12 @@ NetworkSessionHosted = NetworkSessionValidateJoin
 ---looks like it passes a player in the paramater
 ---Contains string "NETWORK_VOICE_CONNECT_TO_PLAYER" in ida
 ---```
----@return any
-function NetworkSessionVoiceConnectToPlayer() end
+---@param globalPtr? integer
+---@return integer
+function NetworkSessionVoiceConnectToPlayer(globalPtr) end
 
+---@deprecated
+N_0xabd5e88b8a2d3db2 = NetworkSessionVoiceConnectToPlayer
 ---@deprecated
 NetworkVoiceConnectToPlayer = NetworkSessionVoiceConnectToPlayer
 
@@ -5325,11 +6143,17 @@ N_0x5b8ed3db018927b1 = NetworkSessionVoiceSetTimeout
 ---@return boolean
 function NetworkSessionWasInvited() end
 
+---@deprecated
+N_0x23dfb504655d0ce4 = NetworkSessionWasInvited
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0E4F77F7B9D74D84)  
 ---This native does not have an official description.
 ---@param playerCount integer
 function NetworkSetActivityPlayerMax(playerCount) end
+
+---@deprecated
+N_0x0e4f77f7b9d74d84 = NetworkSetActivityPlayerMax
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x75138790B4359A74)  
@@ -5350,20 +6174,20 @@ function NetworkSetActivitySpectatorMax(maxSpectators) end
 ---@param player integer
 function NetworkSetChoiceMigrateOptions(toggle, player) end
 
+---@deprecated
+N_0x5c707a667df8b9fa = NetworkSetChoiceMigrateOptions
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x796A87B3B68D1F3D)  
 ---This native does not have an official description.
----@return boolean, any
-function NetworkSetCurrentDataManagerHandle() end
+---@param p0? integer
+---@return boolean, integer
+function NetworkSetCurrentDataManagerHandle(p0) end
 
 ---@deprecated
+N_0x796a87b3b68d1f3d = NetworkSetCurrentDataManagerHandle
+---@deprecated
 NetworkCheckDataManagerForHandle = NetworkSetCurrentDataManagerHandle
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x7206F674F2A3B1BB)  
----This native does not have an official description.
----@return boolean, any
-function NetworkSetCurrentlySelectedGamerHandleFromInviteMenu() end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2C863ACDCD12B3DB)  
@@ -5409,6 +6233,13 @@ function NetworkSetCurrentMissionId(missionId) end
 function NetworkSetCurrentSpawnSetting(mpSettingSpawn) end
 
 ---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x7206F674F2A3B1BB)  
+---This native does not have an official description.
+---@param p0? integer
+---@return boolean, integer
+function NetworkSetCurrentlySelectedGamerHandleFromInviteMenu(p0) end
+
+---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD830567D88A1E873)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -5421,6 +6252,9 @@ function NetworkSetEntityCanBlend(entity, toggle) end
 ---@param entity integer
 ---@param p1 boolean
 function NetworkSetEntityGhostedWithOwner(entity, p1) end
+
+---@deprecated
+N_0x4ba166079d658ed4 = NetworkSetEntityGhostedWithOwner
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1CA12B18AEF5298)  
@@ -5437,6 +6271,8 @@ function NetworkSetEntityGhostedWithOwner(entity, p1) end
 function NetworkSetEntityInvisibleToNetwork(entity, toggle) end
 
 ---@deprecated
+N_0xf1ca12b18aef5298 = NetworkSetEntityInvisibleToNetwork
+---@deprecated
 NetworkSetEntityVisibleToNetwork = NetworkSetEntityInvisibleToNetwork
 
 ---**`NETWORK` `client`**  
@@ -5448,14 +6284,18 @@ function NetworkSetFriendlyFireOption(toggle) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCA2C8073411ECDB6)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return integer
-function NetworkSetGamerInvitedToTransition() end
+function NetworkSetGamerInvitedToTransition(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC18DB55AE19E046)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkSetInFreeCamMode(toggle) end
+
+---@deprecated
+N_0xfc18db55ae19e046 = NetworkSetInFreeCamMode
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9CA5DE655269FEC4)  
@@ -5479,11 +6319,18 @@ function NetworkSetInSpectatorMode(toggle, playerPed) end
 ---@param p2 boolean
 function NetworkSetInSpectatorModeExtended(toggle, playerPed, p2) end
 
+---@deprecated
+N_0x419594e137637120 = NetworkSetInSpectatorModeExtended
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x66F010A4B031A331)  
 ---This native does not have an official description.
+---@param networkHandle? integer
 ---@return integer
-function NetworkSetInviteOnCallForInviteMenu() end
+function NetworkSetInviteOnCallForInviteMenu(networkHandle) end
+
+---@deprecated
+N_0x66f010a4b031a331 = NetworkSetInviteOnCallForInviteMenu
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D95C7E2D7E07307)  
@@ -5497,6 +6344,9 @@ function NetworkSetLocalPlayerInvincibleTime(time) end
 ---@param toggle boolean
 function NetworkSetLocalPlayerSyncLookAt(toggle) end
 
+---@deprecated
+N_0x524ff0aeff9c3973 = NetworkSetLocalPlayerSyncLookAt
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3B3D11CD9FFCDFC9)  
 ---This native does not have an official description.
@@ -5507,6 +6357,9 @@ function NetworkSetMissionFinished() end
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkSetNoSpectatorChat(toggle) end
+
+---@deprecated
+N_0xf46a1e03e8755980 = NetworkSetNoSpectatorChat
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0379DAF89BA09AA5)  
@@ -5521,6 +6374,9 @@ function NetworkSetNoSpectatorChat(toggle) end
 ---@param enabled boolean
 function NetworkSetObjectForceStaticBlend(object, enabled) end
 
+---@deprecated
+N_0x0379daf89ba09aa5 = NetworkSetObjectForceStaticBlend
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x70DA3BF8DACD3210)  
 ---This native does not have an official description.
@@ -5532,6 +6388,9 @@ function NetworkSetOverrideSpectatorMode(toggle) end
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkSetPlayerIsPassive(toggle) end
+
+---@deprecated
+N_0x1b857666604b1a74 = NetworkSetPlayerIsPassive
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1775961C2FBBCB5C)  
@@ -5561,6 +6420,8 @@ function NetworkSetRichPresence(p0, p1, p2, p3) end
 function NetworkSetRichPresenceString(p0, textLabel) end
 
 ---@deprecated
+N_0x3e200c2bcf4164eb = NetworkSetRichPresenceString
+---@deprecated
 NetworkSetRichPresence_2 = NetworkSetRichPresenceString
 
 ---**`NETWORK` `client`**  
@@ -5568,6 +6429,9 @@ NetworkSetRichPresence_2 = NetworkSetRichPresenceString
 ---This native does not have an official description.
 ---@param toggle boolean
 function NetworkSetScriptReadyForEvents(toggle) end
+
+---@deprecated
+N_0x7ac752103856fb20 = NetworkSetScriptReadyForEvents
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCBF12D65F95AD686)  
@@ -5595,11 +6459,15 @@ function NetworkSetThisScriptIsNetworkScript(maxNumMissionParticipants, p1, inst
 ---@param p0 any
 function NetworkSetTransitionActivityId(p0) end
 
+---@deprecated
+N_0x30de938b516f0ad2 = NetworkSetTransitionActivityId
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEF26739BCD9907D5)  
 ---This native does not have an official description.
----@return any
-function NetworkSetTransitionCreatorHandle() end
+---@param p0? integer
+---@return integer
+function NetworkSetTransitionCreatorHandle(p0) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0C978FDA19692C2C)  
@@ -5607,6 +6475,9 @@ function NetworkSetTransitionCreatorHandle() end
 ---@param p0 boolean
 ---@param p1 boolean
 function NetworkSetTransitionVisibilityLock(p0, p1) end
+
+---@deprecated
+N_0x0c978fda19692c2c = NetworkSetTransitionVisibilityLock
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8C70252FC40F320B)  
@@ -5633,6 +6504,9 @@ function NetworkSetVehicleTestDrive(toggle) end
 ---@param toggle boolean
 function NetworkSetVehicleWheelsDestructible(vehicle, toggle) end
 
+---@deprecated
+N_0x890e2c5abed7236d = NetworkSetVehicleWheelsDestructible
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBABEC9E69A91C57B)  
 ---This native does not have an official description.
@@ -5653,6 +6527,9 @@ function NetworkSetVoiceChannel(channel) end
 ---@return boolean
 function NetworkShouldShowConnectivityTroubleshooting() end
 
+---@deprecated
+N_0x82a2b386716608f1 = NetworkShouldShowConnectivityTroubleshooting
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x859ED1CEA343FCA8)  
 ---```
@@ -5661,8 +6538,9 @@ function NetworkShouldShowConnectivityTroubleshooting() end
 ---NETWORK_HANDLE_FROM_PLAYER(selectedPlayer, &playerHandle, 13);  
 ---NETWORK_SHOW_PROFILE_UI(&playerHandle);  
 ---```
+---@param networkHandle? integer
 ---@return integer
-function NetworkShowProfileUi() end
+function NetworkShowProfileUi(networkHandle) end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5A6FFA2433E2F14C)  
@@ -5684,6 +6562,9 @@ function NetworkShowProfileUi() end
 ---@return boolean
 function NetworkStartRespawnSearchForPlayer(player, x, y, z, radius, p5, p6, p7, flags) end
 
+---@deprecated
+N_0x5a6ffa2433e2f14c = NetworkStartRespawnSearchForPlayer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4BA92A18502BCA61)  
 ---p8, p9, p10 is another coordinate, or zero, often related to `GET_BLIP_COORDS` in the decompiled scripts.
@@ -5702,10 +6583,16 @@ function NetworkStartRespawnSearchForPlayer(player, x, y, z, radius, p5, p6, p7,
 ---@return boolean
 function NetworkStartRespawnSearchInAngledAreaForPlayer(player, x1, y1, z1, x2, y2, z2, width, p8, p9, p10, flags) end
 
+---@deprecated
+N_0x4ba92a18502bca61 = NetworkStartRespawnSearchInAngledAreaForPlayer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x17E0198B3882C2CB)  
 ---This native does not have an official description.
 function NetworkStartSoloTutorialSession() end
+
+---@deprecated
+N_0x17e0198b3882c2cb = NetworkStartSoloTutorialSession
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A1B3FCDB36C8697)  
@@ -5721,6 +6608,9 @@ function NetworkStartSynchronisedScene(netScene) end
 ---@param netHandle any
 ---@return integer
 function NetworkStartUserContentPermissionsCheck(netHandle) end
+
+---@deprecated
+N_0xdeb2b99a1af1a2a6 = NetworkStartUserContentPermissionsCheck
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC254481A4574CB2F)  
@@ -5744,6 +6634,9 @@ function NetworkSuppressInvite(toggle) end
 ---@param p4 integer
 function NetworkTransitionTrack(hash, p1, p2, state, p4) end
 
+---@deprecated
+N_0xc3bfed92026a2aad = NetworkTransitionTrack
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7420099936CE286)  
 ---```
@@ -5756,6 +6649,8 @@ function NetworkTransitionTrack(hash, p1, p2, state, p4) end
 function NetworkTryAccessTunableBoolHash(tunableContext, tunableName, defaultValue) end
 
 ---@deprecated
+N_0xc7420099936ce286 = NetworkTryAccessTunableBoolHash
+---@deprecated
 NetworkAccessTunableBoolHashFailVal = NetworkTryAccessTunableBoolHash
 
 ---**`NETWORK` `client`**  
@@ -5767,16 +6662,25 @@ NetworkAccessTunableBoolHashFailVal = NetworkTryAccessTunableBoolHash
 ---@param p1 any
 function NetworkUgcNav(p0, p1) end
 
+---@deprecated
+N_0xc1447451ddb512f0 = NetworkUgcNav
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7368E683BB9038D6)  
 ---This native does not have an official description.
 ---@param entity integer
 function NetworkUnregisterNetworkedEntity(entity) end
 
+---@deprecated
+N_0x7368e683bb9038d6 = NetworkUnregisterNetworkedEntity
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB7C7F6AD6424304B)  
 ---This native does not have an official description.
 function NetworkUpdatePlayerScars() end
+
+---@deprecated
+N_0xb7c7f6ad6424304b = NetworkUpdatePlayerScars
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B1813ABA29016C5)  
@@ -5788,6 +6692,8 @@ function NetworkUpdatePlayerScars() end
 function NetworkUseHighPrecisionBlending(netID, toggle) end
 
 ---@deprecated
+N_0x2b1813aba29016c5 = NetworkUseHighPrecisionBlending
+---@deprecated
 NetworkSetNetworkIdDynamic = NetworkUseHighPrecisionBlending
 
 ---**`NETWORK` `client`**  
@@ -5795,6 +6701,9 @@ NetworkSetNetworkIdDynamic = NetworkUseHighPrecisionBlending
 ---This native does not have an official description.
 ---@param entity integer
 function NetworkUseLogarithmicBlendingThisFrame(entity) end
+
+---@deprecated
+N_0xcd71a4ecab22709e = NetworkUseLogarithmicBlendingThisFrame
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x99BFDC94A603E541)  
@@ -5818,6 +6727,9 @@ function ObjToNet(object) end
 ---@param p0 string
 ---@param p1 string
 function OpenCommerceStore(p0, p1) end
+
+---@deprecated
+N_0x58c21165f6545892 = OpenCommerceStore
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90986E8876CE0A83)  
@@ -5854,11 +6766,16 @@ function RefreshPlayerListStats(p0) end
 
 ---@deprecated
 UsingNetworkWeapontype = RefreshPlayerListStats
+---@deprecated
+N_0xe26ccff8094d8c74 = RefreshPlayerListStats
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x72D0706CD6CCDB58)  
 ---This native does not have an official description.
 function ReleaseAllCommerceItemImages() end
+
+---@deprecated
+N_0x72d0706cd6ccdb58 = ReleaseAllCommerceItemImages
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x472841A026D26D8B)  
@@ -5869,6 +6786,9 @@ function ReleaseAllCommerceItemImages() end
 ---```
 ---@return boolean
 function RemoteCheatDetected() end
+
+---@deprecated
+N_0x472841a026d26d8b = RemoteCheatDetected
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x715135F4B82AC90D)  
@@ -5882,12 +6802,18 @@ function RemoteCheatDetected() end
 ---@param entity integer
 function RemoveAllStickyBombsFromEntity(entity) end
 
+---@deprecated
+N_0x715135f4b82ac90d = RemoveAllStickyBombsFromEntity
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA2F952104FC6DD4B)  
 ---This native does not have an official description.
 ---@param index integer
 ---@return boolean
 function RequestCommerceItemImage(index) end
+
+---@deprecated
+N_0xa2f952104fc6dd4b = RequestCommerceItemImage
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x797F9C5E661D920E)  
@@ -5901,6 +6827,9 @@ function RequestCommerceItemImage(index) end
 ---@param amount integer
 function ReserveNetworkLocalObjects(amount) end
 
+---@deprecated
+N_0x797f9c5e661d920e = ReserveNetworkLocalObjects
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2C8DF5D129595281)  
 ---```
@@ -5913,11 +6842,17 @@ function ReserveNetworkLocalObjects(amount) end
 ---@param amount integer
 function ReserveNetworkLocalPeds(amount) end
 
+---@deprecated
+N_0x2c8df5d129595281 = ReserveNetworkLocalPeds
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42613035157E4208)  
 ---This native does not have an official description.
 ---@param amount integer
 function ReserveNetworkLocalVehicles(amount) end
+
+---@deprecated
+N_0x42613035157e4208 = ReserveNetworkLocalVehicles
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E5C93BD0C32FBF8)  
@@ -5942,6 +6877,9 @@ function ReserveNetworkMissionVehicles(amount) end
 ---Sets the alpha value used by [`_SET_LOCAL_PLAYER_AS_GHOST`](#\_0x5FFE9B4144F9712F), [`SET_NETWORK_VEHICLE_AS_GHOST`](#\_0x6274C4712850841E), and [`_NETWORK_SET_ENTITY_GHOSTED_WITH_OWNER`](#\_0x4BA166079D658ED4).
 function ResetGhostedEntityAlpha() end
 
+---@deprecated
+N_0x17330ebf2f2124a8 = ResetGhostedEntityAlpha
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x815E5E3073DA1D67)  
 ---This native does not have an official description.
@@ -5955,7 +6893,7 @@ function SetBalanceAddMachine(contentId, contentTypeName) end
 ---This native does not have an official description.
 ---@param dataCount integer
 ---@param contentTypeName string
----@return boolean, any
+---@return boolean, integer
 function SetBalanceAddMachines(dataCount, contentTypeName) end
 
 ---**`NETWORK` `client`**  
@@ -5985,6 +6923,9 @@ function SetEntityVisibleInCutscene(p0, p1, p2) end
 ---'Solidness' cannot be achieved using 255 - this will have the opposite effect of it defaulting to 128 it seems (or just having no effect at all).
 ---@param alpha integer
 function SetGhostedEntityAlpha(alpha) end
+
+---@deprecated
+N_0x658500ae6d723a7e = SetGhostedEntityAlpha
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5FFE9B4144F9712F)  
@@ -6023,6 +6964,9 @@ function SetLocalPlayerVisibleLocally(p0) end
 ---@param toggle boolean
 function SetNetworkCutsceneEntities(toggle) end
 
+---@deprecated
+N_0xaaa553e7dd28a457 = SetNetworkCutsceneEntities
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x838DA0936A24ED4D)  
 ---```
@@ -6032,6 +6976,9 @@ function SetNetworkCutsceneEntities(toggle) end
 ---@param toggle boolean
 function SetNetworkEnableVehiclePositionCorrection(vehicle, toggle) end
 
+---@deprecated
+N_0x838da0936a24ed4d = SetNetworkEnableVehiclePositionCorrection
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA8A024587329F36A)  
 ---This native does not have an official description.
@@ -6040,6 +6987,8 @@ function SetNetworkEnableVehiclePositionCorrection(vehicle, toggle) end
 ---@param toggle boolean
 function SetNetworkIdAlwaysExistsForPlayer(netId, player, toggle) end
 
+---@deprecated
+N_0xa8a024587329f36a = SetNetworkIdAlwaysExistsForPlayer
 ---@deprecated
 SetNetworkIdSyncToPlayer = SetNetworkIdAlwaysExistsForPlayer
 
@@ -6075,6 +7024,8 @@ function SetNetworkIdVisibleInCutscene(netId, p1, p2) end
 function SetNetworkVehicleAsGhost(vehicle, toggle) end
 
 ---@deprecated
+N_0x6274c4712850841e = SetNetworkVehicleAsGhost
+---@deprecated
 SetNetworkObjectNonContact = SetNetworkVehicleAsGhost
 
 ---**`NETWORK` `client`**  
@@ -6086,6 +7037,8 @@ SetNetworkObjectNonContact = SetNetworkVehicleAsGhost
 ---@param multiplier number
 function SetNetworkVehiclePositionUpdateMultiplier(vehicle, multiplier) end
 
+---@deprecated
+N_0xa2a707979fe754dc = SetNetworkVehiclePositionUpdateMultiplier
 ---@deprecated
 SetNetworkVehicleBlenderDistanceMultiplier = SetNetworkVehiclePositionUpdateMultiplier
 
@@ -6120,6 +7073,9 @@ function SetPlayerVisibleLocally(player, toggle) end
 ---@param p1 boolean
 function SetRelationshipToPlayer(player, p1) end
 
+---@deprecated
+N_0xa7c511fa1c5bda38 = SetRelationshipToPlayer
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9641A9FF718E9C5E)  
 ---```
@@ -6147,6 +7103,9 @@ function ShutdownAndLaunchSinglePlayerGame() end
 ---@return boolean
 function ShutdownAndLoadMostRecentSave() end
 
+---@deprecated
+N_0x9eca15adfe141431 = ShutdownAndLoadMostRecentSave
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3448505B6E35262D)  
 ---This native does not have an official description.
@@ -6160,6 +7119,9 @@ function TextureDownloadGetName(p0) end
 ---@param p0 integer
 ---@return boolean
 function TextureDownloadHasFailed(p0) end
+
+---@deprecated
+N_0x5776ed562c134687 = TextureDownloadHasFailed
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x487EB90B98E9FB19)  
@@ -6185,6 +7147,9 @@ function TextureDownloadRequest(FilePath, Name, p3) end
 ---@return integer
 function TitleTextureDownloadRequest(FilePath, Name, p2) end
 
+---@deprecated
+N_0x0b203b4afde53a4f = TitleTextureDownloadRequest
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x46FB3ED415C7641C)  
 ---```
@@ -6197,6 +7162,8 @@ function TitleTextureDownloadRequest(FilePath, Name, p2) end
 function TriggerScriptCrcCheckOnPlayer(player, p1, scriptHash) end
 
 ---@deprecated
+N_0x46fb3ed415c7641c = TriggerScriptCrcCheckOnPlayer
+---@deprecated
 NetworkIsPlayerInScript = TriggerScriptCrcCheckOnPlayer
 
 ---**`NETWORK` `client`**  
@@ -6204,31 +7171,49 @@ NetworkIsPlayerInScript = TriggerScriptCrcCheckOnPlayer
 ---This native does not have an official description.
 function UgcCancelQuery() end
 
+---@deprecated
+N_0xe9b99b6853181409 = UgcCancelQuery
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x17440AA15D1D3739)  
 ---This native does not have an official description.
 function UgcClearCreateResult() end
+
+---@deprecated
+N_0x17440aa15d1d3739 = UgcClearCreateResult
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA1E5E0204A6FCC70)  
 ---This native does not have an official description.
 function UgcClearModifyResult() end
 
+---@deprecated
+N_0xa1e5e0204a6fcc70 = UgcClearModifyResult
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x61A885D3F7CFEE9A)  
 ---This native does not have an official description.
 function UgcClearOfflineQuery() end
+
+---@deprecated
+N_0x61a885d3f7cfee9a = UgcClearOfflineQuery
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBA96394A0EECFA65)  
 ---This native does not have an official description.
 function UgcClearQueryResults() end
 
+---@deprecated
+N_0xba96394a0eecfa65 = UgcClearQueryResults
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x152D90E4C1B4738A)  
 ---This native does not have an official description.
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcCopyContent() end
+
+---@deprecated
+N_0x152d90e4c1b4738a = UgcCopyContent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x941E5306BCD7C2C7)  
@@ -6236,13 +7221,19 @@ function UgcCopyContent() end
 ---@return any
 function UgcDidGetSucceed() end
 
+---@deprecated
+N_0x941e5306bcd7c2c7 = UgcDidGetSucceed
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD5A4B59980401588)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcGetBookmarkedContent(p0, p1) end
+
+---@deprecated
+N_0xd5a4b59980401588 = UgcGetBookmarkedContent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x40F7E66472DF3E5C)  
@@ -6252,6 +7243,9 @@ function UgcGetBookmarkedContent(p0, p1) end
 ---@return string
 function UgcGetCachedDescription(p0, p1) end
 
+---@deprecated
+N_0x40f7e66472df3e5c = UgcGetCachedDescription
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA7BAB11E7C9C6C5A)  
 ---This native does not have an official description.
@@ -6259,6 +7253,8 @@ function UgcGetCachedDescription(p0, p1) end
 ---@return integer
 function UgcGetContentCategory(p0) end
 
+---@deprecated
+N_0xa7bab11e7c9c6c5a = UgcGetContentCategory
 ---@deprecated
 GetContentCategory = UgcGetContentCategory
 
@@ -6269,6 +7265,8 @@ GetContentCategory = UgcGetContentCategory
 ---@return integer
 function UgcGetContentDescriptionHash(p0) end
 
+---@deprecated
+N_0x7cf0448787b23758 = UgcGetContentDescriptionHash
 ---@deprecated
 GetContentDescriptionHash = UgcGetContentDescriptionHash
 
@@ -6281,13 +7279,9 @@ GetContentDescriptionHash = UgcGetContentDescriptionHash
 function UgcGetContentFileVersion(p0, p1) end
 
 ---@deprecated
+N_0x37025b27d9b658b1 = UgcGetContentFileVersion
+---@deprecated
 GetContentFileVersion = UgcGetContentFileVersion
-
----**`NETWORK` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x3A17A27D75C74887)  
----This native does not have an official description.
----@return integer
-function UgcGetContentHash() end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x993CBE59D350D225)  
@@ -6296,12 +7290,27 @@ function UgcGetContentHash() end
 ---@return boolean
 function UgcGetContentHasPlayerBookmarked(p0) end
 
+---@deprecated
+N_0x993cbe59d350d225 = UgcGetContentHasPlayerBookmarked
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x70EA8DA57840F9BE)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return boolean
 function UgcGetContentHasPlayerRecord(p0) end
+
+---@deprecated
+N_0x70ea8da57840f9be = UgcGetContentHasPlayerRecord
+
+---**`NETWORK` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x3A17A27D75C74887)  
+---This native does not have an official description.
+---@return integer
+function UgcGetContentHash() end
+
+---@deprecated
+N_0x3a17a27d75c74887 = UgcGetContentHash
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x55AA95F481D694D2)  
@@ -6313,6 +7322,8 @@ function UgcGetContentHasPlayerRecord(p0) end
 function UgcGetContentId(p0) end
 
 ---@deprecated
+N_0x55aa95f481d694d2 = UgcGetContentId
+---@deprecated
 GetContentId = UgcGetContentId
 
 ---**`NETWORK` `client`**  
@@ -6322,12 +7333,18 @@ GetContentId = UgcGetContentId
 ---@return boolean
 function UgcGetContentIsPublished(p0) end
 
+---@deprecated
+N_0x3054f114121c21ea = UgcGetContentIsPublished
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9240A96C74CCA13)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return boolean
 function UgcGetContentIsVerified(p0) end
+
+---@deprecated
+N_0xa9240a96c74cca13 = UgcGetContentIsVerified
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x32DD916F3F7C9672)  
@@ -6336,6 +7353,9 @@ function UgcGetContentIsVerified(p0) end
 ---@return any
 function UgcGetContentLanguage(p0) end
 
+---@deprecated
+N_0x32dd916f3f7c9672 = UgcGetContentLanguage
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBF09786A7FCAB582)  
 ---This native does not have an official description.
@@ -6343,11 +7363,17 @@ function UgcGetContentLanguage(p0) end
 ---@return string
 function UgcGetContentName(p0) end
 
+---@deprecated
+N_0xbf09786a7fcab582 = UgcGetContentName
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE0A6138401BCB837)  
 ---This native does not have an official description.
 ---@return any
 function UgcGetContentNum() end
+
+---@deprecated
+N_0xe0a6138401bcb837 = UgcGetContentNum
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBAF6BABF9E7CCC13)  
@@ -6357,6 +7383,8 @@ function UgcGetContentNum() end
 ---@return string
 function UgcGetContentPath(p0, p1) end
 
+---@deprecated
+N_0xbaf6babf9e7ccc13 = UgcGetContentPath
 ---@deprecated
 UgcGetCloudPath = UgcGetContentPath
 
@@ -6368,6 +7396,9 @@ UgcGetCloudPath = UgcGetContentPath
 ---@return any
 function UgcGetContentRating(p0, p1) end
 
+---@deprecated
+N_0x1accfba3d8dab2ee = UgcGetContentRating
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x759299C5BB31D2A9)  
 ---This native does not have an official description.
@@ -6375,6 +7406,9 @@ function UgcGetContentRating(p0, p1) end
 ---@param p1 any
 ---@return any
 function UgcGetContentRatingCount(p0, p1) end
+
+---@deprecated
+N_0x759299c5bb31d2a9 = UgcGetContentRatingCount
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E548C0D7AE39FF9)  
@@ -6384,6 +7418,9 @@ function UgcGetContentRatingCount(p0, p1) end
 ---@return any
 function UgcGetContentRatingNegativeCount(p0, p1) end
 
+---@deprecated
+N_0x4e548c0d7ae39ff9 = UgcGetContentRatingNegativeCount
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x87E5C46C187FE0AE)  
 ---This native does not have an official description.
@@ -6392,18 +7429,28 @@ function UgcGetContentRatingNegativeCount(p0, p1) end
 ---@return any
 function UgcGetContentRatingPositiveCount(p0, p1) end
 
+---@deprecated
+N_0x87e5c46c187fe0ae = UgcGetContentRatingPositiveCount
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x769951E2455E2EB5)  
 ---This native does not have an official description.
 ---@return any
 function UgcGetContentTotal() end
 
+---@deprecated
+N_0x769951e2455e2eb5 = UgcGetContentTotal
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCFD115B373C0DF63)  
 ---This native does not have an official description.
 ---@param p0 any
----@return any
-function UgcGetContentUpdatedDate(p0) end
+---@param p1? integer
+---@return integer
+function UgcGetContentUpdatedDate(p0, p1) end
+
+---@deprecated
+N_0xcfd115b373c0df63 = UgcGetContentUpdatedDate
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCD67AD041A394C9C)  
@@ -6412,6 +7459,8 @@ function UgcGetContentUpdatedDate(p0) end
 ---@return string
 function UgcGetContentUserId(p0) end
 
+---@deprecated
+N_0xcd67ad041a394c9c = UgcGetContentUserId
 ---@deprecated
 GetContentUserId = UgcGetContentUserId
 ---@deprecated
@@ -6424,11 +7473,17 @@ GetPlayerAdvancedModifierPrivileges = UgcGetContentUserId
 ---@return string
 function UgcGetContentUserName(p0) end
 
+---@deprecated
+N_0x703f12425eca8bf5 = UgcGetContentUserName
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC55A0B40FFB1ED23)  
 ---This native does not have an official description.
 ---@return string
 function UgcGetCreateContentId() end
+
+---@deprecated
+N_0xc55a0b40ffb1ed23 = UgcGetCreateContentId
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFBC5E768C7A77A6A)  
@@ -6436,11 +7491,17 @@ function UgcGetCreateContentId() end
 ---@return any
 function UgcGetCreateResult() end
 
+---@deprecated
+N_0xfbc5e768c7a77a6a = UgcGetCreateResult
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x597F8DBA9B206FC7)  
 ---This native does not have an official description.
 ---@return any
 function UgcGetCreatorNum() end
+
+---@deprecated
+N_0x597f8dba9b206fc7 = UgcGetCreatorNum
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9F6E2821885CAEE2)  
@@ -6448,16 +7509,22 @@ function UgcGetCreatorNum() end
 ---@param p0 any
 ---@param p1 any
 ---@param p2 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcGetCrewContent(p0, p1, p2) end
+
+---@deprecated
+N_0x9f6e2821885caee2 = UgcGetCrewContent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF9E1CCAE8BA4C281)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcGetFriendContent(p0, p1) end
+
+---@deprecated
+N_0xf9e1ccae8ba4c281 = UgcGetFriendContent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x678BB03C1A3BD51E)  
@@ -6465,8 +7532,11 @@ function UgcGetFriendContent(p0, p1) end
 ---@param p0 any
 ---@param p1 any
 ---@param p2 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcGetGetByCategory(p0, p1, p2) end
+
+---@deprecated
+N_0x678bb03c1a3bd51e = UgcGetGetByCategory
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5A0A3D1A186A5508)  
@@ -6474,19 +7544,28 @@ function UgcGetGetByCategory(p0, p1, p2) end
 ---@return any
 function UgcGetModifyResult() end
 
+---@deprecated
+N_0x5a0a3d1a186a5508 = UgcGetModifyResult
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3195F8DD0D531052)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcGetMyContent(p0, p1) end
+
+---@deprecated
+N_0x3195f8dd0d531052 = UgcGetMyContent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEDF7F927136C224B)  
 ---This native does not have an official description.
 ---@return any
 function UgcGetQueryResult() end
+
+---@deprecated
+N_0xedf7f927136c224b = UgcGetQueryResult
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC0173D6BFF4E0348)  
@@ -6498,6 +7577,8 @@ function UgcGetQueryResult() end
 function UgcGetRootContentId(p0) end
 
 ---@deprecated
+N_0xc0173d6bff4e0348 = UgcGetRootContentId
+---@deprecated
 GetRootContentId = UgcGetRootContentId
 
 ---**`NETWORK` `client`**  
@@ -6506,11 +7587,17 @@ GetRootContentId = UgcGetRootContentId
 ---@return boolean
 function UgcHasCreateFinished() end
 
+---@deprecated
+N_0x5e24341a7f92a74b = UgcHasCreateFinished
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02ADA21EA2F6918F)  
 ---This native does not have an official description.
 ---@return boolean
 function UgcHasGetFinished() end
+
+---@deprecated
+N_0x02ada21ea2f6918f = UgcHasGetFinished
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x299EF3C576773506)  
@@ -6518,11 +7605,17 @@ function UgcHasGetFinished() end
 ---@return boolean
 function UgcHasModifyFinished() end
 
+---@deprecated
+N_0x299ef3c576773506 = UgcHasModifyFinished
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD53ACDBEF24A46E8)  
 ---This native does not have an official description.
 ---@return boolean
 function UgcIsGetting() end
+
+---@deprecated
+N_0xd53acdbef24a46e8 = UgcIsGetting
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF53E48461B71EECB)  
@@ -6531,12 +7624,18 @@ function UgcIsGetting() end
 ---@return boolean
 function UgcIsLanguageSupported(p0) end
 
+---@deprecated
+N_0xf53e48461b71eecb = UgcIsLanguageSupported
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5CAE833B0EE0C500)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return boolean
 function UgcPoliciesMakePrivate(p0) end
+
+---@deprecated
+N_0x5cae833b0ee0c500 = UgcPoliciesMakePrivate
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1DE0F5F50D723CAA)  
@@ -6547,6 +7646,9 @@ function UgcPoliciesMakePrivate(p0) end
 ---@return boolean
 function UgcPublish(contentId, baseContentId, contentTypeName) end
 
+---@deprecated
+N_0x1de0f5f50d723caa = UgcPublish
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x158EC424F35EC469)  
 ---This native does not have an official description.
@@ -6556,14 +7658,20 @@ function UgcPublish(contentId, baseContentId, contentTypeName) end
 ---@return boolean
 function UgcQueryByContentId(contentId, latestVersion, contentTypeName) end
 
+---@deprecated
+N_0x158ec424f35ec469 = UgcQueryByContentId
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7397A83F7A2A462)  
 ---This native does not have an official description.
 ---@param count integer
 ---@param latestVersion boolean
 ---@param contentTypeName string
----@return boolean, any
+---@return boolean, integer
 function UgcQueryByContentIds(count, latestVersion, contentTypeName) end
+
+---@deprecated
+N_0xc7397a83f7a2a462 = UgcQueryByContentIds
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9BF438815F5D96EA)  
@@ -6573,8 +7681,11 @@ function UgcQueryByContentIds(count, latestVersion, contentTypeName) end
 ---@param p3 any
 ---@param p4 any
 ---@param p5 any
----@return boolean, any
+---@return boolean, integer
 function UgcQueryMyContent(p0, p1, p3, p4, p5) end
+
+---@deprecated
+N_0x9bf438815f5d96ea = UgcQueryMyContent
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D4CB481FAC835E8)  
@@ -6586,12 +7697,18 @@ function UgcQueryMyContent(p0, p1, p3, p4, p5) end
 ---@return boolean
 function UgcQueryRecentlyCreatedContent(offset, count, contentTypeName, p3) end
 
+---@deprecated
+N_0x6d4cb481fac835e8 = UgcQueryRecentlyCreatedContent
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5E0165278F6339EE)  
 ---This native does not have an official description.
 ---@param p0 integer
 ---@return integer
 function UgcRequestCachedDescription(p0) end
+
+---@deprecated
+N_0x5e0165278f6339ee = UgcRequestCachedDescription
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x171DF6A0C07FB3DC)  
@@ -6600,6 +7717,9 @@ function UgcRequestCachedDescription(p0) end
 ---@param p1 integer
 ---@return integer
 function UgcRequestContentDataFromIndex(p0, p1) end
+
+---@deprecated
+N_0x171df6a0c07fb3dc = UgcRequestContentDataFromIndex
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7FD2990AF016795E)  
@@ -6612,6 +7732,9 @@ function UgcRequestContentDataFromIndex(p0, p1) end
 ---@return integer
 function UgcRequestContentDataFromParams(contentTypeName, contentId, p2, p3, p4) end
 
+---@deprecated
+N_0x7fd2990af016795e = UgcRequestContentDataFromParams
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x274A1519DFC1094F)  
 ---This native does not have an official description.
@@ -6621,18 +7744,27 @@ function UgcRequestContentDataFromParams(contentTypeName, contentId, p2, p3, p4)
 ---@return boolean
 function UgcSetBookmarked(contentId, bookmarked, contentTypeName) end
 
+---@deprecated
+N_0x274a1519dfc1094f = UgcSetBookmarked
+
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD05D1A6C74DA3498)  
 ---This native does not have an official description.
 ---@param p1 boolean
----@return boolean, any, any
+---@return boolean, integer, integer
 function UgcSetDeleted(p1) end
+
+---@deprecated
+N_0xd05d1a6c74da3498 = UgcSetDeleted
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF98DDE0A8ED09323)  
 ---This native does not have an official description.
 ---@param p0 boolean
 function UgcSetQueryDataFromOffline(p0) end
+
+---@deprecated
+N_0xf98dde0a8ed09323 = UgcSetQueryDataFromOffline
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x308F96458B7087CC)  
@@ -6641,8 +7773,11 @@ function UgcSetQueryDataFromOffline(p0) end
 ---@param p2 any
 ---@param p3 any
 ---@param p5 boolean
----@return any, any, any
+---@return any, integer, integer
 function UgcTextureDownloadRequest(p1, p2, p3, p5) end
+
+---@deprecated
+N_0x308f96458b7087cc = UgcTextureDownloadRequest
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77758139EC9B66C7)  
@@ -6658,4 +7793,3 @@ function UsePlayerColourInsteadOfTeamColour(toggle) end
 ---@param vehicle integer
 ---@return integer
 function VehToNet(vehicle) end
-

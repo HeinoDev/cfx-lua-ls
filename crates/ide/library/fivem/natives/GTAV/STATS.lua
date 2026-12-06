@@ -27,6 +27,9 @@
 ---@return integer
 function GetNgstatBoolHash(index, spStat, charStat, character, section) end
 
+---@deprecated
+N_0xba52ff538ed2bc71 = GetNgstatBoolHash
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B4CDCA6F07FF3DA)  
 ---```
@@ -57,6 +60,9 @@ function GetNgstatBoolHash(index, spStat, charStat, character, section) end
 ---@return integer
 function GetNgstatIntHash(index, spStat, charStat, character, section) end
 
+---@deprecated
+N_0x2b4cdca6f07ff3da = GetNgstatIntHash
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x80C75307B1C42837)  
 ---This native does not have an official description.
@@ -67,6 +73,8 @@ function GetNgstatIntHash(index, spStat, charStat, character, section) end
 ---@return integer
 function GetPackedBoolStatKey(index, spStat, charStat, character) end
 
+---@deprecated
+N_0x80c75307b1c42837 = GetPackedBoolStatKey
 ---@deprecated
 GetPstatBoolHash = GetPackedBoolStatKey
 
@@ -81,6 +89,8 @@ GetPstatBoolHash = GetPackedBoolStatKey
 function GetPackedIntStatKey(index, spStat, charStat, character) end
 
 ---@deprecated
+N_0x61e111e323419e07 = GetPackedIntStatKey
+---@deprecated
 GetPstatIntHash = GetPackedIntStatKey
 
 ---**`STATS` `client`**  
@@ -93,6 +103,8 @@ GetPstatIntHash = GetPackedIntStatKey
 ---@return integer
 function GetPackedTuBoolStatKey(index, spStat, charStat, character) end
 
+---@deprecated
+N_0xc4bb08ee7907471e = GetPackedTuBoolStatKey
 ---@deprecated
 GetTupstatBoolHash = GetPackedTuBoolStatKey
 ---@deprecated
@@ -109,6 +121,8 @@ GetPackedTitleUpdateBoolStatKey = GetPackedTuBoolStatKey
 function GetPackedTuIntStatKey(index, spStat, charStat, character) end
 
 ---@deprecated
+N_0xd16c2ad6b8e32854 = GetPackedTuIntStatKey
+---@deprecated
 GetTupstatIntHash = GetPackedTuIntStatKey
 ---@deprecated
 GetPackedTitleUpdateIntStatKey = GetPackedTuIntStatKey
@@ -120,10 +134,13 @@ GetPackedTitleUpdateIntStatKey = GetPackedTuIntStatKey
 ---@param p1 any
 function HiredLimo(p0, p1) end
 
+---@deprecated
+N_0x792271ab35c356a4 = HiredLimo
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC30713A383BFBF0E)  
 ---This native does not have an official description.
----@return boolean, any, any
+---@return boolean, integer, integer
 function Leaderboards2ReadByHandle() end
 
 ---**`STATS` `client`**  
@@ -131,14 +148,17 @@ function Leaderboards2ReadByHandle() end
 ---This native does not have an official description.
 ---@param gamerHandleCsv string
 ---@param platformName string
----@return boolean, any
+---@return boolean, integer
 function Leaderboards2ReadByPlatform(gamerHandleCsv, platformName) end
+
+---@deprecated
+N_0xf1ae5dcdbfca2721 = Leaderboards2ReadByPlatform
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5CE587FB5A42C8C4)  
 ---This native does not have an official description.
 ---@param p1 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function Leaderboards2ReadByRadius(p1) end
 
 ---**`STATS` `client`**  
@@ -146,7 +166,7 @@ function Leaderboards2ReadByRadius(p1) end
 ---This native does not have an official description.
 ---@param p1 any
 ---@param p2 any
----@return boolean, any
+---@return boolean, integer
 function Leaderboards2ReadByRank(p1, p2) end
 
 ---**`STATS` `client`**  
@@ -155,7 +175,7 @@ function Leaderboards2ReadByRank(p1, p2) end
 ---@param p2 any
 ---@param p4 any
 ---@param p6 any
----@return boolean, any, any, any, any
+---@return boolean, integer, integer, integer, integer
 function Leaderboards2ReadByRow(p2, p4, p6) end
 
 ---**`STATS` `client`**  
@@ -163,7 +183,7 @@ function Leaderboards2ReadByRow(p2, p4, p6) end
 ---This native does not have an official description.
 ---@param p1 number
 ---@param p2 any
----@return boolean, any
+---@return boolean, integer
 function Leaderboards2ReadByScoreFloat(p1, p2) end
 
 ---**`STATS` `client`**  
@@ -171,7 +191,7 @@ function Leaderboards2ReadByScoreFloat(p1, p2) end
 ---This native does not have an official description.
 ---@param p1 any
 ---@param p2 any
----@return boolean, any
+---@return boolean, integer
 function Leaderboards2ReadByScoreInt(p1, p2) end
 
 ---**`STATS` `client`**  
@@ -181,32 +201,40 @@ function Leaderboards2ReadByScoreInt(p1, p2) end
 ---@param p3 boolean
 ---@param p4 any
 ---@param p5 any
----@return boolean, any, any
+---@return boolean, integer, integer
 function Leaderboards2ReadFriendsByRow(p2, p3, p4, p5) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC38DC1E90D22547C)  
 ---This native does not have an official description.
----@return boolean, any, any, any
+---@return boolean, integer, integer, integer
 function Leaderboards2ReadRankPrediction() end
+
+---@deprecated
+N_0xc38dc1e90d22547c = Leaderboards2ReadRankPrediction
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAE2206545888AE49)  
 ---This native does not have an official description.
----@return boolean, any
-function Leaderboards2WriteData() end
+---@param p0? integer
+---@return boolean, integer
+function Leaderboards2WriteData(p0) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC980E62E33DF1D5C)  
 ---This native does not have an official description.
----@return boolean, any, any
+---@return boolean, integer, integer
 function Leaderboards2WriteDataForEventType() end
+
+---@deprecated
+N_0xc980e62e33df1d5c = Leaderboards2WriteDataForEventType
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB9BB18E2C40142ED)  
 ---This native does not have an official description.
----@return boolean, any
-function LeaderboardsCacheDataRow() end
+---@param p0? integer
+---@return boolean, integer
+function LeaderboardsCacheDataRow(p0) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4B02A6B476E1FDC)  
@@ -220,13 +248,17 @@ function LeaderboardsClearCacheData() end
 ---@param value number
 function LeaderboardsDeaths(statName, value) end
 
+---@deprecated
+N_0x428eaf89e24f6c36 = LeaderboardsDeaths
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9120E8DBA3D69273)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
----@return boolean, any
-function LeaderboardsGetCacheDataRow(p0, p1) end
+---@param p2? integer
+---@return boolean, integer
+function LeaderboardsGetCacheDataRow(p0, p1, p2) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9C51349BE6CDFE2C)  
@@ -241,6 +273,9 @@ function LeaderboardsGetCacheExists(p0) end
 ---@param p0 any
 ---@return integer
 function LeaderboardsGetCacheNumberOfRows(p0) end
+
+---@deprecated
+N_0x58a651cd201d89ad = LeaderboardsGetCacheNumberOfRows
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF04C1C27DA35F6C8)  
@@ -280,6 +315,9 @@ function LeaderboardsGetNumberOfColumns(p0, p1) end
 ---This native does not have an official description.
 ---@return boolean
 function LeaderboardsReadAnyPending() end
+
+---@deprecated
+N_0xa31fd15197b192bd = LeaderboardsReadAnyPending
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7CCE5C737A665701)  
@@ -322,6 +360,9 @@ function LeaderboardsReadSuccessful(p0, p1, p2) end
 ---@param p2 number
 function LeaderboardsWriteAddColumn(p0, p1, p2) end
 
+---@deprecated
+N_0x0bca1d2c47b0d269 = LeaderboardsWriteAddColumn
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E65248609523599)  
 ---This native does not have an official description.
@@ -329,6 +370,9 @@ function LeaderboardsWriteAddColumn(p0, p1, p2) end
 ---@param p1 any
 ---@param p2 any
 function LeaderboardsWriteAddColumnLong(p0, p1, p2) end
+
+---@deprecated
+N_0x2e65248609523599 = LeaderboardsWriteAddColumnLong
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0077F15613D36993)  
@@ -399,7 +443,7 @@ function N_0x0d01d20616fc73fb(p0, p1) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x14E0B2D1AD1044E0)  
 ---This native does not have an official description.
----@return any, any, any, any
+---@return integer, integer, integer, integer
 function N_0x14e0b2d1ad1044e0() end
 
 ---**`STATS` `client`**  
@@ -423,8 +467,9 @@ function N_0x1a7ce7cd3e653485(p0) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1A8EA222F9C67DBB)  
 ---This native does not have an official description.
+---@param p0? number
 ---@return any, number
-function N_0x1a8ea222f9c67dbb() end
+function N_0x1a8ea222f9c67dbb(p0) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26D7399B9587FE89)  
@@ -541,8 +586,9 @@ function N_0x33d72899e24c3365(p0, p1) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x34770B9CE0E03B91)  
 ---This native does not have an official description.
 ---@param p0 any
----@return boolean, any
-function N_0x34770b9ce0e03b91(p0) end
+---@param p1? integer
+---@return boolean, integer
+function N_0x34770b9ce0e03b91(p0, p1) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x38491439B6BA7F7D)  
@@ -722,8 +768,9 @@ function N_0x629526aba383bcaa() end
 ---@param p0 any
 ---@param p1 any
 ---@param p2 any
----@return any
-function N_0x6483c25849031c4f(p0, p1, p2) end
+---@param p3? integer
+---@return integer
+function N_0x6483c25849031c4f(p0, p1, p2, p3) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6551B1F7F6CD46EA)  
@@ -999,8 +1046,9 @@ function N_0x9ec8858184cd253a() end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA0F93D5465B3094D)  
 ---This native does not have an official description.
----@return boolean, any
-function N_0xa0f93d5465b3094d() end
+---@param p0? integer
+---@return boolean, integer
+function N_0xa0f93d5465b3094d(p0) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA3C53804BDB68ED2)  
@@ -1018,7 +1066,7 @@ function N_0xa6f54bb2ffca35ea(p0) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA736CF7FB7C5BFF4)  
 ---This native does not have an official description.
----@return any, any, any, any
+---@return integer, integer, integer, integer
 function N_0xa736cf7fb7c5bff4() end
 
 ---**`STATS` `client`**  
@@ -1114,8 +1162,9 @@ function N_0xbe3db208333d9844() end
 ---This native does not have an official description.
 ---@param statName integer | string
 ---@param p1 integer
+---@param outValue? number
 ---@return boolean, number
-function N_0xbed9f5693f34ed17(statName, p1) end
+function N_0xbed9f5693f34ed17(statName, p1, outValue) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBF371CD2B64212FD)  
@@ -1257,8 +1306,9 @@ function N_0xdaf80797fc534bec(p0) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDEAAF77EB3687E97)  
 ---This native does not have an official description.
 ---@param p0 any
----@return any, any
-function N_0xdeaaf77eb3687e97(p0) end
+---@param p1? integer
+---@return any, integer
+function N_0xdeaaf77eb3687e97(p0, p1) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFBD93BF2943E29B)  
@@ -1318,8 +1368,9 @@ function N_0xf06a6f41cb445443(p0) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF11F01D98113536A)  
 ---This native does not have an official description.
+---@param p0? number
 ---@return any, number
-function N_0xf11f01d98113536a() end
+function N_0xf11f01d98113536a(p0) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1A1803D3476F215)  
@@ -1342,7 +1393,7 @@ function N_0xf534d94dfa2ead26(p0, p1, p2, p3, p4) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF8C54A461C3E11DC)  
 ---This native does not have an official description.
----@return any, any, any, any
+---@return integer, integer, integer, integer
 function N_0xf8c54a461c3e11dc() end
 
 ---**`STATS` `client`**  
@@ -1373,11 +1424,17 @@ function N_0xfcc228e07217fcac(p0) end
 ---@param vehicleHash integer | string
 function OrderedBossVehicle(p0, p1, vehicleHash) end
 
+---@deprecated
+N_0xcea553e35c2246e1 = OrderedBossVehicle
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x79AB33F0FBFAC40C)  
 ---This native does not have an official description.
 ---@param p0 any
 function PlaystatsAcquiredHiddenPackage(p0) end
+
+---@deprecated
+N_0x79ab33f0fbfac40c = PlaystatsAcquiredHiddenPackage
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA071E0ED98F91286)  
@@ -1385,6 +1442,9 @@ function PlaystatsAcquiredHiddenPackage(p0) end
 ---@param p0 any
 ---@param p1 any
 function PlaystatsActivityDone(p0, p1) end
+
+---@deprecated
+N_0xa071e0ed98f91286 = PlaystatsActivityDone
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x533A7D1EA58DF958)  
@@ -1400,14 +1460,6 @@ function PlaystatsActivityDone(p0, p1) end
 function PlaystatsArcadegame(p0, p1, p2, p3, p4, p5) end
 
 ---**`STATS` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xB479D9F0D48A1BC5)  
----```
----NativeDB Introduced: v1604
----```
----@return any
-function PlaystatsArenaWarsEnded() end
-
----**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F4F599753F8200A)  
 ---```
 ---NativeDB Introduced: v1604
@@ -1420,10 +1472,22 @@ function PlaystatsArenaWarsEnded() end
 function PlaystatsArenaWarSpectator(p0, p1, p2, p3, p4) end
 
 ---**`STATS` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xB479D9F0D48A1BC5)  
+---```
+---NativeDB Introduced: v1604
+---```
+---@param data? integer
+---@return integer
+function PlaystatsArenaWarsEnded(data) end
+
+---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x47B32F5611E6E483)  
 ---This native does not have an official description.
 ---@param id integer
 function PlaystatsAwardBadsport(id) end
+
+---@deprecated
+N_0x47b32f5611e6e483 = PlaystatsAwardBadsport
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x46F917F6B4128FE4)  
@@ -1440,17 +1504,27 @@ function PlaystatsAwardXp(amount, type, category) end
 ---@param value integer
 function PlaystatsBackgroundScriptAction(action, value) end
 
+---@deprecated
+N_0x5009dfd741329729 = PlaystatsBackgroundScriptAction
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x516FC96EB88EEFE5)  
 ---This native does not have an official description.
 ---@param p0 integer
 function PlaystatsBanAlert(p0) end
 
+---@deprecated
+N_0x516fc96eb88eefe5 = PlaystatsBanAlert
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD6781E42755531F7)  
 ---This native does not have an official description.
----@return any
-function PlaystatsBuyContraband() end
+---@param data? integer
+---@return integer
+function PlaystatsBuyContraband(data) end
+
+---@deprecated
+N_0xd6781e42755531f7 = PlaystatsBuyContraband
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1187CB58D7F3BED7)  
@@ -1463,6 +1537,9 @@ function PlaystatsBuyContraband() end
 ---@param p3 any
 function PlaystatsCarclubChallenge(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x1187cb58d7f3bed7 = PlaystatsCarclubChallenge
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF14D6FEEC507BBE)  
 ---```
@@ -1470,6 +1547,9 @@ function PlaystatsCarclubChallenge(p0, p1, p2, p3) end
 ---```
 ---@param p0 any
 function PlaystatsCarclubPoints(p0) end
+
+---@deprecated
+N_0xff14d6feec507bbe = PlaystatsCarclubPoints
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x69C922B677621428)  
@@ -1479,6 +1559,9 @@ function PlaystatsCarclubPoints(p0) end
 ---@param p0 any
 ---@param p1 any
 function PlaystatsCarclubPrize(p0, p1) end
+
+---@deprecated
+N_0x69c922b677621428 = PlaystatsCarclubPrize
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3EAE97309727E7AD)  
@@ -1533,8 +1616,9 @@ function PlaystatsCasinoLuckyseven(p0) end
 ---```
 ---NativeDB Introduced: v1734
 ---```
----@return any
-function PlaystatsCasinoMissionEnded() end
+---@param data? integer
+---@return integer
+function PlaystatsCasinoMissionEnded(data) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95101C443A84E7F1)  
@@ -1603,6 +1687,9 @@ function PlaystatsCasinoThreecardpokerLight(p0) end
 ---@param p4 any
 function PlaystatsChangeMcEmblem(p0, p1, p2, p3, p4) end
 
+---@deprecated
+N_0x0a50d2604e05cb94 = PlaystatsChangeMcEmblem
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6058665D72302D3F)  
 ---This native does not have an official description.
@@ -1648,6 +1735,9 @@ function PlaystatsCollectible(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9) end
 ---@param p6 any
 function PlaystatsCopyRankIntoNewSlot(p0, p1, p2, p3, p4, p5, p6) end
 
+---@deprecated
+N_0xb7257ba2550ea10a = PlaystatsCopyRankIntoNewSlot
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAFC7E5E075A96F46)  
 ---This native does not have an official description.
@@ -1656,6 +1746,8 @@ function PlaystatsCopyRankIntoNewSlot(p0, p1, p2, p3, p4, p5, p6) end
 ---@param p2 number
 function PlaystatsCrateCreated(p0, p1, p2) end
 
+---@deprecated
+N_0xafc7e5e075a96f46 = PlaystatsCrateCreated
 ---@deprecated
 PlaystatsAmbientMissionCrateCreated = PlaystatsCrateCreated
 ---@deprecated
@@ -1676,6 +1768,8 @@ PlaystatsCrateCreatedMissionDone = PlaystatsCrateCreated
 function PlaystatsCrateDropMissionDone(p0, p1, p2, p3, p4, p5) end
 
 ---@deprecated
+N_0x1cae5d2e3f9a07f0 = PlaystatsCrateDropMissionDone
+---@deprecated
 PlaystatsCrateDrop = PlaystatsCrateDropMissionDone
 
 ---**`STATS` `client`**  
@@ -1683,20 +1777,29 @@ PlaystatsCrateDrop = PlaystatsCrateDropMissionDone
 ---```
 ---NativeDB Introduced: v1290
 ---```
----@return any
-function PlaystatsDarMissionEnd() end
+---@param data? integer
+---@return integer
+function PlaystatsDarMissionEnd(data) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2605663BD4F23B5D)  
 ---This native does not have an official description.
----@return any
-function PlaystatsDefendContraband() end
+---@param data? integer
+---@return integer
+function PlaystatsDefendContraband(data) end
+
+---@deprecated
+N_0x2605663bd4f23b5d = PlaystatsDefendContraband
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x46326E13DA4E0546)  
 ---This native does not have an official description.
----@return any
-function PlaystatsDirectorMode() end
+---@param p0? integer
+---@return integer
+function PlaystatsDirectorMode(p0) end
+
+---@deprecated
+N_0x46326e13da4e0546 = PlaystatsDirectorMode
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x66C7BB2416ED3FCE)  
@@ -1711,8 +1814,12 @@ function PlaystatsDroneUsage(p0, p1, p2) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x848B66100EE33B05)  
 ---This native does not have an official description.
----@return any
-function PlaystatsDupeDetection() end
+---@param data? integer
+---@return integer
+function PlaystatsDupeDetection(data) end
+
+---@deprecated
+N_0x848b66100ee33b05 = PlaystatsDupeDetection
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x501478855A6074CE)  
@@ -1725,13 +1832,17 @@ function PlaystatsDupeDetection() end
 ---@param p5 any
 function PlaystatsEarnedMcPoints(p0, p1, p2, p3, p4, p5) end
 
+---@deprecated
+N_0x501478855a6074ce = PlaystatsEarnedMcPoints
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x878FF156D36E9956)  
 ---```
 ---NativeDB Introduced: v1290
 ---```
----@return any
-function PlaystatsEnterSessionPack() end
+---@param data? integer
+---@return integer
+function PlaystatsEnterSessionPack(data) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA5B74BAB8A7EF99)  
@@ -1740,6 +1851,9 @@ function PlaystatsEnterSessionPack() end
 ---```
 ---@param p0 any
 function PlaystatsExtraEvent(p0) end
+
+---@deprecated
+N_0xfa5b74bab8a7ef99 = PlaystatsExtraEvent
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F71DE29AB2258F1)  
@@ -1751,16 +1865,21 @@ function PlaystatsFriendActivity(p0, p1) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0EACDF8487D5155A)  
 ---This native does not have an official description.
----@return any
-function PlaystatsGunrunMissionEnded() end
+---@param data? integer
+---@return integer
+function PlaystatsGunrunMissionEnded(data) end
+
+---@deprecated
+N_0x0eacdf8487d5155a = PlaystatsGunrunMissionEnded
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD8AFB345A9C5CCBB)  
 ---```
 ---NativeDB Introduced: v1290
 ---```
----@return any
-function PlaystatsH2FmprepEnd() end
+---@param data? integer
+---@return integer
+function PlaystatsH2FmprepEnd(data) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1E1497D0D2108115)  
@@ -1770,7 +1889,7 @@ function PlaystatsH2FmprepEnd() end
 ---@param p1 any
 ---@param p2 any
 ---@param p3 any
----@return any
+---@return integer
 function PlaystatsH2InstanceEnd(p1, p2, p3) end
 
 ---**`STATS` `client`**  
@@ -1779,6 +1898,9 @@ function PlaystatsH2InstanceEnd(p1, p2, p3) end
 ---@param hash integer | string
 ---@param p1 integer
 function PlaystatsHeistSaveCheat(hash, p1) end
+
+---@deprecated
+N_0xf4ff020a08bc8863 = PlaystatsHeistSaveCheat
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB00196B31C39EB1)  
@@ -1790,6 +1912,8 @@ function PlaystatsHeistSaveCheat(hash, p1) end
 function PlaystatsHoldUpMissionDone(p0, p1, p2, p3) end
 
 ---@deprecated
+N_0xcb00196b31c39eb1 = PlaystatsHoldUpMissionDone
+---@deprecated
 PlaystatsHoldUp = PlaystatsHoldUpMissionDone
 
 ---**`STATS` `client`**  
@@ -1800,6 +1924,9 @@ PlaystatsHoldUp = PlaystatsHoldUpMissionDone
 ---@param time integer
 function PlaystatsIdleKick(time) end
 
+---@deprecated
+N_0x5da3a8de8cb6226f = PlaystatsIdleKick
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B69F5074C894811)  
 ---This native does not have an official description.
@@ -1809,6 +1936,8 @@ function PlaystatsIdleKick(time) end
 ---@param p3 any
 function PlaystatsImportExportMissionDone(p0, p1, p2, p3) end
 
+---@deprecated
+N_0x2b69f5074c894811 = PlaystatsImportExportMissionDone
 ---@deprecated
 PlaystatsImpExp = PlaystatsImportExportMissionDone
 
@@ -1823,8 +1952,11 @@ function PlaystatsInventory(p0) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF5BB8DAC426A52C0)  
 ---This native does not have an official description.
----@return any, any, any, any
+---@return integer, integer, integer, integer
 function PlaystatsJobBend() end
+
+---@deprecated
+N_0xf5bb8dac426a52c0 = PlaystatsJobBend
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC5BE134EC7BA96A0)  
@@ -1835,6 +1967,9 @@ function PlaystatsJobBend() end
 ---@param p3 any
 ---@param p4 any
 function PlaystatsLeaveJobChain(p0, p1, p2, p3, p4) end
+
+---@deprecated
+N_0xc5be134ec7ba96a0 = PlaystatsLeaveJobChain
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBC80E22DED931E3D)  
@@ -1859,7 +1994,7 @@ function PlaystatsMatchStarted(p0, p1, p2, p3, p4, p5, p6) end
 ---@param p1 any
 ---@param p2 any
 ---@param p3 any
----@return any
+---@return integer
 function PlaystatsMissionCheckpoint(p1, p2, p3) end
 
 ---**`STATS` `client`**  
@@ -1870,7 +2005,7 @@ function PlaystatsMissionCheckpoint(p1, p2, p3) end
 ---@param p3 boolean
 ---@param p4 boolean
 ---@param p5 boolean
----@return any
+---@return integer
 function PlaystatsMissionOver(p1, p2, p3, p4, p5) end
 
 ---**`STATS` `client`**  
@@ -1879,14 +2014,15 @@ function PlaystatsMissionOver(p1, p2, p3, p4, p5) end
 ---@param p1 any
 ---@param p2 any
 ---@param p3 boolean
----@return any
+---@return integer
 function PlaystatsMissionStarted(p1, p2, p3) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x93054C88E6AA7C44)  
 ---This native does not have an official description.
----@return any
-function PlaystatsNpcInvite() end
+---@param p0? integer
+---@return integer
+function PlaystatsNpcInvite(p0) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x69DEA3E9DB727B4C)  
@@ -1918,8 +2054,12 @@ function PlaystatsPegasaircraft(modelHash) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x203B381133817079)  
 ---This native does not have an official description.
----@return any
-function PlaystatsPiMenuHideSettings() end
+---@param data? integer
+---@return integer
+function PlaystatsPiMenuHideSettings(data) end
+
+---@deprecated
+N_0x203b381133817079 = PlaystatsPiMenuHideSettings
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBA739D6D5A05D6E7)  
@@ -1936,6 +2076,9 @@ function PlaystatsPropChange(p0, p1, p2, p3) end
 ---@param element integer
 ---@param item string
 function PlaystatsQuickfixTool(element, item) end
+
+---@deprecated
+N_0x90d0622866e80445 = PlaystatsQuickfixTool
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9C375C315099DDE4)  
@@ -1970,6 +2113,8 @@ function PlaystatsRaceCheckpoint(p0, p1, p2, p3, p4) end
 function PlaystatsRaceToPointMissionDone(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9) end
 
 ---@deprecated
+N_0xaddd1c754e2e2914 = PlaystatsRaceToPointMissionDone
+---@deprecated
 PlaystatsRaceToPoint = PlaystatsRaceToPointMissionDone
 
 ---**`STATS` `client`**  
@@ -1981,6 +2126,9 @@ PlaystatsRaceToPoint = PlaystatsRaceToPointMissionDone
 ---@param p3 any
 function PlaystatsRandomMissionDone(name, p1, p2, p3) end
 
+---@deprecated
+N_0x71862b1d855f32e1 = PlaystatsRandomMissionDone
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7F2DE41D102BFB4)  
 ---This native does not have an official description.
@@ -1990,8 +2138,12 @@ function PlaystatsRankUp(rank) end
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x04D90BA8207ADA2D)  
 ---This native does not have an official description.
----@return any
-function PlaystatsRecoverContraband() end
+---@param data? integer
+---@return integer
+function PlaystatsRecoverContraband(data) end
+
+---@deprecated
+N_0x04d90ba8207ada2d = PlaystatsRecoverContraband
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBBA55BE9AAAABF44)  
@@ -2001,6 +2153,9 @@ function PlaystatsRecoverContraband() end
 ---@param p0 any
 function PlaystatsRobberyFinale(p0) end
 
+---@deprecated
+N_0xbba55be9aaaabf44 = PlaystatsRobberyFinale
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1A67DFBF1F5C3835)  
 ---```
@@ -2008,6 +2163,9 @@ function PlaystatsRobberyFinale(p0) end
 ---```
 ---@param p0 any
 function PlaystatsRobberyPrep(p0) end
+
+---@deprecated
+N_0x1a67dfbf1f5c3835 = PlaystatsRobberyPrep
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x121FB4DDDC2D5291)  
@@ -2018,17 +2176,27 @@ function PlaystatsRobberyPrep(p0) end
 ---@param cm number
 function PlaystatsRosBet(amount, act, player, cm) end
 
+---@deprecated
+N_0x121fb4dddc2d5291 = PlaystatsRosBet
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC729991A9065376E)  
 ---This native does not have an official description.
----@return any
-function PlaystatsSellContraband() end
+---@param data? integer
+---@return integer
+function PlaystatsSellContraband(data) end
+
+---@deprecated
+N_0xc729991a9065376e = PlaystatsSellContraband
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD1032E482629049E)  
 ---Sets a byte that is then used in session_host and session_join metrics when hosting or joining a session
 ---@param joinType integer
 function PlaystatsSetJoinType(joinType) end
+
+---@deprecated
+N_0xd1032e482629049e = PlaystatsSetJoinType
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x176852ACAAC173D1)  
@@ -2045,8 +2213,9 @@ function PlaystatsShopItem(p0, p1, p2, p3, p4) end
 ---```
 ---NativeDB Introduced: v1180
 ---```
----@return any
-function PlaystatsSmugMissionEnded() end
+---@param data? integer
+---@return integer
+function PlaystatsSmugMissionEnded(data) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6731DE84A38BFAD0)  
@@ -2065,12 +2234,18 @@ function PlaystatsSpectatorWheelSpin(p0, p1, p2, p3) end
 ---@param amount integer
 function PlaystatsSpentPiCustomLoadout(amount) end
 
+---@deprecated
+N_0xbe509b0a3693de8b = PlaystatsSpentPiCustomLoadout
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x098760C7461724CD)  
 ---```
 ---PLAYSTATS_START_INVITE_DESPAWNING?
 ---```
 function PlaystatsStartOfflineMode() end
+
+---@deprecated
+N_0x098760c7461724cd = PlaystatsStartOfflineMode
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x928DBFB892638EF3)  
@@ -2094,6 +2269,8 @@ function PlaystatsStartOfflineMode() end
 function PlaystatsStartTrackingStunts() end
 
 ---@deprecated
+N_0x928dbfb892638ef3 = PlaystatsStartTrackingStunts
+---@deprecated
 PlaystatsStuntPerformedEventAllowTrigger = PlaystatsStartTrackingStunts
 
 ---**`STATS` `client`**  
@@ -2101,14 +2278,17 @@ PlaystatsStuntPerformedEventAllowTrigger = PlaystatsStartTrackingStunts
 ---```
 ---NativeDB Introduced: v1493
 ---```
----@return any
-function PlaystatsStoneHatchetEnd() end
+---@param data? integer
+---@return integer
+function PlaystatsStoneHatchetEnd(data) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A800DACCC0DA55D)  
 ---Disallows CEventNetworkStuntPerformed to be triggered (Resets [`PLAYSTATS_START_TRACKING_STUNTS`](#\_0x928DBFB892638EF3)).
 function PlaystatsStopTrackingStunts() end
 
+---@deprecated
+N_0x8a800daccc0da55d = PlaystatsStopTrackingStunts
 ---@deprecated
 PlaystatsStuntPerformedEventDisallowTrigger = PlaystatsStopTrackingStunts
 
@@ -2120,12 +2300,18 @@ PlaystatsStuntPerformedEventDisallowTrigger = PlaystatsStopTrackingStunts
 ---@param componentHashFrom integer | string
 function PlaystatsWeaponModeChange(weaponHash, componentHashTo, componentHashFrom) end
 
+---@deprecated
+N_0xe95c8a1875a02ca4 = PlaystatsWeaponModeChange
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDDF24D535060F811)  
 ---This native does not have an official description.
 ---@param scaleformHash integer | string
 ---@param p1 integer
 function PlaystatsWebsiteVisited(scaleformHash, p1) end
+
+---@deprecated
+N_0xddf24d535060f811 = PlaystatsWebsiteVisited
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30A6614C1F7799B8)  
@@ -2135,6 +2321,8 @@ function PlaystatsWebsiteVisited(scaleformHash, p1) end
 ---@param p2 integer
 function PresenceEventUpdatestatFloat(statHash, value, p2) end
 
+---@deprecated
+N_0x30a6614c1f7799b8 = PresenceEventUpdatestatFloat
 ---@deprecated
 UpdateStatFloat = PresenceEventUpdatestatFloat
 
@@ -2147,6 +2335,8 @@ UpdateStatFloat = PresenceEventUpdatestatFloat
 function PresenceEventUpdatestatInt(statHash, value, p2) end
 
 ---@deprecated
+N_0x11ff1c80276097ed = PresenceEventUpdatestatInt
+---@deprecated
 UpdateStatInt = PresenceEventUpdatestatInt
 
 ---**`STATS` `client`**  
@@ -2158,10 +2348,16 @@ UpdateStatInt = PresenceEventUpdatestatInt
 ---@param value integer
 function SetHasContentUnlocksFlags(value) end
 
+---@deprecated
+N_0xdac073c7901f9e15 = SetHasContentUnlocksFlags
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB475F27C6A994D65)  
 ---This native does not have an official description.
 function SetProfileSettingPrologueComplete() end
+
+---@deprecated
+N_0xb475f27c6a994d65 = SetProfileSettingPrologueComplete
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF6792800AC95350D)  
@@ -2170,6 +2366,9 @@ function SetProfileSettingPrologueComplete() end
 ---```
 ---@param transactionId integer
 function SetSaveMigrationTransactionId(transactionId) end
+
+---@deprecated
+N_0xf6792800ac95350d = SetSaveMigrationTransactionId
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB0A72181D4AA4AD)  
@@ -2215,13 +2414,16 @@ function StatGetBoolMasked(statName, mask, p2) end
 ---@return integer
 function StatGetCancelSaveMigrationStatus() end
 
+---@deprecated
+N_0x567384dfa67029e6 = StatGetCancelSaveMigrationStatus
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8B0FACEFC36C824B)  
 ---This native does not have an official description.
 ---@param statHash integer | string
 ---@param p2 any
 ---@param p3 any
----@return boolean, any
+---@return boolean, integer
 function StatGetDate(statHash, p2, p3) end
 
 ---**`STATS` `client`**  
@@ -2256,7 +2458,7 @@ function StatGetLicensePlate(statName) end
 ---@param p2 any
 ---@param p3 any
 ---@param p4 any
----@return boolean, any
+---@return boolean, integer
 function StatGetMaskedInt(p0, p2, p3, p4) end
 
 ---**`STATS` `client`**  
@@ -2266,12 +2468,18 @@ function StatGetMaskedInt(p0, p2, p3, p4) end
 ---@return integer
 function StatGetNumberOfDays(statName) end
 
+---@deprecated
+N_0xe0e854f5280fb769 = StatGetNumberOfDays
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF2D4B2FE415AAFC3)  
 ---This native does not have an official description.
 ---@param statName integer | string
 ---@return integer
 function StatGetNumberOfHours(statName) end
+
+---@deprecated
+N_0xf2d4b2fe415aafc3 = StatGetNumberOfHours
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7583B4BE4C5A41B5)  
@@ -2280,12 +2488,18 @@ function StatGetNumberOfHours(statName) end
 ---@return integer
 function StatGetNumberOfMinutes(statName) end
 
+---@deprecated
+N_0x7583b4be4c5a41b5 = StatGetNumberOfMinutes
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2CE056FF3723F00B)  
 ---This native does not have an official description.
 ---@param statName integer | string
 ---@return integer
 function StatGetNumberOfSeconds(statName) end
+
+---@deprecated
+N_0x2ce056ff3723f00b = StatGetNumberOfSeconds
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF4D8E7AC2A27758C)  
@@ -2296,6 +2510,9 @@ function StatGetNumberOfSeconds(statName) end
 ---@return integer
 function StatGetPackedBoolMask(p0) end
 
+---@deprecated
+N_0xf4d8e7ac2a27758c = StatGetPackedBoolMask
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x94F12ABF9C79E339)  
 ---```
@@ -2305,25 +2522,36 @@ function StatGetPackedBoolMask(p0) end
 ---@return integer
 function StatGetPackedIntMask(p0) end
 
+---@deprecated
+N_0x94f12abf9c79e339 = StatGetPackedIntMask
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x350F82CCB186AA1B)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p4 any
----@return boolean, any, any, any
+---@return boolean, integer, integer, integer
 function StatGetPos(p0, p4) end
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE5AA445ABA8DEE0)  
 ---This native does not have an official description.
+---@param p0? integer
 ---@return integer, integer
-function StatGetSaveMigrationConsumeContentUnlockStatus() end
+function StatGetSaveMigrationConsumeContentUnlockStatus(p0) end
+
+---@deprecated
+N_0xce5aa445aba8dee0 = StatGetSaveMigrationConsumeContentUnlockStatus
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x886913BBEACA68C1)  
 ---This native does not have an official description.
----@return integer, any
-function StatGetSaveMigrationStatus() end
+---@param data? integer
+---@return integer, integer
+function StatGetSaveMigrationStatus(data) end
+
+---@deprecated
+N_0x886913bbeaca68c1 = StatGetSaveMigrationStatus
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE50384ACC2C3DB74)  
@@ -2374,6 +2602,9 @@ function StatLoadPending(p0) end
 ---@return boolean
 function StatMigrateSave(platformName) end
 
+---@deprecated
+N_0xa5c80d8e768a9e66 = StatMigrateSave
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE07BCA305B82D2FD)  
 ---```
@@ -2391,6 +2622,9 @@ function StatSave(p0, p1, p2) end
 ---@return boolean
 function StatSaveMigrationCancel() end
 
+---@deprecated
+N_0x4fef53183c3c6414 = StatSaveMigrationCancel
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3270F67EED31FBC1)  
 ---This native does not have an official description.
@@ -2400,11 +2634,17 @@ function StatSaveMigrationCancel() end
 ---@return boolean
 function StatSaveMigrationConsumeContentUnlock(contentId, srcPlatform, srcGamerHandle) end
 
+---@deprecated
+N_0x3270f67eed31fbc1 = StatSaveMigrationConsumeContentUnlock
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC70DDCE56D0D3A99)  
 ---This native does not have an official description.
 ---@return boolean
 function StatSaveMigrationStatusStart() end
+
+---@deprecated
+N_0xc70ddce56d0d3a99 = StatSaveMigrationStatusStart
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7D3A583856F2C5AC)  
@@ -2423,6 +2663,9 @@ function StatSavePendingOrRequested() end
 ---This native does not have an official description.
 ---@param toggle boolean
 function StatSetBlockSaves(toggle) end
+
+---@deprecated
+N_0xf434a10ba01c37d0 = StatSetBlockSaves
 
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4B33C4243DE0C432)  
@@ -2451,6 +2694,9 @@ function StatSetBoolMasked(statName, value, mask, save) end
 ---This native does not have an official description.
 function StatSetCheatIsActive() end
 
+---@deprecated
+N_0x047cbed6f6f8b63c = StatSetCheatIsActive
+
 ---**`STATS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC2F84B7F9C4D0C61)  
 ---```
@@ -2478,7 +2724,7 @@ function StatSetCurrentPosixTime(statName, p1) end
 ---@param statName integer | string
 ---@param numFields integer
 ---@param save boolean
----@return boolean, any
+---@return boolean, integer
 function StatSetDate(statName, numFields, save) end
 
 ---**`STATS` `client`**  
@@ -2617,6 +2863,8 @@ function StatSetPos(statName, x, y, z, save) end
 function StatSetProfileSettingValue(profileSetting, value) end
 
 ---@deprecated
+N_0x68f01422be1d838f = StatSetProfileSettingValue
+---@deprecated
 StatSetProfileSetting = StatSetProfileSettingValue
 
 ---**`STATS` `client`**  
@@ -2643,4 +2891,3 @@ function StatSetUserId(statName, value, save) end
 ---@param p0 any
 ---@return boolean
 function StatSlotIsLoaded(p0) end
-

@@ -63,6 +63,9 @@ function ActivateFrontendMenu(menuhash, togglePause, component) end
 ---@return integer
 function AddBlipForArea(x, y, z, width, height) end
 
+---@deprecated
+N_0xce5d0e5e315db238 = AddBlipForArea
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5A039BB0BCA604B6)  
 ---Creates a blip for the specified coordinates. You can use `SET_BLIP_` natives to change the blip.
@@ -119,6 +122,9 @@ function AddNextMessageToPreviousBriefs(addToBrief) end
 ---@param z number
 function AddPointToGpsCustomRoute(x, y, z) end
 
+---@deprecated
+N_0x311438a071dd9b1a = AddPointToGpsCustomRoute
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA905192A6781C41B)  
 ---This native does not have an official description.
@@ -126,6 +132,9 @@ function AddPointToGpsCustomRoute(x, y, z) end
 ---@param y number
 ---@param z number
 function AddPointToGpsMultiRoute(x, y, z) end
+
+---@deprecated
+N_0xa905192a6781c41b = AddPointToGpsMultiRoute
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE7DCB5B874BCD96E)  
@@ -143,6 +152,9 @@ function AddTextComponentFloat(value, decimalPlaces) end
 ---@param commaSeparated boolean
 function AddTextComponentFormattedInteger(value, commaSeparated) end
 
+---@deprecated
+N_0x0e4c749ff9de9cc4 = AddTextComponentFormattedInteger
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x03B504CF259931BC)  
 ---This native does not have an official description.
@@ -154,6 +166,9 @@ function AddTextComponentInteger(value) end
 ---This native does not have an official description.
 ---@param blip integer
 function AddTextComponentSubstringBlipName(blip) end
+
+---@deprecated
+N_0x80ead8e2e1d5d52e = AddTextComponentSubstringBlipName
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5F68520888E69014)  
@@ -175,6 +190,8 @@ AddTextComponentScaleform = AddTextComponentSubstringKeyboardDisplay
 ---@param p1 integer
 function AddTextComponentSubstringPhoneNumber(p0, p1) end
 
+---@deprecated
+N_0x761b77454205a61d = AddTextComponentSubstringPhoneNumber
 ---@deprecated
 AddTextComponentAppTitle = AddTextComponentSubstringPhoneNumber
 
@@ -205,6 +222,9 @@ AddTextComponentItemString = AddTextComponentSubstringTextLabel
 ---```
 ---@param gxtEntryHash integer | string
 function AddTextComponentSubstringTextLabelHashKey(gxtEntryHash) end
+
+---@deprecated
+N_0x17299b63c7683a2b = AddTextComponentSubstringTextLabelHashKey
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1115F16B8AB9E8BF)  
@@ -257,16 +277,25 @@ AddTextComponentString2 = AddTextComponentSubstringWebsite
 ---@param allow boolean
 function AllowDisplayOfMultiplayerCashText(allow) end
 
+---@deprecated
+N_0xe67c6dfd386ea5e7 = AllowDisplayOfMultiplayerCashText
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCC3FDDED67BCFC63)  
 ---Allows opening the pause menu this frame, when the player is dead.
 function AllowPauseMenuWhenDeadThisFrame() end
+
+---@deprecated
+N_0xcc3fdded67bcfc63 = AllowPauseMenuWhenDeadThisFrame
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x60734CC207C9833C)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function AllowSonarBlips(toggle) end
+
+---@deprecated
+N_0x60734cc207c9833c = AllowSonarBlips
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xABA17D7CE615ADBF)  
@@ -309,6 +338,8 @@ function AllowSonarBlips(toggle) end
 function BeginTextCommandBusyspinnerOn(string) end
 
 ---@deprecated
+N_0xaba17d7ce615adbf = BeginTextCommandBusyspinnerOn
+---@deprecated
 SetLoadingPromptTextEntry = BeginTextCommandBusyspinnerOn
 ---@deprecated
 BeginTextCommandBusyString = BeginTextCommandBusyspinnerOn
@@ -320,6 +351,9 @@ BeginTextCommandBusyString = BeginTextCommandBusyspinnerOn
 ---```
 ---@param text string
 function BeginTextCommandClearPrint(text) end
+
+---@deprecated
+N_0xe124fa80a759019c = BeginTextCommandClearPrint
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8509B634FBE7DA11)  
@@ -378,11 +412,17 @@ BeginTextCommandWidth = BeginTextCommandGetWidth
 ---@param text string
 function BeginTextCommandIsMessageDisplayed(text) end
 
+---@deprecated
+N_0x853648fd1063a213 = BeginTextCommandIsMessageDisplayed
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A24DA3A41B718F5)  
 ---This native does not have an official description.
 ---@param labelName string
 function BeginTextCommandIsThisHelpMessageBeingDisplayed(labelName) end
+
+---@deprecated
+N_0x0a24da3a41b718f5 = BeginTextCommandIsThisHelpMessageBeingDisplayed
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x521FB041D93DD0E4)  
@@ -407,12 +447,17 @@ SetTextGxtEntry = BeginTextCommandLineCount
 ---@param p0 string
 function BeginTextCommandObjective(p0) end
 
+---@deprecated
+N_0x23d69e0465570028 = BeginTextCommandObjective
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8F9EE5687F8EECCD)  
 ---This native does not have an official description.
 ---@param gxtEntry string
 function BeginTextCommandOverrideButtonText(gxtEntry) end
 
+---@deprecated
+N_0x8f9ee5687f8eeccd = BeginTextCommandOverrideButtonText
 ---@deprecated
 BeginTextCommandTimer = BeginTextCommandOverrideButtonText
 
@@ -462,12 +507,17 @@ SetNotificationTextEntry = BeginTextCommandThefeedPost
 ---@return boolean
 function BusyspinnerIsDisplaying() end
 
+---@deprecated
+N_0xb2a592b04648a9cb = BusyspinnerIsDisplaying
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD422FCC5F239A915)  
 ---This native does not have an official description.
 ---@return boolean
 function BusyspinnerIsOn() end
 
+---@deprecated
+N_0xd422fcc5f239a915 = BusyspinnerIsOn
 ---@deprecated
 IsLoadingPromptBeingDisplayed = BusyspinnerIsOn
 
@@ -478,6 +528,8 @@ IsLoadingPromptBeingDisplayed = BusyspinnerIsOn
 ---```
 function BusyspinnerOff() end
 
+---@deprecated
+N_0x10d373323e5b9c0d = BusyspinnerOff
 ---@deprecated
 RemoveLoadingPrompt = BusyspinnerOff
 
@@ -507,6 +559,9 @@ function ClearAdditionalText(p0, p1) end
 ---Clears all active blip routes that have been set with [`SetBlipRoute`](#\_0x4F7D8A9BFB0B43E9).
 function ClearAllBlipRoutes() end
 
+---@deprecated
+N_0xd12882d3ff82bf11 = ClearAllBlipRoutes
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6178F68A87A4D3A0)  
 ---This native does not have an official description.
@@ -522,6 +577,9 @@ function ClearBrief() end
 ---This native does not have an official description.
 function ClearDynamicPauseMenuErrorMessage() end
 
+---@deprecated
+N_0x7792424aa0eac32e = ClearDynamicPauseMenuErrorMessage
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x50085246ABD3FEFA)  
 ---This native does not have an official description.
@@ -533,6 +591,9 @@ function ClearFloatingHelp(hudIndex, p1) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE6DE0561D9232A64)  
 ---This native does not have an official description.
 function ClearGpsCustomRoute() end
+
+---@deprecated
+N_0xe6de0561d9232a64 = ClearGpsCustomRoute
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21986729D6A3A830)  
@@ -546,6 +607,9 @@ function ClearGpsFlags() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x67EEDEA1B9BAFD94)  
 ---Does the same as [`SET_GPS_MULTI_ROUTE_RENDER(false)`](#\_0x3DDA37128DD1ACA8)
 function ClearGpsMultiRoute() end
+
+---@deprecated
+N_0x67eedea1b9bafd94 = ClearGpsMultiRoute
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF4FB7C8CDFA3DA7)  
@@ -580,10 +644,16 @@ function ClearPrints() end
 ---This native does not have an official description.
 function ClearRaceGalleryBlips() end
 
+---@deprecated
+N_0x2708fc083123f9ff = ClearRaceGalleryBlips
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB57D8DD645CFA2CF)  
 ---**This native does absolutely nothing, just a nullsub**
 function ClearReminderMessage() end
+
+---@deprecated
+N_0xb57d8dd645cfa2cf = ClearReminderMessage
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2CEA2839313C09AC)  
@@ -611,6 +681,9 @@ AbortTextChat = CloseMultiplayerChat
 ---This native does not have an official description.
 function CloseSocialClubMenu() end
 
+---@deprecated
+N_0xd2b32be3fc1626c6 = CloseSocialClubMenu
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBFEFE3321A3F5015)  
 ---As per the name, this native creates a "fake" gamer tag that is attached to a specific ped.
@@ -626,6 +699,8 @@ function CloseSocialClubMenu() end
 ---@return integer
 function CreateFakeMpGamerTag(ped, username, crewIsPrivate, crewIsRockstar, crewName, crewRank) end
 
+---@deprecated
+N_0xbfefe3321a3f5015 = CreateFakeMpGamerTag
 ---@deprecated
 CreateMpGamerTag = CreateFakeMpGamerTag
 
@@ -648,6 +723,8 @@ CreateMpGamerTag = CreateFakeMpGamerTag
 function CreateMpGamerTagWithCrewColor(player, username, crewIsPrivate, crewIsRockstar, crewName, crewRank, crewR, crewG, crewB) end
 
 ---@deprecated
+N_0x6dd05e9d83efa4c9 = CreateMpGamerTagWithCrewColor
+---@deprecated
 CreateMpGamerTagColor = CreateMpGamerTagWithCrewColor
 ---@deprecated
 SetMpGamerTagColor = CreateMpGamerTagWithCrewColor
@@ -659,6 +736,8 @@ CreateMpGamerTagForNetPlayer = CreateMpGamerTagWithCrewColor
 ---Same as [`SET_WAYPOINT_OFF`](#\_0xA7E4E2D361C2627F), except it checks if the local player is the owner of the waypoint.
 function DeleteWaypointsFromThisPlayer() end
 
+---@deprecated
+N_0xd8e694757bcea8e9 = DeleteWaypointsFromThisPlayer
 ---@deprecated
 DeleteWaypoint = DeleteWaypointsFromThisPlayer
 
@@ -718,10 +797,16 @@ function DisplayHud(toggle) end
 ---Enables drawing some hud components, such as help labels, this frame, when the player is dead.
 function DisplayHudWhenDeadThisFrame() end
 
+---@deprecated
+N_0x7669f9e39dc17063 = DisplayHudWhenDeadThisFrame
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x402F9ED62087E898)  
 ---This native does not have an official description.
 function DisplayHudWhenPausedThisFrame() end
+
+---@deprecated
+N_0x402f9ed62087e898 = DisplayHudWhenPausedThisFrame
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x82CEDC33687E1F50)  
@@ -730,6 +815,9 @@ function DisplayHudWhenPausedThisFrame() end
 ---Make sure to call SET_BLIP_CATEGORY with index 7 for this to work on the desired blip.
 ---@param toggle boolean
 function DisplayPlayerNameTagsOnBlips(toggle) end
+
+---@deprecated
+N_0x82cedc33687e1f50 = DisplayPlayerNameTagsOnBlips
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA0EBB943C300E693)  
@@ -759,6 +847,9 @@ function DoesBlipExist(blip) end
 ---@param blip integer
 ---@return boolean
 function DoesBlipHaveGpsRoute(blip) end
+
+---@deprecated
+N_0xdd2238f57b977751 = DoesBlipHaveGpsRoute
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x15B8ECF844EE67ED)  
@@ -801,6 +892,9 @@ CenterPlayerOnRadarThisFrame = DontTiltMinimapThisFrame
 ---Allows HUD to be drawn over screen fade every frame this function is called.
 function DrawHudOverFadeThisFrame() end
 
+---@deprecated
+N_0xbf4f34a85ca2970c = DrawHudOverFadeThisFrame
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD12F8228410D9B4)  
 ---```cpp
@@ -817,6 +911,8 @@ function DrawHudOverFadeThisFrame() end
 function EndTextCommandBusyspinnerOn(busySpinnerType) end
 
 ---@deprecated
+N_0xbd12f8228410d9b4 = EndTextCommandBusyspinnerOn
+---@deprecated
 ShowLoadingPrompt = EndTextCommandBusyspinnerOn
 ---@deprecated
 EndTextCommandBusyString = EndTextCommandBusyspinnerOn
@@ -825,6 +921,9 @@ EndTextCommandBusyString = EndTextCommandBusyspinnerOn
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFCC75460ABA29378)  
 ---This native does not have an official description.
 function EndTextCommandClearPrint() end
+
+---@deprecated
+N_0xfcc75460aba29378 = EndTextCommandClearPrint
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x238FFE5C7B0498A6)  
@@ -875,6 +974,9 @@ GetTextScreenWidth = EndTextCommandGetWidth
 ---@return boolean
 function EndTextCommandIsMessageDisplayed() end
 
+---@deprecated
+N_0x8a9ba1ab3e237613 = EndTextCommandIsMessageDisplayed
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x10BDDBFC529428DD)  
 ---Returns whether a specific help message is being displayed or not.
@@ -890,6 +992,9 @@ function EndTextCommandIsMessageDisplayed() end
 ---@return boolean
 function EndTextCommandIsThisHelpMessageBeingDisplayed(hudIndex) end
 
+---@deprecated
+N_0x10bddbfc529428dd = EndTextCommandIsThisHelpMessageBeingDisplayed
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9040DFB09BE75706)  
 ---```
@@ -903,6 +1008,8 @@ function EndTextCommandIsThisHelpMessageBeingDisplayed(hudIndex) end
 function EndTextCommandLineCount(x, y) end
 
 ---@deprecated
+N_0x9040dfb09be75706 = EndTextCommandLineCount
+---@deprecated
 GetTextScreenLineCount = EndTextCommandLineCount
 ---@deprecated
 EndTextCommandGetLineCount = EndTextCommandLineCount
@@ -913,12 +1020,17 @@ EndTextCommandGetLineCount = EndTextCommandLineCount
 ---@param p0 boolean
 function EndTextCommandObjective(p0) end
 
+---@deprecated
+N_0xcfdbdf5ae59ba0f4 = EndTextCommandObjective
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA86911979638106F)  
 ---This native does not have an official description.
 ---@param buttonIndex integer
 function EndTextCommandOverrideButtonText(buttonIndex) end
 
+---@deprecated
+N_0xa86911979638106f = EndTextCommandOverrideButtonText
 ---@deprecated
 EndTextCommandTimer = EndTextCommandOverrideButtonText
 
@@ -966,6 +1078,8 @@ function EndTextCommandSetBlipName(blip) end
 function EndTextCommandThefeedPostAward(textureDict, textureName, rpBonus, colorOverlay, titleLabel) end
 
 ---@deprecated
+N_0xaa295b6f28bd587d = EndTextCommandThefeedPostAward
+---@deprecated
 DrawNotificationIcon = EndTextCommandThefeedPostAward
 ---@deprecated
 DrawNotificationAward = EndTextCommandThefeedPostAward
@@ -980,6 +1094,9 @@ DrawNotificationAward = EndTextCommandThefeedPostAward
 ---@param showSubtitle boolean
 ---@return integer
 function EndTextCommandThefeedPostCrewRankup(chTitle, clanTxd, clanTxn, isImportant, showSubtitle) end
+
+---@deprecated
+N_0x8efccf6ec66d85e4 = EndTextCommandThefeedPostCrewRankup
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x97C9E4E7024A8F2C)  
@@ -1030,6 +1147,8 @@ function EndTextCommandThefeedPostCrewRankup(chTitle, clanTxd, clanTxn, isImport
 function EndTextCommandThefeedPostCrewtag(crewTypeIsPrivate, crewTagContainsRockstar, rank, hasFounderStatus, isImportant, clanHandle, r, g, b) end
 
 ---@deprecated
+N_0x97c9e4e7024a8f2c = EndTextCommandThefeedPostCrewtag
+---@deprecated
 NotificationSendApartmentInvite = EndTextCommandThefeedPostCrewtag
 ---@deprecated
 DrawNotificationApartmentInvite = EndTextCommandThefeedPostCrewtag
@@ -1070,6 +1189,8 @@ DrawNotificationApartmentInvite = EndTextCommandThefeedPostCrewtag
 ---@return integer, integer
 function EndTextCommandThefeedPostCrewtagWithGameName(crewTypeIsPrivate, crewTagContainsRockstar, rank, isLeader, isImportant, clanHandle, gamerStr, r, g, b) end
 
+---@deprecated
+N_0x137bc35589e34e1e = EndTextCommandThefeedPostCrewtagWithGameName
 ---@deprecated
 NotificationSendClanInvite = EndTextCommandThefeedPostCrewtagWithGameName
 ---@deprecated
@@ -1131,6 +1252,8 @@ SetNotificationMessage = EndTextCommandThefeedPostMessagetext
 function EndTextCommandThefeedPostMessagetextGxtEntry(txdName, textureName, flash, iconType, sender, subject) end
 
 ---@deprecated
+N_0xc6f580e4c94926ac = EndTextCommandThefeedPostMessagetextGxtEntry
+---@deprecated
 SetNotificationMessage_3 = EndTextCommandThefeedPostMessagetextGxtEntry
 ---@deprecated
 EndTextCommandThefeedPostMessagetextEntry = EndTextCommandThefeedPostMessagetextGxtEntry
@@ -1156,6 +1279,8 @@ EndTextCommandThefeedPostMessagetextEntry = EndTextCommandThefeedPostMessagetext
 ---@return integer
 function EndTextCommandThefeedPostMessagetextTu(picTxd, picTxn, flash, iconType, nameStr, subtitleStr, durationMultiplier) end
 
+---@deprecated
+N_0x1e6611149db3db6b = EndTextCommandThefeedPostMessagetextTu
 ---@deprecated
 SetNotificationMessage_4 = EndTextCommandThefeedPostMessagetextTu
 
@@ -1264,6 +1389,8 @@ DrawNotification_4 = EndTextCommandThefeedPostMpticker
 function EndTextCommandThefeedPostReplayIcon(eType, iIcon, sTitle) end
 
 ---@deprecated
+N_0xd202b92cbf1d816f = EndTextCommandThefeedPostReplayIcon
+---@deprecated
 DrawNotificationWithIcon = EndTextCommandThefeedPostReplayIcon
 
 ---**`HUD` `client`**  
@@ -1290,6 +1417,8 @@ DrawNotificationWithIcon = EndTextCommandThefeedPostReplayIcon
 function EndTextCommandThefeedPostReplayInput(type, button, text) end
 
 ---@deprecated
+N_0xdd6cb2cce7c2735c = EndTextCommandThefeedPostReplayInput
+---@deprecated
 DrawNotificationWithButton = EndTextCommandThefeedPostReplayInput
 
 ---**`HUD` `client`**  
@@ -1309,6 +1438,8 @@ DrawNotificationWithButton = EndTextCommandThefeedPostReplayInput
 ---@return integer
 function EndTextCommandThefeedPostStats(statTitle, iconEnum, stepVal, barValue, isImportant, picTxd, picTxn) end
 
+---@deprecated
+N_0x2b7e9a4eaaa93c89 = EndTextCommandThefeedPostStats
 ---@deprecated
 SetNotificationMessage_2 = EndTextCommandThefeedPostStats
 
@@ -1356,6 +1487,9 @@ DrawNotification_3 = EndTextCommandThefeedPostTickerWithTokens
 ---@return any
 function EndTextCommandThefeedPostUnlock(chTitle, iconType, chSubtitle) end
 
+---@deprecated
+N_0x33ee12743ccd6343 = EndTextCommandThefeedPostUnlock
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC8F3AAF93D0600BF)  
 ---This native does not have an official description.
@@ -1365,6 +1499,9 @@ function EndTextCommandThefeedPostUnlock(chTitle, iconType, chSubtitle) end
 ---@param isImportant boolean
 ---@return any
 function EndTextCommandThefeedPostUnlockTu(chTitle, iconType, chSubtitle, isImportant) end
+
+---@deprecated
+N_0xc8f3aaf93d0600bf = EndTextCommandThefeedPostUnlockTu
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7AE0589093A2E088)  
@@ -1377,6 +1514,9 @@ function EndTextCommandThefeedPostUnlockTu(chTitle, iconType, chSubtitle, isImpo
 ---@param p5 boolean
 ---@return any
 function EndTextCommandThefeedPostUnlockTuWithColor(chTitle, iconType, chSubtitle, isImportant, titleColor, p5) end
+
+---@deprecated
+N_0x7ae0589093a2e088 = EndTextCommandThefeedPostUnlockTuWithColor
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB6871B0555B02996)  
@@ -1393,12 +1533,17 @@ function EndTextCommandThefeedPostUnlockTuWithColor(chTitle, iconType, chSubtitl
 ---@return integer
 function EndTextCommandThefeedPostVersusTu(ch1TXD, ch1TXN, val1, ch2TXD, ch2TXN, val2) end
 
+---@deprecated
+N_0xb6871b0555b02996 = EndTextCommandThefeedPostVersusTu
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCEF214315D276FD1)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function FlagPlayerContextInTournament(toggle) end
 
+---@deprecated
+N_0xcef214315d276fd1 = FlagPlayerContextInTournament
 ---@deprecated
 SetIsInTournament = FlagPlayerContextInTournament
 
@@ -1422,6 +1567,9 @@ function FlashMinimapDisplay() end
 ---@param hudColorIndex integer
 function FlashMinimapDisplayWithColor(hudColorIndex) end
 
+---@deprecated
+N_0x6b1de27ee78e6a19 = FlashMinimapDisplayWithColor
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA18AFB39081B6A1F)  
 ---This native does not have an official description.
@@ -1433,10 +1581,16 @@ function FlashWantedDisplay(p0) end
 ---This native does not have an official description.
 function ForceCloseReportugcMenu() end
 
+---@deprecated
+N_0xee4c0e6dbc6f2c6f = ForceCloseReportugcMenu
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8817605C2BA76200)  
 ---This native does not have an official description.
 function ForceCloseTextInputBox() end
+
+---@deprecated
+N_0x8817605c2ba76200 = ForceCloseTextInputBox
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1121BFA1A1A522A8)  
@@ -1445,6 +1599,9 @@ function ForceCloseTextInputBox() end
 ---```
 ---@return any
 function ForceSonarBlipsThisFrame() end
+
+---@deprecated
+N_0x1121bfa1a1a522a8 = ForceSonarBlipsThisFrame
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x56176892826A4FE8)  
@@ -1455,12 +1612,18 @@ function ForceSonarBlipsThisFrame() end
 ---@return integer
 function GetAiBlip(ped) end
 
+---@deprecated
+N_0x56176892826a4fe8 = GetAiBlip
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7CD934010E115C2C)  
 ---This native does not have an official description.
 ---@param ped integer
 ---@return integer
 function GetAiBlip_2(ped) end
+
+---@deprecated
+N_0x7cd934010e115c2c = GetAiBlip_2
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x970F608F0EE6C885)  
@@ -1554,6 +1717,9 @@ function GetBlipInfoIdType(blip) end
 ---@return integer
 function GetBlipRotation(blip) end
 
+---@deprecated
+N_0x003e92ba477f9d7f = GetBlipRotation
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1FC877464A04FC4F)  
 ---Gets the sprite id of the specified blip. Blip sprite ids and images can be found [here](https://docs.fivem.net/docs/game-references/blips/).
@@ -1570,6 +1736,9 @@ function GetBlipSprite(blip) end
 ---@return integer
 function GetClosestBlipOfType(blipSprite) end
 
+---@deprecated
+N_0xd484bf71050ca1ee = GetClosestBlipOfType
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2309595AD6145265)  
 ---```
@@ -1579,6 +1748,8 @@ function GetClosestBlipOfType(blipSprite) end
 function GetCurrentFrontendMenuVersion() end
 
 ---@deprecated
+N_0x2309595ad6145265 = GetCurrentFrontendMenuVersion
+---@deprecated
 GetCurrentFrontendMenu = GetCurrentFrontendMenuVersion
 
 ---**`HUD` `client`**  
@@ -1587,6 +1758,8 @@ GetCurrentFrontendMenu = GetCurrentFrontendMenuVersion
 ---@return integer
 function GetCurrentWebpageId() end
 
+---@deprecated
+N_0x01a358d9128b7a86 = GetCurrentWebpageId
 ---@deprecated
 GetActiveWebsiteId = GetCurrentWebpageId
 
@@ -1612,6 +1785,8 @@ function GetDefaultScriptRendertargetRenderId() end
 function GetFilenameForAudioConversation(labelName) end
 
 ---@deprecated
+N_0x7b5280eba9840c72 = GetFilenameForAudioConversation
+---@deprecated
 GetLabelText = GetFilenameForAudioConversation
 
 ---**`HUD` `client`**  
@@ -1636,6 +1811,9 @@ function GetFirstBlipInfoId(blipSprite) end
 ---@param flagIndex integer
 ---@return integer
 function GetGlobalActionscriptFlag(flagIndex) end
+
+---@deprecated
+N_0xe3b05614dce1d014 = GetGlobalActionscriptFlag
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7C9C91AB74A0360F)  
@@ -1666,6 +1844,8 @@ function GetHudComponentPosition(id) end
 function GetHudScreenPositionFromWorldPosition(worldX, worldY, worldZ) end
 
 ---@deprecated
+N_0xf9904d11f1acbec3 = GetHudScreenPositionFromWorldPosition
+---@deprecated
 Get_2dCoordFrom_3dCoord = GetHudScreenPositionFromWorldPosition
 
 ---**`HUD` `client`**  
@@ -1684,6 +1864,8 @@ function GetLengthOfLiteralString(string) end
 ---@return integer
 function GetLengthOfLiteralStringInBytes(string) end
 
+---@deprecated
+N_0x43e4111189e54f0e = GetLengthOfLiteralStringInBytes
 ---@deprecated
 GetLengthOfString = GetLengthOfLiteralStringInBytes
 
@@ -1712,6 +1894,8 @@ function GetMainPlayerBlipId() end
 function GetMenuLayoutChangedEventDetails() end
 
 ---@deprecated
+N_0x7e17be53e1aaabaf = GetMenuLayoutChangedEventDetails
+---@deprecated
 GetPauseMenuSelectionData = GetMenuLayoutChangedEventDetails
 
 ---**`HUD` `client`**  
@@ -1720,25 +1904,36 @@ GetPauseMenuSelectionData = GetMenuLayoutChangedEventDetails
 ---p0 was always 0xAE2602A3.
 ---```
 ---@param p0 integer | string
----@return boolean, any
-function GetMenuPedBoolStat(p0) end
+---@param p1? integer
+---@return boolean, integer
+function GetMenuPedBoolStat(p0, p1) end
+
+---@deprecated
+N_0x052991e59076e4e4 = GetMenuPedBoolStat
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5FBD7095FE7AE57F)  
 ---This native does not have an official description.
 ---@param p0 any
+---@param p1? number
 ---@return boolean, number
-function GetMenuPedFloatStat(p0) end
+function GetMenuPedFloatStat(p0, p1) end
+
+---@deprecated
+N_0x5fbd7095fe7ae57f = GetMenuPedFloatStat
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEF4CED81CEBEDC6D)  
 ---This native does not have an official description.
 ---@param p0 any
----@return boolean, any
-function GetMenuPedIntStat(p0) end
+---@param p1? integer
+---@return boolean, integer
+function GetMenuPedIntStat(p0, p1) end
 
 ---@deprecated
 SetUseridsUihidden = GetMenuPedIntStat
+---@deprecated
+N_0xef4ced81cebedc6d = GetMenuPedIntStat
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90A6526CF0381030)  
@@ -1746,8 +1941,11 @@ SetUseridsUihidden = GetMenuPedIntStat
 ---@param p0 any
 ---@param p2 any
 ---@param p3 any
----@return boolean, any
+---@return boolean, integer
 function GetMenuPedMaskedIntStat(p0, p2, p3) end
+
+---@deprecated
+N_0x90a6526cf0381030 = GetMenuPedMaskedIntStat
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E31B91145873922)  
@@ -1759,6 +1957,8 @@ function GetMenuPedMaskedIntStat(p0, p2, p3) end
 function GetMinimapFowCoordinateIsRevealed(x, y, z) end
 
 ---@deprecated
+N_0x6e31b91145873922 = GetMinimapFowCoordinateIsRevealed
+---@deprecated
 IsMinimapAreaRevealed = GetMinimapFowCoordinateIsRevealed
 
 ---**`HUD` `client`**  
@@ -1767,6 +1967,8 @@ IsMinimapAreaRevealed = GetMinimapFowCoordinateIsRevealed
 ---@return number
 function GetMinimapFowDiscoveryRatio() end
 
+---@deprecated
+N_0xe0130b41d3cf4574 = GetMinimapFowDiscoveryRatio
 ---@deprecated
 GetMinimapRevealPercentage = GetMinimapFowDiscoveryRatio
 
@@ -1802,6 +2004,8 @@ GetMinimapRevealPercentage = GetMinimapFowDiscoveryRatio
 function GetMouseEvent(scaleformHandle) end
 
 ---@deprecated
+N_0x632b2940c67f4ea9 = GetMouseEvent
+---@deprecated
 GetScaleformMovieCursorSelection = GetMouseEvent
 
 ---**`HUD` `client`**  
@@ -1819,6 +2023,8 @@ function GetNewSelectedMissionCreatorBlip() end
 
 ---@deprecated
 DisableBlipNameForVar = GetNewSelectedMissionCreatorBlip
+---@deprecated
+N_0x5c90988e7c8e1af4 = GetNewSelectedMissionCreatorBlip
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x14F96AA50D6FBEA7)  
@@ -1832,6 +2038,9 @@ function GetNextBlipInfoId(blipSprite) end
 ---This native does not have an official description.
 ---@return integer
 function GetNorthRadarBlip() end
+
+---@deprecated
+N_0x3f0cf9cb7e589b88 = GetNorthRadarBlip
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A3FF3DE163034E8)  
@@ -1847,12 +2056,17 @@ function GetPauseMenuPosition() end
 
 ---@deprecated
 GetPauseMenuCursorPosition = GetPauseMenuPosition
+---@deprecated
+N_0x5bff36d6ed83e0ae = GetPauseMenuPosition
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x36C1451A88A09630)  
 ---This native does not have an official description.
 ---@return integer, integer
 function GetPauseMenuSelection() end
+
+---@deprecated
+N_0x36c1451a88a09630 = GetPauseMenuSelection
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x272ACD84970869C5)  
@@ -1884,6 +2098,8 @@ function GetPauseMenuState() end
 function GetRenderedCharacterHeight(size, font) end
 
 ---@deprecated
+N_0xdb88a37483346780 = GetRenderedCharacterHeight
+---@deprecated
 GetTextScaleHeight = GetRenderedCharacterHeight
 
 ---**`HUD` `client`**  
@@ -1892,6 +2108,8 @@ GetTextScaleHeight = GetRenderedCharacterHeight
 ---@return integer
 function GetStandardBlipEnumId() end
 
+---@deprecated
+N_0x4a9923385bdb9dad = GetStandardBlipEnumId
 ---@deprecated
 GetLevelBlipSprite = GetStandardBlipEnumId
 
@@ -2003,11 +2221,17 @@ function HasAdditionalTextLoaded(slot) end
 ---@return boolean
 function HasDirectorModeBeenTriggered() end
 
+---@deprecated
+N_0xa277800a9eae340e = HasDirectorModeBeenTriggered
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E22FEFA0100275E)  
 ---Make sure to use [`GET_MENU_LAYOUT_CHANGED_EVENT_DETAILS`](#\_0x7E17BE53E1AAABAF) when this function returns true in a frame.
 ---@return boolean
 function HasMenuLayoutChangedEventOccurred() end
+
+---@deprecated
+N_0x2e22fefa0100275e = HasMenuLayoutChangedEventOccurred
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xADBF060E2B30C5BC)  
@@ -2027,6 +2251,9 @@ function HasThisAdditionalTextLoaded(gxt, slot) end
 ---Hides area and vehicle name HUD components for one frame.
 ---```
 function HideAreaAndVehicleNameThisFrame() end
+
+---@deprecated
+N_0xa4dede28b1814289 = HideAreaAndVehicleNameThisFrame
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD46923FC481CA285)  
@@ -2091,6 +2318,9 @@ DisableRadarThisFrame = HideMinimapExteriorMapThisFrame
 ---This native does not have an official description.
 function HideMinimapInteriorMapThisFrame() end
 
+---@deprecated
+N_0x20fe7fdfeead38c0 = HideMinimapInteriorMapThisFrame
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x532CFF637EF80148)  
 ---This native does not have an official description.
@@ -2114,6 +2344,9 @@ function HideScriptedHudComponentThisFrame(id) end
 ---![](https://i.imgur.com/hzaHuPb.png)
 function HudDisplayLoadingScreenTips() end
 
+---@deprecated
+N_0x488043841bbe156f = HudDisplayLoadingScreenTips
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB354E5376BC81A7)  
 ---```
@@ -2122,6 +2355,8 @@ function HudDisplayLoadingScreenTips() end
 ---@param show boolean
 function HudForceWeaponWheel(show) end
 
+---@deprecated
+N_0xeb354e5376bc81a7 = HudForceWeaponWheel
 ---@deprecated
 ShowWeaponWheel = HudForceWeaponWheel
 
@@ -2134,6 +2369,8 @@ ShowWeaponWheel = HudForceWeaponWheel
 function HudSetWeaponWheelTopSlot(weaponHash) end
 
 ---@deprecated
+N_0x72c1056d678bb7d8 = HudSetWeaponWheelTopSlot
+---@deprecated
 HudWeaponWheelSetSlotHash = HudSetWeaponWheelTopSlot
 
 ---**`HUD` `client`**  
@@ -2144,6 +2381,9 @@ HudWeaponWheelSetSlotHash = HudSetWeaponWheelTopSlot
 ---@return integer
 function HudWeaponWheelGetSelectedHash() end
 
+---@deprecated
+N_0xa48931185f0536fe = HudWeaponWheelGetSelectedHash
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA13E93403F26C812)  
 ---```
@@ -2153,6 +2393,9 @@ function HudWeaponWheelGetSelectedHash() end
 ---@return integer
 function HudWeaponWheelGetSlotHash(weaponTypeIndex) end
 
+---@deprecated
+N_0xa13e93403f26c812 = HudWeaponWheelGetSlotHash
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x14C9FDCC41F81F63)  
 ---```
@@ -2160,6 +2403,9 @@ function HudWeaponWheelGetSlotHash(weaponTypeIndex) end
 ---```
 ---@param toggle boolean
 function HudWeaponWheelIgnoreControlInput(toggle) end
+
+---@deprecated
+N_0x14c9fdcc41f81f63 = HudWeaponWheelIgnoreControlInput
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0AFC4AF510774B47)  
@@ -2170,6 +2416,8 @@ function HudWeaponWheelIgnoreSelection() end
 
 ---@deprecated
 BlockWeaponWheelThisFrame = HudWeaponWheelIgnoreSelection
+---@deprecated
+N_0x0afc4af510774b47 = HudWeaponWheelIgnoreSelection
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA5E41FD83AD6CEF0)  
@@ -2199,11 +2447,17 @@ function IsBlipShortRange(blip) end
 ---@return boolean
 function IsFloatingHelpTextOnScreen(hudIndex) end
 
+---@deprecated
+N_0x2432784aca090da4 = IsFloatingHelpTextOnScreen
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3BAB9A4E4F2FF5C7)  
 ---This native does not have an official description.
 ---@return boolean
 function IsFrontendReadyForControl() end
+
+---@deprecated
+N_0x3bab9a4e4f2ff5c7 = IsFrontendReadyForControl
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4D79439A6B55AC67)  
@@ -2228,6 +2482,9 @@ function IsHelpMessageOnScreen() end
 ---This native does not have an official description.
 ---@return boolean
 function IsHoveringOverMissionCreatorBlip() end
+
+---@deprecated
+N_0x4167efe0527d706e = IsHoveringOverMissionCreatorBlip
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBC4C9EA5391ECC0D)  
@@ -2287,6 +2544,8 @@ function IsMessageBeingDisplayed() end
 function IsMinimapRendering() end
 
 ---@deprecated
+N_0xaf754f20eb5cd51a = IsMinimapRendering
+---@deprecated
 IsRadarEnabled = IsMinimapRendering
 
 ---**`HUD` `client`**  
@@ -2303,6 +2562,8 @@ function IsMissionCreatorBlip(blip) end
 function IsMouseRolledOverInstructionalButtons() end
 
 ---@deprecated
+N_0x3d9acb1eb139e702 = IsMouseRolledOverInstructionalButtons
+---@deprecated
 IsMouseCursorAboveInstructionalButtons = IsMouseRolledOverInstructionalButtons
 
 ---**`HUD` `client`**  
@@ -2311,6 +2572,9 @@ IsMouseCursorAboveInstructionalButtons = IsMouseRolledOverInstructionalButtons
 ---@param gamerTagId integer
 ---@return boolean
 function IsMpGamerTagActive(gamerTagId) end
+
+---@deprecated
+N_0x4e929e7a5796fd26 = IsMpGamerTagActive
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x595B5178E412E199)  
@@ -2328,6 +2592,8 @@ AddTrevorRandomModifier = IsMpGamerTagFree
 ---@return boolean
 function IsMpGamerTagMovieActive() end
 
+---@deprecated
+N_0x6e0eb3eb47c8d7aa = IsMpGamerTagMovieActive
 ---@deprecated
 HasMpGamerTag = IsMpGamerTagMovieActive
 
@@ -2362,20 +2628,17 @@ function IsNamedRendertargetRegistered(name) end
 ---@return any
 function IsNavigatingMenuContent() end
 
+---@deprecated
+N_0x4e3cd0ef8a489541 = IsNavigatingMenuContent
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F72CD94F7B5B68C)  
 ---Returns the same as `IS_SOCIAL_CLUB_ACTIVE`.
 ---@return boolean
 function IsOnlinePoliciesMenuActive() end
 
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x9049FE339D5F6F6F)  
----This native does not have an official description.
----@return boolean
-function IsPausemapInInteriorMode() end
-
 ---@deprecated
-IsMinimapInInterior = IsPausemapInInteriorMode
+N_0x6f72cd94f7b5b68c = IsOnlinePoliciesMenuActive
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB0034A223497FFCB)  
@@ -2388,6 +2651,17 @@ function IsPauseMenuActive() end
 ---This native does not have an official description.
 ---@return boolean
 function IsPauseMenuRestarting() end
+
+---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x9049FE339D5F6F6F)  
+---This native does not have an official description.
+---@return boolean
+function IsPausemapInInteriorMode() end
+
+---@deprecated
+N_0x9049fe339d5f6f6f = IsPausemapInInteriorMode
+---@deprecated
+IsMinimapInInterior = IsPausemapInInteriorMode
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x157F93B036700462)  
@@ -2407,6 +2681,9 @@ function IsRadarPreferenceSwitchedOn() end
 ---@return boolean
 function IsReportugcMenuOpen() end
 
+---@deprecated
+N_0x9135584d09a3437e = IsReportugcMenuOpen
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD100EB17A94FF65)  
 ---This native does not have an official description.
@@ -2421,11 +2698,17 @@ function IsScriptedHudComponentActive(id) end
 ---@return boolean
 function IsScriptedHudComponentHiddenThisFrame(id) end
 
+---@deprecated
+N_0x09c0403ed9a751c2 = IsScriptedHudComponentHiddenThisFrame
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC406BE343FC4B9AF)  
 ---This native does not have an official description.
 ---@return boolean
 function IsSocialClubActive() end
+
+---@deprecated
+N_0xc406be343fc4b9af = IsSocialClubActive
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8B6817B71B85EBF0)  
@@ -2448,6 +2731,8 @@ function IsSubtitlePreferenceSwitchedOn() end
 function IsUpdatingMpGamerTagNameAndCrewDetails(playerId) end
 
 ---@deprecated
+N_0xeb709a36958abe0d = IsUpdatingMpGamerTagNameAndCrewDetails
+---@deprecated
 HasMpGamerTag_2 = IsUpdatingMpGamerTagNameAndCrewDetails
 ---@deprecated
 HasMpGamerTagCrewFlagsSet = IsUpdatingMpGamerTagNameAndCrewDetails
@@ -2469,6 +2754,8 @@ IsMedicalDisabled = IsWarningMessageActive
 ---@return boolean
 function IsWarningMessageReadyForControl() end
 
+---@deprecated
+N_0xaf42195a42c63bba = IsWarningMessageReadyForControl
 ---@deprecated
 IsWarningMessageActive_2 = IsWarningMessageReadyForControl
 
@@ -2510,6 +2797,9 @@ function LockMinimapPosition(x, y) end
 ---```
 ---@param p0 string
 function LogDebugInfo(p0) end
+
+---@deprecated
+N_0x2162c446dfdf38fd = LogDebugInfo
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x04655F9D075D0AE5)  
@@ -2560,7 +2850,7 @@ function N_0x243296a510b562b6() end
 ---@param p2 any
 ---@param p3 any
 ---@param p4 any
----@return boolean, any
+---@return boolean, integer
 function N_0x24a49beaf468dc90(p0, p2, p3, p4) end
 
 ---**`HUD` `client`**  
@@ -2662,7 +2952,7 @@ function N_0x801879a9b4f4b2fb() end
 ---UI::_817B86108EB94E51(1, &g_189F36._f10CD1[0/*16*/], &g_189F36._f10CD1[1/*16*/], &g_189F36._f10CD1[2/*16*/], &g_189F36._f10CD1[3/*16*/], &g_189F36._f10CD1[4/*16*/], &g_189F36._f10CD1[5/*16*/], &g_189F36._f10CD1[6/*16*/], &g_189F36._f10CD1[7/*16*/]);  
 ---```
 ---@param p0 boolean
----@return any, any, any, any, any, any, any, any
+---@return integer, integer, integer, integer, integer, integer, integer, integer
 function N_0x817b86108eb94e51(p0) end
 
 ---**`HUD` `client`**  
@@ -2677,7 +2967,7 @@ function N_0x8410c5e0cd847b9d() end
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p2 any
----@return boolean, any
+---@return boolean, integer
 function N_0x8f08017f9d7c47bd(p0, p2) end
 
 ---**`HUD` `client`**  
@@ -2758,7 +3048,7 @@ function N_0xc594b315edf2d4af(ped) end
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC8E1071177A23BE5)  
 ---This native does not have an official description.
----@return boolean, any, any, any
+---@return boolean, integer, integer, integer
 function N_0xc8e1071177a23be5() end
 
 ---**`HUD` `client`**  
@@ -2766,7 +3056,7 @@ function N_0xc8e1071177a23be5() end
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p2 any
----@return boolean, any
+---@return boolean, integer
 function N_0xca6b2f7ce32ab653(p0, p2) end
 
 ---**`HUD` `client`**  
@@ -2875,12 +3165,17 @@ ShowSocialClubLegalScreen = OpenOnlinePoliciesMenu
 function OpenReportugcMenu() end
 
 ---@deprecated
+N_0x523a590c1a3cc0d3 = OpenReportugcMenu
+---@deprecated
 DisplayJobReport = OpenReportugcMenu
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x75D3691713C3B05A)  
 ---Uses the `SOCIAL_CLUB2` scaleform.
 function OpenSocialClubMenu() end
+
+---@deprecated
+N_0x75d3691713c3b05a = OpenSocialClubMenu
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF47E567B3630DD12)  
@@ -2889,11 +3184,17 @@ function OpenSocialClubMenu() end
 ---@param hudColor integer
 function OverrideMultiplayerChatColour(p0, hudColor) end
 
+---@deprecated
+N_0xf47e567b3630dd12 = OverrideMultiplayerChatColour
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6A1738B4323FE2D9)  
 ---This native does not have an official description.
 ---@param gxtEntryHash integer | string
 function OverrideMultiplayerChatPrefix(gxtEntryHash) end
+
+---@deprecated
+N_0x6a1738b4323fe2d9 = OverrideMultiplayerChatPrefix
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD564BDD0472C936)  
@@ -2935,19 +3236,9 @@ function OverrideMultiplayerChatPrefix(gxtEntryHash) end
 function PauseMenuActivateContext(hash) end
 
 ---@deprecated
+N_0xdd564bdd0472c936 = PauseMenuActivateContext
+---@deprecated
 AddFrontendMenuContext = PauseMenuActivateContext
-
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x77F16B447824DA6C)  
----Sets current pause menu page/component to the specified value.
----Available page IDs: https://pastebin.com/qxuhwjPT
----@param pageId integer
-function PauseMenuceptionGoDeeper(pageId) end
-
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xCDCA26E80FAECB8F)  
----Forces the Pause Menu to back out of unique pages such as Awards, Unlocks, Key Bindings etc
-function PauseMenuceptionTheKick() end
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x444D8CF241EC25C5)  
@@ -2964,12 +3255,17 @@ ObjectDecalToggle = PauseMenuDeactivateContext
 ---@param toggle boolean
 function PauseMenuDisableBusyspinner(toggle) end
 
+---@deprecated
+N_0x9245e81072704b8a = PauseMenuDisableBusyspinner
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x359AF31A4B52F5ED)  
 ---This native does not have an official description.
 ---@return integer
 function PauseMenuGetMouseHoverIndex() end
 
+---@deprecated
+N_0x359af31a4b52f5ed = PauseMenuGetMouseHoverIndex
 ---@deprecated
 PauseMenuGetIndexOfMouseHoveredSlot = PauseMenuGetMouseHoverIndex
 
@@ -2980,6 +3276,8 @@ PauseMenuGetIndexOfMouseHoveredSlot = PauseMenuGetMouseHoverIndex
 function PauseMenuGetMouseHoverUniqueId() end
 
 ---@deprecated
+N_0x13c4b962653a5280 = PauseMenuGetMouseHoverUniqueId
+---@deprecated
 PauseMenuGetUniqueIdOfMouseHoveredSlot = PauseMenuGetMouseHoverUniqueId
 
 ---**`HUD` `client`**  
@@ -2989,11 +3287,17 @@ PauseMenuGetUniqueIdOfMouseHoveredSlot = PauseMenuGetMouseHoverUniqueId
 ---@return boolean
 function PauseMenuIsContextActive(contextHash) end
 
+---@deprecated
+N_0x84698ab38d0c6636 = PauseMenuIsContextActive
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A25ADC48F87841F)  
 ---This native does not have an official description.
 ---@return any
 function PauseMenuIsContextMenuActive() end
+
+---@deprecated
+N_0x2a25adc48f87841f = PauseMenuIsContextMenuActive
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4895BDEA16E7C080)  
@@ -3003,6 +3307,8 @@ function PauseMenuRedrawInstructionalButtons(p0) end
 
 ---@deprecated
 EnableDeathbloodSeethrough = PauseMenuRedrawInstructionalButtons
+---@deprecated
+N_0x4895bdea16e7c080 = PauseMenuRedrawInstructionalButtons
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC78E239AC5B2DDB9)  
@@ -3012,6 +3318,9 @@ EnableDeathbloodSeethrough = PauseMenuRedrawInstructionalButtons
 ---@param iSpinnerIndex integer
 function PauseMenuSetBusySpinner(bVisible, iColumnID, iSpinnerIndex) end
 
+---@deprecated
+N_0xc78e239ac5b2ddb9 = PauseMenuSetBusySpinner
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF06EBB91A81E09E3)  
 ---Shows this warning message when trying to switch pause menu header tabs:
@@ -3019,16 +3328,43 @@ function PauseMenuSetBusySpinner(bVisible, iColumnID, iSpinnerIndex) end
 ---@param setWarn boolean
 function PauseMenuSetWarnOnTabChange(setWarn) end
 
+---@deprecated
+N_0xf06ebb91a81e09e3 = PauseMenuSetWarnOnTabChange
+
+---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x77F16B447824DA6C)  
+---Sets current pause menu page/component to the specified value.
+---Available page IDs: https://pastebin.com/qxuhwjPT
+---@param pageId integer
+function PauseMenuceptionGoDeeper(pageId) end
+
+---@deprecated
+N_0x77f16b447824da6c = PauseMenuceptionGoDeeper
+
+---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xCDCA26E80FAECB8F)  
+---Forces the Pause Menu to back out of unique pages such as Awards, Unlocks, Key Bindings etc
+function PauseMenuceptionTheKick() end
+
+---@deprecated
+N_0xcdca26e80faecb8f = PauseMenuceptionTheKick
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DE6C5E2E996F178)  
 ---Toggles pause menu map rendering.
 ---@param enabled boolean
 function PauseToggleFullscreenMap(enabled) end
 
+---@deprecated
+N_0x2de6c5e2e996f178 = PauseToggleFullscreenMap
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC65AB383CD91DF98)  
 ---This native does not have an official description.
 function PreloadBusyspinner() end
+
+---@deprecated
+N_0xc65ab383cd91df98 = PreloadBusyspinner
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x742D6FD43115AF73)  
@@ -3047,6 +3383,9 @@ function PulseBlip(blip) end
 ---@return any
 function RaceGalleryAddBlip(x, y, z) end
 
+---@deprecated
+N_0x551df99658db6ee8 = RaceGalleryAddBlip
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5354C5BA2EA868A4)  
 ---```
@@ -3057,6 +3396,8 @@ function RaceGalleryAddBlip(x, y, z) end
 function RaceGalleryFullscreen(toggle) end
 
 ---@deprecated
+N_0x5354c5ba2ea868a4 = RaceGalleryFullscreen
+---@deprecated
 SetMapFullScreen = RaceGalleryFullscreen
 
 ---**`HUD` `client`**  
@@ -3066,6 +3407,9 @@ SetMapFullScreen = RaceGalleryFullscreen
 ---```
 ---@param spriteId integer
 function RaceGalleryNextBlipSprite(spriteId) end
+
+---@deprecated
+N_0x1eae6dd17b7a5efa = RaceGalleryNextBlipSprite
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x81FA173F170560D1)  
@@ -3087,6 +3431,9 @@ function RegisterNamedRendertarget(name, p1) end
 ---To disable the keys, use [`0xEC9264727EEC0F28`](#\_0xEC9264727EEC0F28).
 function ReleaseControlOfFrontend() end
 
+---@deprecated
+N_0x14621bb1df14e2b2 = ReleaseControlOfFrontend
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE9F6FFE837354DD4)  
 ---This native does not have an official description.
@@ -3099,12 +3446,16 @@ function ReleaseNamedRendertarget(name) end
 ---Forces the map menu to reload.
 function ReloadMapMenu() end
 
+---@deprecated
+N_0x2916a928514c9827 = ReloadMapMenu
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x86A652570E5F25DD)  
 ---Removes the blip from your map.
 ---
 ---**Note:** This function only works on the script that created the blip, if you wish to remove blips created by other scripts, see [`SET_THIS_SCRIPT_CAN_REMOVE_BLIPS_CREATED_BY_ANY_SCRIPT`](#\_0xB98236CAAECEF897).
----@param blip integer
+---@param blip? integer
+---@return integer
 function RemoveBlip(blip) end
 
 ---**`HUD` `client`**  
@@ -3112,6 +3463,9 @@ function RemoveBlip(blip) end
 ---Removes the gamer tag associated with the provided ID. This does not happen instantly. Use [IS_MP_GAMER_TAG_FREE](#\_0x595B5178E412E199) to determine when the ID is free for reuse.
 ---@param gamerTagId integer
 function RemoveMpGamerTag(gamerTagId) end
+
+---@deprecated
+N_0x31698aa80e0223f8 = RemoveMpGamerTag
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7C6789AA1CFEDD0)  
@@ -3130,10 +3484,16 @@ function RemoveMultiplayerHudCash() end
 ---This native does not have an official description.
 function RemoveMultiplayerWalletCash() end
 
+---@deprecated
+N_0x95cf81bd06ee1887 = RemoveMultiplayerWalletCash
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6EF54AB721DC6242)  
 ---This native does not have an official description.
 function RemoveWarningMessageListItems() end
+
+---@deprecated
+N_0x6ef54ab721dc6242 = RemoveWarningMessageListItems
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1CCC708F0F850613)  
@@ -3144,6 +3504,8 @@ function RemoveWarningMessageListItems() end
 ---@param hudColorIndex2 integer
 function ReplaceHudColour(hudColorIndex, hudColorIndex2) end
 
+---@deprecated
+N_0x1ccc708f0f850613 = ReplaceHudColour
 ---@deprecated
 SetHudColoursSwitch = ReplaceHudColour
 
@@ -3157,6 +3519,8 @@ SetHudColoursSwitch = ReplaceHudColour
 ---@param a integer
 function ReplaceHudColourWithRgba(hudColorIndex, r, g, b, a) end
 
+---@deprecated
+N_0xf314cf4f0211894e = ReplaceHudColourWithRgba
 ---@deprecated
 SetHudColour = ReplaceHudColourWithRgba
 
@@ -3184,6 +3548,9 @@ RequestAdditionalText_2 = RequestAdditionalTextForDlc
 ---This native does not have an official description.
 ---@param flagIndex integer
 function ResetGlobalActionscriptFlag(flagIndex) end
+
+---@deprecated
+N_0xb99c4e4d9499df29 = ResetGlobalActionscriptFlag
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x450930E616475D0D)  
@@ -3231,6 +3598,9 @@ function SetAllowAbilityBarInMultiplayer(toggle) end
 ---**NOTE:** This must be called before you open the text input box.
 ---@param allow boolean
 function SetAllowCommaOnTextInput(allow) end
+
+---@deprecated
+N_0x577599cced639ca2 = SetAllowCommaOnTextInput
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x231C8F89D0539D8F)  
@@ -3370,6 +3740,9 @@ function SetBlipDisplay(blip, displayId) end
 ---@param toggle boolean
 function SetBlipDisplayIndicatorOnBlip(blip, toggle) end
 
+---@deprecated
+N_0xc4278f70131baa6d = SetBlipDisplayIndicatorOnBlip
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2AEE8F8390D2298C)  
 ---This native does not have an official description.
@@ -3377,20 +3750,6 @@ function SetBlipDisplayIndicatorOnBlip(blip, toggle) end
 ---@param opacity integer
 ---@param duration integer
 function SetBlipFade(blip, opacity, duration) end
-
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xB14552383D39CE3E)  
----This native does not have an official description.
----@param blip integer
----@param toggle boolean
-function SetBlipFlashes(blip, toggle) end
-
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x2E8D9498C56DD0D1)  
----This native does not have an official description.
----@param blip integer
----@param toggle boolean
-function SetBlipFlashesAlternate(blip, toggle) end
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAA51DB313C010A7E)  
@@ -3407,11 +3766,28 @@ function SetBlipFlashInterval(blip, interval) end
 function SetBlipFlashTimer(blip, duration) end
 
 ---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xB14552383D39CE3E)  
+---This native does not have an official description.
+---@param blip integer
+---@param toggle boolean
+function SetBlipFlashes(blip, toggle) end
+
+---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x2E8D9498C56DD0D1)  
+---This native does not have an official description.
+---@param blip integer
+---@param toggle boolean
+function SetBlipFlashesAlternate(blip, toggle) end
+
+---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x54318C915D27E4CE)  
 ---This native does not have an official description.
 ---@param blip integer
 ---@param toggle boolean
 function SetBlipHiddenOnLegend(blip, toggle) end
+
+---@deprecated
+N_0x54318c915d27e4ce = SetBlipHiddenOnLegend
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE2590BC29220CEBB)  
@@ -3518,6 +3894,9 @@ function SetBlipShowCone(blip, toggle) end
 ---@param toggle boolean
 function SetBlipShrink(blip, toggle) end
 
+---@deprecated
+N_0x2b6d467dab714e8d = SetBlipShrink
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDF735600A4696DAF)  
 ---Sets the displayed sprite for a specific blip.
@@ -3536,12 +3915,17 @@ function SetBlipSprite(blip, spriteId) end
 ---@param heading number
 function SetBlipSquaredRotation(blip, heading) end
 
+---@deprecated
+N_0xa8b6afdac320ac87 = SetBlipSquaredRotation
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x39BBF623FC803EAC)  
 ---This native does not have an official description.
 ---@param hudColor integer
 function SetColourOfNextTextComponent(hudColor) end
 
+---@deprecated
+N_0x39bbf623fc803eac = SetColourOfNextTextComponent
 ---@deprecated
 SetNotificationColorNext = SetColourOfNextTextComponent
 
@@ -3802,6 +4186,9 @@ function SetCustomMpHudColor(hudColorId) end
 ---```
 function SetDirectorModeClearTriggeredFlag() end
 
+---@deprecated
+N_0x2632482fd6b9ab87 = SetDirectorModeClearTriggeredFlag
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77E2DD177910E1CF)  
 ---Overrides the position of the main player blip for the current frame.
@@ -3809,6 +4196,8 @@ function SetDirectorModeClearTriggeredFlag() end
 ---@param y number
 function SetFakePausemapPlayerPositionThisFrame(x, y) end
 
+---@deprecated
+N_0x77e2dd177910e1cf = SetFakePausemapPlayerPositionThisFrame
 ---@deprecated
 SetPlayerBlipPositionThisFrame = SetFakePausemapPlayerPositionThisFrame
 
@@ -3819,6 +4208,9 @@ SetPlayerBlipPositionThisFrame = SetFakePausemapPlayerPositionThisFrame
 ---@param x number
 ---@param y number
 function SetFloatingHelpTextScreenPosition(hudIndex, x, y) end
+
+---@deprecated
+N_0x7679cc1bcebe3d4c = SetFloatingHelpTextScreenPosition
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x788E7FD431BD67F1)  
@@ -3847,6 +4239,9 @@ function SetFloatingHelpTextScreenPosition(hudIndex, x, y) end
 ---@param boxOffset integer
 function SetFloatingHelpTextStyle(hudIndex, style, hudColor, alpha, arrowPosition, boxOffset) end
 
+---@deprecated
+N_0x788e7fd431bd67f1 = SetFloatingHelpTextStyle
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB094BC1DB4018240)  
 ---This native does not have an official description.
@@ -3856,6 +4251,9 @@ function SetFloatingHelpTextStyle(hudIndex, style, hudColor, alpha, arrowPositio
 ---@param offsetY number
 function SetFloatingHelpTextToEntity(hudIndex, entity, offsetX, offsetY) end
 
+---@deprecated
+N_0xb094bc1db4018240 = SetFloatingHelpTextToEntity
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x784BA7E0ECEB4178)  
 ---This native does not have an official description.
@@ -3864,6 +4262,9 @@ function SetFloatingHelpTextToEntity(hudIndex, entity, offsetX, offsetY) end
 ---@param y number
 ---@param z number
 function SetFloatingHelpTextWorldPosition(hudIndex, x, y, z) end
+
+---@deprecated
+N_0x784ba7e0eceb4178 = SetFloatingHelpTextWorldPosition
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x745711A75AB09277)  
@@ -3878,6 +4279,9 @@ function SetFrontendActive(active) end
 ---@param radarThickness integer
 ---@param mapThickness integer
 function SetGpsCustomRouteRender(toggle, radarThickness, mapThickness) end
+
+---@deprecated
+N_0x900086f371220b6f = SetGpsCustomRouteRender
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B440763A4C8D15B)  
@@ -3901,6 +4305,9 @@ function SetGpsFlashes(toggle) end
 ---@param toggle boolean
 function SetGpsMultiRouteRender(toggle) end
 
+---@deprecated
+N_0x3dda37128dd1aca8 = SetGpsMultiRouteRender
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F5CC444DCAAA8F2)  
 ---This native does not have an official description.
@@ -3908,6 +4315,9 @@ function SetGpsMultiRouteRender(toggle) end
 ---@param capacity integer
 ---@param wasAdded boolean
 function SetHealthHudDisplayValues(health, capacity, wasAdded) end
+
+---@deprecated
+N_0x3f5cc444dcaaa8f2 = SetHealthHudDisplayValues
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB9C362BABECDDC7A)  
@@ -3918,6 +4328,9 @@ function SetHealthHudDisplayValues(health, capacity, wasAdded) end
 ---@param p3 integer
 ---@param p4 integer
 function SetHelpMessageTextStyle(style, hudColor, alpha, p3, p4) end
+
+---@deprecated
+N_0xb9c362babecddc7a = SetHelpMessageTextStyle
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAABB1F56E2A17CED)  
@@ -3935,6 +4348,9 @@ function SetHudComponentPosition(id, x, y) end
 ---@param toggle boolean
 function SetInteriorZoomLevelDecreased(toggle) end
 
+---@deprecated
+N_0x7ec8aba5e74b3d7a = SetInteriorZoomLevelDecreased
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x504DFE62A1692296)  
 ---```
@@ -3943,11 +4359,17 @@ function SetInteriorZoomLevelDecreased(toggle) end
 ---@param toggle boolean
 function SetInteriorZoomLevelIncreased(toggle) end
 
+---@deprecated
+N_0x504dfe62a1692296 = SetInteriorZoomLevelIncreased
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7B21E0BB01E8224A)  
 ---This native does not have an official description.
 ---@param color integer
 function SetMainPlayerBlipColour(color) end
+
+---@deprecated
+N_0x7b21e0bb01e8224a = SetMainPlayerBlipColour
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x06A320535F5F0248)  
@@ -3955,11 +4377,17 @@ function SetMainPlayerBlipColour(color) end
 ---@param maximumValue integer
 function SetMaxArmourHudDisplay(maximumValue) end
 
+---@deprecated
+N_0x06a320535f5f0248 = SetMaxArmourHudDisplay
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x975D66A0BC17064C)  
 ---This native does not have an official description.
 ---@param maximumValue integer
 function SetMaxHealthHudDisplay(maximumValue) end
+
+---@deprecated
+N_0x975d66a0bc17064c = SetMaxHealthHudDisplay
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD201F3FF917A506D)  
@@ -4018,6 +4446,9 @@ function SetMinimapComponent(componentID, toggle, hudColor) end
 ---@param z number
 function SetMinimapFowRevealCoordinate(x, y, z) end
 
+---@deprecated
+N_0x0923dbf87dff735e = SetMinimapFowRevealCoordinate
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x71BDB63DBAF8DA59)  
 ---Not much is known so far on what it does *exactly*.
@@ -4030,10 +4461,16 @@ function SetMinimapFowRevealCoordinate(x, y, z) end
 ---@param hole integer
 function SetMinimapGolfCourse(hole) end
 
+---@deprecated
+N_0x71bdb63dbaf8da59 = SetMinimapGolfCourse
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x35EDD5B2E3FF01C0)  
 ---This native does not have an official description.
 function SetMinimapGolfCourseOff() end
+
+---@deprecated
+N_0x35edd5b2e3ff01c0 = SetMinimapGolfCourseOff
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF8DEE0A5600CBB93)  
@@ -4043,6 +4480,8 @@ function SetMinimapGolfCourseOff() end
 ---@param toggle boolean
 function SetMinimapHideFow(toggle) end
 
+---@deprecated
+N_0xf8dee0a5600cbb93 = SetMinimapHideFow
 ---@deprecated
 SetMinimapRevealed = SetMinimapHideFow
 
@@ -4096,6 +4535,9 @@ function SetMissionName(p0, name) end
 ---@param name string
 function SetMissionName_2(p0, name) end
 
+---@deprecated
+N_0xe45087d85f468bc2 = SetMissionName_2
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8DB8CFFD58B62552)  
 ---Changes the mouse style.
@@ -4120,6 +4562,8 @@ function SetMissionName_2(p0, name) end
 function SetMouseCursorStyle(style) end
 
 ---@deprecated
+N_0x8db8cffd58b62552 = SetMouseCursorStyle
+---@deprecated
 SetCursorSprite = SetMouseCursorStyle
 ---@deprecated
 SetMouseCursorSprite = SetMouseCursorStyle
@@ -4141,6 +4585,8 @@ SetMouseCursorActiveThisFrame = SetMouseCursorThisFrame
 function SetMouseCursorVisible(isVisible) end
 
 ---@deprecated
+N_0x98215325a695e78a = SetMouseCursorVisible
+---@deprecated
 SetMouseCursorVisibleInMenus = SetMouseCursorVisible
 
 ---**`HUD` `client`**  
@@ -4153,6 +4599,9 @@ SetMouseCursorVisibleInMenus = SetMouseCursorVisible
 ---@param alpha integer
 function SetMpGamerTagAlpha(gamerTagId, component, alpha) end
 
+---@deprecated
+N_0xd48fe545cd46f857 = SetMpGamerTagAlpha
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7B7723747CCB55B6)  
 ---This native does not have an official description.
@@ -4160,6 +4609,8 @@ function SetMpGamerTagAlpha(gamerTagId, component, alpha) end
 ---@param string string
 function SetMpGamerTagBigText(gamerTagId, string) end
 
+---@deprecated
+N_0x7b7723747ccb55b6 = SetMpGamerTagBigText
 ---@deprecated
 SetMpGamerTagChatting = SetMpGamerTagBigText
 
@@ -4171,6 +4622,9 @@ SetMpGamerTagChatting = SetMpGamerTagBigText
 ---@param hudColorIndex integer
 function SetMpGamerTagColour(gamerTagId, component, hudColorIndex) end
 
+---@deprecated
+N_0x613ed644950626ae = SetMpGamerTagColour
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD29EC58C2F6B5014)  
 ---By default, the player health value shown by a gamer tag's health bar is synchronised with the health of the ped it is attached to.
@@ -4179,6 +4633,8 @@ function SetMpGamerTagColour(gamerTagId, component, hudColorIndex) end
 ---@param toggle boolean
 function SetMpGamerTagDisablePlayerHealthSync(gamerTagId, toggle) end
 
+---@deprecated
+N_0xd29ec58c2f6b5014 = SetMpGamerTagDisablePlayerHealthSync
 ---@deprecated
 SetMpGamerHealthBarDisplay = SetMpGamerTagDisablePlayerHealthSync
 
@@ -4189,6 +4645,8 @@ SetMpGamerHealthBarDisplay = SetMpGamerTagDisablePlayerHealthSync
 ---@param hudColorIndex integer
 function SetMpGamerTagHealthBarColour(gamerTagId, hudColorIndex) end
 
+---@deprecated
+N_0x3158c77a7e888ab4 = SetMpGamerTagHealthBarColour
 ---@deprecated
 SetMpGamerTagHealthBarColor = SetMpGamerTagHealthBarColour
 
@@ -4202,6 +4660,8 @@ SetMpGamerTagHealthBarColor = SetMpGamerTagHealthBarColour
 function SetMpGamerTagMpBagLargeCount(gamerTagId, count) end
 
 ---@deprecated
+N_0x9b9aa95688f78dd3 = SetMpGamerTagMpBagLargeCount
+---@deprecated
 SetMpGamerTagUnk = SetMpGamerTagMpBagLargeCount
 
 ---**`HUD` `client`**  
@@ -4210,6 +4670,9 @@ SetMpGamerTagUnk = SetMpGamerTagMpBagLargeCount
 ---@param gamerTagId integer
 ---@param string string
 function SetMpGamerTagName(gamerTagId, string) end
+
+---@deprecated
+N_0xdea2b8283baa3944 = SetMpGamerTagName
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1563FE35E9928E67)  
@@ -4221,6 +4684,8 @@ function SetMpGamerTagName(gamerTagId, string) end
 function SetMpGamerTagOverridePlayerHealth(gamerTagId, health, maximumHealth) end
 
 ---@deprecated
+N_0x1563fe35e9928e67 = SetMpGamerTagOverridePlayerHealth
+---@deprecated
 SetMpGamerHealthBarMax = SetMpGamerTagOverridePlayerHealth
 
 ---**`HUD` `client`**  
@@ -4231,6 +4696,8 @@ SetMpGamerHealthBarMax = SetMpGamerTagOverridePlayerHealth
 ---@param toggle boolean
 function SetMpGamerTagUseVehicleHealth(gamerTagId, toggle) end
 
+---@deprecated
+N_0xa67f9c46d612b6f1 = SetMpGamerTagUseVehicleHealth
 ---@deprecated
 SetMpGamerTagIcons = SetMpGamerTagUseVehicleHealth
 
@@ -4280,6 +4747,9 @@ SetMpGamerTagIcons = SetMpGamerTagUseVehicleHealth
 ---@param toggle boolean
 function SetMpGamerTagVisibility(gamerTagId, component, toggle) end
 
+---@deprecated
+N_0x63bb75abedc1f6a0 = SetMpGamerTagVisibility
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEE76FF7E6A0166B0)  
 ---Sets the visibility of all components of the gamer tag to the specified value.
@@ -4287,6 +4757,8 @@ function SetMpGamerTagVisibility(gamerTagId, component, toggle) end
 ---@param toggle boolean
 function SetMpGamerTagVisibilityAll(gamerTagId, toggle) end
 
+---@deprecated
+N_0xee76ff7e6a0166b0 = SetMpGamerTagVisibilityAll
 ---@deprecated
 SetMpGamerTag_ = SetMpGamerTagVisibilityAll
 ---@deprecated
@@ -4302,6 +4774,9 @@ SetMpGamerTagEnabled = SetMpGamerTagVisibilityAll
 ---@param gamerTagId integer
 ---@param wantedlvl integer
 function SetMpGamerTagWantedLevel(gamerTagId, wantedlvl) end
+
+---@deprecated
+N_0xcf228e2aa03099c3 = SetMpGamerTagWantedLevel
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD21B55DF695CD0A)  
@@ -4327,6 +4802,9 @@ function SetMultiplayerHudCash(p0, p1) end
 ---
 ---To change money value use [`STAT_SET_INT`](#\_0xB3271D7AB655B441) with "MP0\_WALLET_BALANCE" to whatever value you need to.
 function SetMultiplayerWalletCash() end
+
+---@deprecated
+N_0xc2d15bef167e27bc = SetMultiplayerWalletCash
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFE43368D2AA4F2FC)  
@@ -4359,6 +4837,9 @@ function SetPauseMenuActive(toggle) end
 ---@param state boolean
 function SetPauseMenuPedLighting(state) end
 
+---@deprecated
+N_0x3ca6050692bc61b0 = SetPauseMenuPedLighting
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xECF128344E9FF9F1)  
 ---Toggles the pause menu ped sleep state for frontend menus.
@@ -4366,6 +4847,9 @@ function SetPauseMenuPedLighting(state) end
 ---[Example GIF](https://vespura.com/hi/i/2019-04-01\_15-51\_8ed38\_1014.gif)
 ---@param state boolean
 function SetPauseMenuPedSleepState(state) end
+
+---@deprecated
+N_0xecf128344e9ff9f1 = SetPauseMenuPedSleepState
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0C4BBF625CA98C4E)  
@@ -4378,6 +4862,8 @@ function SetPauseMenuPedSleepState(state) end
 function SetPedAiBlipForcedOn(ped, toggle) end
 
 ---@deprecated
+N_0x0c4bbf625ca98c4e = SetPedAiBlipForcedOn
+---@deprecated
 IsAiBlipAlwaysShown = SetPedAiBlipForcedOn
 
 ---**`HUD` `client`**  
@@ -4387,6 +4873,8 @@ IsAiBlipAlwaysShown = SetPedAiBlipForcedOn
 ---@param gangId integer
 function SetPedAiBlipGangId(ped, gangId) end
 
+---@deprecated
+N_0xe52b8e7f85d39a08 = SetPedAiBlipGangId
 ---@deprecated
 SetAiBlipType = SetPedAiBlipGangId
 
@@ -4408,6 +4896,8 @@ HideSpecialAbilityLockonOperation = SetPedAiBlipHasCone
 function SetPedAiBlipNoticeRange(ped, range) end
 
 ---@deprecated
+N_0x97c65887d4b37fa9 = SetPedAiBlipNoticeRange
+---@deprecated
 SetAiBlipMaxDistance = SetPedAiBlipNoticeRange
 
 ---**`HUD` `client`**  
@@ -4416,6 +4906,9 @@ SetAiBlipMaxDistance = SetPedAiBlipNoticeRange
 ---@param ped integer
 ---@param spriteId integer
 function SetPedAiBlipSprite(ped, spriteId) end
+
+---@deprecated
+N_0xfcfacd0db9d7a57d = SetPedAiBlipSprite
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD30C50DF888D58B5)  
@@ -4427,6 +4920,8 @@ function SetPedAiBlipSprite(ped, spriteId) end
 ---@param hasCone boolean
 function SetPedHasAiBlip(ped, hasCone) end
 
+---@deprecated
+N_0xd30c50df888d58b5 = SetPedHasAiBlip
 ---@deprecated
 SetPedEnemyAiBlip = SetPedHasAiBlip
 ---@deprecated
@@ -4440,6 +4935,9 @@ SetPedAiBlip = SetPedHasAiBlip
 ---@param color integer
 function SetPedHasAiBlipWithColor(ped, hasCone, color) end
 
+---@deprecated
+N_0xb13dcb4c6faad238 = SetPedHasAiBlipWithColor
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x808519373FD336A3)  
 ---```
@@ -4451,6 +4949,8 @@ function SetPedHasAiBlipWithColor(ped, hasCone, color) end
 function SetPlayerIsInDirectorMode(toggle) end
 
 ---@deprecated
+N_0x808519373fd336a3 = SetPlayerIsInDirectorMode
+---@deprecated
 SetDirectorMode = SetPlayerIsInDirectorMode
 
 ---**`HUD` `client`**  
@@ -4461,11 +4961,17 @@ SetDirectorMode = SetPlayerIsInDirectorMode
 ---@param isActive boolean
 function SetPmWarningscreenActive(isActive) end
 
+---@deprecated
+N_0x41350b4fc28e3941 = SetPmWarningscreenActive
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1EAC5F91BCBC5073)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function SetRaceTrackRender(toggle) end
+
+---@deprecated
+N_0x1eac5f91bcbc5073 = SetRaceTrackRender
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE81B7D2A3DAB2D81)  
@@ -4509,6 +5015,9 @@ RespondingAsTemp = SetRadarZoomPrecise
 ---@param zoom number
 function SetRadarZoomToBlip(blip, zoom) end
 
+---@deprecated
+N_0xf98e4b3e56afc7b1 = SetRadarZoomToBlip
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB7CC0D58405AD41)  
 ---This native does not have an official description.
@@ -4526,16 +5035,8 @@ SetRadarZoomLevelThisFrame = SetRadarZoomToDistance
 ---@param toggle boolean
 function SetRadiusBlipEdge(blip, toggle) end
 
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x16A304E6CB2BFAB9)  
----```
----Sets the color of HUD_COLOUR_SCRIPT_VARIABLE_2
----```
----@param r integer
----@param g integer
----@param b integer
----@param a integer
-function SetScriptVariable_2HudColour(r, g, b, a) end
+---@deprecated
+N_0x25615540d894b814 = SetRadiusBlipEdge
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD68A5FF8A3A89874)  
@@ -4548,6 +5049,23 @@ function SetScriptVariable_2HudColour(r, g, b, a) end
 ---@param a integer
 function SetScriptVariableHudColour(r, g, b, a) end
 
+---@deprecated
+N_0xd68a5ff8a3a89874 = SetScriptVariableHudColour
+
+---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x16A304E6CB2BFAB9)  
+---```
+---Sets the color of HUD_COLOUR_SCRIPT_VARIABLE_2
+---```
+---@param r integer
+---@param g integer
+---@param b integer
+---@param a integer
+function SetScriptVariable_2HudColour(r, g, b, a) end
+
+---@deprecated
+N_0x16a304e6cb2bfab9 = SetScriptVariable_2HudColour
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9E778248D6685FE0)  
 ---```
@@ -4558,6 +5076,9 @@ function SetScriptVariableHudColour(r, g, b, a) end
 ---```
 ---@param name string
 function SetSocialClubTour(name) end
+
+---@deprecated
+N_0x9e778248d6685fe0 = SetSocialClubTour
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC02F4DBFB51D988B)  
@@ -4578,6 +5099,11 @@ function SetTextCentre(align) end
 function SetTextColour(red, green, blue, alpha) end
 
 ---**`HUD` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x1CA3E9EAC9D93E5E)  
+---This native does not have an official description.
+function SetTextDropShadow() end
+
+---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x465C84BC39F1C351)  
 ---distance - shadow distance in pixels, both horizontal and vertical
 ---r, g, b, a - color
@@ -4587,11 +5113,6 @@ function SetTextColour(red, green, blue, alpha) end
 ---@param b integer
 ---@param a integer
 function SetTextDropshadow(distance, r, g, b, a) end
-
----**`HUD` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1CA3E9EAC9D93E5E)  
----This native does not have an official description.
-function SetTextDropShadow() end
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x441603240D202FA6)  
@@ -4628,6 +5149,9 @@ function SetTextFont(fontType) end
 ---@param state boolean
 function SetTextInputBoxEnabled(state) end
 
+---@deprecated
+N_0x1185a8087587322c = SetTextInputBoxEnabled
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E096588B13FFECA)  
 ---```
@@ -4639,6 +5163,9 @@ function SetTextInputBoxEnabled(state) end
 ---```
 ---@param justifyType integer
 function SetTextJustification(justifyType) end
+
+---@deprecated
+N_0x4e096588b13ffeca = SetTextJustification
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA50ABC31E3CDFAFF)  
@@ -4687,8 +5214,8 @@ function SetTextScale(scale, size) end
 ---end - right boundry on screen position (0.0 - 1.0)  
 ---```
 ---@param start number
----@param _end number
-function SetTextWrap(start, _end) end
+---@param end_ number
+function SetTextWrap(start, end_) end
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5E1460624D194A38)  
@@ -4717,6 +5244,9 @@ SetToggleMinimapHeistIsland = SetUseIslandMap
 ----->
 ---@param toggle boolean
 function SetUseWaypointAsDestination(toggle) end
+
+---@deprecated
+N_0x6cdd58146a436083 = SetUseWaypointAsDestination
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7B1776B3B53F8D74)  
@@ -4809,6 +5339,8 @@ function SetWarningMessage(entryLine1, instructionalKey, entryLine2, p3, p4, bac
 function SetWarningMessageOptionItems(index, name, cash, rp, lvl, colour) end
 
 ---@deprecated
+N_0x0c5a80a9e096d529 = SetWarningMessageOptionItems
+---@deprecated
 SetWarningMessageListRow = SetWarningMessageOptionItems
 
 ---**`HUD` `client`**  
@@ -4877,6 +5409,8 @@ SetWarningMessageListRow = SetWarningMessageOptionItems
 function SetWarningMessageWithAlert(labelTitle, labelMsg, p2, p3, labelMsg2, p5, p6, p7, p8, p9, background, errorCode) end
 
 ---@deprecated
+N_0x15803fec3b9a872b = SetWarningMessageWithAlert
+---@deprecated
 DrawFrontendAlert = SetWarningMessageWithAlert
 
 ---**`HUD` `client`**  
@@ -4901,7 +5435,7 @@ DrawFrontendAlert = SetWarningMessageWithAlert
 ---@param p5 any
 ---@param background boolean
 ---@param showBg boolean
----@return any
+---@return integer
 function SetWarningMessageWithHeader(titleMsg, entryLine1, flags, promptMsg, p4, p5, background, showBg) end
 
 ---@deprecated
@@ -4924,7 +5458,7 @@ SetWarningMessage_2 = SetWarningMessageWithHeader
 ---@param p5 any
 ---@param p6 any
 ---@param p9 boolean
----@return any, any
+---@return integer, integer
 function SetWarningMessageWithHeaderAndSubstringFlags(entryHeader, entryLine1, instructionalKey, entryLine2, p4, p5, p6, p9) end
 
 ---@deprecated
@@ -4946,6 +5480,8 @@ SetWarningMessage_3 = SetWarningMessageWithHeaderAndSubstringFlags
 ---@param errorCode integer
 function SetWarningMessageWithHeaderExtended(headerTextLabel, line1TextLabel, buttonsBitField, buttonsBitFieldUpper, line2TextLabel, addNumber, numberToAdd, firstSubstring, secondSubstring, showBackground, errorCode) end
 
+---@deprecated
+N_0x38b55259c2e078ed = SetWarningMessageWithHeaderExtended
 ---@deprecated
 SetWarningMessageWithHeaderUnk = SetWarningMessageWithHeaderExtended
 
@@ -4991,6 +5527,8 @@ function ShowContactInstructionalButton(toggle) end
 function ShowCrewIndicatorOnBlip(blip, toggle) end
 
 ---@deprecated
+N_0xdcfb5d4db8bf367e = ShowCrewIndicatorOnBlip
+---@deprecated
 SetBlipCrew = ShowCrewIndicatorOnBlip
 
 ---**`HUD` `client`**  
@@ -5006,6 +5544,8 @@ SetBlipCrew = ShowCrewIndicatorOnBlip
 ---@param toggle boolean
 function ShowFriendIndicatorOnBlip(blip, toggle) end
 
+---@deprecated
+N_0x23c3eb807312f01a = ShowFriendIndicatorOnBlip
 ---@deprecated
 SetBlipFriend = ShowFriendIndicatorOnBlip
 
@@ -5037,12 +5577,18 @@ function ShowHasCompletedIndicatorOnBlip(blip, toggle) end
 ---@param toggle boolean
 function ShowHeadingIndicatorOnBlip(blip, toggle) end
 
+---@deprecated
+N_0x5fbca48327b914df = ShowHeadingIndicatorOnBlip
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x75A16C3DA34F1245)  
 ---This native does not have an official description.
 ---@param blip integer
 ---@param toggle boolean
 function ShowHeightOnBlip(blip, toggle) end
+
+---@deprecated
+N_0x75a16c3da34f1245 = ShowHeightOnBlip
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0B4DF1FA60C0E664)  
@@ -5094,6 +5640,8 @@ function ShowNumberOnBlip(blip, number) end
 function ShowOutlineIndicatorOnBlip(blip, toggle) end
 
 ---@deprecated
+N_0xb81656bc81fe24d1 = ShowOutlineIndicatorOnBlip
+---@deprecated
 SetBlipFriendly = ShowOutlineIndicatorOnBlip
 
 ---**`HUD` `client`**  
@@ -5119,11 +5667,17 @@ function ShowScriptedHudComponentThisFrame(id) end
 ---This native does not have an official description.
 function ShowSigninUi() end
 
+---@deprecated
+N_0x60e892ba4f5bdca4 = ShowSigninUi
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1A6C18B35BCADE6)  
 ---This native does not have an official description.
 ---@param p0 boolean
 function ShowStartMissionInstructionalButton(p0) end
+
+---@deprecated
+N_0xf1a6c18b35bcade6 = ShowStartMissionInstructionalButton
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74513EA3E505181E)  
@@ -5134,6 +5688,8 @@ function ShowStartMissionInstructionalButton(p0) end
 ---@param toggle boolean
 function ShowTickOnBlip(blip, toggle) end
 
+---@deprecated
+N_0x74513ea3e505181e = ShowTickOnBlip
 ---@deprecated
 SetBlipChecked = ShowTickOnBlip
 
@@ -5151,6 +5707,9 @@ SetBlipChecked = ShowTickOnBlip
 ---@param followPlayer boolean
 function StartGpsCustomRoute(hudColor, displayOnFoot, followPlayer) end
 
+---@deprecated
+N_0xdb34e8d56fc13b08 = StartGpsCustomRoute
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3D3D15AF7BCAAF83)  
 ---Starts a new GPS multi-route, allowing you to create custom GPS paths.
@@ -5167,10 +5726,16 @@ function StartGpsCustomRoute(hudColor, displayOnFoot, followPlayer) end
 ---@param displayOnFoot boolean
 function StartGpsMultiRoute(hudColor, routeFromPlayer, displayOnFoot) end
 
+---@deprecated
+N_0x3d3d15af7bcaaf83 = StartGpsMultiRoute
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBA751764F0821256)  
 ---This native does not have an official description.
 function SuppressFrontendRenderingThisFrame() end
+
+---@deprecated
+N_0xba751764f0821256 = SuppressFrontendRenderingThisFrame
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC9264727EEC0F28)  
@@ -5179,11 +5744,16 @@ function SuppressFrontendRenderingThisFrame() end
 ---To enable the keys again, use [`0x14621BB1DF14E2B2`](#\_0x14621BB1DF14E2B2).
 function TakeControlOfFrontend() end
 
+---@deprecated
+N_0xec9264727eec0f28 = TakeControlOfFrontend
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xADED7F5748ACAFE6)  
 ---Disables tip notifications enabled by [`THEFEED_AUTO_POST_GAMETIPS_ON`](#\_0x56C8B608CFD49854)
 function ThefeedAutoPostGametipsOff() end
 
+---@deprecated
+N_0xaded7f5748acafe6 = ThefeedAutoPostGametipsOff
 ---@deprecated
 ThefeedShowGtaoTooltips = ThefeedAutoPostGametipsOff
 ---@deprecated
@@ -5199,6 +5769,8 @@ ThefeedCommentTeleportPoolOff = ThefeedAutoPostGametipsOff
 function ThefeedAutoPostGametipsOn() end
 
 ---@deprecated
+N_0x56c8b608cfd49854 = ThefeedAutoPostGametipsOn
+---@deprecated
 ThefeedCommentTeleportPoolOn = ThefeedAutoPostGametipsOn
 
 ---**`HUD` `client`**  
@@ -5207,6 +5779,8 @@ ThefeedCommentTeleportPoolOn = ThefeedAutoPostGametipsOn
 function ThefeedClearFrozenPost() end
 
 ---@deprecated
+N_0x80fe4f3ab4e1b62a = ThefeedClearFrozenPost
+---@deprecated
 ThefeedFlushPersistent = ThefeedClearFrozenPost
 
 ---**`HUD` `client`**  
@@ -5214,6 +5788,8 @@ ThefeedFlushPersistent = ThefeedClearFrozenPost
 ---Stops loading screen tips shown by invoking either `0x488043841BBE156F` or `0x15CFA549788D35EF`
 function ThefeedDisableLoadingScreenTips() end
 
+---@deprecated
+N_0x32888337579a5970 = ThefeedDisableLoadingScreenTips
 ---@deprecated
 ThefeedDisable = ThefeedDisableLoadingScreenTips
 
@@ -5229,6 +5805,8 @@ ThefeedDisable = ThefeedDisableLoadingScreenTips
 function ThefeedDisplayLoadingScreenTips() end
 
 ---@deprecated
+N_0x15cfa549788d35ef = ThefeedDisplayLoadingScreenTips
+---@deprecated
 ThefeedEnable = ThefeedDisplayLoadingScreenTips
 
 ---**`HUD` `client`**  
@@ -5236,11 +5814,16 @@ ThefeedEnable = ThefeedDisplayLoadingScreenTips
 ---This native does not have an official description.
 function ThefeedFlushQueue() end
 
+---@deprecated
+N_0xa8fdb297a8d25fba = ThefeedFlushQueue
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x583049884A2EEE3C)  
 ---Enables loading screen tips to be be shown (`_0x15CFA549788D35EF` and `_0x488043841BBE156F`), blocks other kinds of notifications from being displayed (at least from current script). Call `0xADED7F5748ACAFE6` to display those again.
 function ThefeedForceRenderOff() end
 
+---@deprecated
+N_0x583049884a2eee3c = ThefeedForceRenderOff
 ---@deprecated
 ThefeedHideGtaoTooltips = ThefeedForceRenderOff
 
@@ -5249,6 +5832,9 @@ ThefeedHideGtaoTooltips = ThefeedForceRenderOff
 ---This native does not have an official description.
 function ThefeedForceRenderOn() end
 
+---@deprecated
+N_0xa13c11e1b5c06bfc = ThefeedForceRenderOn
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFDEC055AB549E328)  
 ---```
@@ -5256,6 +5842,8 @@ function ThefeedForceRenderOn() end
 ---```
 function ThefeedFreezeNextPost() end
 
+---@deprecated
+N_0xfdec055ab549e328 = ThefeedFreezeNextPost
 ---@deprecated
 ThefeedSetNextPostPersistent = ThefeedFreezeNextPost
 
@@ -5268,6 +5856,8 @@ ThefeedSetNextPostPersistent = ThefeedFreezeNextPost
 function ThefeedGetFirstVisibleDeleteRemaining() end
 
 ---@deprecated
+N_0x82352748437638ca = ThefeedGetFirstVisibleDeleteRemaining
+---@deprecated
 GetCurrentNotification = ThefeedGetFirstVisibleDeleteRemaining
 ---@deprecated
 ThefeedGetCurrentNotification = ThefeedGetFirstVisibleDeleteRemaining
@@ -5278,6 +5868,8 @@ ThefeedGetCurrentNotification = ThefeedGetFirstVisibleDeleteRemaining
 function ThefeedHideThisFrame() end
 
 ---@deprecated
+N_0x25f87b30c382fca7 = ThefeedHideThisFrame
+---@deprecated
 HideHudNotificationsThisFrame = ThefeedHideThisFrame
 
 ---**`HUD` `client`**  
@@ -5286,16 +5878,25 @@ HideHudNotificationsThisFrame = ThefeedHideThisFrame
 ---@return boolean
 function ThefeedIsPaused() end
 
+---@deprecated
+N_0xa9cbfd40b3fa3010 = ThefeedIsPaused
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F1554B0CC2089FA)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function ThefeedOnlyShowTooltips(toggle) end
 
+---@deprecated
+N_0x6f1554b0cc2089fa = ThefeedOnlyShowTooltips
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFDB423997FA30340)  
 ---This native does not have an official description.
 function ThefeedPause() end
+
+---@deprecated
+N_0xfdb423997fa30340 = ThefeedPause
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBE4390CB40B3E627)  
@@ -5314,12 +5915,17 @@ RemoveNotification = ThefeedRemoveItem
 function ThefeedResetAllParameters() end
 
 ---@deprecated
+N_0xfdd85225b2dea55e = ThefeedResetAllParameters
+---@deprecated
 ThefeedClearAnimpostfx = ThefeedResetAllParameters
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE1CD1E48E025E661)  
 ---This native does not have an official description.
 function ThefeedResume() end
+
+---@deprecated
+N_0xe1cd1e48e025e661 = ThefeedResume
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x17430B918701C342)  
@@ -5331,6 +5937,8 @@ function ThefeedResume() end
 function ThefeedSetAnimpostfxColor(red, green, blue, alpha) end
 
 ---@deprecated
+N_0x17430b918701c342 = ThefeedSetAnimpostfxColor
+---@deprecated
 SetNotificationFlashColor = ThefeedSetAnimpostfxColor
 
 ---**`HUD` `client`**  
@@ -5338,6 +5946,9 @@ SetNotificationFlashColor = ThefeedSetAnimpostfxColor
 ---Related to notification color flashing, setting p0 to 0 invalidates a `_SET_NOTIFICATION_FLASH_COLOR` call for the target notification.
 ---@param count integer
 function ThefeedSetAnimpostfxCount(count) end
+
+---@deprecated
+N_0x17ad8c9706bdd88a = ThefeedSetAnimpostfxCount
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4A0C7C9BB10ABB36)  
@@ -5347,6 +5958,9 @@ function ThefeedSetAnimpostfxCount(count) end
 ---@param toggle boolean
 function ThefeedSetAnimpostfxSound(toggle) end
 
+---@deprecated
+N_0x4a0c7c9bb10abb36 = ThefeedSetAnimpostfxSound
+
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBAE4F9B97CD43B30)  
 ---```
@@ -5354,6 +5968,9 @@ function ThefeedSetAnimpostfxSound(toggle) end
 ---```
 ---@param toggle boolean
 function ThefeedSetFlushAnimpostfx(toggle) end
+
+---@deprecated
+N_0xbae4f9b97cd43b30 = ThefeedSetFlushAnimpostfx
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x92F0DA1E27DB96DC)  
@@ -5372,6 +5989,8 @@ function ThefeedSetFlushAnimpostfx(toggle) end
 function ThefeedSetNextPostBackgroundColor(hudColorIndex) end
 
 ---@deprecated
+N_0x92f0da1e27db96dc = ThefeedSetNextPostBackgroundColor
+---@deprecated
 SetNotificationBackgroundColor = ThefeedSetNextPostBackgroundColor
 ---@deprecated
 ThefeedNextPostBackgroundColor = ThefeedSetNextPostBackgroundColor
@@ -5383,6 +6002,8 @@ ThefeedNextPostBackgroundColor = ThefeedSetNextPostBackgroundColor
 function ThefeedSetScriptedMenuHeight(pos) end
 
 ---@deprecated
+N_0x55598d21339cb998 = ThefeedSetScriptedMenuHeight
+---@deprecated
 ClearNotificationsPos = ThefeedSetScriptedMenuHeight
 
 ---**`HUD` `client`**  
@@ -5391,6 +6012,8 @@ ClearNotificationsPos = ThefeedSetScriptedMenuHeight
 function ThefeedSpsExtendWidescreenOff() end
 
 ---@deprecated
+N_0xb695e2cd0a2da9ee = ThefeedSpsExtendWidescreenOff
+---@deprecated
 ThefeedDisableBaselineOffset = ThefeedSpsExtendWidescreenOff
 
 ---**`HUD` `client`**  
@@ -5398,6 +6021,8 @@ ThefeedDisableBaselineOffset = ThefeedSpsExtendWidescreenOff
 ---This native does not have an official description.
 function ThefeedSpsExtendWidescreenOn() end
 
+---@deprecated
+N_0xd4438c0564490e63 = ThefeedSpsExtendWidescreenOn
 ---@deprecated
 ThefeedEnableBaselineOffset = ThefeedSpsExtendWidescreenOn
 
@@ -5414,6 +6039,8 @@ ThefeedEnableBaselineOffset = ThefeedSpsExtendWidescreenOn
 ---@param txnString2 string
 function ThefeedUpdateItemTexture(txdString1, txnString1, txdString2, txnString2) end
 
+---@deprecated
+N_0x317eba71d7543f52 = ThefeedUpdateItemTexture
 ---@deprecated
 ThefeedAddTxdRef = ThefeedUpdateItemTexture
 
@@ -5432,6 +6059,9 @@ function ToggleStealthRadar(toggle) end
 ---@param radius number
 ---@param p4 integer
 function TriggerSonarBlip(posX, posY, posZ, radius, p4) end
+
+---@deprecated
+N_0x72dd432f3cdfc0ee = TriggerSonarBlip
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8183455E16C42E3A)  
@@ -5452,3 +6082,5 @@ function UnlockMinimapPosition() end
 ---@param p0 boolean
 function UseFakeMpCash(p0) end
 
+---@deprecated
+N_0x170f541e1cadd1de = UseFakeMpCash

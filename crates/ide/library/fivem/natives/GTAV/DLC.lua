@@ -6,6 +6,9 @@
 ---@return boolean
 function GetExtraContentPackHasBeenInstalled() end
 
+---@deprecated
+N_0x8d30f648014a92b5 = GetExtraContentPackHasBeenInstalled
+
 ---**`DLC` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x10D0A8F259E93EC9)  
 ---When loading in, returns true until [`SHUTDOWN_LOADING_SCREEN`](#\_0x078EBE9809CCD637) was called. Note that this is referring to the game's loading screen, not the NUI loadingscreen and is therefore not impacted by [loadscreen_manual_shutdown](https://docs.fivem.net/docs/scripting-reference/resource-manifest/#loadscreen_manual_shutdown).
@@ -105,5 +108,6 @@ LoadMpDlcMaps = OnEnterMp
 function OnEnterSp() end
 
 ---@deprecated
+N_0xd7c10c4a637992c9 = OnEnterSp
+---@deprecated
 LoadSpDlcMaps = OnEnterSp
-

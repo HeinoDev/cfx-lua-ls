@@ -3,14 +3,16 @@
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0395CB47B022E62C)  
 ---This native does not have an official description.
----@return boolean, any
-function N_0x0395cb47b022e62c() end
+---@param p0? integer
+---@return boolean, integer
+function N_0x0395cb47b022e62c(p0) end
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x170910093218C8B9)  
 ---This native does not have an official description.
----@return boolean, any
-function N_0x170910093218c8b9() end
+---@param p0? integer
+---@return boolean, integer
+function N_0x170910093218c8b9(p0) end
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x357B152EF96C30B6)  
@@ -61,8 +63,9 @@ function N_0x85f6c9aba1de2bcf() end
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC13C38E47EA5DF31)  
 ---This native does not have an official description.
----@return boolean, any
-function N_0xc13c38e47ea5df31() end
+---@param p0? integer
+---@return boolean, integer
+function N_0xc13c38e47ea5df31(p0) end
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC830417D630A50F9)  
@@ -87,9 +90,11 @@ function N_0xe3e5a7c64ca2c6ed() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF30980718C8ED876)  
 ---This native does not have an official description.
 ---@param quantity integer
----@return boolean, any
+---@return boolean, integer
 function NetGameserverBasketAddItem(quantity) end
 
+---@deprecated
+N_0xf30980718c8ed876 = NetGameserverBasketAddItem
 ---@deprecated
 NetworkShopBasketAddItem = NetGameserverBasketAddItem
 
@@ -97,9 +102,12 @@ NetworkShopBasketAddItem = NetGameserverBasketAddItem
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE1A0450ED46A7812)  
 ---This native does not have an official description.
 ---@param p0 any
----@return boolean, any
-function NetGameserverBasketApplyServerData(p0) end
+---@param p1? integer
+---@return boolean, integer
+function NetGameserverBasketApplyServerData(p0, p1) end
 
+---@deprecated
+N_0xe1a0450ed46a7812 = NetGameserverBasketApplyServerData
 ---@deprecated
 NetworkShopBasketApplyServerData = NetGameserverBasketApplyServerData
 
@@ -118,6 +126,10 @@ function NetGameserverBasketDelete() end
 function NetGameserverBasketEnd() end
 
 ---@deprecated
+N_0xa65568121df2ea26 = NetGameserverBasketEnd
+---@deprecated
+N_0xe547e9114277098f = NetGameserverBasketEnd
+---@deprecated
 NetworkShopBasketEnd = NetGameserverBasketEnd
 
 ---**`NETSHOPPING` `client`**  
@@ -126,6 +138,8 @@ NetworkShopBasketEnd = NetGameserverBasketEnd
 ---@return boolean
 function NetGameserverBasketIsFull() end
 
+---@deprecated
+N_0x27f76cc6c55ad30e = NetGameserverBasketIsFull
 ---@deprecated
 NetworkShopBasketIsFull = NetGameserverBasketIsFull
 
@@ -153,6 +167,8 @@ NetworkShopBasketStart = NetGameserverBasketStart
 function NetGameserverBeginService(categoryHash, itemHash, actionTypeHash, value, flags) end
 
 ---@deprecated
+N_0x3c5fd37b5499582e = NetGameserverBeginService
+---@deprecated
 NetworkShopBeginService = NetGameserverBeginService
 
 ---**`NETSHOPPING` `client`**  
@@ -161,6 +177,9 @@ NetworkShopBeginService = NetGameserverBeginService
 ---@return boolean
 function NetGameserverCatalogIsReady() end
 
+---@deprecated
+N_0x3c4487461e9b0dcb = NetGameserverCatalogIsReady
+
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD4D7EAF8A30F637)  
 ---This native does not have an official description.
@@ -168,6 +187,8 @@ function NetGameserverCatalogIsReady() end
 ---@return boolean
 function NetGameserverCatalogItemExists(name) end
 
+---@deprecated
+N_0xbd4d7eaf8a30f637 = NetGameserverCatalogItemExists
 ---@deprecated
 NetworkShopIsItemUnlocked = NetGameserverCatalogItemExists
 ---@deprecated
@@ -181,6 +202,8 @@ NetworkShopDoesItemExist = NetGameserverCatalogItemExists
 function NetGameserverCatalogItemExistsHash(hash) end
 
 ---@deprecated
+N_0x247f0f73a182ea0b = NetGameserverCatalogItemExistsHash
+---@deprecated
 NetworkShopIsItemUnlockedHash = NetGameserverCatalogItemExistsHash
 ---@deprecated
 NetworkShopDoesItemExistHash = NetGameserverCatalogItemExistsHash
@@ -193,6 +216,8 @@ NetworkShopDoesItemExistHash = NetGameserverCatalogItemExistsHash
 function NetGameserverCheckoutStart(transactionId) end
 
 ---@deprecated
+N_0x39be7cea8d9cc8e6 = NetGameserverCheckoutStart
+---@deprecated
 NetworkShopCheckoutStart = NetGameserverCheckoutStart
 
 ---**`NETSHOPPING` `client`**  
@@ -204,11 +229,17 @@ NetworkShopCheckoutStart = NetGameserverCheckoutStart
 ---@return boolean
 function NetGameserverDeleteCharacterSlot(slot, transfer, reason) end
 
+---@deprecated
+N_0x51f1a8e48c3d2f6d = NetGameserverDeleteCharacterSlot
+
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A6D923DFFC9BD89)  
 ---This native does not have an official description.
 ---@return integer
 function NetGameserverDeleteCharacterSlotGetStatus() end
+
+---@deprecated
+N_0x0a6d923dffc9bd89 = NetGameserverDeleteCharacterSlotGetStatus
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x112CEF1615A1139F)  
@@ -216,6 +247,8 @@ function NetGameserverDeleteCharacterSlotGetStatus() end
 ---@return boolean
 function NetGameserverDeleteSetTelemetryNonceSeed() end
 
+---@deprecated
+N_0x112cef1615a1139f = NetGameserverDeleteSetTelemetryNonceSeed
 ---@deprecated
 NetworkShopDeleteSetTelemetryNonceSeed = NetGameserverDeleteSetTelemetryNonceSeed
 
@@ -226,6 +259,8 @@ NetworkShopDeleteSetTelemetryNonceSeed = NetGameserverDeleteSetTelemetryNonceSee
 ---@return boolean
 function NetGameserverEndService(transactionId) end
 
+---@deprecated
+N_0xe2a99a9b524befff = NetGameserverEndService
 ---@deprecated
 NetworkShopEndService = NetGameserverEndService
 ---@deprecated
@@ -241,11 +276,18 @@ NetworkShopTerminateService = NetGameserverEndService
 ---@return boolean
 function NetGameserverGetBalance(inventory, playerbalance) end
 
+---@deprecated
+N_0x35a1b3e1d1315cfa = NetGameserverGetBalance
+
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCF38DAFBB49EDE5E)  
 ---This native does not have an official description.
+---@param state? integer
 ---@return boolean, integer
-function NetGameserverGetCatalogState() end
+function NetGameserverGetCatalogState(state) end
+
+---@deprecated
+N_0xcf38dafbb49ede5e = NetGameserverGetCatalogState
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC27009422FCCA88D)  
@@ -267,11 +309,17 @@ NetworkShopGetPrice = NetGameserverGetPrice
 ---@return boolean, integer, boolean
 function NetGameserverGetTransactionManagerData() end
 
+---@deprecated
+N_0x897433d292b44130 = NetGameserverGetTransactionManagerData
+
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B949A1E6AEC8F6A)  
 ---This native does not have an official description.
 ---@return boolean
 function NetGameserverIsCatalogValid() end
+
+---@deprecated
+N_0x2b949a1e6aec8f6a = NetGameserverIsCatalogValid
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x810E8431C0614BF9)  
@@ -279,6 +327,8 @@ function NetGameserverIsCatalogValid() end
 ---@return boolean
 function NetGameserverIsSessionRefreshPending() end
 
+---@deprecated
+N_0x810e8431c0614bf9 = NetGameserverIsSessionRefreshPending
 ---@deprecated
 NetworkShopGetTransactionsDisabled = NetGameserverIsSessionRefreshPending
 
@@ -290,6 +340,8 @@ NetworkShopGetTransactionsDisabled = NetGameserverIsSessionRefreshPending
 function NetGameserverIsSessionValid(charSlot) end
 
 ---@deprecated
+N_0xb24f0944da203d9e = NetGameserverIsSessionValid
+---@deprecated
 NetworkShopGetTransactionsEnabledForCharacter = NetGameserverIsSessionValid
 
 ---**`NETSHOPPING` `client`**  
@@ -299,6 +351,8 @@ NetworkShopGetTransactionsEnabledForCharacter = NetGameserverIsSessionValid
 ---@return boolean
 function NetGameserverSessionApplyReceivedData(charSlot) end
 
+---@deprecated
+N_0x2f41d51ba3bcd1f1 = NetGameserverSessionApplyReceivedData
 ---@deprecated
 NetworkShopSessionApplyReceivedData = NetGameserverSessionApplyReceivedData
 
@@ -310,6 +364,8 @@ NetworkShopSessionApplyReceivedData = NetGameserverSessionApplyReceivedData
 function NetGameserverSetTelemetryNonceSeed(p0) end
 
 ---@deprecated
+N_0x9507d4271988e1ae = NetGameserverSetTelemetryNonceSeed
+---@deprecated
 NetworkShopSetTelemetryNonceSeed = NetGameserverSetTelemetryNonceSeed
 
 ---**`NETSHOPPING` `client`**  
@@ -319,6 +375,8 @@ NetworkShopSetTelemetryNonceSeed = NetGameserverSetTelemetryNonceSeed
 ---@return boolean
 function NetGameserverStartSession(charSlot) end
 
+---@deprecated
+N_0xa135ac892a58fc07 = NetGameserverStartSession
 ---@deprecated
 NetworkShopStartSession = NetGameserverStartSession
 
@@ -331,6 +389,8 @@ NetworkShopStartSession = NetGameserverStartSession
 function NetGameserverTransferBankToWallet(charSlot, amount) end
 
 ---@deprecated
+N_0xd47a2c1ba117471d = NetGameserverTransferBankToWallet
+---@deprecated
 NetworkTransferBankToWallet = NetGameserverTransferBankToWallet
 
 ---**`NETSHOPPING` `client`**  
@@ -341,6 +401,9 @@ NetworkTransferBankToWallet = NetGameserverTransferBankToWallet
 ---@return integer
 function NetGameserverTransferCashGetStatus() end
 
+---@deprecated
+N_0x23789e777d14ce44 = NetGameserverTransferCashGetStatus
+
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x350AA5EBC03D3BD2)  
 ---```
@@ -348,6 +411,9 @@ function NetGameserverTransferCashGetStatus() end
 ---```
 ---@return integer
 function NetGameserverTransferCashGetStatus_2() end
+
+---@deprecated
+N_0x350aa5ebc03d3bd2 = NetGameserverTransferCashGetStatus_2
 
 ---**`NETSHOPPING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x498C1E05CE5F7877)  
@@ -357,6 +423,8 @@ function NetGameserverTransferCashGetStatus_2() end
 ---@return boolean
 function NetGameserverTransferCashSetTelemetryNonceSeed() end
 
+---@deprecated
+N_0x498c1e05ce5f7877 = NetGameserverTransferCashSetTelemetryNonceSeed
 ---@deprecated
 NetworkShopCashTransferSetTelemetryNonceSeed = NetGameserverTransferCashSetTelemetryNonceSeed
 
@@ -369,6 +437,8 @@ NetworkShopCashTransferSetTelemetryNonceSeed = NetGameserverTransferCashSetTelem
 function NetGameserverTransferWalletToBank(charSlot, amount) end
 
 ---@deprecated
+N_0xc2f7fe5309181c7d = NetGameserverTransferWalletToBank
+---@deprecated
 NetworkTransferWalletToBank = NetGameserverTransferWalletToBank
 
 ---**`NETSHOPPING` `client`**  
@@ -378,4 +448,3 @@ NetworkTransferWalletToBank = NetGameserverTransferWalletToBank
 ---```
 ---@return boolean
 function NetGameserverUseServerTransactions() end
-

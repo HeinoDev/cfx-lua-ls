@@ -42,6 +42,9 @@ function AddCamSplineNode(camera, x, y, z, xRot, yRot, zRot, length, p8, transit
 ---@param p3 integer
 function AddCamSplineNodeUsingCamera(cam, cam2, length, p3) end
 
+---@deprecated
+N_0x0fb82563989cf4fb = AddCamSplineNodeUsingCamera
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A9F2A468B328E74)  
 ---This native does not have an official description.
@@ -51,6 +54,9 @@ function AddCamSplineNodeUsingCamera(cam, cam2, length, p3) end
 ---@param p3 integer
 function AddCamSplineNodeUsingCameraFrame(cam, cam2, p2, p3) end
 
+---@deprecated
+N_0x0a9f2a468b328e74 = AddCamSplineNodeUsingCameraFrame
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x609278246A29CA34)  
 ---This native does not have an official description.
@@ -58,6 +64,27 @@ function AddCamSplineNodeUsingCameraFrame(cam, cam2, p2, p3) end
 ---@param p1 integer
 ---@param p2 integer
 function AddCamSplineNodeUsingGameplayFrame(cam, p1, p2) end
+
+---@deprecated
+N_0x609278246a29ca34 = AddCamSplineNodeUsingGameplayFrame
+
+---**`CAM` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xDF2E1F7742402E81)  
+---```
+---Seems to animate the gameplay camera zoom.  
+---Eg. _ANIMATE_GAMEPLAY_CAM_ZOOM(1f, 1000f);  
+---will animate the camera zooming in from 1000 meters away.  
+---Game scripts use it like this:  
+---// Setting this to 1 prevents V key from changing zoom  
+---PLAYER::SET_PLAYER_FORCED_ZOOM(PLAYER::PLAYER_ID(), 1);  
+---// These restrict how far you can move cam up/down left/right  
+---CAM::_CLAMP_GAMEPLAY_CAM_YAW(-20f, 50f);  
+---CAM::_CLAMP_GAMEPLAY_CAM_PITCH(-60f, 0f);  
+---CAM::_ANIMATE_GAMEPLAY_CAM_ZOOM(1f, 1f);  
+---```
+---@param p0 number
+---@param distance number
+function AnimateGameplayCamZoom(p0, distance) end
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA2746EEAE3E577CD)  
@@ -83,23 +110,8 @@ function AnimatedShakeCam(cam, p1, p2, p3, amplitude) end
 ---@param p3 number
 function AnimatedShakeScriptGlobal(p0, p1, p2, p3) end
 
----**`CAM` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDF2E1F7742402E81)  
----```
----Seems to animate the gameplay camera zoom.  
----Eg. _ANIMATE_GAMEPLAY_CAM_ZOOM(1f, 1000f);  
----will animate the camera zooming in from 1000 meters away.  
----Game scripts use it like this:  
----// Setting this to 1 prevents V key from changing zoom  
----PLAYER::SET_PLAYER_FORCED_ZOOM(PLAYER::PLAYER_ID(), 1);  
----// These restrict how far you can move cam up/down left/right  
----CAM::_CLAMP_GAMEPLAY_CAM_YAW(-20f, 50f);  
----CAM::_CLAMP_GAMEPLAY_CAM_PITCH(-60f, 0f);  
----CAM::_ANIMATE_GAMEPLAY_CAM_ZOOM(1f, 1f);  
----```
----@param p0 number
----@param distance number
-function AnimateGameplayCamZoom(p0, distance) end
+---@deprecated
+N_0xc2eae3fb8cdbed31 = AnimatedShakeScriptGlobal
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFEDB7D269E8C60E3)  
@@ -142,6 +154,9 @@ function AttachCamToPedBone(cam, ped, boneIndex, xOffset, yOffset, zOffset, isRe
 ---@param offZ number
 ---@param fixedDirection boolean
 function AttachCamToVehicleBone(cam, vehicle, boneIndex, relativeRotation, rotX, rotY, rotZ, offX, offY, offZ, fixedDirection) end
+
+---@deprecated
+N_0x8db3f12a02caef72 = AttachCamToVehicleBone
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA516C198B7DCA1E1)  
@@ -188,6 +203,24 @@ function ClampGameplayCamYaw(minimum, maximum) end
 function CreateCam(camName, active) end
 
 ---**`CAM` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xB51194800B257161)  
+---Create a camera with the specified cam name/type, You can use `SET_CAM_` natives to manipulate the camera.
+---
+---Take a look at [CREATE_CAM](#\_0xC3981DCE61D9E13F) if you would like to see the available camera names.
+---@param camName string
+---@param posX number
+---@param posY number
+---@param posZ number
+---@param rotX number
+---@param rotY number
+---@param rotZ number
+---@param fov number
+---@param active boolean
+---@param rotationOrder integer
+---@return integer
+function CreateCamWithParams(camName, posX, posY, posZ, rotX, rotY, rotZ, fov, active, rotationOrder) end
+
+---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5E3CF89C6BCCA67D)  
 ---Creates a camera with the specified camera hash, You can use `SET_CAM_` natives to manipulate the camera.
 ---Make sure to call [RENDER_SCRIPT_CAMS](#\_0x07E5B515DB0636FC) once the camera is created, or this won't have any visible effect.
@@ -226,24 +259,6 @@ function CreateCamera(camHash, active) end
 function CreateCameraWithParams(camHash, posX, posY, posZ, rotX, rotY, rotZ, fov, active, rotationOrder) end
 
 ---**`CAM` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xB51194800B257161)  
----Create a camera with the specified cam name/type, You can use `SET_CAM_` natives to manipulate the camera.
----
----Take a look at [CREATE_CAM](#\_0xC3981DCE61D9E13F) if you would like to see the available camera names.
----@param camName string
----@param posX number
----@param posY number
----@param posZ number
----@param rotX number
----@param rotY number
----@param rotZ number
----@param fov number
----@param active boolean
----@param rotationOrder integer
----@return integer
-function CreateCamWithParams(camName, posX, posY, posZ, rotX, rotY, rotZ, fov, active, rotationOrder) end
-
----**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x741B0129D4560F31)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -259,6 +274,9 @@ function CreateCinematicShot(p0, p1, p2, entity) end
 ---```
 ---@param p0 number
 function CustomMenuCoordinates(p0) end
+
+---@deprecated
+N_0x487a82c650eb7799 = CustomMenuCoordinates
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8E5FB15663F79120)  
@@ -288,17 +306,26 @@ function DetachCam(cam) end
 ---This native does not have an official description.
 function DisableAimCamThisUpdate() end
 
+---@deprecated
+N_0x1a31fe0049e542f6 = DisableAimCamThisUpdate
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2AED6301F67007D5)  
 ---This native does not have an official description.
 ---@param entity integer
 function DisableCamCollisionForEntity(entity) end
 
+---@deprecated
+N_0x2aed6301f67007d5 = DisableCamCollisionForEntity
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x49482F9FCD825AAA)  
 ---This native does not have an official description.
 ---@param entity integer
 function DisableCamCollisionForObject(entity) end
+
+---@deprecated
+N_0x49482f9fcd825aaa = DisableCamCollisionForObject
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xADFF1B2A555F5FBA)  
@@ -315,13 +342,6 @@ function DisableOnFootFirstPersonViewThisUpdate() end
 
 ---@deprecated
 DisableFirstPersonCamThisFrame = DisableOnFootFirstPersonViewThisUpdate
-
----**`CAM` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA7A932170592B50E)  
----Looks up a camera handle in the current camera pool and returns `true` if the handle is found, otherwise it returns `false`.
----@param cam integer
----@return boolean
-function DoesCamExist(cam) end
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4E8E24955024033)  
@@ -342,6 +362,13 @@ function DoScreenFadeIn(duration) end
 function DoScreenFadeOut(duration) end
 
 ---**`CAM` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xA7A932170592B50E)  
+---Looks up a camera handle in the current camera pool and returns `true` if the handle is found, otherwise it returns `false`.
+---@param cam integer
+---@return boolean
+function DoesCamExist(cam) end
+
+---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA7F0AD7E9BA676F)  
 ---```
 ---Shows the crosshair even if it wouldn't show normally. Only works for one frame, so make sure to call it repeatedly.  
@@ -353,6 +380,9 @@ function EnableCrosshairThisFrame() end
 ---Forces the camera to be in cinematic mode while the player is in a car. This has to be called every frame, e.g. in a `Wait(0)` loop.
 ---@param enable boolean
 function ForceCinematicRenderingThisUpdate(enable) end
+
+---@deprecated
+N_0xa41bcd7213805aac = ForceCinematicRenderingThisUpdate
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x19CAFA3C87F7C2FF)  
@@ -372,6 +402,9 @@ function ForceCinematicRenderingThisUpdate(enable) end
 ---```
 ---@return integer
 function GetCamActiveViewModeContext() end
+
+---@deprecated
+N_0x19cafa3c87f7c2ff = GetCamActiveViewModeContext
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA10B2DB49E92A6B0)  
@@ -474,6 +507,9 @@ function GetCamSplinePhase(cam) end
 ---@return integer
 function GetCamViewModeForContext(context) end
 
+---@deprecated
+N_0xee778f8c7e1142e2 = GetCamViewModeForContext
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77C3CEC46BE286F6)  
 ---```
@@ -481,6 +517,9 @@ function GetCamViewModeForContext(context) end
 ---```
 ---@return integer
 function GetDebugCamera() end
+
+---@deprecated
+N_0x77c3cec46be286f6 = GetDebugCamera
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA200EB1EE790F448)  
@@ -498,6 +537,8 @@ GetGameplayCamCoords = GetFinalRenderedCamCoord
 function GetFinalRenderedCamFarClip() end
 
 ---@deprecated
+N_0xdfc8cbc606fdb0fc = GetFinalRenderedCamFarClip
+---@deprecated
 GetGameplayCamFarClip = GetFinalRenderedCamFarClip
 
 ---**`CAM` `client`**  
@@ -507,6 +548,8 @@ GetGameplayCamFarClip = GetFinalRenderedCamFarClip
 function GetFinalRenderedCamFarDof() end
 
 ---@deprecated
+N_0x9780f32bcaf72431 = GetFinalRenderedCamFarDof
+---@deprecated
 GetGameplayCamFarDof = GetFinalRenderedCamFarDof
 
 ---**`CAM` `client`**  
@@ -515,12 +558,17 @@ GetGameplayCamFarDof = GetFinalRenderedCamFarDof
 ---@return number
 function GetFinalRenderedCamFov() end
 
+---@deprecated
+N_0x80ec114669daeff4 = GetFinalRenderedCamFov
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x162F9D995753DC19)  
 ---This native does not have an official description.
 ---@return number
 function GetFinalRenderedCamMotionBlurStrength() end
 
+---@deprecated
+N_0x162f9d995753dc19 = GetFinalRenderedCamMotionBlurStrength
 ---@deprecated
 GetGameplayCamFarClip_2 = GetFinalRenderedCamMotionBlurStrength
 
@@ -531,6 +579,8 @@ GetGameplayCamFarClip_2 = GetFinalRenderedCamMotionBlurStrength
 function GetFinalRenderedCamNearClip() end
 
 ---@deprecated
+N_0xd0082607100d7193 = GetFinalRenderedCamNearClip
+---@deprecated
 GetGameplayCamNearClip = GetFinalRenderedCamNearClip
 
 ---**`CAM` `client`**  
@@ -539,6 +589,8 @@ GetGameplayCamNearClip = GetFinalRenderedCamNearClip
 ---@return number
 function GetFinalRenderedCamNearDof() end
 
+---@deprecated
+N_0xa03502fc581f7d9b = GetFinalRenderedCamNearDof
 ---@deprecated
 GetGameplayCamNearDof = GetFinalRenderedCamNearDof
 
@@ -559,6 +611,9 @@ GetGameplayCamRot_2 = GetFinalRenderedCamRot
 ---@return number
 function GetFinalRenderedInWhenFriendlyFov(player) end
 
+---@deprecated
+N_0x5f35f6732c3fbba0 = GetFinalRenderedInWhenFriendlyFov
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26903D9CD1175F2C)  
 ---This native does not have an official description.
@@ -566,6 +621,9 @@ function GetFinalRenderedInWhenFriendlyFov(player) end
 ---@param rotationOrder integer
 ---@return vector3
 function GetFinalRenderedInWhenFriendlyRot(player, rotationOrder) end
+
+---@deprecated
+N_0x26903d9cd1175f2c = GetFinalRenderedInWhenFriendlyRot
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7EC52CC40597D170)  
@@ -590,6 +648,9 @@ GetGameplayCamZoom = GetFirstPersonAimCamZoomFactor
 ---@param p8 integer
 ---@return integer
 function GetFocusPedOnScreen(p0, p1, p2, p3, p4, p5, p6, p7, p8) end
+
+---@deprecated
+N_0x89215ec747df244a = GetFocusPedOnScreen
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8D4D46230B2C353A)  
@@ -682,6 +743,9 @@ function GetRenderingCam() end
 ---@param isRelative boolean
 function HardAttachCamToEntity(cam, entity, xRot, yRot, zRot, xOffset, yOffset, zOffset, isRelative) end
 
+---@deprecated
+N_0x202a5ed9ce01d6e7 = HardAttachCamToEntity
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x149916F50C34A40D)  
 ---Attaches a camera to a specific bone of a Ped, including full matrix transformations for both rotation and position offsets.
@@ -703,12 +767,17 @@ function HardAttachCamToEntity(cam, entity, xRot, yRot, zRot, xOffset, yOffset, 
 function HardAttachCamToPedBone(cam, ped, boneIndex, xRot, yRot, zRot, xOffset, yOffset, zOffset, isRelative) end
 
 ---@deprecated
+N_0x149916f50c34a40d = HardAttachCamToPedBone
+---@deprecated
 AttachCamToPedBone_2 = HardAttachCamToPedBone
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7B8A361C1813FBEF)  
 ---This native does not have an official description.
 function IgnoreMenuPreferenceForBonnetCameraThisUpdate() end
+
+---@deprecated
+N_0x7b8a361c1813fbef = IgnoreMenuPreferenceForBonnetCameraThisUpdate
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDDA77EE33C005AAF)  
@@ -737,10 +806,16 @@ function InterpolateCamWithParams(camera, camPosX, camPosY, camPosZ, camRotX, ca
 ---Resets the idle camera timer. Calling that in a loop once every few seconds is enough to disable the idle cinematic camera.
 function InvalidateIdleCam() end
 
+---@deprecated
+N_0xf4f2c0d4ee209e20 = InvalidateIdleCam
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9E4CFFF989258472)  
 ---Resets the vehicle idle camera timer. Calling this in a loop will disable the idle camera.
 function InvalidateVehicleIdleCam() end
+
+---@deprecated
+N_0x9e4cfff989258472 = InvalidateVehicleIdleCam
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x68EDDA28A5976D07)  
@@ -756,17 +831,26 @@ function IsAimCamActive() end
 ---@return boolean
 function IsAimCamThirdPersonActive() end
 
+---@deprecated
+N_0x74bd83ea840f6bc9 = IsAimCamThirdPersonActive
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEAF0FA793D05C592)  
 ---This native does not have an official description.
 ---@return boolean
 function IsAllowedIndependentCameraModes() end
 
+---@deprecated
+N_0xeaf0fa793d05c592 = IsAllowedIndependentCameraModes
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD7360051C885628B)  
 ---This native does not have an official description.
 ---@return boolean
 function IsBonnetCinematicCamRendering() end
+
+---@deprecated
+N_0xd7360051c885628b = IsBonnetCinematicCamRendering
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFB2B516207D3534)  
@@ -823,6 +907,8 @@ function IsCamSplinePaused(p0) end
 function IsCinematicCamInputActive() end
 
 ---@deprecated
+N_0xf5f1e89a970b7796 = IsCinematicCamInputActive
+---@deprecated
 IsCinematicCamActive = IsCinematicCamInputActive
 
 ---**`CAM` `client`**  
@@ -842,6 +928,9 @@ function IsCinematicCamShaking() end
 ---This native does not have an official description.
 ---@return boolean
 function IsCinematicIdleCamRendering() end
+
+---@deprecated
+N_0xca9d2aa3e326d720 = IsCinematicIdleCamRendering
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCC9F3371A7C28BC9)  
@@ -904,6 +993,9 @@ function IsGameplayHintActive() end
 ---@return boolean
 function IsInVehicleCamDisabled() end
 
+---@deprecated
+N_0x4f32c0d5a90a9b40 = IsInVehicleCamDisabled
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5A859503B0C08678)  
 ---This native does not have an official description.
@@ -937,6 +1029,9 @@ function IsScreenFadingOut() end
 ---```
 ---@return boolean
 function IsScriptGlobalShaking() end
+
+---@deprecated
+N_0xc912af078af19212 = IsScriptGlobalShaking
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE33D59DA70B58FDF)  
@@ -1351,6 +1446,9 @@ function RenderScriptCams(render, ease, easeTime, easeCoordsAnim, p4) end
 ---@return number
 function ReplayFreeCamGetMaxRange() end
 
+---@deprecated
+N_0x8bfceb5ea1b161b6 = ReplayFreeCamGetMaxRange
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x026FB97D0A425F84)  
 ---```
@@ -1395,6 +1493,9 @@ function SetCamAnimCurrentPhase(cam, phase) end
 ---@param toggle boolean
 function SetCamControlsMiniMapHeading(cam, toggle) end
 
+---@deprecated
+N_0x661b5c8654add825 = SetCamControlsMiniMapHeading
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4D41783FB745E42E)  
 ---```
@@ -1424,6 +1525,9 @@ function SetCamDebugName(camera, name) end
 ---@param p1 number
 function SetCamDofFnumberOfLens(camera, p1) end
 
+---@deprecated
+N_0x7dd234d6f3914c5b = SetCamDofFnumberOfLens
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x47B595D60664CFFA)  
 ---```
@@ -1432,6 +1536,9 @@ function SetCamDofFnumberOfLens(camera, p1) end
 ---@param camera integer
 ---@param multiplier number
 function SetCamDofFocalLengthMultiplier(camera, multiplier) end
+
+---@deprecated
+N_0x47b595d60664cffa = SetCamDofFocalLengthMultiplier
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC669EEA5D031B7DE)  
@@ -1442,6 +1549,9 @@ function SetCamDofFocalLengthMultiplier(camera, multiplier) end
 ---@param p1 number
 function SetCamDofFocusDistanceBias(camera, p1) end
 
+---@deprecated
+N_0xc669eea5d031b7de = SetCamDofFocusDistanceBias
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC3654A441402562D)  
 ---```
@@ -1451,6 +1561,9 @@ function SetCamDofFocusDistanceBias(camera, p1) end
 ---@param p1 number
 function SetCamDofMaxNearInFocusDistance(camera, p1) end
 
+---@deprecated
+N_0xc3654a441402562d = SetCamDofMaxNearInFocusDistance
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2C654B4943BDDF7C)  
 ---```
@@ -1459,6 +1572,9 @@ function SetCamDofMaxNearInFocusDistance(camera, p1) end
 ---@param camera integer
 ---@param p1 number
 function SetCamDofMaxNearInFocusDistanceBlendLevel(camera, p1) end
+
+---@deprecated
+N_0x2c654b4943bddf7c = SetCamDofMaxNearInFocusDistanceBlendLevel
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3CF48F6F96E749DC)  
@@ -1605,6 +1721,9 @@ function SetCamSplineDuration(cam, timeDuration) end
 ---@param p3 number
 function SetCamSplineNodeEase(cam, p1, p2, p3) end
 
+---@deprecated
+N_0x83b8201ed82a9a2d = SetCamSplineNodeEase
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7BF1A54AE67AC070)  
 ---This native does not have an official description.
@@ -1613,6 +1732,9 @@ function SetCamSplineNodeEase(cam, p1, p2, p3) end
 ---@param flags integer
 function SetCamSplineNodeExtraFlags(cam, p1, flags) end
 
+---@deprecated
+N_0x7bf1a54ae67ac070 = SetCamSplineNodeExtraFlags
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA6385DEB180F319F)  
 ---This native does not have an official description.
@@ -1620,6 +1742,9 @@ function SetCamSplineNodeExtraFlags(cam, p1, flags) end
 ---@param p1 integer
 ---@param scale number
 function SetCamSplineNodeVelocityScale(cam, p1, scale) end
+
+---@deprecated
+N_0xa6385deb180f319f = SetCamSplineNodeVelocityScale
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x242B5874F0A4E052)  
@@ -1674,6 +1799,9 @@ function SetCamSplinePhase(cam, p1) end
 ---@param smoothingStyle integer
 function SetCamSplineSmoothingStyle(cam, smoothingStyle) end
 
+---@deprecated
+N_0xd1b0f412f109ea5d = SetCamSplineSmoothingStyle
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x16A96863A17552BB)  
 ---Enables or disables the usage of a shallow DOF. Needs to be set to true to use [`SET_CAM_NEAR_DOF`](#\_0x3FA4BF0A7AB7DE2C), [`SET_CAM_FAR_DOF`](#\_0xEDD91296CD01AEE0), etc. Doesn't need to be called every tick.
@@ -1691,6 +1819,9 @@ function SetCamUseShallowDofMode(cam, toggle) end
 ---@param context integer
 ---@param viewMode integer
 function SetCamViewModeForContext(context, viewMode) end
+
+---@deprecated
+N_0x2a2173e46daecd12 = SetCamViewModeForContext
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x51669F7D1FB53D9F)  
@@ -1717,12 +1848,17 @@ function SetCinematicModeActive(toggle) end
 ---This native does not have an official description.
 function SetCinematicNewsChannelActiveThisUpdate() end
 
+---@deprecated
+N_0xdc9da9e8789f5246 = SetCinematicNewsChannelActiveThisUpdate
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0AF7B437918103B3)  
 ---This native does not have an official description.
 ---@param distance number
 function SetFirstPersonAimCamNearClipThisUpdate(distance) end
 
+---@deprecated
+N_0x0af7b437918103b3 = SetFirstPersonAimCamNearClipThisUpdate
 ---@deprecated
 SetFirstPersonCamNearClip = SetFirstPersonAimCamNearClipThisUpdate
 
@@ -1732,12 +1868,18 @@ SetFirstPersonCamNearClip = SetFirstPersonAimCamNearClipThisUpdate
 ---@param zoomFactor number
 function SetFirstPersonAimCamZoomFactor(zoomFactor) end
 
+---@deprecated
+N_0x70894bd0915c5bca = SetFirstPersonAimCamZoomFactor
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBCFC632DB7673BF0)  
 ---This native does not have an official description.
 ---@param minAngle number
 ---@param maxAngle number
 function SetFirstPersonCamPitchRange(minAngle, maxAngle) end
+
+---@deprecated
+N_0xbcfc632db7673bf0 = SetFirstPersonCamPitchRange
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC91C6C55199308CA)  
@@ -1748,6 +1890,9 @@ function SetFirstPersonCamPitchRange(minAngle, maxAngle) end
 ---@param z number
 function SetFlyCamCoordAndConstrain(cam, x, y, z) end
 
+---@deprecated
+N_0xc91c6c55199308ca = SetFlyCamCoordAndConstrain
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x503F5920162365B2)  
 ---This native does not have an official description.
@@ -1757,6 +1902,9 @@ function SetFlyCamCoordAndConstrain(cam, x, y, z) end
 ---@param p3 number
 function SetFlyCamHorizontalResponse(cam, p1, p2, p3) end
 
+---@deprecated
+N_0x503f5920162365b2 = SetFlyCamHorizontalResponse
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF9D02130ECDD1D77)  
 ---This native does not have an official description.
@@ -1764,6 +1912,8 @@ function SetFlyCamHorizontalResponse(cam, p1, p2, p3) end
 ---@param height number
 function SetFlyCamMaxHeight(cam, height) end
 
+---@deprecated
+N_0xf9d02130ecdd1d77 = SetFlyCamMaxHeight
 ---@deprecated
 SetCameraRange = SetFlyCamMaxHeight
 
@@ -1775,6 +1925,9 @@ SetCameraRange = SetFlyCamMaxHeight
 ---@param p2 number
 ---@param p3 number
 function SetFlyCamVerticalSpeedMultiplier(cam, p1, p2, p3) end
+
+---@deprecated
+N_0xe827b9382cfb41ba = SetFlyCamVerticalSpeedMultiplier
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44A113DD6FFC48D1)  
@@ -1828,6 +1981,9 @@ function SetFollowPedCamViewMode(viewMode) end
 ---@param seatIndex integer
 function SetFollowTurretSeatCam(seatIndex) end
 
+---@deprecated
+N_0x5c90cab09951a12f = SetFollowTurretSeatCam
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAC253D7842768F48)  
 ---See [`GET_FOLLOW_PED_CAM_VIEW_MODE`](#\_0x8D4D46230B2C353A) for the follow mode enum.
@@ -1846,6 +2002,9 @@ function SetFollowVehicleCamZoomLevel(zoomLevel) end
 ---@param ped integer
 function SetGameplayCamFollowPedThisUpdate(ped) end
 
+---@deprecated
+N_0x8bbacbf51da047a8 = SetGameplayCamFollowPedThisUpdate
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x425A920FDB9A0DDA)  
 ---```
@@ -1857,6 +2016,9 @@ function SetGameplayCamFollowPedThisUpdate(ped) end
 ---```
 ---@param camName string
 function SetGameplayCamHash(camName) end
+
+---@deprecated
+N_0x425a920fdb9a0dda = SetGameplayCamHash
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x759E13EBC1C15C5A)  
@@ -1900,6 +2062,9 @@ function SetGameplayCamRelativePitch(angle, scalingFactor) end
 ---@param yaw number
 function SetGameplayCamRelativeRotation(roll, pitch, yaw) end
 
+---@deprecated
+N_0x48608c3464f58ab4 = SetGameplayCamRelativeRotation
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA87E00932DB4D85D)  
 ---```
@@ -1919,11 +2084,17 @@ function SetGameplayCamShakeAmplitude(amplitude) end
 ---@param vehicleName string
 function SetGameplayCamVehicleCamera(vehicleName) end
 
+---@deprecated
+N_0x21e253a7f8da5dfb = SetGameplayCamVehicleCamera
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x11FA5D3479C7DD47)  
 ---This native does not have an official description.
 ---@param vehicleModel integer | string
 function SetGameplayCamVehicleCameraName(vehicleModel) end
+
+---@deprecated
+N_0x11fa5d3479c7dd47 = SetGameplayCamVehicleCameraName
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD51ADCD2D8BC0FB3)  
@@ -1961,6 +2132,8 @@ function SetGameplayHintAnimCloseup(toggle) end
 
 ---@deprecated
 GetIsMultiplayerBrief = SetGameplayHintAnimCloseup
+---@deprecated
+N_0xe3433eadaaf7ee40 = SetGameplayHintAnimCloseup
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5D7B620DAE436138)  
@@ -1968,11 +2141,17 @@ GetIsMultiplayerBrief = SetGameplayHintAnimCloseup
 ---@param xOffset number
 function SetGameplayHintAnimOffsetx(xOffset) end
 
+---@deprecated
+N_0x5d7b620dae436138 = SetGameplayHintAnimOffsetx
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC92717EF615B6704)  
 ---This native does not have an official description.
 ---@param yOffset number
 function SetGameplayHintAnimOffsety(yOffset) end
+
+---@deprecated
+N_0xc92717ef615b6704 = SetGameplayHintAnimOffsety
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD1F8363DFAD03848)  
@@ -1980,6 +2159,8 @@ function SetGameplayHintAnimOffsety(yOffset) end
 ---@param value number
 function SetGameplayHintBaseOrbitPitchOffset(value) end
 
+---@deprecated
+N_0xd1f8363dfad03848 = SetGameplayHintBaseOrbitPitchOffset
 ---@deprecated
 SetGameplayHintAngle = SetGameplayHintBaseOrbitPitchOffset
 
@@ -1989,6 +2170,8 @@ SetGameplayHintAngle = SetGameplayHintBaseOrbitPitchOffset
 ---@param value number
 function SetGameplayHintFollowDistanceScalar(value) end
 
+---@deprecated
+N_0xf8bdbf3d573049a1 = SetGameplayHintFollowDistanceScalar
 ---@deprecated
 SetGameplayHintAnimOffsetz = SetGameplayHintFollowDistanceScalar
 
@@ -2044,6 +2227,9 @@ function SetGameplayVehicleHint(vehicle, offsetX, offsetY, offsetZ, p4, time, ea
 ---@param p1 integer
 function SetInVehicleCamStateThisUpdate(p0, p1) end
 
+---@deprecated
+N_0xe9ea16d6e54cdca4 = SetInVehicleCamStateThisUpdate
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x79C0E43EB9B944E2)  
 ---Override the camera work of the third-person camera to table game for current frame only.
@@ -2062,12 +2248,17 @@ function SetInVehicleCamStateThisUpdate(p0, p1) end
 ---@return boolean
 function SetTableGamesCameraThisUpdate(hash) end
 
+---@deprecated
+N_0x79c0e43eb9b944e2 = SetTableGamesCameraThisUpdate
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42156508606DE65E)  
 ---This native does not have an official description.
 ---@param distance number
 function SetThirdPersonAimCamNearClipThisUpdate(distance) end
 
+---@deprecated
+N_0x42156508606de65e = SetThirdPersonAimCamNearClipThisUpdate
 ---@deprecated
 SetThirdPersonAimCamNearClip = SetThirdPersonAimCamNearClipThisUpdate
 
@@ -2221,6 +2412,9 @@ function ShakeGameplayCam(shakeName, intensity) end
 ---@param p1 number
 function ShakeScriptGlobal(p0, p1) end
 
+---@deprecated
+N_0xf4c8cf9e353afeca = ShakeScriptGlobal
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF33AB75780BA57DE)  
 ---This native does not have an official description.
@@ -2326,6 +2520,8 @@ function StopGameplayHint(bStopImmediately) end
 function StopRenderingScriptCamsUsingCatchUp(bShouldApplyAcrossAllThreads, distanceToBlend, blendType) end
 
 ---@deprecated
+N_0xc819f3cbb62bf692 = StopRenderingScriptCamsUsingCatchUp
+---@deprecated
 RenderFirstPersonCam = StopRenderingScriptCamsUsingCatchUp
 
 ---**`CAM` `client`**  
@@ -2338,6 +2534,9 @@ RenderFirstPersonCam = StopRenderingScriptCamsUsingCatchUp
 ---@param bStopImmediately boolean
 function StopScriptGlobalShaking(bStopImmediately) end
 
+---@deprecated
+N_0x1c9d7949fa533490 = StopScriptGlobalShaking
+
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x271401846BD26E92)  
 ---Sets the ambient ped & vehicle population spawning origin to be based around the active scripted camera for this frame
@@ -2345,6 +2544,9 @@ function StopScriptGlobalShaking(bStopImmediately) end
 ---@param vehicles boolean
 ---@param peds boolean
 function UseScriptCamForAmbientPopulationOriginThisFrame(vehicles, peds) end
+
+---@deprecated
+N_0x271401846bd26e92 = UseScriptCamForAmbientPopulationOriginThisFrame
 
 ---**`CAM` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6493CF69859B116A)  
@@ -2356,5 +2558,6 @@ function UseScriptCamForAmbientPopulationOriginThisFrame(vehicles, peds) end
 function UseVehicleCamStuntSettingsThisUpdate() end
 
 ---@deprecated
+N_0x6493cf69859b116a = UseVehicleCamStuntSettingsThisUpdate
+---@deprecated
 UseStuntCameraThisFrame = UseVehicleCamStuntSettingsThisUpdate
-

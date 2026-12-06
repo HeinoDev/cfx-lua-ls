@@ -18,6 +18,13 @@ pub enum FileSide {
     Unknown,
 }
 
+/// Which builds of GTA V a resource runs on: `gta5` (Legacy), `gta5enhanced`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct GtaBuilds {
+    pub legacy: bool,
+    pub enhanced: bool,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Manifest {
     pub client: Vec<String>,
@@ -167,8 +174,25 @@ impl Manifest {
     /// The game whose natives apply: RDR3 only when the manifest lists it and not GTA V.
     pub fn game(&self) -> Game {
         let rdr = self.games.iter().any(|g| g == "rdr3");
-        let gta = self.games.iter().any(|g| g == "gta5" || g == "common");
+        let gta = self.games.iter().any(|g| g == "gta5" || g == "gta5enhanced" || g == "common");
         if rdr && !gta { Game::Rdr3 } else { Game::Gta5 }
+    }
+
+    /// The manifest names GTA V and RedM (`common`, or both): the natives of
+    /// either may be called, behind a check of the game.
+    pub fn both_games(&self) -> bool {
+        let has = |g: &str| self.games.iter().any(|x| x == g);
+        has("common") || ((has("gta5") || has("gta5enhanced")) && has("rdr3"))
+    }
+
+    /// The builds of GTA V the resource loads on: a server starts a resource only
+    /// when its `game` list names the server's game or `common` (citizenfx/fivem
+    /// `ServerResources.cpp`), and FiveM for GTA V Enhanced is `gta5enhanced`.
+    /// None without a GTA V entry.
+    pub fn gta_builds(&self) -> Option<GtaBuilds> {
+        let has = |g: &str| self.games.iter().any(|x| x == g);
+        let builds = GtaBuilds { legacy: has("gta5") || has("common"), enhanced: has("gta5enhanced") || has("common") };
+        (builds.legacy || builds.enhanced).then_some(builds)
     }
 
     /// The side a file loads on, by its path relative to the resource folder
@@ -320,6 +344,13 @@ mod tests {
         let m = manifest("client_script 'a.lua' 'b.lua'\ngames { 'rdr3' }\n");
         assert_eq!(m.client, ["a.lua", "b.lua"]);
         assert_eq!(m.game(), Game::Rdr3);
+        assert_eq!(m.gta_builds(), None);
+        let builds = |text: &str| manifest(text).gta_builds().map(|b| (b.legacy, b.enhanced));
+        assert_eq!(builds("game 'gta5'\n"), Some((true, false)));
+        assert_eq!(builds("games { 'gta5', 'gta5enhanced' }\n"), Some((true, true)));
+        assert_eq!(builds("game 'common'\n"), Some((true, true)));
+        assert_eq!(builds("games { 'rdr3', 'gta5enhanced' }\n"), Some((false, true)));
+        assert_eq!(manifest("games { 'rdr3', 'gta5enhanced' }\n").game(), Game::Gta5);
         let m = manifest("local files = { 'a.lua' }\nclient_scripts(files)\n");
         assert!(m.dynamic);
         assert_eq!(m.side("a.lua"), FileSide::Unknown);

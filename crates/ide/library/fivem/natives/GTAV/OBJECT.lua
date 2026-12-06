@@ -28,6 +28,9 @@ function AddDoorToSystem(doorHash, modelHash, x, y, z, p5, scriptDoor, isLocal) 
 ---@return boolean
 function AreEntitiesEntirelyInsideGarage(garageHash, p1, p2, p3, p4) end
 
+---@deprecated
+N_0x85b6c850546fdde2 = AreEntitiesEntirelyInsideGarage
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8DC39368BDD57755)  
 ---This native does not have an official description.
@@ -43,12 +46,18 @@ function AttachPortablePickupToPed(pickupObject, ped) end
 ---@param p2 boolean
 function BreakObjectFragmentChild(p0, p1, p2) end
 
+---@deprecated
+N_0xe7e4c198b0185900 = BreakObjectFragmentChild
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDA05194260CDCDF9)  
 ---This native does not have an official description.
 ---@param garageHash integer | string
 ---@param isNetwork boolean
 function ClearGarageArea(garageHash, isNetwork) end
+
+---@deprecated
+N_0xda05194260cdcdf9 = ClearGarageArea
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x190428512B240692)  
@@ -59,6 +68,9 @@ function ClearGarageArea(garageHash, isNetwork) end
 ---@param objects boolean
 ---@param isNetwork boolean
 function ClearObjectsInsideGarage(garageHash, vehicles, peds, objects, isNetwork) end
+
+---@deprecated
+N_0x190428512b240692 = ClearObjectsInsideGarage
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x673966A0C0FD7171)  
@@ -116,6 +128,9 @@ function CreateMoneyPickups(x, y, z, value, amount, model) end
 ---@return any
 function CreateNonNetworkedAmbientPickup(pickupHash, posX, posY, posZ, flags, value, modelHash, p7, p8) end
 
+---@deprecated
+N_0x9c93764223e29c50 = CreateNonNetworkedAmbientPickup
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x125494B98A21AAF7)  
 ---This native does not have an official description.
@@ -128,6 +143,8 @@ function CreateNonNetworkedAmbientPickup(pickupHash, posX, posY, posZ, flags, va
 ---@return integer
 function CreateNonNetworkedPortablePickup(pickupHash, x, y, z, placeOnGround, modelHash) end
 
+---@deprecated
+N_0x125494b98a21aaf7 = CreateNonNetworkedPortablePickup
 ---@deprecated
 CreatePortablePickup_2 = CreateNonNetworkedPortablePickup
 
@@ -217,7 +234,8 @@ function CreatePortablePickup(pickupHash, x, y, z, placeOnGround, modelHash) end
 ---```
 ---NativeDB Introduced: v323
 ---```
----@param object integer
+---@param object? integer
+---@return integer
 function DeleteObject(object) end
 
 ---**`OBJECT` `client`**  
@@ -278,6 +296,8 @@ IsPickupWithinRadius = DoesPickupOfTypeExistInArea
 function DoesRayfireMapObjectExist(object) end
 
 ---@deprecated
+N_0x52af537a0c5b8aad = DoesRayfireMapObjectExist
+---@deprecated
 DoesDesObjectExist = DoesRayfireMapObjectExist
 
 ---**`OBJECT` `client`**  
@@ -306,8 +326,12 @@ function DoorControl(modelHash, x, y, z, locked, xRotMult, yRotMult, zRotMult) e
 ---@param y number
 ---@param z number
 ---@param modelHash integer | string
+---@param doorOutPointer? integer | string
 ---@return boolean, integer
-function DoorSystemFindExistingDoor(x, y, z, modelHash) end
+function DoorSystemFindExistingDoor(x, y, z, modelHash, doorOutPointer) end
+
+---@deprecated
+N_0x589f80b325cc82c5 = DoorSystemFindExistingDoor
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE851471AEFC3374F)  
@@ -325,12 +349,18 @@ function DoorSystemGetAutomaticDistance(doorHash) end
 ---@return integer
 function DoorSystemGetDoorPendingState(doorHash) end
 
+---@deprecated
+N_0x4bc2854478f3a749 = DoorSystemGetDoorPendingState
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x160AA1B32F6139B8)  
 ---This native does not have an official description.
 ---@param doorHash integer | string
 ---@return integer
 function DoorSystemGetDoorState(doorHash) end
+
+---@deprecated
+N_0x160aa1b32f6139b8 = DoorSystemGetDoorState
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDF97CDD4FC08FD34)  
@@ -339,12 +369,18 @@ function DoorSystemGetDoorState(doorHash) end
 ---@return boolean
 function DoorSystemGetIsPhysicsLoaded(doorHash) end
 
+---@deprecated
+N_0xdf97cdd4fc08fd34 = DoorSystemGetIsPhysicsLoaded
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x65499865FCA6E5EC)  
 ---This native does not have an official description.
 ---@param doorHash integer | string
 ---@return number
 function DoorSystemGetOpenRatio(doorHash) end
+
+---@deprecated
+N_0x65499865fca6e5ec = DoorSystemGetOpenRatio
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9BA001CB45CBF627)  
@@ -355,6 +391,9 @@ function DoorSystemGetOpenRatio(doorHash) end
 ---@param forceUpdate boolean
 function DoorSystemSetAutomaticDistance(doorHash, distance, requestDoor, forceUpdate) end
 
+---@deprecated
+N_0x9ba001cb45cbf627 = DoorSystemSetAutomaticDistance
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x03C27E13B42A0E82)  
 ---Includes networking check: ownership vs. or the door itself **isn't** networked.
@@ -363,6 +402,9 @@ function DoorSystemSetAutomaticDistance(doorHash, distance, requestDoor, forceUp
 ---@param requestDoor boolean
 ---@param forceUpdate boolean
 function DoorSystemSetAutomaticRate(doorHash, rate, requestDoor, forceUpdate) end
+
+---@deprecated
+N_0x03c27e13b42a0e82 = DoorSystemSetAutomaticRate
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6BAB9442830C7F53)  
@@ -384,6 +426,8 @@ function DoorSystemSetAutomaticRate(doorHash, rate, requestDoor, forceUpdate) en
 function DoorSystemSetDoorState(doorHash, state, requestDoor, forceUpdate) end
 
 ---@deprecated
+N_0x6bab9442830c7f53 = DoorSystemSetDoorState
+---@deprecated
 SetDoorAccelerationLimit = DoorSystemSetDoorState
 
 ---**`OBJECT` `client`**  
@@ -392,6 +436,9 @@ SetDoorAccelerationLimit = DoorSystemSetDoorState
 ---@param doorHash integer | string
 ---@param toggle boolean
 function DoorSystemSetHoldOpen(doorHash, toggle) end
+
+---@deprecated
+N_0xd9b71952f78a2640 = DoorSystemSetHoldOpen
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB6E6FBA95C7324AC)  
@@ -406,6 +453,8 @@ function DoorSystemSetHoldOpen(doorHash, toggle) end
 function DoorSystemSetOpenRatio(doorHash, ajar, requestDoor, forceUpdate) end
 
 ---@deprecated
+N_0xb6e6fba95c7324ac = DoorSystemSetOpenRatio
+---@deprecated
 SetDoorAjarAngle = DoorSystemSetOpenRatio
 
 ---**`OBJECT` `client`**  
@@ -417,12 +466,18 @@ SetDoorAjarAngle = DoorSystemSetOpenRatio
 ---@param forceUpdate boolean
 function DoorSystemSetSpringRemoved(doorHash, removed, requestDoor, forceUpdate) end
 
+---@deprecated
+N_0xc485e07e4f0b7958 = DoorSystemSetSpringRemoved
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF2E1A7133DD356A6)  
 ---This native does not have an official description.
 ---@param garageHash integer | string
 ---@param toggle boolean
 function EnableSavingInGarage(garageHash, toggle) end
+
+---@deprecated
+N_0xf2e1a7133dd356a6 = EnableSavingInGarage
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF9C1681347C8BD15)  
@@ -437,11 +492,17 @@ function EnableSavingInGarage(garageHash, toggle) end
 ---@param object integer
 function FixObjectFragment(object) end
 
+---@deprecated
+N_0xf9c1681347c8bd15 = FixObjectFragment
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x758A5C1B3B1E1990)  
 ---This native does not have an official description.
 ---@param p0 any
 function ForcePickupRegenerate(p0) end
+
+---@deprecated
+N_0x758a5c1b3b1e1990 = ForcePickupRegenerate
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE143FA2249364369)  
@@ -472,6 +533,9 @@ function GetClosestObjectOfType(x, y, z, radius, modelHash, isMission, p6, p7) e
 ---@return any, vector3, vector3
 function GetCoordsAndRotationOfClosestObjectOfType(x, y, z, radius, modelHash, rotationOrder) end
 
+---@deprecated
+N_0x163f8b586bc95f2a = GetCoordsAndRotationOfClosestObjectOfType
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x43C677F1E1158005)  
 ---```
@@ -481,6 +545,9 @@ function GetCoordsAndRotationOfClosestObjectOfType(x, y, z, radius, modelHash, r
 ---@param p1 any
 ---@return boolean
 function GetIsArenaPropPhysicsDisabled(entity, p1) end
+
+---@deprecated
+N_0x43c677f1e1158005 = GetIsArenaPropPhysicsDisabled
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB6FBFD079B8D0596)  
@@ -497,6 +564,9 @@ function GetObjectFragmentDamageHealth(p0, p1) end
 ---@return integer
 function GetObjectTextureVariation(object) end
 
+---@deprecated
+N_0xe84eb93729c5f36a = GetObjectTextureVariation
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x163E252DE035A133)  
 ---Calculates the world coordinates after applying the specified offsets to the given position, relative to a certain heading.
@@ -511,6 +581,8 @@ function GetObjectTextureVariation(object) end
 ---@return vector3
 function GetOffsetFromCoordAndHeadingInWorldCoords(xPos, yPos, zPos, heading, xOffset, yOffset, zOffset) end
 
+---@deprecated
+N_0x163e252de035a133 = GetOffsetFromCoordAndHeadingInWorldCoords
 ---@deprecated
 GetObjectOffsetFromCoords = GetOffsetFromCoordAndHeadingInWorldCoords
 
@@ -527,6 +599,9 @@ function GetPickupCoords(pickup) end
 ---@return number
 function GetPickupGenerationRangeMultiplier() end
 
+---@deprecated
+N_0xb3eca65c7317f174 = GetPickupGenerationRangeMultiplier
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5EAAD83F8CFB4575)  
 ---```
@@ -535,6 +610,9 @@ function GetPickupGenerationRangeMultiplier() end
 ---@param pickupHash integer | string
 ---@return integer
 function GetPickupHash(pickupHash) end
+
+---@deprecated
+N_0x5eaad83f8cfb4575 = GetPickupHash
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD6429A016084F1A5)  
@@ -545,12 +623,18 @@ function GetPickupHash(pickupHash) end
 ---@return integer
 function GetPickupHashFromWeapon(weapon) end
 
+---@deprecated
+N_0xd6429a016084f1a5 = GetPickupHashFromWeapon
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5099BC55630B25AE)  
 ---This native does not have an official description.
 ---@param pickup integer
 ---@return integer
 function GetPickupObject(pickup) end
+
+---@deprecated
+N_0x5099bc55630b25ae = GetPickupObject
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB48FCED898292E52)  
@@ -567,6 +651,8 @@ function GetPickupObject(pickup) end
 function GetRayfireMapObject(x, y, z, radius, name) end
 
 ---@deprecated
+N_0xb48fced898292e52 = GetRayfireMapObject
+---@deprecated
 GetDesObject = GetRayfireMapObject
 
 ---**`OBJECT` `client`**  
@@ -579,6 +665,8 @@ GetDesObject = GetRayfireMapObject
 ---@return number
 function GetRayfireMapObjectAnimPhase(object) end
 
+---@deprecated
+N_0x260ee4fdbdf4db01 = GetRayfireMapObjectAnimPhase
 ---@deprecated
 GetDesObjectAnimProgress = GetRayfireMapObjectAnimPhase
 
@@ -619,6 +707,8 @@ function GetStateOfClosestDoorOfType(type, x, y, z) end
 function GetStateOfRayfireMapObject(object) end
 
 ---@deprecated
+N_0x899ba936634a322e = GetStateOfRayfireMapObject
+---@deprecated
 GetDesObjectState = GetStateOfRayfireMapObject
 
 ---**`OBJECT` `client`**  
@@ -628,6 +718,8 @@ GetDesObjectState = GetStateOfRayfireMapObject
 ---@return integer
 function GetWeaponTypeFromPickupType(pickupHash) end
 
+---@deprecated
+N_0x08f96ca6c551ad51 = GetWeaponTypeFromPickupType
 ---@deprecated
 GetWeaponHashFromPickup = GetWeaponTypeFromPickupType
 
@@ -655,6 +747,9 @@ function HasClosestObjectOfTypeBeenBroken(p0, p1, p2, p3, modelHash, p5) end
 ---@return boolean
 function HasClosestObjectOfTypeBeenCompletelyDestroyed(x, y, z, radius, modelHash, p5) end
 
+---@deprecated
+N_0x46494a2475701343 = HasClosestObjectOfTypeBeenCompletelyDestroyed
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8ABFB70C49CC43E2)  
 ---```
@@ -679,6 +774,8 @@ function HasPickupBeenCollected(pickup) end
 function HidePortablePickupWhenDetached(pickup, toggle) end
 
 ---@deprecated
+N_0x867458251d47ccb2 = HidePortablePickupWhenDetached
+---@deprecated
 HidePickup = HidePortablePickupWhenDetached
 
 ---**`OBJECT` `client`**  
@@ -691,6 +788,9 @@ HidePickup = HidePortablePickupWhenDetached
 ---@param p4 any
 ---@return boolean
 function IsAnyEntityEntirelyInsideGarage(garageHash, p1, p2, p3, p4) end
+
+---@deprecated
+N_0x673ed815d6e323b7 = IsAnyEntityEntirelyInsideGarage
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x397DC58FF00298D1)  
@@ -723,6 +823,8 @@ function IsDoorClosed(doorHash) end
 function IsDoorRegisteredWithSystem(doorHash) end
 
 ---@deprecated
+N_0xc153c43ea202c8c1 = IsDoorRegisteredWithSystem
+---@deprecated
 DoesDoorExist = IsDoorRegisteredWithSystem
 
 ---**`OBJECT` `client`**  
@@ -741,6 +843,9 @@ function IsGarageEmpty(garageHash, p1, p2) end
 ---@return boolean
 function IsObjectAPickup(object) end
 
+---@deprecated
+N_0xfc481c641ebbd27d = IsObjectAPickup
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0378C08504160D0D)  
 ---```
@@ -749,6 +854,9 @@ function IsObjectAPickup(object) end
 ---@param object integer
 ---@return boolean
 function IsObjectAPortablePickup(object) end
+
+---@deprecated
+N_0x0378c08504160d0d = IsObjectAPortablePickup
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x372EF6699146A1E4)  
@@ -759,6 +867,9 @@ function IsObjectAPortablePickup(object) end
 ---@param p3 integer
 ---@return boolean
 function IsObjectEntirelyInsideGarage(garageHash, entity, p2, p3) end
+
+---@deprecated
+N_0x372ef6699146a1e4 = IsObjectEntirelyInsideGarage
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8C90FE4B381BA60A)  
@@ -780,6 +891,9 @@ function IsObjectNearPoint(objectHash, x, y, z, range) end
 ---@return boolean
 function IsObjectPartiallyInsideGarage(garageHash, entity, p2) end
 
+---@deprecated
+N_0xf0eed5a6bc7b237a = IsObjectPartiallyInsideGarage
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8B32ACE6326A7546)  
 ---This native does not have an official description.
@@ -794,6 +908,9 @@ function IsObjectVisible(object) end
 ---@return boolean
 function IsPickupWeaponObjectValid(object) end
 
+---@deprecated
+N_0x11d1e53a726891fe = IsPickupWeaponObjectValid
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x024A60DEB0EA69F0)  
 ---This native does not have an official description.
@@ -804,6 +921,9 @@ function IsPickupWeaponObjectValid(object) end
 ---@return boolean
 function IsPlayerEntirelyInsideGarage(garageHash, player, p2, p3) end
 
+---@deprecated
+N_0x024a60deb0ea69f0 = IsPlayerEntirelyInsideGarage
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1761DC5D8471CBAA)  
 ---This native does not have an official description.
@@ -812,6 +932,9 @@ function IsPlayerEntirelyInsideGarage(garageHash, player, p2, p3) end
 ---@param p2 integer
 ---@return boolean
 function IsPlayerPartiallyInsideGarage(garageHash, player, p2) end
+
+---@deprecated
+N_0x1761dc5d8471cbaa = IsPlayerPartiallyInsideGarage
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A70BAE8883E4C81)  
@@ -1076,6 +1199,9 @@ function N_0x858ec9fd25de04aa(p0, p1) end
 ---@param p0 any
 function N_0x8881c98a31117998(p0) end
 
+---@deprecated
+N_0xa90e7227a9303fa9 = N_0x8881c98a31117998
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8CAAB2BD3EA58BD4)  
 ---This native does not have an official description.
@@ -1274,6 +1400,8 @@ function N_0xfdc07c58e8aab715(pickupHash) end
 function PlaceObjectOnGroundOrObjectProperly(object) end
 
 ---@deprecated
+N_0xd76eeef746057fd6 = PlaceObjectOnGroundOrObjectProperly
+---@deprecated
 PlaceObjectOnGroundProperly_2 = PlaceObjectOnGroundOrObjectProperly
 
 ---**`OBJECT` `client`**  
@@ -1290,6 +1418,9 @@ function PlaceObjectOnGroundProperly(object) end
 ---@param p1 boolean
 ---@param p2 boolean
 function PreventCollectionOfPortablePickup(object, p1, p2) end
+
+---@deprecated
+N_0x92aefb5f6e294023 = PreventCollectionOfPortablePickup
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x27F9D613092159CF)  
@@ -1310,6 +1441,9 @@ function RemoveDoorFromSystem(doorHash) end
 ---This native does not have an official description.
 ---@param object integer
 function RemoveObjectHighDetailModel(object) end
+
+---@deprecated
+N_0x4a39db43e47cf3aa = RemoveObjectHighDetailModel
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3288D8ACAECD2AB2)  
@@ -1336,6 +1470,8 @@ function RemovePickup(pickup) end
 function RenderFakePickupGlow(x, y, z, colorIndex) end
 
 ---@deprecated
+N_0x3430676b11cdf21d = RenderFakePickupGlow
+---@deprecated
 HighlightPlacementCoords = RenderFakePickupGlow
 
 ---**`OBJECT` `client`**  
@@ -1354,6 +1490,9 @@ function SetActivateObjectPhysicsAsSoonAsItIsUnfrozen(object, toggle) end
 ---@param toggle boolean
 function SetCreateWeaponObjectLightSource(object, toggle) end
 
+---@deprecated
+N_0xbce595371a5fbaaf = SetCreateWeaponObjectLightSource
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x911024442F4898F0)  
 ---```
@@ -1368,6 +1507,9 @@ function SetCreateWeaponObjectLightSource(object, toggle) end
 ---@param p2 integer
 function SetEnableArenaPropPhysics(entity, toggle, p2) end
 
+---@deprecated
+N_0x911024442f4898f0 = SetEnableArenaPropPhysics
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB20834A7DD3D8896)  
 ---```
@@ -1378,6 +1520,9 @@ function SetEnableArenaPropPhysics(entity, toggle, p2) end
 ---@param p2 integer
 ---@param ped integer
 function SetEnableArenaPropPhysicsOnPed(entity, toggle, p2, ped) end
+
+---@deprecated
+N_0xb20834a7dd3d8896 = SetEnableArenaPropPhysicsOnPed
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF538081986E49E9D)  
@@ -1394,6 +1539,9 @@ function SetForceObjectThisFrame(x, y, z, p3) end
 ---@param p0 boolean
 function SetLocalPlayerCanCollectPortablePickups(p0) end
 
+---@deprecated
+N_0x78857fc65cadb909 = SetLocalPlayerCanCollectPortablePickups
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x88EAEC617CD26926)  
 ---```
@@ -1404,12 +1552,18 @@ function SetLocalPlayerCanCollectPortablePickups(p0) end
 ---@param toggle boolean
 function SetLocalPlayerCanUsePickupsWithThisModel(modelHash, toggle) end
 
+---@deprecated
+N_0x88eaec617cd26926 = SetLocalPlayerCanUsePickupsWithThisModel
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0BF3B3BD47D79C08)  
 ---This native does not have an official description.
 ---@param modelHash integer | string
 ---@param p1 integer
 function SetMaxNumPortablePickupsCarriedByPlayer(modelHash, p1) end
+
+---@deprecated
+N_0x0bf3b3bd47d79c08 = SetMaxNumPortablePickupsCarriedByPlayer
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4D89D607CB3DD1D2)  
@@ -1421,6 +1575,8 @@ function SetMaxNumPortablePickupsCarriedByPlayer(modelHash, p1) end
 function SetObjectAllowLowLodBuoyancy(object, toggle) end
 
 ---@deprecated
+N_0x4d89d607cb3dd1d2 = SetObjectAllowLowLodBuoyancy
+---@deprecated
 SetObjectCanClimbOn = SetObjectAllowLowLodBuoyancy
 
 ---**`OBJECT` `client`**  
@@ -1431,6 +1587,8 @@ SetObjectCanClimbOn = SetObjectAllowLowLodBuoyancy
 ---@param toggle boolean
 function SetObjectForceVehiclesToAvoid(object, toggle) end
 
+---@deprecated
+N_0x77f33f2ccf64b3aa = SetObjectForceVehiclesToAvoid
 ---@deprecated
 SetObjectSomething = SetObjectForceVehiclesToAvoid
 
@@ -1479,6 +1637,9 @@ function SetObjectPhysicsParams(object, mass, gravityFactor, linearC, linearV, l
 ---@param duration number
 function SetObjectStuntPropDuration(object, duration) end
 
+---@deprecated
+N_0xdf6ca0330f2e737b = SetObjectStuntPropDuration
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x96EE0EBA0163DF80)  
 ---Sets the intensity of Speed Boost and Slow Down props.
@@ -1497,6 +1658,9 @@ function SetObjectStuntPropDuration(object, duration) end
 ---@param object integer
 ---@param intensity integer
 function SetObjectStuntPropSpeedup(object, intensity) end
+
+---@deprecated
+N_0x96ee0eba0163df80 = SetObjectStuntPropSpeedup
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A7391690F5AFD81)  
@@ -1545,6 +1709,8 @@ function SetObjectTargettableByPlayer(object, setFlag34, setFlag35) end
 function SetObjectTextureVariation(object, textureVariation) end
 
 ---@deprecated
+N_0x971da0055324d033 = SetObjectTextureVariation
+---@deprecated
 SetObjectTextureVariant = SetObjectTextureVariation
 
 ---**`OBJECT` `client`**  
@@ -1553,12 +1719,18 @@ SetObjectTextureVariant = SetObjectTextureVariation
 ---@param multiplier number
 function SetPickupGenerationRangeMultiplier(multiplier) end
 
+---@deprecated
+N_0x318516e02de3ece2 = SetPickupGenerationRangeMultiplier
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3ED2B83AB2E82799)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
 function SetPickupHiddenWhenUncollectable(p0, p1) end
+
+---@deprecated
+N_0x3ed2b83ab2e82799 = SetPickupHiddenWhenUncollectable
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x78015C9B4B3ECC9D)  
@@ -1573,6 +1745,9 @@ function SetPickupRegenerationTime(pickup, duration) end
 ---@param p0 any
 ---@param p1 any
 function SetPickupUncollectable(p0, p1) end
+
+---@deprecated
+N_0x1c1b69fae509ba97 = SetPickupUncollectable
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF82D8F1926A02C3D)  
@@ -1612,6 +1787,8 @@ function SetStateOfClosestDoorOfType(type, x, y, z, locked, heading, p6) end
 function SetStateOfRayfireMapObject(object, state) end
 
 ---@deprecated
+N_0x5c29f698d404c5e1 = SetStateOfRayfireMapObject
+---@deprecated
 SetDesObjectState = SetStateOfRayfireMapObject
 
 ---**`OBJECT` `client`**  
@@ -1633,6 +1810,9 @@ function SetTeamPickupObject(object, p1, p2) end
 ---@param textureVariation integer
 ---@return boolean
 function SetTextureVariationOfClosestObjectOfType(x, y, z, radius, modelHash, textureVariation) end
+
+---@deprecated
+N_0xf12e33034d887f66 = SetTextureVariationOfClosestObjectOfType
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xABDABF4E1EDECBFA)  
@@ -1672,9 +1852,11 @@ function SlideObject(object, toX, toY, toZ, speedX, speedY, speedZ, collision) e
 ---@param toggle boolean
 function ToggleUsePickupsForPlayer(player, pickupHash, toggle) end
 
+---@deprecated
+N_0x616093ec6b139dd9 = ToggleUsePickupsForPlayer
+
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB252BC036B525623)  
 ---This native does not have an official description.
 ---@param object integer
 function TrackObjectVisibility(object) end
-

@@ -130,6 +130,7 @@ pub(super) fn names(l: &mut Linter) {
                     || matches!(name, "_ENV" | "_G")
                     || config_globals.contains(name)
                     || lib.has_global(name, l.ctx.game)
+                    || (l.ctx.both_games && lib.has_global(name, crate::library::Game::Rdr3))
                     || l.ctx.active.plugins().any(|p| p.defines_global(name))
                 {
                     (true, None)

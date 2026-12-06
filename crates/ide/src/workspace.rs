@@ -355,6 +355,10 @@ fn stream_walk(dir: &Path, rel: &str, out: &mut StreamHits) {
 pub struct FileInfo {
     pub side: FileSide,
     pub game: Game,
+    /// The GTA V builds the manifest's `game` list names.
+    pub gta_builds: Option<crate::manifest::GtaBuilds>,
+    /// The manifest names GTA V and RedM.
+    pub both_games: bool,
     pub resource: Option<String>,
     pub globals_unknown: bool,
     pub manifest: bool,
@@ -1030,6 +1034,8 @@ impl Workspace {
             return FileInfo {
                 side: FileSide::Unknown,
                 game: Game::Gta5,
+                gta_builds: None,
+                both_games: false,
                 resource: None,
                 globals_unknown: false,
                 manifest: is_manifest(path),
@@ -1041,6 +1047,8 @@ impl Workspace {
         FileInfo {
             side,
             game: r.manifest.game(),
+            gta_builds: r.manifest.gta_builds(),
+            both_games: r.manifest.both_games(),
             resource: Some(r.name.clone()),
             globals_unknown: r.escrow || r.manifest.dynamic || imports_unknown,
             manifest: is_manifest(path),
@@ -1522,6 +1530,8 @@ pub fn lint_file(
     let ctx = Context {
         side: info.side,
         game: info.game,
+        gta_builds: info.gta_builds,
+        both_games: info.both_games,
         resource: info.resource.as_deref(),
         active: ws.active_plugins_for(path, &info),
         plugins: ws.plugins(),
@@ -1743,10 +1753,34 @@ Fields.number('z')
         let line = |l: &crate::lint::Lint| text[..usize::from(l.range.start())].matches('\n').count() + 1;
         let found: Vec<(usize, &str)> = all.iter().filter(|l| !matches!(l.code, "unused-local" | "lowercase-global")).map(|l| (line(l), l.code)).collect();
         // The resource's own `Opts` wins over lib's; lib's `Theme` is known too;
-        // `a.later` and `a.method` are not called undefined or injected.
-        assert_eq!(found, [(4, "missing-fields"), (6, "assign-type-mismatch"), (10, "assign-type-mismatch"), (12, "missing-fields")], "{found:?}");
+        // `a.later` (written here) is not undefined nor injected; `a.method`,
+        // which no declaration of `Opts` has and no file writes, is undefined.
+        assert_eq!(found, [(4, "missing-fields"), (6, "assign-type-mismatch"), (10, "assign-type-mismatch"), (12, "missing-fields"), (14, "undefined-field")], "{found:?}");
         let b = all.iter().find(|l| line(l) == 4).map(|l| l.message.as_str()).unwrap_or_default();
         assert!(b.contains("`name`") && b.contains("`inner`") && !b.contains("`other`"), "{b}");
+        // A field of a class another file declares: undefined unless a file of
+        // the resource (or one it names) writes it; `assert(type(x) == ...)`
+        // narrows.
+        write(&root, "app/shared/more.lua", "---@class Opts\n---@field name string\nOpts = {}\nfunction Opts:added() end\n---@class Cfg\nCfg = { debug = true }\n");
+        let text = "---@param o Opts\nlocal function f(o)\n    print(o.name, o:added(), o.nope, o.other)\n    assert(type(o) == 'string')\n    return o:upper()\nend\n---@param o Opts\nlocal function g(o)\n    assert(type(o) == 'table')\n    return o.name, o.gone\nend\n---@type Cfg\nlocal c = Cfg\nprint(f, g, c.debug)\n";
+        write(&root, "app/client.lua", text);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let p = crate::parse(text);
+        let n = crate::names(&p, text);
+        let all = lint_file(&ws, &path, &p, text, &n, &LintConfig::default());
+        let undefined: Vec<&str> = all.iter().filter(|l| l.code == "undefined-field").map(|l| &text[l.range]).collect();
+        // `type(o) == 'table'` keeps the class.
+        assert_eq!(undefined, ["nope", "other", "gone"], "{all:?}");
+        // A class of a resource with a file that cannot be read: it may add fields.
+        write(&root, "lib/fxmanifest.lua", "shared_scripts { 'types.lua', 'locked.lua' }\n");
+        write(&root, "lib/locked.lua", "FXAP\u{1}\u{2}");
+        let text = "---@type Theme\nlocal t = GetTheme()\nprint(t.color, t.size)\n";
+        write(&root, "app/client.lua", text);
+        let ws = Workspace::scan(std::slice::from_ref(&root));
+        let p = crate::parse(text);
+        let n = crate::names(&p, text);
+        let all = lint_file(&ws, &path, &p, text, &n, &LintConfig::default());
+        assert!(all.iter().all(|l| l.code != "undefined-field"), "{all:?}");
         std::fs::remove_dir_all(&root).unwrap();
     }
 

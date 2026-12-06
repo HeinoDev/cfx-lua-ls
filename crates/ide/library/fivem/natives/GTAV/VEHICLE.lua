@@ -13,6 +13,8 @@
 function AddRoadNodeSpeedZone(x, y, z, radius, speed, p5) end
 
 ---@deprecated
+N_0x2ce544c68fb812a0 = AddRoadNodeSpeedZone
+---@deprecated
 AddSpeedZoneForCoord = AddRoadNodeSpeedZone
 
 ---**`VEHICLE` `client`**  
@@ -29,6 +31,8 @@ AddSpeedZoneForCoord = AddRoadNodeSpeedZone
 function AddVehicleCombatAngledAvoidanceArea(p0, p1, p2, p3, p4, p5, p6) end
 
 ---@deprecated
+N_0x54b0f614960f4a5f = AddVehicleCombatAngledAvoidanceArea
+---@deprecated
 AddVehicleCombatAvoidanceArea = AddVehicleCombatAngledAvoidanceArea
 
 ---**`VEHICLE` `client`**  
@@ -36,6 +40,9 @@ AddVehicleCombatAvoidanceArea = AddVehicleCombatAngledAvoidanceArea
 ---This native does not have an official description.
 ---@param vehicle integer
 function AddVehiclePhoneExplosiveDevice(vehicle) end
+
+---@deprecated
+N_0x99ad4cccb128cbc9 = AddVehiclePhoneExplosiveDevice
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2FA9923062DD396C)  
@@ -60,6 +67,9 @@ function AddVehicleUpsidedownCheck(vehicle) end
 ---This native it's a debug native. Won't do anything.
 ---@param vehicle integer
 function AllowAmbientVehiclesToAvoidAdverseConditions(vehicle) end
+
+---@deprecated
+N_0xb264c4d2f2b0a78b = AllowAmbientVehiclesToAvoidAdverseConditions
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x11D862A3E977A9EF)  
@@ -90,6 +100,8 @@ IsAnyVehicleSeatEmpty = AreAnyVehicleSeatsFree
 function AreBombBayDoorsOpen(aircraft) end
 
 ---@deprecated
+N_0xd0917a423314bba8 = AreBombBayDoorsOpen
+---@deprecated
 GetAreBombBayDoorsOpen = AreBombBayDoorsOpen
 
 ---**`VEHICLE` `client`**  
@@ -103,6 +115,9 @@ GetAreBombBayDoorsOpen = AreBombBayDoorsOpen
 ---@return boolean
 function AreHeliStubWingsDeployed(vehicle) end
 
+---@deprecated
+N_0xaef12960fa943792 = AreHeliStubWingsDeployed
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3A9128352EAC9E85)  
 ---Returns whether the outrigger legs are deployed for the vehicle.
@@ -115,6 +130,9 @@ function AreHeliStubWingsDeployed(vehicle) end
 ---@return boolean
 function AreOutriggerLegsDeployed(vehicle) end
 
+---@deprecated
+N_0x3a9128352eac9e85 = AreOutriggerLegsDeployed
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF78F94D60248C737)  
 ---Queries whether the control panels of a plane are intact. This native is used to determine the operational status of a plane's cockpit controls, which can affect the plane's flyability.
@@ -123,6 +141,9 @@ function AreOutriggerLegsDeployed(vehicle) end
 ---@return boolean
 function ArePlaneControlPanelsIntact(vehicle, checkForZeroHealth) end
 
+---@deprecated
+N_0xf78f94d60248c737 = ArePlaneControlPanelsIntact
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x755D6D5267CBBD7E)  
 ---This native does not have an official description.
@@ -130,6 +151,8 @@ function ArePlaneControlPanelsIntact(vehicle, checkForZeroHealth) end
 ---@return boolean
 function ArePlanePropellersIntact(plane) end
 
+---@deprecated
+N_0x755d6d5267cbbd7e = ArePlanePropellersIntact
 ---@deprecated
 ArePropellersUndamaged = ArePlanePropellersIntact
 
@@ -140,6 +163,8 @@ ArePropellersUndamaged = ArePlanePropellersIntact
 ---@return boolean
 function ArePlaneWingsIntact(plane) end
 
+---@deprecated
+N_0x5991a01434ce9677 = ArePlaneWingsIntact
 ---@deprecated
 AddAMarkerOverVehicle = ArePlaneWingsIntact
 ---@deprecated
@@ -163,6 +188,9 @@ function AttachContainerToHandlerFrame(handler, container) end
 ---@param z number
 function AttachEntityToCargobob(vehicle, entity, p2, x, y, z) end
 
+---@deprecated
+N_0xa1dd82f3ccf9a01e = AttachEntityToCargobob
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x16B5E274BDE402F8)  
 ---This native does not have an official description.
@@ -179,6 +207,9 @@ function AttachEntityToCargobob(vehicle, entity, p2, x, y, z) end
 ---@param rotationZ number
 ---@param disableColls number
 function AttachVehicleOnToTrailer(vehicle, trailer, offsetX, offsetY, offsetZ, coordsX, coordsY, coordsZ, rotationX, rotationY, rotationZ, disableColls) end
+
+---@deprecated
+N_0x16b5e274bde402f8 = AttachVehicleOnToTrailer
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4127F1D84E347769)  
@@ -222,6 +253,8 @@ function AttachVehicleToTrailer(vehicle, trailer, radius) end
 function BringVehicleToHalt(vehicle, distance, duration, bControlVerticalVelocity) end
 
 ---@deprecated
+N_0x260be8f09e326a20 = BringVehicleToHalt
+---@deprecated
 SetVehicleHalt = BringVehicleToHalt
 
 ---**`VEHICLE` `client`**  
@@ -235,6 +268,8 @@ SetVehicleHalt = BringVehicleToHalt
 ---@return boolean
 function CanAnchorBoatHere(boat) end
 
+---@deprecated
+N_0x2467a2d807d37ca3 = CanAnchorBoatHere
 ---@deprecated
 GetBoatAnchor = CanAnchorBoatHere
 ---@deprecated
@@ -264,6 +299,9 @@ CanAnchorBoatHere_2 = CanAnchorBoatHereIgnorePlayers
 ---@return boolean
 function CanCargobobPickUpEntity(cargobob, entity) end
 
+---@deprecated
+N_0x2c1d8b3b19e517cc = CanCargobobPickUpEntity
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30785D90C956BF35)  
 ---This native does not have an official description.
@@ -276,6 +314,9 @@ function CanShuffleSeat(vehicle, seatIndex) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE01903C47C7AC89E)  
 ---This native does not have an official description.
 function ClearLastDrivenVehicle() end
+
+---@deprecated
+N_0xe01903c47c7ac89e = ClearLastDrivenVehicle
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC889AE921400E1ED)  
@@ -306,10 +347,16 @@ function ClearVehicleCustomSecondaryColour(vehicle) end
 ---You can set the area of interest with [`SET_VEHICLE_GENERATOR_AREA_OF_INTEREST`](#\_0x9A75585FB2E54FAD)
 function ClearVehicleGeneratorAreaOfInterest() end
 
+---@deprecated
+N_0x0a436b8643716d14 = ClearVehicleGeneratorAreaOfInterest
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAA3F739ABDDCF21F)  
 ---This native does not have an official description.
 function ClearVehiclePhoneExplosiveDevice() end
+
+---@deprecated
+N_0xaa3f739abddcf21f = ClearVehiclePhoneExplosiveDevice
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D6AF961B72728AE)  
@@ -317,11 +364,17 @@ function ClearVehiclePhoneExplosiveDevice() end
 ---@param vehicle integer
 function ClearVehicleRouteHistory(vehicle) end
 
+---@deprecated
+N_0x6d6af961b72728ae = ClearVehicleRouteHistory
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3556041742A0DC74)  
 ---This native does not have an official description.
 ---@param vehicle integer
 function CloseBombBayDoors(vehicle) end
+
+---@deprecated
+N_0x3556041742a0dc74 = CloseBombBayDoors
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCFC8BE9A5E1FE575)  
@@ -346,6 +399,9 @@ SetVehicleLandingGear = ControlLandingGear
 ---@param sourceVehicle integer
 ---@param targetVehicle integer
 function CopyVehicleDamages(sourceVehicle, targetVehicle) end
+
+---@deprecated
+N_0xe44a982368a4af23 = CopyVehicleDamages
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x63C6CCA8E68AE8C8)  
@@ -474,7 +530,8 @@ function DeleteAllTrains() end
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B76B14AE875C795)  
 ---Used to delete mission trains created with [`CREATE_MISSION_TRAIN`](#\_0x63C6CCA8E68AE8C8).
----@param train integer
+---@param train? integer
+---@return integer
 function DeleteMissionTrain(train) end
 
 ---**`VEHICLE` `client`**  
@@ -493,7 +550,8 @@ function DeleteScriptVehicleGenerator(vehicleGenerator) end
 ---DELETE_VEHICLE(&vehicle);  
 ---Deletes the specified vehicle, then sets the handle pointed to by the pointer to NULL.  
 ---```
----@param vehicle integer
+---@param vehicle? integer
+---@return integer
 function DeleteVehicle(vehicle) end
 
 ---**`VEHICLE` `client`**  
@@ -502,6 +560,9 @@ function DeleteVehicle(vehicle) end
 ---@param vehicle integer
 function DetachContainerFromHandlerFrame(vehicle) end
 
+---@deprecated
+N_0x7c0043fdff6436bc = DetachContainerFromHandlerFrame
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAF03011701811146)  
 ---Detaches the specified entity currently being carried by a Cargobob.
@@ -509,6 +570,9 @@ function DetachContainerFromHandlerFrame(vehicle) end
 ---@param entity integer
 ---@return any
 function DetachEntityFromCargobob(vehicle, entity) end
+
+---@deprecated
+N_0xaf03011701811146 = DetachEntityFromCargobob
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xADF7BE450512C12F)  
@@ -552,6 +616,8 @@ function DetachVehicleFromTrailer(vehicle) end
 function DetonateVehiclePhoneExplosiveDevice() end
 
 ---@deprecated
+N_0xef49cf0270307cbe = DetonateVehiclePhoneExplosiveDevice
+---@deprecated
 RequestVehiclePhoneExplosion = DetonateVehiclePhoneExplosiveDevice
 
 ---**`VEHICLE` `client`**  
@@ -563,6 +629,8 @@ RequestVehiclePhoneExplosion = DetonateVehiclePhoneExplosiveDevice
 ---@param propeller integer
 function DisableIndividualPlanePropeller(vehicle, propeller) end
 
+---@deprecated
+N_0x500873a45724c863 = DisableIndividualPlanePropeller
 ---@deprecated
 DisablePlanePropeller = DisableIndividualPlanePropeller
 
@@ -581,11 +649,17 @@ function DisablePlaneAileron(vehicle, p1, p2) end
 ---@param toggle boolean
 function DisableVehicleNeonLights(vehicle, toggle) end
 
+---@deprecated
+N_0x83f813570ff519de = DisableVehicleNeonLights
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x32CAEDF24A583345)  
 ---This native does not have an official description.
 ---@param vehicle integer
 function DisableVehicleTurretMovementThisFrame(vehicle) end
+
+---@deprecated
+N_0x32caedf24a583345 = DisableVehicleTurretMovementThisFrame
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF4FC6A6F67D8D856)  
@@ -607,17 +681,8 @@ function DisableVehicleWeapon(disabled, weaponHash, vehicle, owner) end
 ---@param vehicle integer
 function DisableVehicleWorldCollision(vehicle) end
 
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x6E08BF5B3722BAC9)  
----```
----Returns true only when the magnet is active, will return false if the hook is active  
----```
----@param cargobob integer
----@return boolean
-function DoesCargobobHavePickupMagnet(cargobob) end
-
 ---@deprecated
-IsCargobobMagnetActive = DoesCargobobHavePickupMagnet
+N_0x75627043c6aa90ad = DisableVehicleWorldCollision
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1821D91AD4B56108)  
@@ -630,6 +695,18 @@ function DoesCargobobHavePickUpRope(cargobob) end
 
 ---@deprecated
 IsCargobobHookActive = DoesCargobobHavePickUpRope
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x6E08BF5B3722BAC9)  
+---```
+---Returns true only when the magnet is active, will return false if the hook is active  
+---```
+---@param cargobob integer
+---@return boolean
+function DoesCargobobHavePickupMagnet(cargobob) end
+
+---@deprecated
+IsCargobobMagnetActive = DoesCargobobHavePickupMagnet
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1262D55792428154)  
@@ -657,6 +734,9 @@ function DoesScriptVehicleGeneratorExist(vehicleGenerator) end
 ---@return boolean
 function DoesVehicleAllowRappel(vehicle) end
 
+---@deprecated
+N_0x4e417c547182c84d = DoesVehicleAllowRappel
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x956B409B984D9BF7)  
 ---This native does not have an official description.
@@ -673,6 +753,8 @@ function DoesVehicleExistWithDecorator(decorator) end
 ---@return boolean
 function DoesVehicleHaveLandingGear(vehicle) end
 
+---@deprecated
+N_0xe43701c36caff1a4 = DoesVehicleHaveLandingGear
 ---@deprecated
 GetVehicleHasLandingGear = DoesVehicleHaveLandingGear
 
@@ -728,6 +810,9 @@ function DoesVehicleHaveWeapons(vehicle) end
 ---@return boolean
 function DoesVehicleTyreExist(vehicle, tyreIndex) end
 
+---@deprecated
+N_0x534e36d4db9ecc5d = DoesVehicleTyreExist
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE38CB9D7D39FDBCC)  
 ---This native does not have an official description.
@@ -736,6 +821,9 @@ function DoesVehicleTyreExist(vehicle, tyreIndex) end
 ---@param y number
 ---@param z number
 function EjectJb700Roof(vehicle, x, y, z) end
+
+---@deprecated
+N_0xe38cb9d7d39fdbcc = EjectJb700Roof
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8AA9180DE2FEDD45)  
@@ -792,6 +880,9 @@ function ExplodeVehicleInCutscene(vehicle, p1) end
 ---@return vector3
 function FindRandomPointInSpace(ped) end
 
+---@deprecated
+N_0x8dc9675797123522 = FindRandomPointInSpace
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x375E7FC44F21C8AB)  
 ---```
@@ -802,6 +893,8 @@ function FindRandomPointInSpace(ped) end
 ---@return integer
 function FindVehicleCarryingThisEntity(entity) end
 
+---@deprecated
+N_0x375e7fc44f21c8ab = FindVehicleCarryingThisEntity
 ---@deprecated
 GetVehicleAttachedToEntity = FindVehicleCarryingThisEntity
 
@@ -823,6 +916,9 @@ function FixVehicleWindow(vehicle, windowIndex) end
 ---@param p1 boolean
 function ForcePlaybackRecordedVehicleUpdate(vehicle, p1) end
 
+---@deprecated
+N_0x1f2e4e06dea8992b = ForcePlaybackRecordedVehicleUpdate
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC67DB108A9ADE3BE)  
 ---Forces a submarine to maintain neutral buoyancy for a specified duration, preventing it from rising when unoccupied or without a driver.
@@ -834,12 +930,18 @@ function ForcePlaybackRecordedVehicleUpdate(vehicle, p1) end
 ---@param time integer
 function ForceSubmarineNeurtalBuoyancy(submarine, time) end
 
+---@deprecated
+N_0xc67db108a9ade3be = ForceSubmarineNeurtalBuoyancy
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x33506883545AC0DF)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function ForceSubmarineSurfaceMode(vehicle, toggle) end
+
+---@deprecated
+N_0x33506883545ac0df = ForceSubmarineSurfaceMode
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1A2BCC8C636F9226)  
@@ -854,8 +956,9 @@ function FullyChargeNitrous(vehicle) end
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9B8E1BF04B51F2E8)  
 ---For FiveM, use [`GET_GAME_POOL`](#\_0x2B9D4F50).
+---@param vehArray? integer
 ---@return integer, integer
-function GetAllVehicles() end
+function GetAllVehicles(vehArray) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6636C535F6CC2725)  
@@ -863,6 +966,9 @@ function GetAllVehicles() end
 ---@param vehicle integer
 ---@return number
 function GetBoatBoomPositionRatio(vehicle) end
+
+---@deprecated
+N_0x6636c535f6cc2725 = GetBoatBoomPositionRatio
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC1F981A6F74F0C23)  
@@ -873,12 +979,18 @@ function GetBoatBoomPositionRatio(vehicle) end
 ---@param p1 boolean
 function GetBoatBoomPositionRatio_2(vehicle, p1) end
 
+---@deprecated
+N_0xc1f981a6f74f0c23 = GetBoatBoomPositionRatio_2
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F3B4D4E43177236)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param p1 boolean
 function GetBoatBoomPositionRatio_3(vehicle, p1) end
+
+---@deprecated
+N_0x0f3b4d4e43177236 = GetBoatBoomPositionRatio_3
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5AA3F878A178C4FC)  
@@ -891,6 +1003,8 @@ function GetBoatBoomPositionRatio_3(vehicle, p1) end
 ---@return number
 function GetBoatVehicleModelAgility(modelHash) end
 
+---@deprecated
+N_0x5aa3f878a178c4fc = GetBoatVehicleModelAgility
 ---@deprecated
 GetVehicleModelMoveResistance = GetBoatVehicleModelAgility
 
@@ -914,6 +1028,9 @@ DoesVehicleHaveJumpingAbility = GetCanVehicleJump
 ---@param cargobob integer
 ---@return vector3
 function GetCargobobHookPosition(cargobob) end
+
+---@deprecated
+N_0xcbdb9b923cacc92d = GetCargobobHookPosition
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF73EB622C4F1689B)  
@@ -1003,6 +1120,9 @@ function GetDriftTyresEnabled(vehicle) end
 ---@return integer
 function GetEntityAttachedToCargobob(vehicle) end
 
+---@deprecated
+N_0x99093f60746708ca = GetEntityAttachedToCargobob
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEFEA18DCF10F8F75)  
 ---This native does not have an official description.
@@ -1090,6 +1210,9 @@ function GetHydraulicWheelValue(vehicle, wheelId) end
 ---@param vehicle integer
 ---@return boolean
 function GetIsBoatCapsized(vehicle) end
+
+---@deprecated
+N_0xba91d045575699ad = GetIsBoatCapsized
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x645F4B6E8499F632)  
@@ -1192,6 +1315,9 @@ function GetIsVehicleShuntBoostActive(vehicle) end
 ---@return boolean
 function GetIsWheelsLoweredStateActive(vehicle) end
 
+---@deprecated
+N_0x1da0da9cb3f0c8bf = GetIsWheelsLoweredStateActive
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9B0F3DCA3DB0F4CD)  
 ---```
@@ -1216,6 +1342,9 @@ GetVehicleLandingGear = GetLandingGearState
 ---This native does not have an official description.
 ---@return integer
 function GetLastDrivenVehicle() end
+
+---@deprecated
+N_0xb2d06faede65b577 = GetLastDrivenVehicle
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x83F969AA1EE2A664)  
@@ -1294,30 +1423,6 @@ function GetModSlotName(vehicle, modType) end
 function GetModTextLabel(vehicle, modType, modValue) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x3B963160CD65D41E)  
----```
----Actually number of color combinations  
----```
----@param vehicle integer
----@return integer
-function GetNumberOfVehicleColours(vehicle) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x92922A607497B14D)  
----This native does not have an official description.
----@param vehicle integer
----@return integer
-function GetNumberOfVehicleDoors(vehicle) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x4C4D6B2644F458CB)  
----```
----Returns the number of *types* of licence plates, enumerated below in SET_VEHICLE_NUMBER_PLATE_TEXT_INDEX.  
----```
----@return integer
-function GetNumberOfVehicleNumberPlates() end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA551BE18C11A476D)  
 ---```
 ---paintType:
@@ -1357,6 +1462,30 @@ function GetNumVehicleMods(vehicle, modType) end
 function GetNumVehicleWindowTints() end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x3B963160CD65D41E)  
+---```
+---Actually number of color combinations  
+---```
+---@param vehicle integer
+---@return integer
+function GetNumberOfVehicleColours(vehicle) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x92922A607497B14D)  
+---This native does not have an official description.
+---@param vehicle integer
+---@return integer
+function GetNumberOfVehicleDoors(vehicle) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x4C4D6B2644F458CB)  
+---```
+---Returns the number of *types* of licence plates, enumerated below in SET_VEHICLE_NUMBER_PLATE_TEXT_INDEX.  
+---```
+---@return integer
+function GetNumberOfVehicleNumberPlates() end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBB40DD2270B65366)  
 ---Gets the ped in the specified seat of the passed vehicle.
 ---
@@ -1375,6 +1504,9 @@ function GetPedInVehicleSeat(vehicle, seatIndex) end
 ---@param doorIndex integer
 ---@return integer
 function GetPedUsingVehicleDoor(vehicle, doorIndex) end
+
+---@deprecated
+N_0x218297bf0cfd853b = GetPedUsingVehicleDoor
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DACD605FC681475)  
@@ -1403,6 +1535,9 @@ function GetPositionOfVehicleRecordingAtTime(recording, time, script) end
 ---@param time number
 ---@return vector3
 function GetPositionOfVehicleRecordingIdAtTime(id, time) end
+
+---@deprecated
+N_0x92523b76657a517d = GetPositionOfVehicleRecordingIdAtTime
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB50807EABE20A8DC)  
@@ -1489,6 +1624,9 @@ function GetRotationOfVehicleRecordingAtTime(recording, time, script) end
 ---@param time number
 ---@return vector3
 function GetRotationOfVehicleRecordingIdAtTime(id, time) end
+
+---@deprecated
+N_0xf0f2103efaf8cba7 = GetRotationOfVehicleRecordingIdAtTime
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3E71D0B300B7AA79)  
@@ -1615,6 +1753,8 @@ function GetVehicleBodyHealth(vehicle) end
 function GetVehicleBombCount(aircraft) end
 
 ---@deprecated
+N_0xea12bd130d7569a1 = GetVehicleBombCount
+---@deprecated
 GetAircraftBombCount = GetVehicleBombCount
 
 ---**`VEHICLE` `client`**  
@@ -1677,6 +1817,8 @@ function GetVehicleClass(vehicle) end
 ---@return number
 function GetVehicleClassEstimatedMaxSpeed(vehicleClass) end
 
+---@deprecated
+N_0x00c09f246abedd82 = GetVehicleClassEstimatedMaxSpeed
 ---@deprecated
 GetVehicleClassMaxSpeed = GetVehicleClassEstimatedMaxSpeed
 
@@ -1756,6 +1898,9 @@ function GetVehicleColours(vehicle) end
 ---@return integer
 function GetVehicleColoursWhichCanBeSet(vehicle) end
 
+---@deprecated
+N_0xeebfc7a7efdc35b4 = GetVehicleColoursWhichCanBeSet
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF846AA63DF56B804)  
 ---Similar to [`_GET_AIRCRAFT_BOMB_COUNT`](#\_0xEA12BD130D7569A1), this gets the amount of countermeasures that are present on this vehicle.
@@ -1765,6 +1910,8 @@ function GetVehicleColoursWhichCanBeSet(vehicle) end
 ---@return integer
 function GetVehicleCountermeasureCount(aircraft) end
 
+---@deprecated
+N_0xf846aa63df56b804 = GetVehicleCountermeasureCount
 ---@deprecated
 GetAircraftCountermeasureCount = GetVehicleCountermeasureCount
 
@@ -1777,6 +1924,9 @@ GetAircraftCountermeasureCount = GetVehicleCountermeasureCount
 ---@param vehicle integer
 ---@return number
 function GetVehicleCurrentSlipstreamDraft(vehicle) end
+
+---@deprecated
+N_0x36492c2f0d134c56 = GetVehicleCurrentSlipstreamDraft
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB64CF2CCA9D95F52)  
@@ -1796,8 +1946,9 @@ function GetVehicleCustomSecondaryColour(vehicle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB7635E80A5C31BFF)  
 ---This native does not have an official description.
 ---@param vehicle integer
+---@param color? integer
 ---@return integer
-function GetVehicleDashboardColor(vehicle) end
+function GetVehicleDashboardColor(vehicle, color) end
 
 ---@deprecated
 GetVehicleDashboardColour = GetVehicleDashboardColor
@@ -1859,13 +2010,13 @@ function GetVehicleDoorsLockedForPlayer(vehicle, player) end
 ---**Note**: When using this native, the hash of the vehicle needs to be loaded into the client's memory. This can be done by requesting the model with [`REQUEST_MODEL`](#\_0x963D27A58DF860AC) or by simply having the vehicle spawned.
 ---
 ---```cpp
-------
----enum eVehicleDrivetrainType---
----{---
----    INVALID = 0,---
----    FWD = 1,---
----    RWD = 2,---
----    AWD = 3---
+---
+---enum eVehicleDrivetrainType
+---{
+---    INVALID = 0,
+---    FWD = 1,
+---    RWD = 2,
+---    AWD = 3
 ---};
 ---```
 ---
@@ -1916,6 +2067,8 @@ GetVehiclePaintFade = GetVehicleEnveffScale
 function GetVehicleEstimatedMaxSpeed(vehicle) end
 
 ---@deprecated
+N_0x53af99baa671ca47 = GetVehicleEstimatedMaxSpeed
+---@deprecated
 GetVehicleMaxSpeed = GetVehicleEstimatedMaxSpeed
 
 ---**`VEHICLE` `client`**  
@@ -1933,6 +2086,8 @@ function GetVehicleExtraColours(vehicle) end
 function GetVehicleFlightNozzlePosition(aircraft) end
 
 ---@deprecated
+N_0xda62027c8bdb326e = GetVehicleFlightNozzlePosition
+---@deprecated
 GetPlaneHoverModePercentage = GetVehicleFlightNozzlePosition
 ---@deprecated
 GetVehicleHoverModePercentage = GetVehicleFlightNozzlePosition
@@ -1946,6 +2101,8 @@ GetPlaneVtolDirection = GetVehicleFlightNozzlePosition
 ---@return boolean
 function GetVehicleHasKers(vehicle) end
 
+---@deprecated
+N_0x50634e348c8d44ef = GetVehicleHasKers
 ---@deprecated
 HasVehicleKersBoost = GetVehicleHasKers
 
@@ -1990,6 +2147,9 @@ GetVehicleBodyHealth_2 = GetVehicleHealthPercentage
 ---@return integer
 function GetVehicleHomingLockonState(vehicle) end
 
+---@deprecated
+N_0xe6b0e8cfc3633bf0 = GetVehicleHomingLockonState
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCA4AC3EAAE46EC7B)  
 ---See eDoorId declared in [`SET_VEHICLE_DOOR_SHUT`](#\_0x93D9BD300D7789E5)
@@ -1999,14 +2159,17 @@ function GetVehicleHomingLockonState(vehicle) end
 function GetVehicleIndividualDoorLockStatus(vehicle, doorIndex) end
 
 ---@deprecated
+N_0xca4ac3eaae46ec7b = GetVehicleIndividualDoorLockStatus
+---@deprecated
 GetVehicleDoorDestroyType = GetVehicleIndividualDoorLockStatus
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7D1464D472D32136)  
 ---This native does not have an official description.
 ---@param vehicle integer
+---@param color? integer
 ---@return integer
-function GetVehicleInteriorColor(vehicle) end
+function GetVehicleInteriorColor(vehicle, color) end
 
 ---@deprecated
 GetVehicleInteriorColour = GetVehicleInteriorColor
@@ -2017,6 +2180,9 @@ GetVehicleInteriorColour = GetVehicleInteriorColor
 ---@param vehicle integer
 ---@return boolean
 function GetVehicleIsMercenary(vehicle) end
+
+---@deprecated
+N_0xd4c4642cb7f50b5d = GetVehicleIsMercenary
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x28D37D4F71AC5C58)  
@@ -2054,8 +2220,9 @@ function GetVehicleLiveryCount(vehicle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8F5EBAB1F260CFCE)  
 ---This native does not have an official description.
 ---@param vehicle integer
+---@param entity? integer
 ---@return boolean, integer
-function GetVehicleLockOnTarget(vehicle) end
+function GetVehicleLockOnTarget(vehicle, entity) end
 
 ---@deprecated
 GetVehicleOwner = GetVehicleLockOnTarget
@@ -2107,6 +2274,9 @@ function GetVehicleModColor_1(vehicle) end
 ---@return string
 function GetVehicleModColor_1Name(vehicle, p1) end
 
+---@deprecated
+N_0xb45085b721efd38c = GetVehicleModColor_1Name
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x81592BE4E3878728)  
 ---This native does not have an official description.
@@ -2123,99 +2293,8 @@ function GetVehicleModColor_2(vehicle) end
 ---@return string
 function GetVehicleModColor_2Name(vehicle) end
 
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x8C044C5C84505B6A)  
----Returns the acceleration of the specified model.
----@param modelHash integer | string
----@return number
-function GetVehicleModelAcceleration(modelHash) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x53409B5163D5B846)  
----```
----GET_VEHICLE_MODEL_*
----9.8 * thrust if air vehicle, else 0.38 + drive force?
----```
----@param modelHash integer | string
----@return number
-function GetVehicleModelEstimatedAgility(modelHash) end
-
 ---@deprecated
-GetVehicleModelDownForce = GetVehicleModelEstimatedAgility
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xF417C2502FFFED43)  
----```
----Returns max speed (without mods) of the specified vehicle model in m/s.
----```
----@param modelHash integer | string
----@return number
-function GetVehicleModelEstimatedMaxSpeed(modelHash) end
-
----@deprecated
-GetVehicleModelMaxSpeed = GetVehicleModelEstimatedMaxSpeed
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDC53FD41B4ED944C)  
----```
----Returns max braking of the specified vehicle model.
----```
----@param modelHash integer | string
----@return number
-function GetVehicleModelMaxBraking(modelHash) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xBFBA3BA79CFF7EBF)  
----This native does not have an official description.
----@param modelHash integer | string
----@return number
-function GetVehicleModelMaxBrakingMaxMods(modelHash) end
-
----@deprecated
-GetVehicleModelHandBrake = GetVehicleModelMaxBrakingMaxMods
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xC6AD107DDC9054CC)  
----```
----GET_VEHICLE_MODEL_*
----Function pertains only to aviation vehicles.
----```
----@param modelHash integer | string
----@return number
-function GetVehicleModelMaxKnots(modelHash) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x539DE94D44FDFD0D)  
----```
----Returns max traction of the specified vehicle model.
----```
----@param modelHash integer | string
----@return number
-function GetVehicleModelMaxTraction(modelHash) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x2AD93716F184EDA4)  
----```
----Returns max number of passengers (including the driver) for the specified vehicle model.
----```
----@param modelHash integer | string
----@return integer
-function GetVehicleModelNumberOfSeats(modelHash) end
-
----@deprecated
-GetVehicleModelMaxNumberOfPassengers = GetVehicleModelNumberOfSeats
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x5873C14A52D74236)  
----```
----Returns `nMonetaryValue` from handling.meta for specific model, which is the vehicle's monetary value.
----```
----@param vehicleModel integer | string
----@return integer
-function GetVehicleModelValue(vehicleModel) end
-
----@deprecated
-GetVehicleModelMonetaryValue = GetVehicleModelValue
+N_0x4967a516ed23a5a1 = GetVehicleModColor_2Name
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4593CF82AA179706)  
@@ -2228,6 +2307,8 @@ GetVehicleModelMonetaryValue = GetVehicleModelValue
 ---@return integer
 function GetVehicleModIdentifierHash(vehicle, modType, modIndex) end
 
+---@deprecated
+N_0x4593cf82aa179706 = GetVehicleModIdentifierHash
 ---@deprecated
 GetVehicleModData = GetVehicleModIdentifierHash
 
@@ -2265,6 +2346,109 @@ function GetVehicleModModifierValue(vehicle, modType, modIndex) end
 function GetVehicleModVariation(vehicle, modType) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x8C044C5C84505B6A)  
+---Returns the acceleration of the specified model.
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelAcceleration(modelHash) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x53409B5163D5B846)  
+---```
+---GET_VEHICLE_MODEL_*
+---9.8 * thrust if air vehicle, else 0.38 + drive force?
+---```
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelEstimatedAgility(modelHash) end
+
+---@deprecated
+N_0x53409b5163d5b846 = GetVehicleModelEstimatedAgility
+---@deprecated
+GetVehicleModelDownForce = GetVehicleModelEstimatedAgility
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xF417C2502FFFED43)  
+---```
+---Returns max speed (without mods) of the specified vehicle model in m/s.
+---```
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelEstimatedMaxSpeed(modelHash) end
+
+---@deprecated
+GetVehicleModelMaxSpeed = GetVehicleModelEstimatedMaxSpeed
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xDC53FD41B4ED944C)  
+---```
+---Returns max braking of the specified vehicle model.
+---```
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelMaxBraking(modelHash) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xBFBA3BA79CFF7EBF)  
+---This native does not have an official description.
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelMaxBrakingMaxMods(modelHash) end
+
+---@deprecated
+N_0xbfba3ba79cff7ebf = GetVehicleModelMaxBrakingMaxMods
+---@deprecated
+GetVehicleModelHandBrake = GetVehicleModelMaxBrakingMaxMods
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xC6AD107DDC9054CC)  
+---```
+---GET_VEHICLE_MODEL_*
+---Function pertains only to aviation vehicles.
+---```
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelMaxKnots(modelHash) end
+
+---@deprecated
+N_0xc6ad107ddc9054cc = GetVehicleModelMaxKnots
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x539DE94D44FDFD0D)  
+---```
+---Returns max traction of the specified vehicle model.
+---```
+---@param modelHash integer | string
+---@return number
+function GetVehicleModelMaxTraction(modelHash) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x2AD93716F184EDA4)  
+---```
+---Returns max number of passengers (including the driver) for the specified vehicle model.
+---```
+---@param modelHash integer | string
+---@return integer
+function GetVehicleModelNumberOfSeats(modelHash) end
+
+---@deprecated
+GetVehicleModelMaxNumberOfPassengers = GetVehicleModelNumberOfSeats
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x5873C14A52D74236)  
+---```
+---Returns `nMonetaryValue` from handling.meta for specific model, which is the vehicle's monetary value.
+---```
+---@param vehicleModel integer | string
+---@return integer
+function GetVehicleModelValue(vehicleModel) end
+
+---@deprecated
+N_0x5873c14a52d74236 = GetVehicleModelValue
+---@deprecated
+GetVehicleModelMonetaryValue = GetVehicleModelValue
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7619EEE8C886757F)  
 ---Gets the color of the neon lights of the specified vehicle.
 ---
@@ -2280,6 +2464,9 @@ function GetVehicleNeonLightsColour(vehicle) end
 ---@return integer
 function GetVehicleNumberOfBrokenBones(vehicle) end
 
+---@deprecated
+N_0x2c8cbfe1ea5fc631 = GetVehicleNumberOfBrokenBones
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42A4BEB35D372407)  
 ---```
@@ -2288,6 +2475,9 @@ function GetVehicleNumberOfBrokenBones(vehicle) end
 ---@param vehicle integer
 ---@return integer
 function GetVehicleNumberOfBrokenOffBones(vehicle) end
+
+---@deprecated
+N_0x42a4beb35d372407 = GetVehicleNumberOfBrokenOffBones
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x24CB2137731FFE89)  
@@ -2376,12 +2566,18 @@ function GetVehicleRecordingId(recording, script) end
 ---@return integer
 function GetVehicleRoofLivery(vehicle) end
 
+---@deprecated
+N_0x60190048c0764a26 = GetVehicleRoofLivery
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5ECB40269053C0D4)  
 ---Returns a number of available rooftop liveries, or -1 if vehicle has no rooftop liveries available.
 ---@param vehicle integer
 ---@return integer
 function GetVehicleRoofLiveryCount(vehicle) end
+
+---@deprecated
+N_0x5ecb40269053c0d4 = GetVehicleRoofLiveryCount
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDF7E3EEB29642C38)  
@@ -2393,6 +2589,9 @@ function GetVehicleRoofLiveryCount(vehicle) end
 ---@param vehicle integer
 ---@return vector3, vector3
 function GetVehicleSuspensionBounds(vehicle) end
+
+---@deprecated
+N_0xdf7e3eeb29642c38 = GetVehicleSuspensionBounds
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x53952FD2BAA19F17)  
@@ -2412,15 +2611,9 @@ function GetVehicleSuspensionHeight(vehicle) end
 ---Gets the trailer of a vehicle and puts it into the trailer parameter.  
 ---```
 ---@param vehicle integer
+---@param trailer? integer
 ---@return boolean, integer
-function GetVehicleTrailerVehicle(vehicle) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x678B9BB8C3F58FEB)  
----This native does not have an official description.
----@param vehicle integer
----@return boolean
-function GetVehicleTyresCanBurst(vehicle) end
+function GetVehicleTrailerVehicle(vehicle, trailer) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB635392A4938B3C3)  
@@ -2430,6 +2623,13 @@ function GetVehicleTyresCanBurst(vehicle) end
 function GetVehicleTyreSmokeColor(vehicle) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x678B9BB8C3F58FEB)  
+---This native does not have an official description.
+---@param vehicle integer
+---@return boolean
+function GetVehicleTyresCanBurst(vehicle) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8181CE2F25CB9BB7)  
 ---This native does not have an official description.
 ---@param vehicle integer
@@ -2437,6 +2637,8 @@ function GetVehicleTyreSmokeColor(vehicle) end
 ---@return integer
 function GetVehicleWeaponRestrictedAmmo(vehicle, weaponIndex) end
 
+---@deprecated
+N_0x8181ce2f25cb9bb7 = GetVehicleWeaponRestrictedAmmo
 ---@deprecated
 GetVehicleWeaponCapacity = GetVehicleWeaponRestrictedAmmo
 
@@ -2505,6 +2707,8 @@ function GetVehicleWindowTint(vehicle) end
 function GetVehicleXenonLightsColor(vehicle) end
 
 ---@deprecated
+N_0x3dff319a831e0cdb = GetVehicleXenonLightsColor
+---@deprecated
 GetVehicleHeadlightsColour = GetVehicleXenonLightsColor
 ---@deprecated
 GetVehicleXenonLightsColour = GetVehicleXenonLightsColor
@@ -2516,6 +2720,9 @@ GetVehicleXenonLightsColour = GetVehicleXenonLightsColor
 ---```
 ---@return boolean
 function HasFilledVehiclePopulation() end
+
+---@deprecated
+N_0x91d6dd290888cbab = HasFilledVehiclePopulation
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x06F43E5175EB6D96)  
@@ -2537,6 +2744,9 @@ function HasVehicleAssetLoaded(vehicleAsset) end
 ---@return boolean
 function HasVehiclePhoneExplosiveDevice() end
 
+---@deprecated
+N_0x6adaabd3068c5235 = HasVehiclePhoneExplosiveDevice
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x300D614A4C785FC4)  
 ---This native does not have an official description.
@@ -2552,6 +2762,8 @@ function HasVehicleRecordingBeenLoaded(recording, script) end
 ---@return boolean
 function HaveVehicleModsStreamedIn(vehicle) end
 
+---@deprecated
+N_0x9a83f5f9963775ef = HaveVehicleModsStreamedIn
 ---@deprecated
 IsVehicleModLoadDone = HaveVehicleModsStreamedIn
 
@@ -2569,12 +2781,18 @@ function HideVehicleTombstone(vehicle, toggle) end
 ---This native does not have an official description.
 function InstantlyFillVehiclePopulation() end
 
+---@deprecated
+N_0x48adc8a773564670 = InstantlyFillVehiclePopulation
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x62CA17B74C435651)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@return boolean
 function IsAnyEntityAttachedToHandlerFrame(vehicle) end
+
+---@deprecated
+N_0x62ca17b74c435651 = IsAnyEntityAttachedToHandlerFrame
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x291E373D483E7EE7)  
@@ -2583,6 +2801,8 @@ function IsAnyEntityAttachedToHandlerFrame(vehicle) end
 ---@return boolean
 function IsAnyPedRappellingFromHeli(vehicle) end
 
+---@deprecated
+N_0x291e373d483e7ee7 = IsAnyPedRappellingFromHeli
 ---@deprecated
 AnyPassengersRappeling = IsAnyPedRappellingFromHeli
 ---@deprecated
@@ -2618,6 +2838,8 @@ function IsBigVehicle(vehicle) end
 ---@return boolean
 function IsBoatAnchored(boat) end
 
+---@deprecated
+N_0xb0ad1238a709b1a2 = IsBoatAnchored
 ---@deprecated
 IsBoatAnchoredAndFrozen = IsBoatAnchored
 
@@ -2667,6 +2889,8 @@ IsVehicleNearEntity = IsEntityAttachedToHandlerFrame
 function IsEntryPointForSeatClear(ped, vehicle, seatIndex, checkSide, leftSide) end
 
 ---@deprecated
+N_0x639431e895b9aa57 = IsEntryPointForSeatClear
+---@deprecated
 IsVehicleSeatAccessible = IsEntryPointForSeatClear
 
 ---**`VEHICLE` `client`**  
@@ -2677,12 +2901,18 @@ IsVehicleSeatAccessible = IsEntryPointForSeatClear
 ---@return boolean
 function IsHandlerFrameAboveContainer(handler, container) end
 
+---@deprecated
+N_0x89d630cf5ea96d23 = IsHandlerFrameAboveContainer
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x634148744F385576)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@return boolean
 function IsHeliLandingAreaBlocked(vehicle) end
+
+---@deprecated
+N_0x634148744f385576 = IsHeliLandingAreaBlocked
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBC74B4BE25EB6C8A)  
@@ -2719,8 +2949,12 @@ function IsNitrousActive(vehicle) end
 ---This native does not have an official description.
 ---@param ped integer
 ---@param vehicle integer
+---@param outIndex? integer
 ---@return boolean, integer
-function IsPedExclusiveDriverOfVehicle(ped, vehicle) end
+function IsPedExclusiveDriverOfVehicle(ped, vehicle, outIndex) end
+
+---@deprecated
+N_0xb09d25e77c33eb3f = IsPedExclusiveDriverOfVehicle
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4198AB0022B15F87)  
@@ -2729,6 +2963,8 @@ function IsPedExclusiveDriverOfVehicle(ped, vehicle) end
 ---@return boolean
 function IsPlaneLandingGearIntact(plane) end
 
+---@deprecated
+N_0x4198ab0022b15f87 = IsPlaneLandingGearIntact
 ---@deprecated
 VehicleHasLandingGear = IsPlaneLandingGearIntact
 
@@ -2753,6 +2989,9 @@ function IsPlaybackUsingAiGoingOnForVehicle(vehicle) end
 ---@param seatIndex integer
 ---@return boolean
 function IsSeatWarpOnly(vehicle, seatIndex) end
+
+---@deprecated
+N_0xf7f203e31f96f6a1 = IsSeatWarpOnly
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7504C0F113AB50FC)  
@@ -2813,20 +3052,6 @@ IsThisModelASubmersible = IsThisModelAJetski
 IsThisModelAnEmergencyBoat = IsThisModelAJetski
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x633F6F44A537EBB6)  
----This native does not have an official description.
----@param model integer | string
----@return boolean
-function IsThisModelAnAmphibiousCar(model) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA1A9FC1C76A6730D)  
----This native does not have an official description.
----@param model integer | string
----@return boolean
-function IsThisModelAnAmphibiousQuadbike(model) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA0948AB42D7BA0DE)  
 ---This native does not have an official description.
 ---@param model integer | string
@@ -2848,6 +3073,23 @@ function IsThisModelAQuadbike(model) end
 function IsThisModelATrain(model) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x633F6F44A537EBB6)  
+---This native does not have an official description.
+---@param model integer | string
+---@return boolean
+function IsThisModelAnAmphibiousCar(model) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xA1A9FC1C76A6730D)  
+---This native does not have an official description.
+---@param model integer | string
+---@return boolean
+function IsThisModelAnAmphibiousQuadbike(model) end
+
+---@deprecated
+N_0xa1a9fc1c76a6730d = IsThisModelAnAmphibiousQuadbike
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x84B233A8C8FC8AE7)  
 ---This native does not have an official description.
 ---@param vehicle integer
@@ -2862,6 +3104,9 @@ function IsToggleModOn(vehicle, modType) end
 ---@param seatIndex integer
 ---@return boolean
 function IsTurretSeat(vehicle, seatIndex) end
+
+---@deprecated
+N_0xe33ffa906ce74880 = IsTurretSeat
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x52F357A30698BCCE)  
@@ -2921,6 +3166,9 @@ function IsVehicleAttachedToTrailer(vehicle) end
 ---@return boolean
 function IsVehicleBeingHalted(vehicle) end
 
+---@deprecated
+N_0xc69bb1d832a710ef = IsVehicleBeingHalted
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x27B926779DEB502D)  
 ---This native does not have an official description.
@@ -2928,6 +3176,9 @@ function IsVehicleBeingHalted(vehicle) end
 ---@param frontBumper boolean
 ---@return boolean
 function IsVehicleBumperBouncing(vehicle, frontBumper) end
+
+---@deprecated
+N_0x27b926779deb502d = IsVehicleBumperBouncing
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x468056A6BB6F3846)  
@@ -2986,6 +3237,9 @@ function IsVehicleDriveable(vehicle, isOnFireCheck) end
 ---@return boolean
 function IsVehicleEngineOnFire(vehicle) end
 
+---@deprecated
+N_0xec69adf931aae0c3 = IsVehicleEngineOnFire
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2E6822DBFD6C8BD)  
 ---This native does not have an official description.
@@ -3037,14 +3291,6 @@ function IsVehicleInSubmarineMode(vehicle) end
 GetIsSubmarineVehicleTransformed = IsVehicleInSubmarineMode
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x423E8DE37D934D89)  
----This native does not have an official description.
----@param vehicle integer
----@param model integer | string
----@return boolean
-function IsVehicleModel(vehicle, model) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x00834EAC4A96E010)  
 ---This native does not have an official description.
 ---@param vehicle integer
@@ -3054,7 +3300,17 @@ function IsVehicleModel(vehicle, model) end
 function IsVehicleModGen9Exclusive(vehicle, modType, modIndex) end
 
 ---@deprecated
+N_0x00834eac4a96e010 = IsVehicleModGen9Exclusive
+---@deprecated
 IsVehicleModHswExclusive = IsVehicleModGen9Exclusive
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x423E8DE37D934D89)  
+---This native does not have an official description.
+---@param vehicle integer
+---@param model integer | string
+---@return boolean
+function IsVehicleModel(vehicle, model) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8C4B92553E4766A5)  
@@ -3096,6 +3352,9 @@ function IsVehicleOnBoostPad(vehicle) end
 ---@param vehicle integer
 ---@return boolean
 function IsVehicleParachuteActive(vehicle) end
+
+---@deprecated
+N_0x3de51e9c80b116cf = IsVehicleParachuteActive
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3D34E80EED4AE3BE)  
@@ -3152,6 +3411,8 @@ function IsVehicleSeatFree(vehicle, seatIndex) end
 function IsVehicleSirenAudioOn(vehicle) end
 
 ---@deprecated
+N_0xb5cc40fbcb586380 = IsVehicleSirenAudioOn
+---@deprecated
 IsVehicleSirenSoundOn = IsVehicleSirenAudioOn
 
 ---**`VEHICLE` `client`**  
@@ -3168,6 +3429,9 @@ function IsVehicleSirenOn(vehicle) end
 ---@return boolean
 function IsVehicleSlipstreamLeader(vehicle) end
 
+---@deprecated
+N_0x48c633e94a8142a7 = IsVehicleSlipstreamLeader
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8D474C8FAEFF6CDE)  
 ---```
@@ -3177,6 +3441,8 @@ function IsVehicleSlipstreamLeader(vehicle) end
 ---@return boolean
 function IsVehicleSprayable(vehicle) end
 
+---@deprecated
+N_0x8d474c8faeff6cde = IsVehicleSprayable
 ---@deprecated
 IsVehicleShopResprayAllowed = IsVehicleSprayable
 
@@ -3260,6 +3526,9 @@ function IsVehicleVisible(vehicle) end
 ---@return boolean
 function IsVehicleWeaponDisabled(weaponHash, vehicle, owner) end
 
+---@deprecated
+N_0x563b65a643ed072e = IsVehicleWeaponDisabled
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x46E571A0E20D01F1)  
 ---```cpp
@@ -3297,6 +3566,9 @@ function LowerConvertibleRoof(vehicle, instantlyLower) end
 ---This native does not have an official description.
 ---@param vehicle integer
 function LowerRetractableWheels(vehicle) end
+
+---@deprecated
+N_0x5335be58c083e74e = LowerRetractableWheels
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x93A3996368C94158)  
@@ -3649,7 +3921,7 @@ function N_0x6ebfb22d646ffc18(vehicle, p1) end
 ---Unknown what it does, couldn't find good examples in the decompiled scripts.
 ---@param p0 any
 ---@param p2 any
----@return any, any
+---@return any, integer
 function N_0x725012a415dba050(p0, p2) end
 
 ---**`VEHICLE` `client`**  
@@ -4185,6 +4457,9 @@ function N_0xfaf2a78061fd9ef4(p0, p1, p2, p3) end
 ---@param toggle boolean
 function NetworkUseHighPrecisionVehicleBlending(vehicle, toggle) end
 
+---@deprecated
+N_0xec0c1d4922af9754 = NetworkUseHighPrecisionVehicleBlending
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x87E7F24270732CB1)  
 ---This native does not have an official description.
@@ -4267,6 +4542,8 @@ RetractCargobobHook = RemovePickUpRopeForCargobob
 function RemoveRoadNodeSpeedZone(speedzone) end
 
 ---@deprecated
+N_0x1033371fc8e842a7 = RemoveRoadNodeSpeedZone
+---@deprecated
 RemoveSpeedZone = RemoveRoadNodeSpeedZone
 
 ---**`VEHICLE` `client`**  
@@ -4280,6 +4557,9 @@ function RemoveVehicleAsset(vehicleAsset) end
 ---This native does not have an official description.
 ---@param p0 any
 function RemoveVehicleCombatAvoidanceArea(p0) end
+
+---@deprecated
+N_0xe30524e1871f481d = RemoveVehicleCombatAvoidanceArea
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x00689CDE5F7C6787)  
@@ -4302,22 +4582,13 @@ function RemoveVehicleMod(vehicle, modType) end
 function RemoveVehicleRecording(recording, script) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x46A1E1A299EC4BBA)  
----This native does not have an official description.
----@param x1 number
----@param y1 number
----@param z1 number
----@param x2 number
----@param y2 number
----@param z2 number
----@param unk any
-function RemoveVehiclesFromGeneratorsInArea(x1, y1, z1, x2, y2, z2, unk) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF87D9F2301F7D206)  
 ---Remove the weird shadow applied by [\_SET_VEHICLE_SHADOW_EFFECT](#\_0x2A70BAE8883E4C81)
 ---@param vehicle integer
 function RemoveVehicleShadowEffect(vehicle) end
+
+---@deprecated
+N_0xf87d9f2301f7d206 = RemoveVehicleShadowEffect
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8386BFB614D06749)  
@@ -4339,6 +4610,18 @@ function RemoveVehicleUpsidedownCheck(vehicle) end
 function RemoveVehicleWindow(vehicle, windowIndex) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x46A1E1A299EC4BBA)  
+---This native does not have an official description.
+---@param x1 number
+---@param y1 number
+---@param z1 number
+---@param x2 number
+---@param y2 number
+---@param z2 number
+---@param unk any
+function RemoveVehiclesFromGeneratorsInArea(x1, y1, z1, x2, y2, z2, unk) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x81A15811460FAB3A)  
 ---```
 ---REQUEST_VEHICLE_ASSET(GET_HASH_KEY(cargobob3), 3);  
@@ -4358,6 +4641,9 @@ function RequestVehicleAsset(vehicleHash, vehicleAsset) end
 ---```
 ---@param vehicle integer
 function RequestVehicleDashboardScaleformMovie(vehicle) end
+
+---@deprecated
+N_0xdba3c090e3d74690 = RequestVehicleDashboardScaleformMovie
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA6E9FDCB2C76785E)  
@@ -4466,6 +4752,8 @@ function SetAllVehicleGeneratorsActiveInArea(x1, y1, z1, x2, y2, z2, p6, p7) end
 function SetAmbientVehicleRangeMultiplierThisFrame(range) end
 
 ---@deprecated
+N_0x90b6da738a9a25da = SetAmbientVehicleRangeMultiplierThisFrame
+---@deprecated
 SetSomeVehicleDensityMultiplierThisFrame = SetAmbientVehicleRangeMultiplierThisFrame
 
 ---**`VEHICLE` `client`**  
@@ -4509,6 +4797,9 @@ function SetBoatAnchor(boat, toggle) end
 ---@param ratio number
 function SetBoatBoomPositionRatio(vehicle, ratio) end
 
+---@deprecated
+N_0xf488c566413b4232 = SetBoatBoomPositionRatio
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A6A279F3AA4FD70)  
 ---This native does not have an official description.
@@ -4516,12 +4807,17 @@ function SetBoatBoomPositionRatio(vehicle, ratio) end
 ---@param p1 boolean
 function SetBoatDisableAvoidance(vehicle, p1) end
 
+---@deprecated
+N_0x0a6a279f3aa4fd70 = SetBoatDisableAvoidance
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD32E46AA95C1DD2)  
 ---This native does not have an official description.
 ---@param vehicle integer
 function SetBoatIsSinking(vehicle) end
 
+---@deprecated
+N_0xbd32e46aa95c1dd2 = SetBoatIsSinking
 ---@deprecated
 SetBoatSinking = SetBoatIsSinking
 
@@ -4536,6 +4832,8 @@ SetBoatSinking = SetBoatIsSinking
 ---@param value number
 function SetBoatLowLodAnchorDistance(boat, value) end
 
+---@deprecated
+N_0xe842a9398079bd82 = SetBoatLowLodAnchorDistance
 ---@deprecated
 SetBoatAnchorBuoyancyCoefficient = SetBoatLowLodAnchorDistance
 ---@deprecated
@@ -4555,6 +4853,8 @@ SetBoatMovementResistance = SetBoatLowLodAnchorDistance
 function SetBoatRemainsAnchoredWhilePlayerIsDriver(boat, toggle) end
 
 ---@deprecated
+N_0xe3ebaae484798530 = SetBoatRemainsAnchoredWhilePlayerIsDriver
+---@deprecated
 SetBoatFrozenWhenAnchored = SetBoatRemainsAnchoredWhilePlayerIsDriver
 
 ---**`VEHICLE` `client`**  
@@ -4565,6 +4865,8 @@ SetBoatFrozenWhenAnchored = SetBoatRemainsAnchoredWhilePlayerIsDriver
 function SetBoatSinksWhenWrecked(vehicle, toggle) end
 
 ---@deprecated
+N_0x8f719973e1445ba2 = SetBoatSinksWhenWrecked
+---@deprecated
 SetBoatExplodesOnWreckedAction = SetBoatSinksWhenWrecked
 
 ---**`VEHICLE` `client`**  
@@ -4573,6 +4875,9 @@ SetBoatExplodesOnWreckedAction = SetBoatSinksWhenWrecked
 ---@param vehicle integer
 ---@param toggle boolean
 function SetCamberedWheelsDisabled(vehicle, toggle) end
+
+---@deprecated
+N_0x1201e8a3290a3b98 = SetCamberedWheelsDisabled
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x52BBA29D5EC69356)  
@@ -4589,12 +4894,33 @@ function SetCanResprayVehicle(vehicle, state) end
 ---@param vehicle integer
 function SetCarBootOpen(vehicle) end
 
+---@deprecated
+N_0xfc40cbf7b90ca77c = SetCarBootOpen
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x84FD40F56075E816)  
+---```
+---Something to do with "high speed bump severity"?  
+---if (!sub_87a46("SET_CAR_HIGH_SPEED_BUMP_SEVERITY_MULTIPLIER")) {  
+---    VEHICLE::_84FD40F56075E816(0.0);  
+---    sub_8795b("SET_CAR_HIGH_SPEED_BUMP_SEVERITY_MULTIPLIER", 1);  
+---}  
+---```
+---@param multiplier number
+function SetCarHighSpeedBumpSeverityMultiplier(multiplier) end
+
+---@deprecated
+N_0x84fd40f56075e816 = SetCarHighSpeedBumpSeverityMultiplier
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1F34B0626C594380)  
 ---Prevents a specified entity from being detached from a Cargobob, even in the event of collisions.
 ---@param cargobob integer
 ---@param entity integer
 function SetCargobobExcludeFromPickupEntity(cargobob, entity) end
+
+---@deprecated
+N_0x1f34b0626c594380 = SetCargobobExcludeFromPickupEntity
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x571FEB383F629926)  
@@ -4603,6 +4929,8 @@ function SetCargobobExcludeFromPickupEntity(cargobob, entity) end
 ---@param toggle boolean
 function SetCargobobForceDontDetachVehicle(cargobob, toggle) end
 
+---@deprecated
+N_0x571feb383f629926 = SetCargobobForceDontDetachVehicle
 ---@deprecated
 SetCargobobHookCanDetach = SetCargobobForceDontDetachVehicle
 
@@ -4618,6 +4946,9 @@ SetCargobobHookCanDetach = SetCargobobForceDontDetachVehicle
 ---@param vehicle integer
 ---@param toggle boolean
 function SetCargobobHookCanAttach(vehicle, toggle) end
+
+---@deprecated
+N_0x94a68da412c4007d = SetCargobobHookCanAttach
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A665550F8DA349B)  
@@ -4638,12 +4969,18 @@ CargobobMagnetGrabVehicle = SetCargobobPickupMagnetActive
 ---@param p1 number
 function SetCargobobPickupMagnetEffectRadius(vehicle, p1) end
 
+---@deprecated
+N_0xa17bad153b51547e = SetCargobobPickupMagnetEffectRadius
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x685D5561680D088B)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param p1 number
 function SetCargobobPickupMagnetFalloff(vehicle, p1) end
+
+---@deprecated
+N_0x685d5561680d088b = SetCargobobPickupMagnetFalloff
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D8EAC07506291FB)  
@@ -4652,12 +4989,18 @@ function SetCargobobPickupMagnetFalloff(vehicle, p1) end
 ---@param p1 number
 function SetCargobobPickupMagnetPullRopeLength(cargobob, p1) end
 
+---@deprecated
+N_0x6d8eac07506291fb = SetCargobobPickupMagnetPullRopeLength
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xED8286F71A819BAA)  
 ---This native does not have an official description.
 ---@param cargobob integer
 ---@param p1 number
 function SetCargobobPickupMagnetPullStrength(cargobob, p1) end
+
+---@deprecated
+N_0xed8286f71a819baa = SetCargobobPickupMagnetPullStrength
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x66979ACF5102FD2F)  
@@ -4666,12 +5009,18 @@ function SetCargobobPickupMagnetPullStrength(cargobob, p1) end
 ---@param p1 number
 function SetCargobobPickupMagnetReducedFalloff(cargobob, p1) end
 
+---@deprecated
+N_0x66979acf5102fd2f = SetCargobobPickupMagnetReducedFalloff
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE301BD63E9E13CF0)  
 ---This native does not have an official description.
 ---@param cargobob integer
 ---@param vehicle integer
 function SetCargobobPickupMagnetReducedStrength(cargobob, vehicle) end
+
+---@deprecated
+N_0xe301bd63e9e13cf0 = SetCargobobPickupMagnetReducedStrength
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBCBFCD9D1DAC19E2)  
@@ -4680,12 +5029,18 @@ function SetCargobobPickupMagnetReducedStrength(cargobob, vehicle) end
 ---@param strength number
 function SetCargobobPickupMagnetStrength(cargobob, strength) end
 
+---@deprecated
+N_0xbcbfcd9d1dac19e2 = SetCargobobPickupMagnetStrength
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCF1182F682F65307)  
 ---This native does not have an official description.
 ---@param cargobob integer
 ---@param p1 number
 function SetCargobobPickupRopeDampingMultiplier(cargobob, p1) end
+
+---@deprecated
+N_0xcf1182f682f65307 = SetCargobobPickupRopeDampingMultiplier
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0D5F65A8F4EBDAB5)  
@@ -4694,17 +5049,8 @@ function SetCargobobPickupRopeDampingMultiplier(cargobob, p1) end
 ---@param state integer
 function SetCargobobPickupRopeType(vehicle, state) end
 
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x84FD40F56075E816)  
----```
----Something to do with "high speed bump severity"?  
----if (!sub_87a46("SET_CAR_HIGH_SPEED_BUMP_SEVERITY_MULTIPLIER")) {  
----    VEHICLE::_84FD40F56075E816(0.0);  
----    sub_8795b("SET_CAR_HIGH_SPEED_BUMP_SEVERITY_MULTIPLIER", 1);  
----}  
----```
----@param multiplier number
-function SetCarHighSpeedBumpSeverityMultiplier(multiplier) end
+---@deprecated
+N_0x0d5f65a8f4ebdab5 = SetCargobobPickupRopeType
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF39C4F538B5124C2)  
@@ -4743,6 +5089,9 @@ function SetConvertibleRoof(vehicle, toggle) end
 ---@param bLatched boolean
 function SetConvertibleRoofLatchState(vehicle, bLatched) end
 
+---@deprecated
+N_0x1a78ad3d8240536f = SetConvertibleRoofLatchState
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB251E0B33E58B424)  
 ---Only used with the "akula" and "annihilator2" in the decompiled native scripts.
@@ -4755,6 +5104,9 @@ function SetConvertibleRoofLatchState(vehicle, bLatched) end
 ---@param p2 boolean
 function SetDeployHeliStubWings(vehicle, deploy, p2) end
 
+---@deprecated
+N_0xb251e0b33e58b424 = SetDeployHeliStubWings
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26D99D5A82FD18E8)  
 ---Disables the additional physics forces applied to BMX bikes that enable them to perform tricks.
@@ -4764,6 +5116,9 @@ function SetDeployHeliStubWings(vehicle, deploy, p2) end
 ---```
 ---@param disableExtraTrickForces boolean
 function SetDisableBmxExtraTrickForces(disableExtraTrickForces) end
+
+---@deprecated
+N_0x26d99d5a82fd18e8 = SetDisableBmxExtraTrickForces
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26E13D440E7F6064)  
@@ -4779,6 +5134,9 @@ function SetDisableBmxExtraTrickForces(disableExtraTrickForces) end
 ---@param vehicle integer
 ---@param disableExplode boolean
 function SetDisableExplodeFromBodyDamageOnCollision(vehicle, disableExplode) end
+
+---@deprecated
+N_0x26e13d440e7f6064 = SetDisableExplodeFromBodyDamageOnCollision
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB0B7DF5CB876FF5E)  
@@ -4804,6 +5162,9 @@ function SetDisableExplodeFromBodyDamageReceivedByAiVehicle(plane, disable) end
 ---@param disableExplode boolean
 function SetDisableHeliExplodeFromBodyDamage(helicopter, disableExplode) end
 
+---@deprecated
+N_0xedbc8405b3895cc9 = SetDisableHeliExplodeFromBodyDamage
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D55FE374D5FDB91)  
 ---Disables wings for `Deluxo` and `Oppressor MK II`. For the Deluxo, it retracts the wings immediately, preventing flight. For the Oppressor Mk II, the wings retract after landing and take-off is not possible, though it can still glide if launched into the air.
@@ -4821,12 +5182,17 @@ SetVehicleHoverTransformActive = SetDisableHoverModeFlight
 ---@param toggle boolean
 function SetDisablePretendOccupants(vehicle, toggle) end
 
+---@deprecated
+N_0x25367de49d64cf16 = SetDisablePretendOccupants
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4B8E3D1917BC86B)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function SetDisableRandomTrainsThisFrame(toggle) end
 
+---@deprecated
+N_0xd4b8e3d1917bc86b = SetDisableRandomTrainsThisFrame
 ---@deprecated
 SetSomethingMultiplierThisFrame = SetDisableRandomTrainsThisFrame
 
@@ -4836,6 +5202,9 @@ SetSomethingMultiplierThisFrame = SetDisableRandomTrainsThisFrame
 ---@param vehicle integer
 ---@param p1 boolean
 function SetDisableSuperdummyMode(vehicle, p1) end
+
+---@deprecated
+N_0xb088e9a47ae6edd5 = SetDisableSuperdummyMode
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE615BB7A7752C76A)  
@@ -4849,6 +5218,8 @@ function SetDisableSuperdummyMode(vehicle, p1) end
 function SetDisableTurretMovementThisFrame(vehicle, turretIdx) end
 
 ---@deprecated
+N_0xe615bb7a7752c76a = SetDisableTurretMovementThisFrame
+---@deprecated
 SetDisableTurretMovement = SetDisableTurretMovementThisFrame
 
 ---**`VEHICLE` `client`**  
@@ -4857,6 +5228,9 @@ SetDisableTurretMovement = SetDisableTurretMovementThisFrame
 ---@param vehicle integer
 ---@param toggle boolean
 function SetDisableVehicleEngineFires(vehicle, toggle) end
+
+---@deprecated
+N_0x91a0bd635321f145 = SetDisableVehicleEngineFires
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE2B43770B655F8F)  
@@ -4888,6 +5262,9 @@ function SetDisableVehiclePetrolTankDamage(vehicle, toggle) end
 ---@param toggle boolean
 function SetDisableVehiclePetrolTankFires(vehicle, toggle) end
 
+---@deprecated
+N_0x465bf26ab9684352 = SetDisableVehiclePetrolTankFires
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x143921E45EC44D62)  
 ---```
@@ -4911,6 +5288,9 @@ function SetDisableVehicleUnk_2(toggle) end
 ---@param toggle boolean
 function SetDisableVehicleWindowCollisions(vehicle, toggle) end
 
+---@deprecated
+N_0x1087bc8ec540daeb = SetDisableVehicleWindowCollisions
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF796359A959DF65D)  
 ---```
@@ -4919,6 +5299,8 @@ function SetDisableVehicleWindowCollisions(vehicle, toggle) end
 ---@param toggle boolean
 function SetDistantCarsEnabled(toggle) end
 
+---@deprecated
+N_0xf796359a959df65d = SetDistantCarsEnabled
 ---@deprecated
 DisplayDistantVehicles = SetDistantCarsEnabled
 
@@ -4937,6 +5319,9 @@ function SetDriftTyresEnabled(vehicle, toggle) end
 ---@param toggle boolean
 function SetEnableVehicleSlipstreaming(toggle) end
 
+---@deprecated
+N_0xe6c0c80b8c867537 = SetEnableVehicleSlipstreaming
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x26324F33423F3CC3)  
 ---This native does not have an official description.
@@ -4949,6 +5334,9 @@ function SetFarDrawVehicles(toggle) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetForceHdVehicle(vehicle, toggle) end
+
+---@deprecated
+N_0x97ce68cb032583f0 = SetForceHdVehicle
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB28B1FE5BFADD7F5)  
@@ -4964,6 +5352,8 @@ function SetForceHdVehicle(vehicle, toggle) end
 function SetForceLowLodAnchorMode(boat, toggle) end
 
 ---@deprecated
+N_0xb28b1fe5bfadd7f5 = SetForceLowLodAnchorMode
+---@deprecated
 SetForcedBoatLocationWhenAnchored = SetForceLowLodAnchorMode
 
 ---**`VEHICLE` `client`**  
@@ -4974,6 +5364,9 @@ SetForcedBoatLocationWhenAnchored = SetForceLowLodAnchorMode
 ---@param vehicle integer
 ---@param height number
 function SetForkliftForkHeight(vehicle, height) end
+
+---@deprecated
+N_0x37ebbf3117bd6a25 = SetForkliftForkHeight
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2AFD795EEAC8D30D)  
@@ -5013,14 +5406,8 @@ function SetHeliBladesSpeed(vehicle, speed) end
 ---@param z number
 function SetHeliCombatOffset(vehicle, x, y, z) end
 
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x6E0859B530A365CC)  
----```
----value between 0.0 and 1.0  
----```
----@param helicopter integer
----@param multiplier number
-function SetHelicopterRollPitchYawMult(helicopter, multiplier) end
+---@deprecated
+N_0x0a3f820a9a9a9ac5 = SetHeliCombatOffset
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4056EA1105F5ABD7)  
@@ -5028,6 +5415,9 @@ function SetHelicopterRollPitchYawMult(helicopter, multiplier) end
 ---@param vehicle integer
 ---@param health number
 function SetHeliMainRotorHealth(vehicle, health) end
+
+---@deprecated
+N_0x4056ea1105f5abd7 = SetHeliMainRotorHealth
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8074CC1886802912)  
@@ -5055,6 +5445,8 @@ function SetHeliTailBoomCanBreakOff(heli, toggle) end
 SetHeliTailExplodeThrowDashboard = SetHeliTailBoomCanBreakOff
 ---@deprecated
 WasCounterActivated = SetHeliTailBoomCanBreakOff
+---@deprecated
+N_0x3ec8bf18aa453fe9 = SetHeliTailBoomCanBreakOff
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFE205F38AAA58E5B)  
@@ -5063,12 +5455,27 @@ WasCounterActivated = SetHeliTailBoomCanBreakOff
 ---@param health number
 function SetHeliTailRotorHealth(vehicle, health) end
 
+---@deprecated
+N_0xfe205f38aaa58e5b = SetHeliTailRotorHealth
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE6F13851780394DA)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param p1 number
 function SetHeliTurbulenceScalar(vehicle, p1) end
+
+---@deprecated
+N_0xe6f13851780394da = SetHeliTurbulenceScalar
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x6E0859B530A365CC)  
+---```
+---value between 0.0 and 1.0  
+---```
+---@param helicopter integer
+---@param multiplier number
+function SetHelicopterRollPitchYawMult(helicopter, multiplier) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x70A252F60A3E036B)  
@@ -5087,12 +5494,18 @@ SetSpecialflightWingRatio = SetHoverModeWingRatio
 ---@param toggle boolean
 function SetHydraulicRaised(vehicle, toggle) end
 
+---@deprecated
+N_0x28b18377eb6e25f6 = SetHydraulicRaised
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8EA86DF356801C7D)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param state integer
 function SetHydraulicWheelState(vehicle, state) end
+
+---@deprecated
+N_0x8ea86df356801c7d = SetHydraulicWheelState
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC24075310A8B9CD1)  
@@ -5109,6 +5522,9 @@ function SetHydraulicWheelState(vehicle, state) end
 ---@param p4 number
 function SetHydraulicWheelStateTransition(vehicle, wheelId, state, value, p4) end
 
+---@deprecated
+N_0xc24075310a8b9cd1 = SetHydraulicWheelStateTransition
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x84EA99C62CB3EF0C)  
 ---```
@@ -5120,6 +5536,8 @@ function SetHydraulicWheelStateTransition(vehicle, wheelId, state, value, p4) en
 function SetHydraulicWheelValue(vehicle, wheelId, value) end
 
 ---@deprecated
+N_0x84ea99c62cb3ef0c = SetHydraulicWheelValue
+---@deprecated
 SetHydraulicState = SetHydraulicWheelValue
 
 ---**`VEHICLE` `client`**  
@@ -5128,20 +5546,26 @@ SetHydraulicState = SetHydraulicWheelValue
 ---@param vehicle integer
 function SetLastDrivenVehicle(vehicle) end
 
+---@deprecated
+N_0xacfb2463cc22bed2 = SetLastDrivenVehicle
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBC3CCA5844452B06)  
 ---This native does not have an official description.
 ---@param distance number
 function SetLightsCutoffDistanceTweak(distance) end
 
+---@deprecated
+N_0xbc3cca5844452b06 = SetLightsCutoffDistanceTweak
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBBE7648349B49BE8)  
 ---```
 ---p1 is always 0  
 ---```
----@param train integer
 ---@param p1 boolean
-function SetMissionTrainAsNoLongerNeeded(train, p1) end
+---@return integer
+function SetMissionTrainAsNoLongerNeeded(p1) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x591CA673AA6AB736)  
@@ -5177,12 +5601,18 @@ function SetNumberOfParkedVehicles(value) end
 ---@param toggle boolean
 function SetOpenRearDoorsOnExplosion(vehicle, toggle) end
 
+---@deprecated
+N_0x1b212b26dd3c04df = SetOpenRearDoorsOnExplosion
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x544996C0081ABDEB)  
 ---Set state to true to extend the wings, false to retract them.
 ---@param vehicle integer
 ---@param extend boolean
 function SetOppressorTransformState(vehicle, extend) end
+
+---@deprecated
+N_0x544996c0081abdeb = SetOppressorTransformState
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC8E9B6B71B8E660D)  
@@ -5220,6 +5650,8 @@ function SetParkedVehicleDensityMultiplierThisFrame(multiplier) end
 function SetPickupRopeLengthForCargobob(cargobob, length1, length2, state) end
 
 ---@deprecated
+N_0x877c1eaeac531023 = SetPickupRopeLengthForCargobob
+---@deprecated
 SetCargobobHookPosition = SetPickupRopeLengthForCargobob
 
 ---**`VEHICLE` `client`**  
@@ -5249,6 +5681,9 @@ function SetPlaneControlSectionsShouldBreakOffFromExplosions(plane, toggle) end
 ---@param health number
 function SetPlaneEngineHealth(vehicle, health) end
 
+---@deprecated
+N_0x2a86a0475b6a1434 = SetPlaneEngineHealth
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4C815EB175086F84)  
 ---This native does not have an official description.
@@ -5256,12 +5691,18 @@ function SetPlaneEngineHealth(vehicle, health) end
 ---@param health number
 function SetPlanePropellersHealth(plane, health) end
 
+---@deprecated
+N_0x4c815eb175086f84 = SetPlanePropellersHealth
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE16142B94664DEFD)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetPlaneResistToExplosion(vehicle, toggle) end
+
+---@deprecated
+N_0xe16142b94664defd = SetPlaneResistToExplosion
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0BBB9A7A8FFE931B)  
@@ -5294,6 +5735,9 @@ function SetPlaneResistToExplosion(vehicle, toggle) end
 ---@param damageScale number
 function SetPlaneSectionDamageScale(vehicle, damageSection, damageScale) end
 
+---@deprecated
+N_0x0bbb9a7a8ffe931b = SetPlaneSectionDamageScale
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAD2D28A1AFDFF131)  
 ---This native sets the turbulence multiplier. It only works for planes.
@@ -5304,6 +5748,9 @@ function SetPlaneSectionDamageScale(vehicle, damageSection, damageScale) end
 ---@param vehicle integer
 ---@param multiplier number
 function SetPlaneTurbulenceMultiplier(vehicle, multiplier) end
+
+---@deprecated
+N_0xad2d28a1afdff131 = SetPlaneTurbulenceMultiplier
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6683AB880E427778)  
@@ -5342,6 +5789,9 @@ function SetPlayersLastVehicle(vehicle) end
 ---@param vehicle integer
 ---@param p1 boolean
 function SetPoliceFocusWillTrackVehicle(vehicle, p1) end
+
+---@deprecated
+N_0x4e74e62e0a97e901 = SetPoliceFocusWillTrackVehicle
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x84436EC293B1415F)  
@@ -5408,6 +5858,8 @@ function SetScriptVehicleGenerator(vehicleGenerator, enabled) end
 function SetSpecialFlightModeAllowed(vehicle, toggle) end
 
 ---@deprecated
+N_0xf1211889df15a763 = SetSpecialFlightModeAllowed
+---@deprecated
 SetVehicleHoverTransformEnabled = SetSpecialFlightModeAllowed
 
 ---**`VEHICLE` `client`**  
@@ -5440,6 +5892,8 @@ SetVehicleHoverTransformRatio = SetSpecialFlightModeRatio
 function SetSpecialFlightModeTargetRatio(vehicle, state) end
 
 ---@deprecated
+N_0x438b3d7ca026fe91 = SetSpecialFlightModeTargetRatio
+---@deprecated
 SetVehicleTransformState = SetSpecialFlightModeTargetRatio
 ---@deprecated
 SetVehicleHoverTransformPercentage = SetSpecialFlightModeTargetRatio
@@ -5464,6 +5918,8 @@ JitterVehicle = SetSubmarineCrushDepths
 ---@param height integer
 function SetTaskVehicleGotoPlaneMinHeightAboveTerrain(plane, height) end
 
+---@deprecated
+N_0xb893215d8d4c015b = SetTaskVehicleGotoPlaneMinHeightAboveTerrain
 ---@deprecated
 SetPlaneMinHeightAboveGround = SetTaskVehicleGotoPlaneMinHeightAboveTerrain
 ---@deprecated
@@ -5491,12 +5947,18 @@ function SetTaxiLights(vehicle, state) end
 ---@param enabled boolean
 function SetTrailerAttachmentEnabled(vehicle, enabled) end
 
+---@deprecated
+N_0x2fa2494b47fdd009 = SetTrailerAttachmentEnabled
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A8F319B392E7B3F)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param p1 number
 function SetTrailerInverseMassScale(vehicle, p1) end
+
+---@deprecated
+N_0x2a8f319b392e7b3f = SetTrailerInverseMassScale
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x878C75C09FBDB942)  
@@ -5509,6 +5971,9 @@ function SetTrailerInverseMassScale(vehicle, p1) end
 ---```
 function SetTrailerLegsLowered() end
 
+---@deprecated
+N_0x878c75c09fbdb942 = SetTrailerLegsLowered
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95CF53B3D687F9FA)  
 ---```
@@ -5516,6 +5981,9 @@ function SetTrailerLegsLowered() end
 ---```
 ---@param vehicle integer
 function SetTrailerLegsRaised(vehicle) end
+
+---@deprecated
+N_0x95cf53b3d687f9fa = SetTrailerLegsRaised
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x16469284DB8C62B5)  
@@ -5540,6 +6008,9 @@ function SetTrainSpeed(train, speed) end
 ---@param frequency integer
 function SetTrainTrackSpawnFrequency(trackIndex, frequency) end
 
+---@deprecated
+N_0x21973bbf8d17edfa = SetTrainTrackSpawnFrequency
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x498218259FB7C72D)  
 ---Affects the playback speed of the submarine car conversion animations. Does not affect hardcoded animations such as the wheels being retracted. In decompiled scripts the only value used for transformRate is 2.5.
@@ -5547,6 +6018,8 @@ function SetTrainTrackSpawnFrequency(trackIndex, frequency) end
 ---@param transformRate number
 function SetTransformRateForAnimation(vehicle, transformRate) end
 
+---@deprecated
+N_0x498218259fb7c72d = SetTransformRateForAnimation
 ---@deprecated
 SetUnkFloatN_0x104ForSubmarineVehicleTask = SetTransformRateForAnimation
 
@@ -5561,6 +6034,8 @@ SetUnkFloatN_0x104ForSubmarineVehicleTask = SetTransformRateForAnimation
 ---@param useAlternateInput boolean
 function SetTransformToSubmarineUsesAlternateInput(vehicle, useAlternateInput) end
 
+---@deprecated
+N_0x41b9fb92eded32a6 = SetTransformToSubmarineUsesAlternateInput
 ---@deprecated
 SetUnkBoolN_0x102ForSubmarineVehicleTask = SetTransformToSubmarineUsesAlternateInput
 
@@ -5599,6 +6074,9 @@ function SetTyreHealth(vehicle, wheelIndex, health) end
 ---@param multiplier number
 function SetTyreSoftnessMultiplier(vehicle, wheelIndex, multiplier) end
 
+---@deprecated
+N_0x392183bb9ea57697 = SetTyreSoftnessMultiplier
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC970D0E0FC31D768)  
 ---```
@@ -5624,6 +6102,9 @@ function SetTyreSoftnessMultiplier(vehicle, wheelIndex, multiplier) end
 ---@param multiplier number
 function SetTyreTractionLossMultiplier(vehicle, wheelIndex, multiplier) end
 
+---@deprecated
+N_0xc970d0e0fc31d768 = SetTyreTractionLossMultiplier
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x01894E2EDE923CA2)  
 ---```
@@ -5641,12 +6122,18 @@ function SetTyreWearMultiplier(vehicle, wheelIndex, multiplier) end
 ---@param toggle boolean
 function SetUseHigherVehicleJumpForce(vehicle, toggle) end
 
+---@deprecated
+N_0xf06a16ca55d138d8 = SetUseHigherVehicleJumpForce
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1F9FB66F3A3842D2)  
 ---This native is used to simulate a high-speed impact for a vehicle when it collides with a breakable object (frag). It's particularly useful in scripted sequences where a vehicle is required to break through a barrier but might not actually be moving at a sufficient speed to do so realistically. Note that this setting is temporary and will reset after one frame, so it needs to be called every frame for a lasting effect.
 ---@param vehicle integer
 ---@param actHighSpeed boolean
 function SetVehicleActAsIfHighSpeedForFragSmashing(vehicle, actHighSpeed) end
+
+---@deprecated
+N_0x1f9fb66f3a3842d2 = SetVehicleActAsIfHighSpeedForFragSmashing
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFFCEF48E511DB48)  
@@ -5655,6 +6142,9 @@ function SetVehicleActAsIfHighSpeedForFragSmashing(vehicle, actHighSpeed) end
 ---@param toggle boolean
 function SetVehicleActiveDuringPlayback(vehicle, toggle) end
 
+---@deprecated
+N_0xdffcef48e511db48 = SetVehicleActiveDuringPlayback
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21115BCD6E44656A)  
 ---This native does not have an official description.
@@ -5662,6 +6152,8 @@ function SetVehicleActiveDuringPlayback(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleActiveForPedNavigation(vehicle, toggle) end
 
+---@deprecated
+N_0x21115bcd6e44656a = SetVehicleActiveForPedNavigation
 ---@deprecated
 SetVehicleCloseDoorDeferedAction = SetVehicleActiveForPedNavigation
 
@@ -5680,6 +6172,9 @@ function SetVehicleAlarm(vehicle, state) end
 ---@param toggle boolean
 ---@param p2 boolean
 function SetVehicleAllowHomingMissleLockon(vehicle, toggle, p2) end
+
+---@deprecated
+N_0x7d6f9a3ef26136a0 = SetVehicleAllowHomingMissleLockon
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5D14D4154BFE7B2C)  
@@ -5720,6 +6215,8 @@ function SetVehicleBodyHealth(vehicle, value) end
 function SetVehicleBombCount(aircraft, bombCount) end
 
 ---@deprecated
+N_0xf4b2ed59deb5d774 = SetVehicleBombCount
+---@deprecated
 SetVehicleBombs = SetVehicleBombCount
 ---@deprecated
 SetAircraftBombCount = SetVehicleBombCount
@@ -5730,6 +6227,9 @@ SetAircraftBombCount = SetVehicleBombCount
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleBrake(vehicle, toggle) end
+
+---@deprecated
+N_0xe4e2fd323574965c = SetVehicleBrake
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x92B35082E0B42F66)  
@@ -5745,6 +6245,9 @@ function SetVehicleBrakeLights(vehicle, toggle) end
 ---@param position number
 ---@param p2 boolean
 function SetVehicleBulldozerArmPosition(vehicle, position, p2) end
+
+---@deprecated
+N_0xf8ebccc96adb9fb7 = SetVehicleBulldozerArmPosition
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB8794444A7D60FB)  
@@ -5765,6 +6268,9 @@ function SetVehicleBurnout(vehicle, toggle) end
 ---@param unk boolean
 function SetVehicleCanBeLockedOn(vehicle, canBeLockedOn, unk) end
 
+---@deprecated
+N_0x1dda078d12879eee = SetVehicleCanBeLockedOn
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3750146A28097A82)  
 ---```
@@ -5780,6 +6286,9 @@ function SetVehicleCanBeTargetted(vehicle, state) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleCanBeUsedByFleeingPeds(vehicle, toggle) end
+
+---@deprecated
+N_0x300504b23bd3b711 = SetVehicleCanBeUsedByFleeingPeds
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4C7028F78FFD3681)  
@@ -5802,12 +6311,18 @@ function SetVehicleCanBreak(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleCanDeformWheels(vehicle, toggle) end
 
+---@deprecated
+N_0x0cdda42f9e360ca6 = SetVehicleCanDeformWheels
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x206BC5DC9D1AC70A)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleCanEngineOperateOnFire(vehicle, toggle) end
+
+---@deprecated
+N_0x206bc5dc9d1ac70a = SetVehicleCanEngineOperateOnFire
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x51BB2D88D31A914B)  
@@ -5816,6 +6331,9 @@ function SetVehicleCanEngineOperateOnFire(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleCanLeakOil(vehicle, toggle) end
 
+---@deprecated
+N_0x51bb2d88d31a914b = SetVehicleCanLeakOil
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x192547247864DFDD)  
 ---This native does not have an official description.
@@ -5823,12 +6341,18 @@ function SetVehicleCanLeakOil(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleCanLeakPetrol(vehicle, toggle) end
 
+---@deprecated
+N_0x192547247864dfdd = SetVehicleCanLeakPetrol
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x428BACCDF5E26EAD)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleCanSaveInGarage(vehicle, toggle) end
+
+---@deprecated
+N_0x428baccdf5e26ead = SetVehicleCanSaveInGarage
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA46413066687A328)  
@@ -5890,6 +6414,9 @@ function SetVehicleColours(vehicle, colorPrimary, colorSecondary) end
 ---@param state boolean
 function SetVehicleControlsInverted(vehicle, state) end
 
+---@deprecated
+N_0x5b91b229243351a8 = SetVehicleControlsInverted
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9BDA23BF666F0855)  
 ---Similar to [`_SET_AIRCRAFT_BOMB_COUNT`](#\_0xF4B2ED59DEB5D774), this sets the amount of countermeasures that are present on this vehicle.
@@ -5899,6 +6426,8 @@ function SetVehicleControlsInverted(vehicle, state) end
 ---@param count integer
 function SetVehicleCountermeasureCount(aircraft, count) end
 
+---@deprecated
+N_0x9bda23bf666f0855 = SetVehicleCountermeasureCount
 ---@deprecated
 SetAircraftCountermeasureCount = SetVehicleCountermeasureCount
 
@@ -5948,6 +6477,9 @@ function SetVehicleDamage(vehicle, xOffset, yOffset, zOffset, damage, radius, fo
 ---@return any
 function SetVehicleDamageModifier(vehicle, p1) end
 
+---@deprecated
+N_0x4e20d2a627011e8e = SetVehicleDamageModifier
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6089CDF6A57F326C)  
 ---This native does not have an official description.
@@ -5992,6 +6524,9 @@ function SetVehicleDirtLevel(vehicle, dirtLevel) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleDisableTowing(vehicle, toggle) end
+
+---@deprecated
+N_0x2b6747faa9db9d6b = SetVehicleDisableTowing
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4D4F6A4AB575A33)  
@@ -6114,6 +6649,9 @@ function SetVehicleDoorsLockedForAllPlayers(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleDoorsLockedForNonScriptPlayers(vehicle, toggle) end
 
+---@deprecated
+N_0x9737a37136f07e75 = SetVehicleDoorsLockedForNonScriptPlayers
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x517AAF684BB50CD1)  
 ---This native does not have an official description.
@@ -6160,6 +6698,8 @@ function SetVehicleDoorsShut(vehicle, closeInstantly) end
 ---@param toggle boolean
 function SetVehicleDropsMoneyWhenBlownUp(vehicle, toggle) end
 
+---@deprecated
+N_0x068f64f2470f9656 = SetVehicleDropsMoneyWhenBlownUp
 ---@deprecated
 SetVehicleCreatesMoneyPickupsWhenExploded = SetVehicleDropsMoneyWhenBlownUp
 
@@ -6229,6 +6769,9 @@ SetVehiclePaintFade = SetVehicleEnveffScale
 ---@param toggle boolean
 function SetVehicleExclusiveDriver(vehicle, toggle) end
 
+---@deprecated
+N_0x41062318f23ed854 = SetVehicleExclusiveDriver
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB5C51B5502E85E83)  
 ---The **actual** [`SET_VEHICLE_EXCLUSIVE_DRIVER`](#\_0x41062318F23ED854) native.
@@ -6236,6 +6779,9 @@ function SetVehicleExclusiveDriver(vehicle, toggle) end
 ---@param ped integer
 ---@param index integer
 function SetVehicleExclusiveDriver_2(vehicle, ped, index) end
+
+---@deprecated
+N_0xb5c51b5502e85e83 = SetVehicleExclusiveDriver_2
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x71B0892EC081D60A)  
@@ -6264,6 +6810,9 @@ function SetVehicleExplosiveDamageScale(vehicle, scale) end
 ---@param vehicle integer
 ---@param range integer
 function SetVehicleExtendedRemovalRange(vehicle, range) end
+
+---@deprecated
+N_0x79df7e806202ce01 = SetVehicleExtendedRemovalRange
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7EE3A3C5E4A40CC9)  
@@ -6308,6 +6857,8 @@ function SetVehicleFixed(vehicle) end
 function SetVehicleFlightNozzlePosition(vehicle, angleRatio) end
 
 ---@deprecated
+N_0x30d779de7c4f6dd3 = SetVehicleFlightNozzlePosition
+---@deprecated
 SetDesiredVerticalFlightPhase = SetVehicleFlightNozzlePosition
 ---@deprecated
 SetPlaneVtolDesiredDirection = SetVehicleFlightNozzlePosition
@@ -6320,6 +6871,8 @@ SetPlaneVtolDesiredDirection = SetVehicleFlightNozzlePosition
 function SetVehicleFlightNozzlePositionImmediate(vehicle, angle) end
 
 ---@deprecated
+N_0x9aa47fff660cb932 = SetVehicleFlightNozzlePositionImmediate
+---@deprecated
 SetVerticalFlightPhase = SetVehicleFlightNozzlePositionImmediate
 ---@deprecated
 SetPlaneVtolDirection = SetVehicleFlightNozzlePositionImmediate
@@ -6330,6 +6883,9 @@ SetPlaneVtolDirection = SetVehicleFlightNozzlePositionImmediate
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleForceAfterburner(vehicle, toggle) end
+
+---@deprecated
+N_0xb055a34527cb8fd7 = SetVehicleForceAfterburner
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAB54A438726D25D5)  
@@ -6371,6 +6927,9 @@ function SetVehicleFullbeam(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleGeneratesEngineShockingEvents(vehicle, toggle) end
 
+---@deprecated
+N_0x279d50de5652d935 = SetVehicleGeneratesEngineShockingEvents
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A75585FB2E54FAD)  
 ---Specifies an area of interest where cargens will focus on spawning vehicles
@@ -6381,6 +6940,9 @@ function SetVehicleGeneratesEngineShockingEvents(vehicle, toggle) end
 ---@param z number
 ---@param radius number
 function SetVehicleGeneratorAreaOfInterest(x, y, z, radius) end
+
+---@deprecated
+N_0x9a75585fb2e54fad = SetVehicleGeneratorAreaOfInterest
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x89F149B6131E57DA)  
@@ -6403,12 +6965,18 @@ function SetVehicleHandbrake(vehicle, toggle) end
 ---@param hash integer | string
 function SetVehicleHandlingHashForAi(vehicle, hash) end
 
+---@deprecated
+N_0x10655fab9915623d = SetVehicleHandlingHashForAi
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02398B627547189C)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleHasBeenDrivenFlag(vehicle, toggle) end
+
+---@deprecated
+N_0x02398b627547189c = SetVehicleHasBeenDrivenFlag
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B5F9D2AF1F1722D)  
@@ -6450,6 +7018,8 @@ function SetVehicleHasStrongAxles(vehicle, toggle) end
 function SetVehicleHasUnbreakableLights(vehicle, toggle) end
 
 ---@deprecated
+N_0x1aa8a837d2169d94 = SetVehicleHasUnbreakableLights
+---@deprecated
 SetVehicleLightsCanBeVisiblyDamaged = SetVehicleHasUnbreakableLights
 
 ---**`VEHICLE` `client`**  
@@ -6461,20 +7031,22 @@ SetVehicleLightsCanBeVisiblyDamaged = SetVehicleHasUnbreakableLights
 ---```
 ---
 ---```cpp
----enum eVehicleHeadlightShadowFlags {---
----    // Default (Lights can be toggled between off, normal and high beams)---
----    NO_HEADLIGHT_SHADOWS = 0,---
----    // Lights Disabled (Lights are fully disabled, cannot be toggled)---
----    HEADLIGHTS_CAST_DYNAMIC_SHADOWS = 1,---
----    // Always On (Lights can be toggled between normal and high beams)---
----    HEADLIGHTS_CAST_STATIC_SHADOWS = 2,---
----    HEADLIGHTS_CAST_FULL_SHADOWS = 3 ---
+---enum eVehicleHeadlightShadowFlags {
+---    // Default (Lights can be toggled between off, normal and high beams)
+---    NO_HEADLIGHT_SHADOWS = 0,
+---    // Lights Disabled (Lights are fully disabled, cannot be toggled)
+---    HEADLIGHTS_CAST_DYNAMIC_SHADOWS = 1,
+---    // Always On (Lights can be toggled between normal and high beams)
+---    HEADLIGHTS_CAST_STATIC_SHADOWS = 2,
+---    HEADLIGHTS_CAST_FULL_SHADOWS = 3 
 ---};
 ---```
 ---@param vehicle integer
 ---@param flag integer
 function SetVehicleHeadlightShadows(vehicle, flag) end
 
+---@deprecated
+N_0x1fd09e7390a74d54 = SetVehicleHeadlightShadows
 ---@deprecated
 SetVehicleLightsMode = SetVehicleHeadlightShadows
 
@@ -6484,6 +7056,9 @@ SetVehicleLightsMode = SetVehicleHeadlightShadows
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleInactiveDuringPlayback(vehicle, toggle) end
+
+---@deprecated
+N_0x06582aff74894c75 = SetVehicleInactiveDuringPlayback
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB5D45264751B7DF0)  
@@ -6517,6 +7092,9 @@ SetVehicleDoorDestroyType = SetVehicleIndividualDoorsLocked
 ---@param vehicle integer
 ---@param influenceWantedLevel boolean
 function SetVehicleInfluencesWantedLevel(vehicle, influenceWantedLevel) end
+
+---@deprecated
+N_0x0ad9e8f87ff7c16f = SetVehicleInfluencesWantedLevel
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF40DD601A65F7F19)  
@@ -6580,6 +7158,8 @@ function SetVehicleIsWanted(vehicle, state) end
 function SetVehicleKeepEngineOnWhenAbandoned(vehicle, toggle) end
 
 ---@deprecated
+N_0xb8fbc8b1330ca9b4 = SetVehicleKeepEngineOnWhenAbandoned
+---@deprecated
 SetVehicleJetEngineOn = SetVehicleKeepEngineOnWhenAbandoned
 
 ---**`VEHICLE` `client`**  
@@ -6589,6 +7169,8 @@ SetVehicleJetEngineOn = SetVehicleKeepEngineOnWhenAbandoned
 ---@param toggle boolean
 function SetVehicleKersAllowed(vehicle, toggle) end
 
+---@deprecated
+N_0x99c82f8a139f3e4e = SetVehicleKersAllowed
 ---@deprecated
 SetVehicleHudSpecialAbilityBarActive = SetVehicleKersAllowed
 
@@ -6608,20 +7190,20 @@ function SetVehicleLightMultiplier(vehicle, multiplier) end
 ---```
 ---
 ---```cpp
----enum eVehicleLightSetting {---
----    // Normal light behavior. Lights cycle through off, then low beams, then high beams.---
----    // Note: It's affected by day or night; high beams don't exist in daytime.---
----    NO_VEHICLE_LIGHT_OVERRIDE = 0,---
----    // Vehicle doesn't have lights, always off.---
----    FORCE_VEHICLE_LIGHTS_OFF  = 1, ---
----    // Vehicle has always-on lights.---
----    // During day: Cycles between low beams and high beams. ---
----    // At night: Cycles between low beams, low beams, and high beams.---
----    FORCE_VEHICLE_LIGHTS_ON   = 2,---
----    // Sets vehicle lights on. Behaves like normal lights (same as 0).---
----    SET_VEHICLE_LIGHTS_ON     = 3,---
----    // Sets vehicle lights off. Behaves like normal lights (same as 0).---
----    SET_VEHICLE_LIGHTS_OFF    = 4 ---
+---enum eVehicleLightSetting {
+---    // Normal light behavior. Lights cycle through off, then low beams, then high beams.
+---    // Note: It's affected by day or night; high beams don't exist in daytime.
+---    NO_VEHICLE_LIGHT_OVERRIDE = 0,
+---    // Vehicle doesn't have lights, always off.
+---    FORCE_VEHICLE_LIGHTS_OFF  = 1, 
+---    // Vehicle has always-on lights.
+---    // During day: Cycles between low beams and high beams. 
+---    // At night: Cycles between low beams, low beams, and high beams.
+---    FORCE_VEHICLE_LIGHTS_ON   = 2,
+---    // Sets vehicle lights on. Behaves like normal lights (same as 0).
+---    SET_VEHICLE_LIGHTS_ON     = 3,
+---    // Sets vehicle lights off. Behaves like normal lights (same as 0).
+---    SET_VEHICLE_LIGHTS_OFF    = 4 
 ---};
 ---```
 ---@param vehicle integer
@@ -6648,6 +7230,9 @@ function SetVehicleLodMultiplier(vehicle, multiplier) end
 ---@param vehicle integer
 ---@param speed number
 function SetVehicleMaxSpeed(vehicle, speed) end
+
+---@deprecated
+N_0xbaa045b4e42f3c06 = SetVehicleMaxSpeed
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6AF0636DDEDCB6DD)  
@@ -6751,6 +7336,15 @@ function SetVehicleModColor_1(vehicle, paintType, color, pearlescentColor) end
 function SetVehicleModColor_2(vehicle, paintType, color) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x1F2AA07F00B3217A)  
+---```
+---Set modKit to 0 if you plan to call SET_VEHICLE_MOD. That's what the game does. Most body modifications through SET_VEHICLE_MOD will not take effect until this is set to 0.
+---```
+---@param vehicle integer
+---@param modKit integer
+function SetVehicleModKit(vehicle, modKit) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0FC2D89AC25A5814)  
 ---```
 ---seems to make the vehicle stop spawning naturally in traffic. Here's an essential example:  
@@ -6759,15 +7353,6 @@ function SetVehicleModColor_2(vehicle, paintType, color) end
 ---@param model integer | string
 ---@param suppressed boolean
 function SetVehicleModelIsSuppressed(model, suppressed) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1F2AA07F00B3217A)  
----```
----Set modKit to 0 if you plan to call SET_VEHICLE_MOD. That's what the game does. Most body modifications through SET_VEHICLE_MOD will not take effect until this is set to 0.
----```
----@param vehicle integer
----@param modKit integer
-function SetVehicleModKit(vehicle, modKit) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBFDF984E2C22B94F)  
@@ -6928,6 +7513,9 @@ function SetVehicleProvidesCover(vehicle, toggle) end
 ---@param p1 number
 function SetVehicleRampLaunchModifier(vehicle, p1) end
 
+---@deprecated
+N_0xefc13b1ce30d755d = SetVehicleRampLaunchModifier
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1BBAC99C0BC53656)  
 ---This native does not have an official description.
@@ -6935,12 +7523,18 @@ function SetVehicleRampLaunchModifier(vehicle, p1) end
 ---@param toggle boolean
 function SetVehicleRampSidewaysLaunchMotion(vehicle, toggle) end
 
+---@deprecated
+N_0x1bbac99c0bc53656 = SetVehicleRampSidewaysLaunchMotion
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x756AE6E962168A04)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleRampUpwardsLaunchMotion(vehicle, toggle) end
+
+---@deprecated
+N_0x756ae6e962168a04 = SetVehicleRampUpwardsLaunchMotion
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x28D034A93FE31BF5)  
@@ -6971,6 +7565,9 @@ function SetVehicleReduceGrip(vehicle, toggle) end
 ---@param vehicle integer
 ---@param val integer
 function SetVehicleReduceTraction(vehicle, val) end
+
+---@deprecated
+N_0x6dee944e1ee90cfb = SetVehicleReduceTraction
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x81E1552E35DC3839)  
@@ -7004,6 +7601,9 @@ function SetVehicleRocketBoostRefillTime(vehicle, time) end
 ---@param livery integer
 function SetVehicleRoofLivery(vehicle, livery) end
 
+---@deprecated
+N_0xa6d3a8750dc73270 = SetVehicleRoofLivery
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x09606148B6C71DEF)  
 ---This native does not have an official description.
@@ -7033,6 +7633,9 @@ function SetVehicleSearchlight(heli, toggle, canBeUsedByAI) end
 ---@param p2 integer
 function SetVehicleShadowEffect(vehicle, p1, p2) end
 
+---@deprecated
+N_0xf0e4ba16d1db546c = SetVehicleShadowEffect
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74CD9A9327A282EA)  
 ---```
@@ -7054,6 +7657,9 @@ function SetVehicleShootAtTarget(driver, entity, xTarget, yTarget, zTarget) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleSilent(vehicle, toggle) end
+
+---@deprecated
+N_0x9d44fcce98450843 = SetVehicleSilent
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF4924635A19EB37D)  
@@ -7083,6 +7689,9 @@ function SetVehicleSiren(vehicle, toggle) end
 ---@param toggle boolean
 function SetVehicleSt(vehicle, toggle) end
 
+---@deprecated
+N_0x1cf38d529d7441d9 = SetVehicleSt
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x42A8EC77D5150CBE)  
 ---```
@@ -7104,6 +7713,9 @@ function SetVehicleSteerBias(vehicle, value) end
 ---@param scalar number
 function SetVehicleSteeringBiasScalar(vehicle, scalar) end
 
+---@deprecated
+N_0x9007a2f21dc108d4 = SetVehicleSteeringBiasScalar
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3E8C8727991A8A0B)  
 ---```
@@ -7120,6 +7732,9 @@ function SetVehicleStrong(vehicle, toggle) end
 ---@param position number
 ---@param p2 boolean
 function SetVehicleTankTurretPosition(vehicle, position, p2) end
+
+---@deprecated
+N_0x56b94c6d7127dfba = SetVehicleTankTurretPosition
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2E0A74E1002380B1)  
@@ -7150,6 +7765,9 @@ SetTowTruckCraneHeight = SetVehicleTowTruckArmPosition
 ---@param speed number
 function SetVehicleTurretSpeedThisFrame(vehicle, speed) end
 
+---@deprecated
+N_0x1093408b4b9d1146 = SetVehicleTurretSpeedThisFrame
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC60060EB0D8AC7B1)  
 ---```
@@ -7163,6 +7781,9 @@ function SetVehicleTurretSpeedThisFrame(vehicle, speed) end
 ---@param index integer
 ---@param toggle boolean
 function SetVehicleTurretUnk(vehicle, index, toggle) end
+
+---@deprecated
+N_0xc60060eb0d8ac7b1 = SetVehicleTurretUnk
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC6A202EE4960385)  
@@ -7203,15 +7824,6 @@ function SetVehicleTyreBurst(vehicle, index, onRim, p3) end
 function SetVehicleTyreFixed(vehicle, tyreIndex) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xEB9DC3C7D8596C46)  
----```
----Allows you to toggle bulletproof tires.  
----```
----@param vehicle integer
----@param toggle boolean
-function SetVehicleTyresCanBurst(vehicle, toggle) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB5BA80F839791C0F)  
 ---```
 ---Sets the tire smoke's color of this vehicle.  
@@ -7227,6 +7839,15 @@ function SetVehicleTyresCanBurst(vehicle, toggle) end
 ---@param g integer
 ---@param b integer
 function SetVehicleTyreSmokeColor(vehicle, r, g, b) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xEB9DC3C7D8596C46)  
+---```
+---Allows you to toggle bulletproof tires.  
+---```
+---@param vehicle integer
+---@param toggle boolean
+function SetVehicleTyresCanBurst(vehicle, toggle) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8ABA6AF54B942B95)  
@@ -7254,12 +7875,18 @@ function SetVehicleUndriveable(vehicle, toggle) end
 ---@param multiplier number
 function SetVehicleUnkDamageMultiplier(vehicle, multiplier) end
 
+---@deprecated
+N_0x45a561a9421ab6ad = SetVehicleUnkDamageMultiplier
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1D97D1E3A70A649F)  
 ---This native does not have an official description.
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleUseAlternateHandling(vehicle, toggle) end
+
+---@deprecated
+N_0x1d97d1e3a70a649f = SetVehicleUseAlternateHandling
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE023E8AC4EF7C117)  
@@ -7273,6 +7900,8 @@ function SetVehicleUseCutsceneWheelCompression(p0, p1, p2, p3) end
 
 ---@deprecated
 SetAllVehiclesSpawn = SetVehicleUseCutsceneWheelCompression
+---@deprecated
+N_0xe023e8ac4ef7c117 = SetVehicleUseCutsceneWheelCompression
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1980F68872CC2C3D)  
@@ -7292,6 +7921,9 @@ function SetVehicleUseHornButtonForNitrous(vehicle, bToggle) end
 ---@param toggle boolean
 function SetVehicleUsePlayerLightSettings(vehicle, toggle) end
 
+---@deprecated
+N_0xc45c27ef50f36adc = SetVehicleUsePlayerLightSettings
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCAC66558B944DA67)  
 ---```
@@ -7300,6 +7932,9 @@ function SetVehicleUsePlayerLightSettings(vehicle, toggle) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleUsesLargeRearRamp(vehicle, toggle) end
+
+---@deprecated
+N_0xcac66558b944da67 = SetVehicleUsesLargeRearRamp
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44CD1F493DB2A0A6)  
@@ -7322,6 +7957,8 @@ function SetVehicleUsesLargeRearRamp(vehicle, toggle) end
 function SetVehicleWeaponRestrictedAmmo(vehicle, weaponIndex, ammoCount) end
 
 ---@deprecated
+N_0x44cd1f493db2a0a6 = SetVehicleWeaponRestrictedAmmo
+---@deprecated
 SetVehicleWeaponCapacity = SetVehicleWeaponRestrictedAmmo
 
 ---**`VEHICLE` `client`**  
@@ -7330,6 +7967,16 @@ SetVehicleWeaponCapacity = SetVehicleWeaponRestrictedAmmo
 ---@param vehicle integer
 ---@param weaponSlot integer
 function SetVehicleWeaponsDisabled(vehicle, weaponSlot) end
+
+---@deprecated
+N_0x86b4b6212cb8b627 = SetVehicleWeaponsDisabled
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x487EB21CC7295BA1)  
+---Refer to [GET_VEHICLE_WHEEL_TYPE](#\_0xB3ED1BFB4BE636DC) for wheel types.
+---@param vehicle integer
+---@param wheelType integer
+function SetVehicleWheelType(vehicle, wheelType) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x29B18B4FD460CA8F)  
@@ -7361,12 +8008,8 @@ SetVehicleMaxStrTrap = SetVehicleWheelsCanBreakOffWhenBlowUp
 ---@param toggle boolean
 function SetVehicleWheelsDealDamage(vehicle, toggle) end
 
----**`VEHICLE` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x487EB21CC7295BA1)  
----Refer to [GET_VEHICLE_WHEEL_TYPE](#\_0xB3ED1BFB4BE636DC) for wheel types.
----@param vehicle integer
----@param wheelType integer
-function SetVehicleWheelType(vehicle, wheelType) end
+---@deprecated
+N_0x2970eaa18fd5e42f = SetVehicleWheelsDealDamage
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57C51E6BAD752696)  
@@ -7395,6 +8038,8 @@ function SetVehicleWindowTint(vehicle, tint) end
 ---@param color integer
 function SetVehicleXenonLightsColor(vehicle, color) end
 
+---@deprecated
+N_0xe41033b25d003a07 = SetVehicleXenonLightsColor
 ---@deprecated
 SetVehicleHeadlightsColour = SetVehicleXenonLightsColor
 ---@deprecated
@@ -7429,6 +8074,9 @@ function SmashVehicleWindow(vehicle, windowIndex) end
 ---@param entity integer
 ---@param p2 number
 function StabiliseEntityAttachedToHeli(vehicle, entity, p2) end
+
+---@deprecated
+N_0x374706271354cb18 = StabiliseEntityAttachedToHeli
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F878F92B3A7A071)  
@@ -7497,6 +8145,9 @@ function StopAllGarageActivity() end
 ---@param vehicle integer
 function StopBringVehicleToHalt(vehicle) end
 
+---@deprecated
+N_0x7c06330bfdda182e = StopBringVehicleToHalt
+
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x54833611C17ABDEA)  
 ---This native does not have an official description.
@@ -7555,6 +8206,8 @@ function TrackVehicleVisibility(vehicle) end
 function TransformToCar(vehicle, instantly) end
 
 ---@deprecated
+N_0x2a69ffd1b42bff9e = TransformToCar
+---@deprecated
 TransformStormbergToRoadVehicle = TransformToCar
 ---@deprecated
 TransformSubmarineToVehicle = TransformToCar
@@ -7567,6 +8220,8 @@ TransformSubmarineToVehicle = TransformToCar
 function TransformToSubmarine(vehicle, instantly) end
 
 ---@deprecated
+N_0xbe4c854ffdb6eebe = TransformToSubmarine
+---@deprecated
 TransformStormbergToWaterVehicle = TransformToSubmarine
 ---@deprecated
 TransformVehicleToSubmarine = TransformToSubmarine
@@ -7576,4 +8231,3 @@ TransformVehicleToSubmarine = TransformToSubmarine
 ---This native does not have an official description.
 ---@param vehicle integer
 function UnpausePlaybackRecordedVehicle(vehicle) end
-

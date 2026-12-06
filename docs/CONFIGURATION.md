@@ -51,6 +51,16 @@ globals of another Lua version (`unpack`) are `deprecated`, an empty function
 body still needs its `---@return` values, and every unknown code in
 `---@diagnostic` is reported.
 
+## `cfx.strict`
+
+`true` turns on the checks TypeScript's `strict` stands for, where no other
+setting gives them: `no-unknown` (a local whose type cannot be told, as
+`noImplicitAny`), `incomplete-signature-doc` (a `---@param` / `---@return`
+block that leaves something out), nil checked against declared types (as
+`type.weakNilCheck: false`) and table shapes checked field by field (as
+`type.checkTableShape: true`). A rule's own `diagnostics.severity`,
+`diagnostics.disable` or the `type.*` setting still wins. Off by default.
+
 ## `runtime.version`
 
 `"Lua 5.4"` (the default) reads files as CfxLua 5.4: FiveM for GTA V Legacy,

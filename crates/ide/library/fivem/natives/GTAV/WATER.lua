@@ -13,6 +13,8 @@
 function AddExtraCalmingQuad(xLow, yLow, xHigh, yHigh, height) end
 
 ---@deprecated
+N_0xfdbf4cdbc07e1706 = AddExtraCalmingQuad
+---@deprecated
 AddCurrentRise = AddExtraCalmingQuad
 
 ---**`WATER` `client`**  
@@ -23,6 +25,8 @@ AddCurrentRise = AddExtraCalmingQuad
 ---@return number
 function GetDeepOceanScaler() end
 
+---@deprecated
+N_0x2b2a2cc86778b619 = GetDeepOceanScaler
 ---@deprecated
 GetWavesIntensity = GetDeepOceanScaler
 ---@deprecated
@@ -36,8 +40,9 @@ GetCurrentIntensity = GetDeepOceanScaler
 ---@param x number
 ---@param y number
 ---@param z number
+---@param height? number
 ---@return boolean, number
-function GetWaterHeight(x, y, z) end
+function GetWaterHeight(x, y, z, height) end
 
 ---**`WATER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8EE6B53CE13A9794)  
@@ -47,8 +52,9 @@ function GetWaterHeight(x, y, z) end
 ---@param x number
 ---@param y number
 ---@param z number
+---@param height? number
 ---@return boolean, number
-function GetWaterHeightNoWaves(x, y, z) end
+function GetWaterHeightNoWaves(x, y, z, height) end
 
 ---**`WATER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC443FD757C3BA637)  
@@ -75,6 +81,9 @@ function N_0x547237aa71ab44de(p0) end
 ---@param p0 integer
 function RemoveCurrentRise(p0) end
 
+---@deprecated
+N_0xb1252e3e59a82aaf = RemoveCurrentRise
+
 ---**`WATER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5E5E99285AE812DB)  
 ---```
@@ -82,6 +91,8 @@ function RemoveCurrentRise(p0) end
 ---```
 function ResetDeepOceanScaler() end
 
+---@deprecated
+N_0x5e5e99285ae812db = ResetDeepOceanScaler
 ---@deprecated
 ResetWavesIntensity = ResetDeepOceanScaler
 ---@deprecated
@@ -97,6 +108,8 @@ ResetCurrentIntensity = ResetDeepOceanScaler
 function SetDeepOceanScaler(intensity) end
 
 ---@deprecated
+N_0xb96b00e976be977f = SetDeepOceanScaler
+---@deprecated
 SetWavesIntensity = SetDeepOceanScaler
 ---@deprecated
 SetCurrentIntensity = SetDeepOceanScaler
@@ -111,8 +124,9 @@ SetCurrentIntensity = SetDeepOceanScaler
 ---@param y2 number
 ---@param z2 number
 ---@param flag integer
+---@param result? vector3
 ---@return boolean, vector3
-function TestProbeAgainstAllWater(x1, y1, z1, x2, y2, z2, flag) end
+function TestProbeAgainstAllWater(x1, y1, z1, x2, y2, z2, flag, result) end
 
 ---**`WATER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFFA5D878809819DB)  
@@ -123,8 +137,9 @@ function TestProbeAgainstAllWater(x1, y1, z1, x2, y2, z2, flag) end
 ---@param x2 number
 ---@param y2 number
 ---@param z2 number
+---@param result? vector3
 ---@return boolean, vector3
-function TestProbeAgainstWater(x1, y1, z1, x2, y2, z2) end
+function TestProbeAgainstWater(x1, y1, z1, x2, y2, z2, result) end
 
 ---**`WATER` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B3451FA1E3142E2)  
@@ -133,6 +148,6 @@ function TestProbeAgainstWater(x1, y1, z1, x2, y2, z2) end
 ---@param y number
 ---@param z number
 ---@param flag integer
+---@param height? number
 ---@return boolean, number
-function TestVerticalProbeAgainstAllWater(x, y, z, flag) end
-
+function TestVerticalProbeAgainstAllWater(x, y, z, flag, height) end

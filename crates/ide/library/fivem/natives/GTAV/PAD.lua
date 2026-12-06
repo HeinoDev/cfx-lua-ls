@@ -23,6 +23,9 @@ function DisableControlAction(padIndex, control, disable) end
 ---@param padIndex integer
 function DisableInputGroup(padIndex) end
 
+---@deprecated
+N_0x7f4724035fdca1dd = DisableInputGroup
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA5FFE9B05F199DE7)  
 ---```cpp
@@ -96,6 +99,9 @@ function EnableControlAction(padIndex, control, enable) end
 ---@return boolean
 function GetAllowMovementWhileZoomed() end
 
+---@deprecated
+N_0xfc859e2374407556 = GetAllowMovementWhileZoomed
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x80C2FD58D720C801)  
 ---This native does not have an official description.
@@ -104,6 +110,9 @@ function GetAllowMovementWhileZoomed() end
 ---@param p2 boolean
 ---@return string
 function GetControlGroupInstructionalButton(padIndex, controlGroup, p2) end
+
+---@deprecated
+N_0x80c2fd58d720c801 = GetControlGroupInstructionalButton
 
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0499D7B09FC9B407)  
@@ -124,6 +133,9 @@ function GetControlGroupInstructionalButton(padIndex, controlGroup, p2) end
 ---@return string
 function GetControlInstructionalButton(padIndex, control, p2) end
 
+---@deprecated
+N_0x0499d7b09fc9b407 = GetControlInstructionalButton
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC3C9B8D5327B563)  
 ---This native does not have an official description.
@@ -141,6 +153,9 @@ function GetControlNormal(padIndex, control) end
 ---@param control integer
 ---@return number
 function GetControlUnboundNormal(padIndex, control) end
+
+---@deprecated
+N_0x5b84d09cec5209c5 = GetControlUnboundNormal
 
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD95E79E8686D2C27)  
@@ -166,6 +181,9 @@ function GetDisabledControlNormal(padIndex, control) end
 ---@return number
 function GetDisabledControlUnboundNormal(padIndex, control) end
 
+---@deprecated
+N_0x4f8a26a890fd62fb = GetDisabledControlUnboundNormal
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F70731BACCFBB96)  
 ---```
@@ -173,6 +191,9 @@ function GetDisabledControlUnboundNormal(padIndex, control) end
 ---```
 ---@return boolean
 function GetIsUsingAlternateDriveby() end
+
+---@deprecated
+N_0x0f70731baccfbb96 = GetIsUsingAlternateDriveby
 
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBB41AFBBBC0A0287)  
@@ -187,6 +208,8 @@ function GetLocalPlayerAimState() end
 function GetLocalPlayerGamepadAimState() end
 
 ---@deprecated
+N_0x59b9a7af4c95133c = GetLocalPlayerGamepadAimState
+---@deprecated
 GetLocalPlayerAimState_2 = GetLocalPlayerGamepadAimState
 
 ---**`PAD` `client`**  
@@ -197,6 +220,9 @@ GetLocalPlayerAimState_2 = GetLocalPlayerGamepadAimState
 ---@param padIndex integer
 ---@return integer
 function GetTimeSinceLastInput(padIndex) end
+
+---@deprecated
+N_0xd7d22f5592aed8ba = GetTimeSinceLastInput
 
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1CEA6BFDF248E5D9)  
@@ -270,6 +296,9 @@ function IsDisabledControlPressed(padIndex, control) end
 ---@return boolean
 function IsDisabledControlReleased(padIndex, control) end
 
+---@deprecated
+N_0xfb6c4072e9a32e92 = IsDisabledControlReleased
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x77B612531280010D)  
 ---This native does not have an official description.
@@ -295,6 +324,8 @@ IsInputDisabled = IsUsingKeyboard
 ---@return boolean
 function IsUsingKeyboard_2(padIndex) end
 
+---@deprecated
+N_0x13337b38db572509 = IsUsingKeyboard_2
 ---@deprecated
 IsInputJustDisabled = IsUsingKeyboard_2
 
@@ -382,6 +413,9 @@ function N_0xf239400e16c23e08(padIndex, p1) end
 ---```
 function ResetInputMappingScheme() end
 
+---@deprecated
+N_0x643ed62d5ea3bebd = ResetInputMappingScheme
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8290252FFF36ACB5)  
 ---This native does not have an official description.
@@ -391,6 +425,8 @@ function ResetInputMappingScheme() end
 ---@param blue integer
 function SetControlLightEffectColor(padIndex, red, green, blue) end
 
+---@deprecated
+N_0x8290252fff36acb5 = SetControlLightEffectColor
 ---@deprecated
 SetControlGroupColor = SetControlLightEffectColor
 
@@ -403,6 +439,9 @@ SetControlGroupColor = SetControlLightEffectColor
 ---@return boolean
 function SetControlNormal(padIndex, control, amount) end
 
+---@deprecated
+N_0xe8a25867fba3b05e = SetControlNormal
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC695459D4D0E219)  
 ---Sets the position of the mouse cursor within the current UI context (e.g., NUI menu or pause menu).\
@@ -411,6 +450,9 @@ function SetControlNormal(padIndex, control, amount) end
 ---@param y number
 ---@return boolean
 function SetCursorLocation(x, y) end
+
+---@deprecated
+N_0xfc695459d4d0e219 = SetCursorLocation
 
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEDE476E5EE29EDB1)  
@@ -455,6 +497,9 @@ function StopPadShake(padIndex) end
 ---@return boolean
 function SwitchToInputMappingScheme(name) end
 
+---@deprecated
+N_0x3d42b92563939375 = SwitchToInputMappingScheme
+
 ---**`PAD` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4683149ED1DDE7A1)  
 ---```
@@ -466,3 +511,5 @@ function SwitchToInputMappingScheme(name) end
 ---@return boolean
 function SwitchToInputMappingScheme_2(name) end
 
+---@deprecated
+N_0x4683149ed1dde7a1 = SwitchToInputMappingScheme_2

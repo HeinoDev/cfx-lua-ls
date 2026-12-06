@@ -272,8 +272,9 @@ error ("invalid UTF-8 code").
     `discard-returns`, `duplicate-set-field`, `close-non-object`,
     `newfield-call`, `undefined-doc-class`, `circle-doc-class`,
     `duplicate-doc-alias`. Each is narrower than LuaLS where the inference
-    would guess (RULES.md lists every deviation): types from the same file
-    only, values the flow may have narrowed (names, `a or b`) left alone,
+    would guess (RULES.md lists every deviation): `undefined-field` on
+    classes this file alone declares or only other readable files declare,
+    values the flow may have narrowed (names, `a or b`) left alone,
     upvalues not followed. LuaLS's `test/diagnostics` (537 cases, each run
     with the LuaLS switches its test sets, `crates/ide/tests/luals_diags.rs`):
     529 pass by default and all 537 with `cfx.lualsCompat` on (the

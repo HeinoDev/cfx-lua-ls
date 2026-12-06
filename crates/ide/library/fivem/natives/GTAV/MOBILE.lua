@@ -23,6 +23,8 @@ function CellCamActivate(active, bGoFirstPerson) end
 function CellCamActivateSelfieMode(toggle) end
 
 ---@deprecated
+N_0x015c49a93e3e086e = CellCamActivateSelfieMode
+---@deprecated
 DisablePhoneThisFrame = CellCamActivateSelfieMode
 ---@deprecated
 CellCamDisableThisFrame = CellCamActivateSelfieMode
@@ -60,11 +62,17 @@ MoveFinger = CellCamMoveFinger
 ---@param p0 number
 function CellCamSetDistance(p0) end
 
+---@deprecated
+N_0x53f4892d18ec90a4 = CellCamSetDistance
+
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x466DA42C89865553)  
 ---This native does not have an official description.
 ---@param p0 number
 function CellCamSetHeadHeight(p0) end
+
+---@deprecated
+N_0x466da42c89865553 = CellCamSetHeadHeight
 
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD6ADE981781FCA09)  
@@ -72,17 +80,26 @@ function CellCamSetHeadHeight(p0) end
 ---@param p0 number
 function CellCamSetHeadPitch(p0) end
 
+---@deprecated
+N_0xd6ade981781fca09 = CellCamSetHeadPitch
+
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1E22DC13F5EEBAD)  
 ---This native does not have an official description.
 ---@param p0 number
 function CellCamSetHeadRoll(p0) end
 
+---@deprecated
+N_0xf1e22dc13f5eebad = CellCamSetHeadRoll
+
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B0B4AEED5B9B41C)  
 ---This native does not have an official description.
 ---@param p0 number
 function CellCamSetHorizontalOffset(p0) end
+
+---@deprecated
+N_0x1b0b4aeed5b9b41c = CellCamSetHorizontalOffset
 
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x44E44169EF70138E)  
@@ -102,11 +119,17 @@ SetPhoneLean = CellCamSetLean
 ---@param p0 number
 function CellCamSetRoll(p0) end
 
+---@deprecated
+N_0x15e69e2802c24b8d = CellCamSetRoll
+
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3117D84EFA60F77B)  
 ---This native does not have an official description.
 ---@param p0 number
 function CellCamSetVerticalOffset(p0) end
+
+---@deprecated
+N_0x3117d84efa60f77b = CellCamSetVerticalOffset
 
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA4E8E696C532FBC7)  
@@ -132,14 +155,16 @@ function DestroyMobilePhone() end
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x584FDFDA48805B86)  
 ---This native does not have an official description.
+---@param position? vector3
 ---@return vector3
-function GetMobilePhonePosition() end
+function GetMobilePhonePosition(position) end
 
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB4A53E05F68B6FA1)  
 ---This native does not have an official description.
+---@param renderId? integer
 ---@return integer
-function GetMobilePhoneRenderId() end
+function GetMobilePhoneRenderId(renderId) end
 
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1CEFB61F193070AE)  
@@ -163,8 +188,9 @@ function GetMobilePhoneRotation(p1) end
 ---    MOBILE::_0xC273BB4D(1); // TRUE
 ---}
 ---```
+---@param toggle? integer
 ---@return integer
-function N_0xa2ccbe62cd4c91a4() end
+function N_0xa2ccbe62cd4c91a4(toggle) end
 
 ---**`MOBILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAC2890471901861C)  
@@ -187,6 +213,8 @@ function ScriptIsMovingMobilePhoneOffscreen(toggle) end
 ---@param toggle boolean
 function SetMobilePhoneDofState(toggle) end
 
+---@deprecated
+N_0x375a706a5c2fd084 = SetMobilePhoneDofState
 ---@deprecated
 SetMobilePhoneUnk = SetMobilePhoneDofState
 
@@ -216,4 +244,3 @@ function SetMobilePhoneRotation(rotX, rotY, rotZ, p3) end
 ---```
 ---@param scale number
 function SetMobilePhoneScale(scale) end
-

@@ -141,6 +141,9 @@ const CORE_RULES: &[(&str, Option<Severity>)] = &[
     ("unnecessary-assert", None),
     // FiveM
     ("fivem/wrong-side-native", Some(Severity::Error)),
+    ("fivem/renamed-native", Some(Severity::Information)),
+    ("fivem/event-argument-type", Some(Severity::Warning)),
+    ("fivem/enhanced-only-native", Some(Severity::Warning)),
     ("fivem/backtick-hash", Some(Severity::Warning)),
     ("fivem/gethashkey", Some(Severity::Information)),
     ("fivem/citizen-prefix", Some(Severity::Hint)),
@@ -335,6 +338,12 @@ impl LintConfig {
 pub struct Context<'a> {
     pub side: FileSide,
     pub game: Game,
+    /// The GTA V builds (Legacy, Enhanced) the resource's manifest names; None
+    /// outside a resource or without a GTA V entry.
+    pub gta_builds: Option<crate::manifest::GtaBuilds>,
+    /// The manifest names GTA V and RedM (`common`): the other game's natives
+    /// are defined too.
+    pub both_games: bool,
     /// The resource's folder name (its name on the server).
     pub resource: Option<&'a str>,
     /// The built-in plugins active for the file (`crate::plugin::Plugin::active`).
@@ -370,6 +379,8 @@ impl Default for Context<'_> {
         Context {
             side: FileSide::Unknown,
             game: Game::Gta5,
+            gta_builds: None,
+            both_games: false,
             resource: None,
             active: crate::plugin::Active::default(),
             plugins: crate::plugin::Plugins::builtin(),

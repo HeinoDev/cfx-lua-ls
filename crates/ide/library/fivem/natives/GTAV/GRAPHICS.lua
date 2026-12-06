@@ -131,12 +131,18 @@ function AddPetrolDecal(x, y, z, groundLvl, width, transparency) end
 ---@param p3 number
 function AddPetrolTrailDecalInfo(x, y, z, p3) end
 
+---@deprecated
+N_0x967278682cb6967a = AddPetrolTrailDecalInfo
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1A8E2C8B9CF4549C)  
 ---This native does not have an official description.
 ---@param modifierName1 string
 ---@param modifierName2 string
 function AddTcmodifierOverride(modifierName1, modifierName2) end
+
+---@deprecated
+N_0x1a8e2c8b9cf4549c = AddTcmodifierOverride
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x428BDCB9DA58DA53)  
@@ -169,12 +175,18 @@ AddClanDecalToVehicle = AddVehicleCrewEmblem
 ---Must call this every frame, will adjust the next drawn scaleform movie size values to normalized 16:9
 function AdjustNextPosSizeAsNormalized_16_9() end
 
+---@deprecated
+N_0xefabc7722293da7c = AdjustNextPosSizeAsNormalized_16_9
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE35B38A27E8E7179)  
 ---See [`ANIMPOSTFX_PLAY`](#\_0x2206BF9A37B7F724)
 ---@param effectName string
 ---@return number
 function AnimpostfxGetUnk(effectName) end
+
+---@deprecated
+N_0xe35b38a27e8e7179 = AnimpostfxGetUnk
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x36AD3E690DA5ACEB)  
@@ -223,6 +235,9 @@ StopAllScreenEffects = AnimpostfxStopAll
 ---@param effectName string
 function AnimpostfxStopAndDoUnk(effectName) end
 
+---@deprecated
+N_0xd2209be128b5418c = AnimpostfxStopAndDoUnk
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x845BAD77CC770633)  
 ---```
@@ -255,6 +270,8 @@ PushScaleformMovieFunction = BeginScaleformMovieMethod
 function BeginScaleformMovieMethodOnFrontend(functionName) end
 
 ---@deprecated
+N_0xab58c27c2e6123c6 = BeginScaleformMovieMethodOnFrontend
+---@deprecated
 PushScaleformMovieFunctionN = BeginScaleformMovieMethodOnFrontend
 ---@deprecated
 BeginScaleformMovieMethodN = BeginScaleformMovieMethodOnFrontend
@@ -268,6 +285,8 @@ BeginScaleformMovieMethodN = BeginScaleformMovieMethodOnFrontend
 ---@return boolean
 function BeginScaleformMovieMethodOnFrontendHeader(functionName) end
 
+---@deprecated
+N_0xb9449845f73f5e9c = BeginScaleformMovieMethodOnFrontendHeader
 ---@deprecated
 BeginScaleformMovieMethodV = BeginScaleformMovieMethodOnFrontendHeader
 
@@ -296,11 +315,17 @@ BeginScaleformMovieMethodHudComponent = BeginScaleformScriptHudMovieMethod
 ---@return boolean
 function BeginTakeHighQualityPhoto() end
 
+---@deprecated
+N_0xa67c35c56eb1bd9d = BeginTakeHighQualityPhoto
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1DD2139A9A20DCE8)  
 ---This native does not have an official description.
 ---@return boolean
 function BeginTakeMissionCreatorPhoto() end
+
+---@deprecated
+N_0x1dd2139a9a20dce8 = BeginTakeMissionCreatorPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x80338406F3475E55)  
@@ -410,6 +435,8 @@ CallScaleformMovieFunctionStringParams = CallScaleformMovieMethodWithString
 function CascadeShadowsClearShadowSampleType() end
 
 ---@deprecated
+N_0x27cb772218215325 = CascadeShadowsClearShadowSampleType
+---@deprecated
 CascadeshadowsResetType = CascadeShadowsClearShadowSampleType
 
 ---**`GRAPHICS` `client`**  
@@ -429,11 +456,17 @@ SetFarShadowsSuppressed = CascadeShadowsEnableEntityTracker
 ---This native does not have an official description.
 function CascadeShadowsInitSession() end
 
+---@deprecated
+N_0x03fc694ae06c5a20 = CascadeShadowsInitSession
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6DDBF9DFFC4AC080)  
 ---This native does not have an official description.
 ---@param p0 boolean
 function CascadeShadowsSetAircraftMode(p0) end
+
+---@deprecated
+N_0x6ddbf9dffc4ac080 = CascadeShadowsSetAircraftMode
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2936CAB8B58FCBD)  
@@ -448,11 +481,17 @@ function CascadeShadowsSetAircraftMode(p0) end
 ---@param p7 number
 function CascadeShadowsSetCascadeBounds(p0, p1, p2, p3, p4, p5, p6, p7) end
 
+---@deprecated
+N_0xd2936cab8b58fcbd = CascadeShadowsSetCascadeBounds
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5F0F3F56635809EF)  
 ---This native does not have an official description.
 ---@param p0 number
 function CascadeShadowsSetCascadeBoundsScale(p0) end
+
+---@deprecated
+N_0x5f0f3f56635809ef = CascadeShadowsSetCascadeBoundsScale
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD39D13C9FEBF0511)  
@@ -460,17 +499,26 @@ function CascadeShadowsSetCascadeBoundsScale(p0) end
 ---@param p0 boolean
 function CascadeShadowsSetDynamicDepthMode(p0) end
 
+---@deprecated
+N_0xd39d13c9febf0511 = CascadeShadowsSetDynamicDepthMode
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x02AC28F3A01FA04A)  
 ---This native does not have an official description.
 ---@param p0 number
 function CascadeShadowsSetDynamicDepthValue(p0) end
 
+---@deprecated
+N_0x02ac28f3a01fa04a = CascadeShadowsSetDynamicDepthValue
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5E9DAF5A20F15908)  
 ---This native does not have an official description.
 ---@param p0 number
 function CascadeShadowsSetEntityTrackerScale(p0) end
+
+---@deprecated
+N_0x5e9daf5a20f15908 = CascadeShadowsSetEntityTrackerScale
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB11D94BC55F41932)  
@@ -503,6 +551,8 @@ function CascadeShadowsSetEntityTrackerScale(p0) end
 function CascadeShadowsSetShadowSampleType(type) end
 
 ---@deprecated
+N_0xb11d94bc55f41932 = CascadeShadowsSetShadowSampleType
+---@deprecated
 CascadeshadowsSetType = CascadeShadowsSetShadowSampleType
 
 ---**`GRAPHICS` `client`**  
@@ -515,6 +565,9 @@ function ClearDrawOrigin() end
 ---Clears the secondary timecycle modifier usually set with [`SetExtraTimecycleModifier`](#\_0x5096FD9CCB49056D)
 function ClearExtraTimecycleModifier() end
 
+---@deprecated
+N_0x92ccc17a7a2285da = ClearExtraTimecycleModifier
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0F07E7745A236711)  
 ---This native does not have an official description.
@@ -525,6 +578,9 @@ function ClearTimecycleModifier() end
 ---This native does not have an official description.
 ---@param tvChannel integer
 function ClearTvChannelPlaylist(tvChannel) end
+
+---@deprecated
+N_0xbeb3d46bb7f043c0 = ClearTvChannelPlaylist
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0134F0835AB6BFCB)  
@@ -610,6 +666,8 @@ function DestroyTrackedPoint(point) end
 function DisableMoonCycleOverride() end
 
 ---@deprecated
+N_0x2bf72ad5b41aa739 = DisableMoonCycleOverride
+---@deprecated
 ResetExtraTimecycleModifierStrength = DisableMoonCycleOverride
 
 ---**`GRAPHICS` `client`**  
@@ -617,11 +675,16 @@ ResetExtraTimecycleModifierStrength = DisableMoonCycleOverride
 ---This disables all occluders that cause the 'flickering' rendering under the map and inside buildings with no interiors, note that this may impact performance on lower end systems.
 function DisableOcclusionThisFrame() end
 
+---@deprecated
+N_0x3669f1b198dcaa4f = DisableOcclusionThisFrame
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDE81239437E8C5A8)  
 ---This native does not have an official description.
 function DisableScreenblurFade() end
 
+---@deprecated
+N_0xde81239437e8c5a8 = DisableScreenblurFade
 ---@deprecated
 PausedScreenblurLoaded = DisableScreenblurFade
 
@@ -630,6 +693,9 @@ PausedScreenblurLoaded = DisableScreenblurFade
 ---This native does not have an official description.
 ---@param p0 any
 function DisableScriptAmbientEffects(p0) end
+
+---@deprecated
+N_0xefd97ff47b745b8d = DisableScriptAmbientEffects
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC9F98AC1884E73A2)  
@@ -647,6 +713,9 @@ function DisableVehicleDistantlights(toggle) end
 ---@param briefValue integer
 ---@return boolean
 function DoesLatestBriefStringExist(briefValue) end
+
+---@deprecated
+N_0x5e657ef1099edd65 = DoesLatestBriefStringExist
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x74AFEF0D2E1E409B)  
@@ -673,6 +742,9 @@ DoesVehicleHaveDecal = DoesVehicleHaveCrewEmblem
 ---This native does not have an official description.
 ---@param p0 boolean
 function DontRenderInGameUi(p0) end
+
+---@deprecated
+N_0x22a249a53034450a = DontRenderInGameUi
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7118E83EEB9F7238)  
@@ -853,6 +925,9 @@ function DrawDebugText_2d(text, x, y, z, red, green, blue, alpha) end
 ---@param alpha integer
 function DrawInteractiveSprite(textureDict, textureName, screenX, screenY, width, height, heading, red, green, blue, alpha) end
 
+---@deprecated
+N_0x2bc54a8188768488 = DrawInteractiveSprite
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF2A1B2771A01DBD4)  
 ---This native does not have an official description.
@@ -908,6 +983,9 @@ function DrawLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha) end
 ---@param p0 boolean
 ---@param p1 boolean
 function DrawLowQualityPhotoToPhone(p0, p1) end
+
+---@deprecated
+N_0x1072f115dab0717e = DrawLowQualityPhotoToPhone
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x28477EC23D892089)  
@@ -971,6 +1049,9 @@ function DrawMarker(type, posX, posY, posZ, dirX, dirY, dirZ, rotX, rotY, rotZ, 
 ---@param drawOnEnts boolean
 ---@param p24 boolean
 function DrawMarker_2(type, posX, posY, posZ, dirX, dirY, dirZ, rotX, rotY, rotZ, scaleX, scaleY, scaleZ, red, green, blue, alpha, bobUpAndDown, faceCamera, rotationOrder, rotate, textureDict, textureName, drawOnEnts, p24) end
+
+---@deprecated
+N_0xe82728f0de75d13a = DrawMarker_2
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAC26716048436851)  
@@ -1054,47 +1135,6 @@ function DrawRect(x, y, width, height, r, g, b, a) end
 function DrawScaleformMovie(scaleformHandle, x, y, width, height, red, green, blue, alpha, unk) end
 
 ---**`GRAPHICS` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x87D51D72255D4E78)  
----This native does not have an official description.
----@param scaleform integer
----@param posX number
----@param posY number
----@param posZ number
----@param rotX number
----@param rotY number
----@param rotZ number
----@param p7 number
----@param sharpness number
----@param p9 number
----@param scaleX number
----@param scaleY number
----@param scaleZ number
----@param p13 any
-function DrawScaleformMovie_3d(scaleform, posX, posY, posZ, rotX, rotY, rotZ, p7, sharpness, p9, scaleX, scaleY, scaleZ, p13) end
-
----**`GRAPHICS` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1CE592FDC749D6F5)  
----This native does not have an official description.
----@param scaleform integer
----@param posX number
----@param posY number
----@param posZ number
----@param rotX number
----@param rotY number
----@param rotZ number
----@param p7 number
----@param p8 number
----@param p9 number
----@param scaleX number
----@param scaleY number
----@param scaleZ number
----@param p13 any
-function DrawScaleformMovie_3dSolid(scaleform, posX, posY, posZ, rotX, rotY, rotZ, p7, p8, p9, scaleX, scaleY, scaleZ, p13) end
-
----@deprecated
-DrawScaleformMovie_3dNonAdditive = DrawScaleformMovie_3dSolid
-
----**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0DF606929C105BE1)  
 ---```
 ---unk is not used so no need  
@@ -1119,6 +1159,52 @@ function DrawScaleformMovieFullscreen(scaleform, red, green, blue, alpha, unk) e
 function DrawScaleformMovieFullscreenMasked(scaleform1, scaleform2, red, green, blue, alpha) end
 
 ---**`GRAPHICS` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x87D51D72255D4E78)  
+---This native does not have an official description.
+---@param scaleform integer
+---@param posX number
+---@param posY number
+---@param posZ number
+---@param rotX number
+---@param rotY number
+---@param rotZ number
+---@param p7 number
+---@param sharpness number
+---@param p9 number
+---@param scaleX number
+---@param scaleY number
+---@param scaleZ number
+---@param p13 any
+function DrawScaleformMovie_3d(scaleform, posX, posY, posZ, rotX, rotY, rotZ, p7, sharpness, p9, scaleX, scaleY, scaleZ, p13) end
+
+---@deprecated
+N_0x87d51d72255d4e78 = DrawScaleformMovie_3d
+
+---**`GRAPHICS` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x1CE592FDC749D6F5)  
+---This native does not have an official description.
+---@param scaleform integer
+---@param posX number
+---@param posY number
+---@param posZ number
+---@param rotX number
+---@param rotY number
+---@param rotZ number
+---@param p7 number
+---@param p8 number
+---@param p9 number
+---@param scaleX number
+---@param scaleY number
+---@param scaleZ number
+---@param p13 any
+function DrawScaleformMovie_3dSolid(scaleform, posX, posY, posZ, rotX, rotY, rotZ, p7, p8, p9, scaleX, scaleY, scaleZ, p13) end
+
+---@deprecated
+N_0x1ce592fdc749d6f5 = DrawScaleformMovie_3dSolid
+---@deprecated
+DrawScaleformMovie_3dNonAdditive = DrawScaleformMovie_3dSolid
+
+---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x98C4FE6EC34154CA)  
 ---```
 ---It's called after 0xD3A10FC7FD8D98CD and 0xF1CEA8A4198D8E9A  
@@ -1132,6 +1218,9 @@ function DrawScaleformMovieFullscreenMasked(scaleform1, scaleform2, red, green, 
 ---@param posZ number
 ---@return boolean
 function DrawShowroom(p0, ped, p2, posX, posY, posZ) end
+
+---@deprecated
+N_0x98c4fe6ec34154ca = DrawShowroom
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x799017F9E3B10112)  
@@ -1152,6 +1241,9 @@ function DrawShowroom(p0, ped, p2, posX, posY, posZ) end
 ---@param b integer
 ---@param opacity number
 function DrawSphere(x, y, z, radius, r, g, b, opacity) end
+
+---@deprecated
+N_0x799017f9e3b10112 = DrawSphere
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD0F64B265C8C8B33)  
@@ -1280,6 +1372,9 @@ function DrawSprite(textureDict, textureName, screenX, screenY, width, height, h
 ---@param w3 number
 function DrawSpritePoly_2(x1, y1, z1, x2, y2, z2, x3, y3, z3, red1, green1, blue1, alpha1, red2, green2, blue2, alpha2, red3, green3, blue3, alpha3, textureDict, textureName, u1, v1, w1, u2, v2, w2, u3, v3, w3) end
 
+---@deprecated
+N_0x736d7aa1b750856b = DrawSpritePoly_2
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95812F9B26074726)  
 ---Similar to DRAW_SPRITE, but allows to specify the texture coordinates used to draw the sprite.
@@ -1340,6 +1435,8 @@ function DrawSpriteUv(textureDict, textureName, x, y, width, height, u1, v1, u2,
 function DrawTexturedPoly(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, textureDict, textureName, u1, v1, w1, u2, v2, w2, u3, v3, w3) end
 
 ---@deprecated
+N_0x29280002282f1928 = DrawTexturedPoly
+---@deprecated
 DrawSpritePoly = DrawTexturedPoly
 
 ---**`GRAPHICS` `client`**  
@@ -1392,6 +1489,9 @@ function DrawTvChannel(xPos, yPos, xScale, yScale, rotation, red, green, blue, a
 ---@param toggle boolean
 function EnableAlienBloodVfx(toggle) end
 
+---@deprecated
+N_0x9dce1f0f78260875 = EnableAlienBloodVfx
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD821490579791273)  
 ---If true, this native will create purple explosions upon projectile impact, add comic-like PTFX when firing a weapon, create a sound on bullet impact and have its own "blood effect".
@@ -1436,6 +1536,8 @@ SetCameraEndtime = EnableClownBloodVfx
 function EnableMoonCycleOverride(phase) end
 
 ---@deprecated
+N_0x2c328af17210f009 = EnableMoonCycleOverride
+---@deprecated
 SetExtraTimecycleModifierStrength = EnableMoonCycleOverride
 
 ---**`GRAPHICS` `client`**  
@@ -1443,6 +1545,9 @@ SetExtraTimecycleModifierStrength = EnableMoonCycleOverride
 ---This native does not have an official description.
 ---@param toggle boolean
 function EnableMovieKeyframeWait(toggle) end
+
+---@deprecated
+N_0x74c180030fde4b69 = EnableMovieKeyframeWait
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x873FA65C778AD970)  
@@ -1454,6 +1559,9 @@ function EnableMovieSubtitles(toggle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A123435A26C36CD)  
 ---This native does not have an official description.
 function EndPetrolTrailDecals() end
+
+---@deprecated
+N_0x0a123435a26c36cd = EndPetrolTrailDecals
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC6796A8FFA375E53)  
@@ -1491,6 +1599,8 @@ EndTextComponent = EndTextCommandScaleformString
 function EndTextCommandUnparsedScaleformString() end
 
 ---@deprecated
+N_0xae4e8157d9ecf087 = EndTextCommandUnparsedScaleformString
+---@deprecated
 EndTextCommandScaleformString_2 = EndTextCommandUnparsedScaleformString
 
 ---**`GRAPHICS` `client`**  
@@ -1509,26 +1619,41 @@ function FadeDecalsInRange(x, y, z, radius, duration) end
 ---@param p0 number
 function FadeUpPedLight(p0) end
 
+---@deprecated
+N_0xc9b18b4619f48f7b = FadeUpPedLight
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDC459CFA0CCE245B)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function ForceRenderInGameUi(toggle) end
 
+---@deprecated
+N_0xdc459cfa0cce245b = ForceRenderInGameUi
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD801CC02177FA3F1)  
 ---This native does not have an official description.
 function FreeMemoryForHighQualityPhoto() end
+
+---@deprecated
+N_0xd801cc02177fa3f1 = FreeMemoryForHighQualityPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6A12D88881435DCA)  
 ---This native does not have an official description.
 function FreeMemoryForLowQualityPhoto() end
 
+---@deprecated
+N_0x6a12d88881435dca = FreeMemoryForLowQualityPhoto
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0A46AF8A78DC5E0A)  
 ---This native does not have an official description.
 function FreeMemoryForMissionCreatorPhoto() end
+
+---@deprecated
+N_0x0a46af8a78dc5e0a = FreeMemoryForMissionCreatorPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x873C9F3104101DD3)  
@@ -1577,6 +1702,8 @@ function GetBinkMovieTime(binkMovie) end
 function GetCurrentNumberOfCloudPhotos() end
 
 ---@deprecated
+N_0x473151ebc762c6da = GetCurrentNumberOfCloudPhotos
+---@deprecated
 GetNumberOfPhotos = GetCurrentNumberOfCloudPhotos
 ---@deprecated
 GetCurrentNumberOfPhotos = GetCurrentNumberOfCloudPhotos
@@ -1593,6 +1720,9 @@ function GetDecalWashLevel(decal) end
 ---See [`GET_TIMECYCLE_MODIFIER_INDEX`](#\_0xFDF3D97C674AFB66) for use, works the same just for the secondary timecycle modifier.
 ---@return integer
 function GetExtraTimecycleModifierIndex() end
+
+---@deprecated
+N_0xbb0527ec6341496d = GetExtraTimecycleModifierIndex
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x84ED31191CC5D2C9)  
@@ -1614,6 +1744,9 @@ function GetIsHidef() end
 ---@return boolean
 function GetIsPetrolDecalInRange(xCoord, yCoord, zCoord, radius) end
 
+---@deprecated
+N_0x2f09f7976c512404 = GetIsPetrolDecalInRange
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30CF4BDA4FCB1905)  
 ---This native retrieves whether the game is running in widescreen mode or not.
@@ -1633,6 +1766,8 @@ function GetIsWidescreen() end
 function GetMaximumNumberOfCloudPhotos() end
 
 ---@deprecated
+N_0xdc54a7af8b3a14ef = GetMaximumNumberOfCloudPhotos
+---@deprecated
 GetMaximumNumberOfPhotos_2 = GetMaximumNumberOfCloudPhotos
 
 ---**`GRAPHICS` `client`**  
@@ -1649,6 +1784,9 @@ function GetMaximumNumberOfPhotos() end
 ---@return boolean
 function GetRequestingnightvision() end
 
+---@deprecated
+N_0x35fb78dc42b7bd21 = GetRequestingnightvision
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBAF107B6BB2C97F0)  
 ---```
@@ -1664,6 +1802,9 @@ function GetSafeZoneSize() end
 ---@return boolean
 function GetScaleformMovieMethodReturnValueBool(methodReturn) end
 
+---@deprecated
+N_0xd80a80346a45d761 = GetScaleformMovieMethodReturnValueBool
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2DE7EFA66B906036)  
 ---Used to get a return value from a scaleform function. Returns an int in the same way GET_SCALEFORM_MOVIE_METHOD_RETURN_VALUE_STRING returns a string.
@@ -1671,6 +1812,8 @@ function GetScaleformMovieMethodReturnValueBool(methodReturn) end
 ---@return integer
 function GetScaleformMovieMethodReturnValueInt(method_return) end
 
+---@deprecated
+N_0x2de7efa66b906036 = GetScaleformMovieMethodReturnValueInt
 ---@deprecated
 GetScaleformMovieFunctionReturnInt = GetScaleformMovieMethodReturnValueInt
 
@@ -1685,15 +1828,6 @@ function GetScaleformMovieMethodReturnValueString(method_return) end
 SittingTv = GetScaleformMovieMethodReturnValueString
 ---@deprecated
 GetScaleformMovieFunctionReturnString = GetScaleformMovieMethodReturnValueString
-
----**`GRAPHICS` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x5CCABFFCA31DDE33)  
----This native does not have an official description.
----@return number
-function GetScreenblurFadeCurrentTime() end
-
----@deprecated
-IsParticleFxDelayedBlink = GetScreenblurFadeCurrentTime
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x34E82F05DF2974F5)  
@@ -1736,6 +1870,15 @@ World3dToScreen2d = GetScreenCoordFromWorldCoord
 function GetScreenResolution() end
 
 ---**`GRAPHICS` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x5CCABFFCA31DDE33)  
+---This native does not have an official description.
+---@return number
+function GetScreenblurFadeCurrentTime() end
+
+---@deprecated
+IsParticleFxDelayedBlink = GetScreenblurFadeCurrentTime
+
+---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6DD8F5AA635EB4B2)  
 ---Calculates the effective X/Y fractions when applying the values set by `SET_SCRIPT_GFX_ALIGN` and
 ---`SET_SCRIPT_GFX_ALIGN_PARAMS`.
@@ -1744,6 +1887,9 @@ function GetScreenResolution() end
 ---@return number, number
 function GetScriptGfxPosition(x, y) end
 
+---@deprecated
+N_0x6dd8f5aa635eb4b2 = GetScriptGfxPosition
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1670F8D05056F257)  
 ---This native does not have an official description.
@@ -1751,11 +1897,17 @@ function GetScriptGfxPosition(x, y) end
 ---@return integer
 function GetStatusOfLoadMissionCreatorPhoto(p0) end
 
+---@deprecated
+N_0x1670f8d05056f257 = GetStatusOfLoadMissionCreatorPhoto
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0C0C4E81E1AC60A0)  
 ---This native does not have an official description.
 ---@return integer
 function GetStatusOfSaveHighQualityPhoto() end
+
+---@deprecated
+N_0x0c0c4e81e1ac60a0 = GetStatusOfSaveHighQualityPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF5BED327CEA362B1)  
@@ -1764,17 +1916,26 @@ function GetStatusOfSaveHighQualityPhoto() end
 ---@return integer
 function GetStatusOfSortedListOperation(scanForSaving) end
 
+---@deprecated
+N_0xf5bed327cea362b1 = GetStatusOfSortedListOperation
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0D6CA79EEEBD8CA3)  
 ---This native does not have an official description.
 ---@return integer
 function GetStatusOfTakeHighQualityPhoto() end
 
+---@deprecated
+N_0x0d6ca79eeebd8ca3 = GetStatusOfTakeHighQualityPhoto
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90A78ECAA4E78453)  
 ---This native does not have an official description.
 ---@return integer
 function GetStatusOfTakeMissionCreatorPhoto() end
+
+---@deprecated
+N_0x90a78ecaa4e78453 = GetStatusOfTakeMissionCreatorPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x35736EE65BD00C11)  
@@ -1803,11 +1964,17 @@ function GetTimecycleModifierIndex() end
 ---@return integer
 function GetTimecycleTransitionModifierIndex() end
 
+---@deprecated
+N_0x459fd2c8d0ab78bc = GetTimecycleTransitionModifierIndex
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB3DAC2C86001E5E)  
 ---This native does not have an official description.
 ---@return boolean
 function GetTogglePausedRenderphasesStatus() end
+
+---@deprecated
+N_0xeb3dac2c86001e5e = GetTogglePausedRenderphasesStatus
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC1E275A90D39995)  
@@ -1849,11 +2016,17 @@ IsSeethroughActive = GetUsingseethrough
 ---@return integer
 function GetVehicleCrewEmblemRequestState(vehicle, p1) end
 
+---@deprecated
+N_0xfe26117a5841b2ff = GetVehicleCrewEmblemRequestState
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA4819F5E23E2FFAD)  
 ---This native does not have an official description.
 ---@return number
 function GolfTrailGetMaxHeight() end
+
+---@deprecated
+N_0xa4819f5e23e2ffad = GolfTrailGetMaxHeight
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA4664972A9B8F8BA)  
@@ -1861,6 +2034,9 @@ function GolfTrailGetMaxHeight() end
 ---@param p0 integer
 ---@return vector3
 function GolfTrailGetVisualControlPoint(p0) end
+
+---@deprecated
+N_0xa4664972a9b8f8ba = GolfTrailGetVisualControlPoint
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x12995F2E53FFA601)  
@@ -1879,17 +2055,26 @@ function GolfTrailGetVisualControlPoint(p0) end
 ---@param p11 integer
 function GolfTrailSetColour(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11) end
 
+---@deprecated
+N_0x12995f2e53ffa601 = GolfTrailSetColour
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA51C4B86B71652AE)  
 ---This native does not have an official description.
 ---@param toggle boolean
 function GolfTrailSetEnabled(toggle) end
 
+---@deprecated
+N_0xa51c4b86b71652ae = GolfTrailSetEnabled
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x06F761EA47C1D3ED)  
 ---This native does not have an official description.
 ---@param p0 boolean
 function GolfTrailSetFacing(p0) end
+
+---@deprecated
+N_0x06f761ea47c1d3ed = GolfTrailSetFacing
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB1BB03742917A5D6)  
@@ -1911,6 +2096,9 @@ function GolfTrailSetFacing(p0) end
 ---@param alpha integer
 function GolfTrailSetFixedControlPoint(type, xPos, yPos, zPos, p4, red, green, blue, alpha) end
 
+---@deprecated
+N_0xb1bb03742917a5d6 = GolfTrailSetFixedControlPoint
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x312342E1A4874F3F)  
 ---```
@@ -1927,6 +2115,9 @@ function GolfTrailSetFixedControlPoint(type, xPos, yPos, zPos, p4, red, green, b
 ---@param p8 boolean
 function GolfTrailSetPath(p0, p1, p2, p3, p4, p5, p6, p7, p8) end
 
+---@deprecated
+N_0x312342e1a4874f3f = GolfTrailSetPath
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2485D34E50A22E84)  
 ---This native does not have an official description.
@@ -1934,6 +2125,9 @@ function GolfTrailSetPath(p0, p1, p2, p3, p4, p5, p6, p7, p8) end
 ---@param p1 number
 ---@param p2 number
 function GolfTrailSetRadius(p0, p1, p2) end
+
+---@deprecated
+N_0x2485d34e50a22e84 = GolfTrailSetRadius
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9CFDD90B2B844BF7)  
@@ -1947,6 +2141,9 @@ function GolfTrailSetRadius(p0, p1, p2) end
 ---@param p4 number
 function GolfTrailSetShaderParams(p0, p1, p2, p3, p4) end
 
+---@deprecated
+N_0x9cfdd90b2b844bf7 = GolfTrailSetShaderParams
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDBAA5EC848BA2D46)  
 ---This native does not have an official description.
@@ -1954,10 +2151,16 @@ function GolfTrailSetShaderParams(p0, p1, p2, p3, p4) end
 ---@param p1 integer
 function GolfTrailSetTessellation(p0, p1) end
 
+---@deprecated
+N_0xdbaa5ec848ba2d46 = GolfTrailSetTessellation
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x302C91AB2D477F7E)  
 ---This native does not have an official description.
 function GrassLodResetScriptAreas() end
+
+---@deprecated
+N_0x302c91ab2d477f7e = GrassLodResetScriptAreas
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6D955F6A9E0295B1)  
@@ -1972,6 +2175,9 @@ function GrassLodResetScriptAreas() end
 ---@param p5 number
 ---@param p6 number
 function GrassLodShrinkScriptAreas(x, y, z, radius, p4, p5, p6) end
+
+---@deprecated
+N_0x6d955f6a9e0295b1 = GrassLodShrinkScriptAreas
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8217150E1217EBFD)  
@@ -1993,6 +2199,8 @@ function HasScaleformContainerMovieLoadedIntoParent(scaleformHandle) end
 ---@return boolean
 function HasScaleformMovieFilenameLoaded(scaleformName) end
 
+---@deprecated
+N_0x0c1c5d756fb5f337 = HasScaleformMovieFilenameLoaded
 ---@deprecated
 HasNamedScaleformMovieLoaded = HasScaleformMovieFilenameLoaded
 
@@ -2057,6 +2265,9 @@ function IsPlaylistUnk(tvChannel, p1) end
 ---@return boolean
 function IsScaleformMovieDeleting(scaleformIndex) end
 
+---@deprecated
+N_0x86255b1fc929e33e = IsScaleformMovieDeleting
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x768FF8961BA904D6)  
 ---methodReturn: The return value of this native: END_SCALEFORM_MOVIE_METHOD_RETURN_VALUE
@@ -2065,6 +2276,8 @@ function IsScaleformMovieDeleting(scaleformIndex) end
 ---@return boolean
 function IsScaleformMovieMethodReturnValueReady(method_return) end
 
+---@deprecated
+N_0x768ff8961ba904d6 = IsScaleformMovieMethodReturnValueReady
 ---@deprecated
 GetScaleformMovieFunctionReturnBool = IsScaleformMovieMethodReturnValueReady
 
@@ -2075,6 +2288,9 @@ GetScaleformMovieFunctionReturnBool = IsScaleformMovieMethodReturnValueReady
 ---```
 ---@return boolean
 function IsScreenblurFadeRunning() end
+
+---@deprecated
+N_0x7b226c785a52a0a9 = IsScreenblurFadeRunning
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC45CCDAAC9221CA8)  
@@ -2093,6 +2309,8 @@ function IsTrackedPointVisible(point) end
 function IsTvPlaylistItemPlaying(videoCliphash) end
 
 ---@deprecated
+N_0x0ad973ca1e077b60 = IsTvPlaylistItemPlaying
+---@deprecated
 LoadTvChannel = IsTvPlaylistItemPlaying
 
 ---**`GRAPHICS` `client`**  
@@ -2100,8 +2318,11 @@ LoadTvChannel = IsTvPlaylistItemPlaying
 ---This native does not have an official description.
 ---@param p0 string
 ---@param p3 boolean
----@return boolean, any, any
+---@return boolean, integer, integer
 function LoadMissionCreatorPhoto(p0, p3) end
+
+---@deprecated
+N_0x4862437a486f91b0 = LoadMissionCreatorPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB66064452270E8F1)  
@@ -2720,17 +2941,26 @@ function N_0xfcf6788fc4860cd4(checkpoint) end
 ---This native does not have an official description.
 function OverrideInteriorSmokeEnd() end
 
+---@deprecated
+N_0xefb55e7c25d3b3be = OverrideInteriorSmokeEnd
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1600FD8CF72EBC12)  
 ---This native does not have an official description.
 ---@param level number
 function OverrideInteriorSmokeLevel(level) end
 
+---@deprecated
+N_0x1600fd8cf72ebc12 = OverrideInteriorSmokeLevel
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A2A52824DB96700)  
 ---This native does not have an official description.
 ---@param name string
 function OverrideInteriorSmokeName(name) end
+
+---@deprecated
+N_0x2a2a52824db96700 = OverrideInteriorSmokeName
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95EB5E34F821BABE)  
@@ -2743,6 +2973,9 @@ function OverrideInteriorSmokeName(name) end
 ---@return boolean
 function OverridePedBadgeTexture(ped, txd, txn) end
 
+---@deprecated
+N_0x95eb5e34f821babe = OverridePedBadgeTexture
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD1C7CB175E012964)  
 ---Passes keyboard input to scaleform. You must call this native every frame. Once an input occurs, this native will return true and call `SET_PC_KEY` scaleform movie method with the key that has been inputted.
@@ -2752,6 +2985,9 @@ function OverridePedBadgeTexture(ped, txd, txn) end
 ---@param scaleformHandle integer
 ---@return boolean
 function PassKeyboardInputToScaleform(scaleformHandle) end
+
+---@deprecated
+N_0xd1c7cb175e012964 = PassKeyboardInputToScaleform
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A35C742130C6080)  
@@ -2765,6 +3001,8 @@ function PassKeyboardInputToScaleform(scaleformHandle) end
 ---@param textureName string
 function PatchDecalDiffuseMap(decalType, textureDict, textureName) end
 
+---@deprecated
+N_0x8a35c742130c6080 = PatchDecalDiffuseMap
 ---@deprecated
 AddDecalToMarker = PatchDecalDiffuseMap
 ---@deprecated
@@ -2792,6 +3030,9 @@ function PopTimecycleModifier() end
 ---@param timecycleModifierName string
 function PresetInteriorAmbientCache(timecycleModifierName) end
 
+---@deprecated
+N_0xd7021272eb0a451e = PresetInteriorAmbientCache
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x58F735290861E6B4)  
 ---This native does not have an official description.
@@ -2804,6 +3045,9 @@ function PushTimecycleModifier() end
 ---@return any
 function QueryMovieMeshSetState(p0) end
 
+---@deprecated
+N_0x9b6e70c5ceef4eeb = QueryMovieMeshSetState
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A893980E96B659A)  
 ---Queues a scan of all gallery photos.
@@ -2812,10 +3056,16 @@ function QueryMovieMeshSetState(p0) end
 ---@return boolean
 function QueueOperationToCreateSortedListOfPhotos(scanForSaving) end
 
+---@deprecated
+N_0x2a893980e96b659a = QueueOperationToCreateSortedListOfPhotos
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA44FF770DFBC5DAE)  
 ---Used with 'NG_filmnoir_BW{01,02}' timecycles and the "NOIR_FILTER_SOUNDS" audioref.
 function RegisterNoirScreenEffectThisFrame() end
+
+---@deprecated
+N_0xa44ff770dfbc5dae = RegisterNoirScreenEffectThisFrame
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x04D950EEFA4EED8C)  
@@ -2897,11 +3147,17 @@ function RemoveParticleFxInRange(X, Y, Z, radius) end
 ---@param hudComponent integer
 function RemoveScaleformScriptHudMovie(hudComponent) end
 
+---@deprecated
+N_0xf44a5456ac3f4f97 = RemoveScaleformScriptHudMovie
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x15E33297C3E8DC60)  
 ---This native does not have an official description.
 ---@param p0 string
 function RemoveTcmodifierOverride(p0) end
+
+---@deprecated
+N_0x15e33297c3e8dc60 = RemoveTcmodifierOverride
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2300034310557E4)  
@@ -2909,6 +3165,9 @@ function RemoveTcmodifierOverride(p0) end
 ---@param vehicle integer
 ---@param p1 integer
 function RemoveVehicleCrewEmblem(vehicle, p1) end
+
+---@deprecated
+N_0xd2300034310557e4 = RemoveVehicleCrewEmblem
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x11FE353CF9733E6F)  
@@ -2944,6 +3203,8 @@ RequestScaleformMovieInteractive = RequestScaleformMovieSkipRenderWhilePaused
 function RequestScaleformMovieWithIgnoreSuperWidescreen(scaleformName) end
 
 ---@deprecated
+N_0x65e7e78842e74cdb = RequestScaleformMovieWithIgnoreSuperWidescreen
+---@deprecated
 RequestScaleformMovie_2 = RequestScaleformMovieWithIgnoreSuperWidescreen
 
 ---**`GRAPHICS` `client`**  
@@ -2952,6 +3213,8 @@ RequestScaleformMovie_2 = RequestScaleformMovieWithIgnoreSuperWidescreen
 ---@param hudComponent integer
 function RequestScaleformScriptHudMovie(hudComponent) end
 
+---@deprecated
+N_0x9304881d6f6537ea = RequestScaleformScriptHudMovie
 ---@deprecated
 RequestHudScaleform = RequestScaleformScriptHudMovie
 
@@ -2975,6 +3238,9 @@ function RequestStreamedTextureDict(textureDict, p1) end
 ---@param numFrames integer
 function ResetAdaptation(numFrames) end
 
+---@deprecated
+N_0xe3e2c1b4c59dbc77 = ResetAdaptation
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x89C8553DD3274AAE)  
 ---```
@@ -2984,12 +3250,17 @@ function ResetAdaptation(numFrames) end
 function ResetParticleFxOverride(name) end
 
 ---@deprecated
+N_0x89c8553dd3274aae = ResetParticleFxOverride
+---@deprecated
 ResetParticleFxAssetOldToNew = ResetParticleFxOverride
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE1C8709406F2C41C)  
 ---This native does not have an official description.
 function ResetPausedRenderphases() end
+
+---@deprecated
+N_0xe1c8709406f2c41c = ResetPausedRenderphases
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE3A3DB414A373DAB)  
@@ -2998,6 +3269,8 @@ function ResetPausedRenderphases() end
 ---any other scripts attempting to draw.
 function ResetScriptGfxAlign() end
 
+---@deprecated
+N_0xe3a3db414a373dab = ResetScriptGfxAlign
 ---@deprecated
 ScreenDrawPositionEnd = ResetScriptGfxAlign
 
@@ -3008,12 +3281,18 @@ ScreenDrawPositionEnd = ResetScriptGfxAlign
 ---@return integer
 function ReturnTwo(p0) end
 
+---@deprecated
+N_0x40afb081f8add4ee = ReturnTwo
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3DEC726C25A11BAC)  
 ---This native does not have an official description.
 ---@param unused integer
 ---@return boolean
 function SaveHighQualityPhoto(unused) end
+
+---@deprecated
+N_0x3dec726c25a11bac = SaveHighQualityPhoto
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC58424BA936EB458)  
@@ -3064,6 +3343,8 @@ PushScaleformMovieMethodParameterInt = ScaleformMovieMethodAddParamInt
 function ScaleformMovieMethodAddParamLatestBriefString(value) end
 
 ---@deprecated
+N_0xec52c631a1831c03 = ScaleformMovieMethodAddParamLatestBriefString
+---@deprecated
 ScaleformMovieMethodAddParamIntString = ScaleformMovieMethodAddParamLatestBriefString
 
 ---**`GRAPHICS` `client`**  
@@ -3073,6 +3354,8 @@ ScaleformMovieMethodAddParamIntString = ScaleformMovieMethodAddParamLatestBriefS
 ---@param string string
 function ScaleformMovieMethodAddParamLiteralString(string) end
 
+---@deprecated
+N_0x77fe3402004cd1b0 = ScaleformMovieMethodAddParamLiteralString
 ---@deprecated
 PushScaleformMovieMethodParameterString_2 = ScaleformMovieMethodAddParamLiteralString
 ---@deprecated
@@ -3087,6 +3370,8 @@ ScaleformMovieMethodAddParamTextureNameString_2 = ScaleformMovieMethodAddParamLi
 ---@param string string
 function ScaleformMovieMethodAddParamPlayerNameString(string) end
 
+---@deprecated
+N_0xe83a3e3557a56640 = ScaleformMovieMethodAddParamPlayerNameString
 ---@deprecated
 PushScaleformMovieMethodParameterButtonName = ScaleformMovieMethodAddParamPlayerNameString
 
@@ -3124,17 +3409,26 @@ function SeethroughReset() end
 ---@param blue integer
 function SeethroughSetColorNear(red, green, blue) end
 
+---@deprecated
+N_0x1086127b3a63505e = SeethroughSetColorNear
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D75795B9DC6EBBF)  
 ---This native does not have an official description.
 ---@param distance number
 function SeethroughSetFadeEndDistance(distance) end
 
+---@deprecated
+N_0x9d75795b9dc6ebbf = SeethroughSetFadeEndDistance
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA78DE25577300BA1)  
 ---This native does not have an official description.
 ---@param distance number
 function SeethroughSetFadeStartDistance(distance) end
+
+---@deprecated
+N_0xa78de25577300ba1 = SeethroughSetFadeStartDistance
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD7D0B00177485411)  
@@ -3143,11 +3437,17 @@ function SeethroughSetFadeStartDistance(distance) end
 ---@param heatScale number
 function SeethroughSetHeatscale(index, heatScale) end
 
+---@deprecated
+N_0xd7d0b00177485411 = SeethroughSetHeatscale
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x19E50EB6E33E1D28)  
 ---This native does not have an official description.
 ---@param intensity number
 function SeethroughSetHiLightIntensity(intensity) end
+
+---@deprecated
+N_0x19e50eb6e33e1d28 = SeethroughSetHiLightIntensity
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1636D7FC127B10D2)  
@@ -3155,11 +3455,17 @@ function SeethroughSetHiLightIntensity(intensity) end
 ---@param noise number
 function SeethroughSetHiLightNoise(noise) end
 
+---@deprecated
+N_0x1636d7fc127b10d2 = SeethroughSetHiLightNoise
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x0C8FAC83902A62DF)  
 ---This native does not have an official description.
 ---@param thickness number
 function SeethroughSetMaxThickness(thickness) end
+
+---@deprecated
+N_0x0c8fac83902a62df = SeethroughSetMaxThickness
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFEBFBFDFB66039DE)  
@@ -3167,11 +3473,17 @@ function SeethroughSetMaxThickness(thickness) end
 ---@param amount number
 function SeethroughSetNoiseAmountMax(amount) end
 
+---@deprecated
+N_0xfebfbfdfb66039de = SeethroughSetNoiseAmountMax
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF5992E1C9E65D05)  
 ---This native does not have an official description.
 ---@param amount number
 function SeethroughSetNoiseAmountMin(amount) end
+
+---@deprecated
+N_0xff5992e1c9e65d05 = SeethroughSetNoiseAmountMin
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1268615ACE24D504)  
@@ -3201,6 +3513,9 @@ function SetArtificialLightsStateAffectsVehicles(toggle) end
 ---This native does not have an official description.
 ---@param toggle boolean
 function SetBackfaceculling(toggle) end
+
+---@deprecated
+N_0x23ba6b0c2ad7b0d3 = SetBackfaceculling
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x338D9F609FD632DB)  
@@ -3283,6 +3598,8 @@ function SetCheckpointCylinderHeight(checkpoint, nearHeight, farHeight, radius) 
 function SetCheckpointIconHeight(checkpoint, height_multiplier) end
 
 ---@deprecated
+N_0x4b5b4da5d79f1943 = SetCheckpointIconHeight
+---@deprecated
 SetCheckpointScale = SetCheckpointIconHeight
 
 ---**`GRAPHICS` `client`**  
@@ -3291,6 +3608,9 @@ SetCheckpointScale = SetCheckpointIconHeight
 ---@param checkpoint integer
 ---@param scale number
 function SetCheckpointIconScale(checkpoint, scale) end
+
+---@deprecated
+N_0x44621483ff966526 = SetCheckpointIconScale
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7167371E8AD747F7)  
@@ -3325,6 +3645,9 @@ SetCheckpointIconRgba = SetCheckpointRgba2
 ---@param modifierName string
 function SetCurrentPlayerTcmodifier(modifierName) end
 
+---@deprecated
+N_0xbbf327ded94e4deb = SetCurrentPlayerTcmodifier
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x175B6BFC15CDD0C5)  
 ---```
@@ -3338,12 +3661,18 @@ function SetDebugLinesAndSpheresDrawingActive(enabled) end
 ---This native does not have an official description.
 function SetDisableDecalRenderingThisFrame() end
 
+---@deprecated
+N_0x4b5cfc83122df602 = SetDisableDecalRenderingThisFrame
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD9454B5752C857DC)  
 ---Prevents gas / petrol decals (aka gas / petrol trails and puddles) to be ignited on fire during the frame in which the native is called.
 ---
 ---**Note**: This native needs to be called every frame to prevent ignition.
 function SetDisablePetrolDecalsIgnitingThisFrame() end
+
+---@deprecated
+N_0xd9454b5752c857dc = SetDisablePetrolDecalsIgnitingThisFrame
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAA0008F3BBB8F416)  
@@ -3421,6 +3750,8 @@ function SetForceVehicleTrails(toggle) end
 function SetHidofOverride(p0, p1, nearplaneOut, nearplaneIn, farplaneOut, farplaneIn) end
 
 ---@deprecated
+N_0xba3d65906822bed5 = SetHidofOverride
+---@deprecated
 SetHidofEnvBlurParams = SetHidofOverride
 
 ---**`GRAPHICS` `client`**  
@@ -3428,6 +3759,9 @@ SetHidofEnvBlurParams = SetHidofOverride
 ---This native does not have an official description.
 ---@param modifierName string
 function SetNextPlayerTcmodifier(modifierName) end
+
+---@deprecated
+N_0xbf59707b3e5ed531 = SetNextPlayerTcmodifier
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x18F621F7A5B1F85D)  
@@ -3460,6 +3794,9 @@ function SetNoisinessoveride(value) end
 ---This native does not have an official description.
 ---@param scale number
 function SetParticleFxBulletImpactScale(scale) end
+
+---@deprecated
+N_0x27e32866e9a5c416 = SetParticleFxBulletImpactScale
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xACEE6F360FC1F6B6)  
@@ -3586,10 +3923,14 @@ function SetParticleFxShootoutBoat(p0) end
 ---@param value number
 function SetPlayerTcmodifierTransition(value) end
 
+---@deprecated
+N_0xbdeb86f4d5809204 = SetPlayerTcmodifierTransition
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1D132D614DD86811)  
 ---This native does not have an official description.
----@param scaleformHandle integer
+---@param scaleformHandle? integer
+---@return integer
 function SetScaleformMovieAsNoLongerNeeded(scaleformHandle) end
 
 ---**`GRAPHICS` `client`**  
@@ -3603,6 +3944,9 @@ function SetScaleformMovieAsNoLongerNeeded(scaleformHandle) end
 ---@param useLargeRT boolean
 function SetScaleformMovieToUseLargeRt(scaleformMovieId, useLargeRT) end
 
+---@deprecated
+N_0x32f34ff7f617643b = SetScaleformMovieToUseLargeRt
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE6A9F00D4240B519)  
 ---Adjusts a scaleform movie's dimensions to fit a large rendertarget. Mostly used in casino scripts.
@@ -3610,6 +3954,8 @@ function SetScaleformMovieToUseLargeRt(scaleformMovieId, useLargeRT) end
 ---@param toggle boolean
 function SetScaleformMovieToUseSuperLargeRt(scaleformHandle, toggle) end
 
+---@deprecated
+N_0xe6a9f00d4240b519 = SetScaleformMovieToUseSuperLargeRt
 ---@deprecated
 SetScaleformFitRendertarget = SetScaleformMovieToUseSuperLargeRt
 
@@ -3673,6 +4019,8 @@ ScreenDrawPositionBegin = SetScriptGfxAlign
 function SetScriptGfxAlignParams(x, y, w, h) end
 
 ---@deprecated
+N_0xf5a2c681787e579d = SetScriptGfxAlignParams
+---@deprecated
 ScreenDrawPositionRatio = SetScriptGfxAlignParams
 
 ---**`GRAPHICS` `client`**  
@@ -3680,6 +4028,9 @@ ScreenDrawPositionRatio = SetScriptGfxAlignParams
 ---Sets a flag defining whether or not script draw commands should continue being drawn behind the pause menu. This is usually used for TV channels and other draw commands that are used with a world render target.
 ---@param flag boolean
 function SetScriptGfxDrawBehindPausemenu(flag) end
+
+---@deprecated
+N_0xc6372ecd45d73bcd = SetScriptGfxDrawBehindPausemenu
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x61BB1D9B3A95D802)  
@@ -3707,6 +4058,8 @@ function SetScriptGfxDrawBehindPausemenu(flag) end
 ---@param order integer
 function SetScriptGfxDrawOrder(order) end
 
+---@deprecated
+N_0x61bb1d9b3a95d802 = SetScriptGfxDrawOrder
 ---@deprecated
 Set_2dLayer = SetScriptGfxDrawOrder
 ---@deprecated
@@ -3757,6 +4110,9 @@ function SetTrackedPointInfo(point, x, y, z, radius) end
 ---Transitions current timecycle modifier out.
 ---@param transitionTime number
 function SetTransitionOutOfTimecycleModifier(transitionTime) end
+
+---@deprecated
+N_0x1cba05ae7bd7ee05 = SetTransitionOutOfTimecycleModifier
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3BCF567485E1971C)  
@@ -3809,6 +4165,8 @@ function SetTvChannel(channel) end
 function SetTvChannelPlaylist(tvChannel, playlistName, restart) end
 
 ---@deprecated
+N_0xf7b38b8305f1fe8b = SetTvChannelPlaylist
+---@deprecated
 LoadTvChannelSequence = SetTvChannelPlaylist
 
 ---**`GRAPHICS` `client`**  
@@ -3818,6 +4176,9 @@ LoadTvChannelSequence = SetTvChannelPlaylist
 ---@param playlistName string
 ---@param hour integer
 function SetTvChannelPlaylistAtHour(tvChannel, playlistName, hour) end
+
+---@deprecated
+N_0x2201c576facaebe8 = SetTvChannelPlaylistAtHour
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2982BF73F66E9DDC)  
@@ -3853,6 +4214,8 @@ function SetTvVolume(volume) end
 function StartNetworkedParticleFxLoopedOnEntity(effectName, entity, xOffset, yOffset, zOffset, xRot, yRot, zRot, scale, xAxis, yAxis, zAxis) end
 
 ---@deprecated
+N_0x6f60e89a7b64ee1d = StartNetworkedParticleFxLoopedOnEntity
+---@deprecated
 StartParticleFxLoopedOnEntity_2 = StartNetworkedParticleFxLoopedOnEntity
 
 ---**`GRAPHICS` `client`**  
@@ -3883,6 +4246,8 @@ StartParticleFxLoopedOnEntity_2 = StartNetworkedParticleFxLoopedOnEntity
 ---@return integer
 function StartNetworkedParticleFxLoopedOnEntityBone(effectName, entity, xOffset, yOffset, zOffset, xRot, yRot, zRot, boneIndex, scale, xAxis, yAxis, zAxis) end
 
+---@deprecated
+N_0xdde23f30cc5a0f03 = StartNetworkedParticleFxLoopedOnEntityBone
 ---@deprecated
 StartParticleFxLoopedOnEntityBone_2 = StartNetworkedParticleFxLoopedOnEntityBone
 
@@ -4141,6 +4506,9 @@ function StartParticleFxNonLoopedOnPedBone(effectName, ped, offsetX, offsetY, of
 ---@param p0 number
 function StartPetrolTrailDecals(p0) end
 
+---@deprecated
+N_0x99ac7f0d8b9c893d = StartPetrolTrailDecals
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x63606A61DE68898A)  
 ---```
@@ -4164,6 +4532,9 @@ function StopParticleFxLooped(ptfxHandle, p1) end
 ---This requires these two natives to be called as well to configure the grid: [`TERRAINGRID_SET_PARAMS`](#\_0x1C4FC5752BCD8E48) and [`TERRAINGRID_SET_COLOURS`](#\_0x5CE62918F8D703C7).
 ---@param toggle boolean
 function TerraingridActivate(toggle) end
+
+---@deprecated
+N_0xa356990e161c9e65 = TerraingridActivate
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5CE62918F8D703C7)  
@@ -4190,6 +4561,9 @@ function TerraingridActivate(toggle) end
 ---@param highAlpha integer
 function TerraingridSetColours(lowR, lowG, lowB, lowAlpha, R, G, B, Alpha, highR, highG, highB, highAlpha) end
 
+---@deprecated
+N_0x5ce62918f8d703c7 = TerraingridSetColours
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1C4FC5752BCD8E48)  
 ---This native is used along with these two natives: [`TERRAINGRID_ACTIVATE`](#\_0xA356990E161C9E65) and [`TERRAINGRID_SET_COLOURS`](#\_0x5CE62918F8D703C7).
@@ -4212,6 +4586,9 @@ function TerraingridSetColours(lowR, lowG, lowB, lowAlpha, R, G, B, Alpha, highR
 ---@param normalHeight number
 ---@param heightDiff number
 function TerraingridSetParams(x, y, z, p3, rotation, p5, width, height, p8, scale, glowIntensity, normalHeight, heightDiff) end
+
+---@deprecated
+N_0x1c4fc5752bcd8e48 = TerraingridSetParams
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFC252D8A3E15AB7)  
@@ -4250,6 +4627,9 @@ TransitionFromBlurred = TriggerScreenblurFadeOut
 ---@return boolean
 function Ui3dsceneIsAvailable() end
 
+---@deprecated
+N_0xd3a10fc7fd8d98cd = Ui3dsceneIsAvailable
+
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1CEA8A4198D8E9A)  
 ---```
@@ -4258,6 +4638,9 @@ function Ui3dsceneIsAvailable() end
 ---@param presetName string
 ---@return boolean
 function Ui3dscenePushPreset(presetName) end
+
+---@deprecated
+N_0xf1cea8a4198d8e9a = Ui3dscenePushPreset
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB7ED70C49521A61D)  
@@ -4269,6 +4652,8 @@ function Ui3dscenePushPreset(presetName) end
 function UnpatchDecalDiffuseMap(decalType) end
 
 ---@deprecated
+N_0xb7ed70c49521a61d = UnpatchDecalDiffuseMap
+---@deprecated
 UndoDecalTextureOverride = UnpatchDecalDiffuseMap
 
 ---**`GRAPHICS` `client`**  
@@ -4277,6 +4662,8 @@ UndoDecalTextureOverride = UnpatchDecalDiffuseMap
 ---@param entity integer
 function UpdateLightsOnEntity(entity) end
 
+---@deprecated
+N_0xdeadc0dedeadc0de = UpdateLightsOnEntity
 ---@deprecated
 EntityDescriptionText = UpdateLightsOnEntity
 
@@ -4316,4 +4703,3 @@ function WashDecalsFromVehicle(vehicle, p1) end
 ---@param p3 any
 ---@param p4 any
 function WashDecalsInRange(p0, p1, p2, p3, p4) end
-

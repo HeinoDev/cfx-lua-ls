@@ -4,7 +4,7 @@
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF8B0F5A43E928C76)  
 ---This native does not have an official description.
 ---@param value boolean
----@return any
+---@return integer
 function DataarrayAddBool(value) end
 
 ---@deprecated
@@ -13,8 +13,9 @@ ArrayValueAddBoolean = DataarrayAddBool
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6889498B3E19C797)  
 ---This native does not have an official description.
----@return any, any
-function DataarrayAddDict() end
+---@param arrayData? integer
+---@return integer, integer
+function DataarrayAddDict(arrayData) end
 
 ---@deprecated
 ArrayValueAddObject = DataarrayAddDict
@@ -23,7 +24,7 @@ ArrayValueAddObject = DataarrayAddDict
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57A995FD75D37F56)  
 ---This native does not have an official description.
 ---@param value number
----@return any
+---@return integer
 function DataarrayAddFloat(value) end
 
 ---@deprecated
@@ -33,7 +34,7 @@ ArrayValueAddFloat = DataarrayAddFloat
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCABDB751D86FE93B)  
 ---This native does not have an official description.
 ---@param value integer
----@return any
+---@return integer
 function DataarrayAddInt(value) end
 
 ---@deprecated
@@ -43,7 +44,7 @@ ArrayValueAddInteger = DataarrayAddInt
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2F0661C155AEEEAA)  
 ---This native does not have an official description.
 ---@param value string
----@return any
+---@return integer
 function DataarrayAddString(value) end
 
 ---@deprecated
@@ -55,7 +56,7 @@ ArrayValueAddString = DataarrayAddString
 ---@param valueX number
 ---@param valueY number
 ---@param valueZ number
----@return any
+---@return integer
 function DataarrayAddVector(valueX, valueY, valueZ) end
 
 ---@deprecated
@@ -65,7 +66,7 @@ ArrayValueAddVector3 = DataarrayAddVector
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x50C1B2874E50C114)  
 ---This native does not have an official description.
 ---@param arrayIndex integer
----@return boolean, any
+---@return boolean, integer
 function DataarrayGetBool(arrayIndex) end
 
 ---@deprecated
@@ -74,8 +75,9 @@ ArrayValueGetBoolean = DataarrayGetBool
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x065DB281590CEA2D)  
 ---This native does not have an official description.
----@return integer, any
-function DataarrayGetCount() end
+---@param arrayData? integer
+---@return integer, integer
+function DataarrayGetCount(arrayData) end
 
 ---@deprecated
 ArrayValueGetSize = DataarrayGetCount
@@ -84,7 +86,7 @@ ArrayValueGetSize = DataarrayGetCount
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8B5FADCC4E3A145F)  
 ---This native does not have an official description.
 ---@param arrayIndex integer
----@return any, any
+---@return integer, integer
 function DataarrayGetDict(arrayIndex) end
 
 ---@deprecated
@@ -94,7 +96,7 @@ ArrayValueGetObject = DataarrayGetDict
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC0C527B525D7CFB5)  
 ---This native does not have an official description.
 ---@param arrayIndex integer
----@return number, any
+---@return number, integer
 function DataarrayGetFloat(arrayIndex) end
 
 ---@deprecated
@@ -104,7 +106,7 @@ ArrayValueGetFloat = DataarrayGetFloat
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3E5AE19425CD74BE)  
 ---This native does not have an official description.
 ---@param arrayIndex integer
----@return integer, any
+---@return integer, integer
 function DataarrayGetInt(arrayIndex) end
 
 ---@deprecated
@@ -114,7 +116,7 @@ ArrayValueGetInteger = DataarrayGetInt
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD3F2FFEB8D836F52)  
 ---This native does not have an official description.
 ---@param arrayIndex integer
----@return string, any
+---@return string, integer
 function DataarrayGetString(arrayIndex) end
 
 ---@deprecated
@@ -133,7 +135,7 @@ ArrayValueGetString = DataarrayGetString
 ---7 = Array  
 ---```
 ---@param arrayIndex integer
----@return integer, any
+---@return integer, integer
 function DataarrayGetType(arrayIndex) end
 
 ---@deprecated
@@ -143,7 +145,7 @@ ArrayValueGetType = DataarrayGetType
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8D2064E5B64A628A)  
 ---This native does not have an official description.
 ---@param arrayIndex integer
----@return vector3, any
+---@return vector3, integer
 function DataarrayGetVector(arrayIndex) end
 
 ---@deprecated
@@ -153,7 +155,7 @@ ArrayValueGetVector3 = DataarrayGetVector
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B11728527CA6E5F)  
 ---This native does not have an official description.
 ---@param key string
----@return any, any
+---@return integer, integer
 function DatadictCreateArray(key) end
 
 ---@deprecated
@@ -163,7 +165,7 @@ ObjectValueAddArray = DatadictCreateArray
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA358F56F10732EE1)  
 ---This native does not have an official description.
 ---@param key string
----@return any, any
+---@return integer, integer
 function DatadictCreateDict(key) end
 
 ---@deprecated
@@ -173,7 +175,7 @@ ObjectValueAddObject = DatadictCreateDict
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7A983AA9DA2659ED)  
 ---This native does not have an official description.
 ---@param key string
----@return any, any
+---@return integer, integer
 function DatadictGetArray(key) end
 
 ---@deprecated
@@ -183,7 +185,7 @@ ObjectValueGetArray = DatadictGetArray
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1186940ED72FFEEC)  
 ---This native does not have an official description.
 ---@param key string
----@return boolean, any
+---@return boolean, integer
 function DatadictGetBool(key) end
 
 ---@deprecated
@@ -193,7 +195,7 @@ ObjectValueGetBoolean = DatadictGetBool
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB6B9DDC412FCEEE2)  
 ---This native does not have an official description.
 ---@param key string
----@return any, any
+---@return integer, integer
 function DatadictGetDict(key) end
 
 ---@deprecated
@@ -203,7 +205,7 @@ ObjectValueGetObject = DatadictGetDict
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x06610343E73B9727)  
 ---This native does not have an official description.
 ---@param key string
----@return number, any
+---@return number, integer
 function DatadictGetFloat(key) end
 
 ---@deprecated
@@ -213,7 +215,7 @@ ObjectValueGetFloat = DatadictGetFloat
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x78F06F6B1FB5A80C)  
 ---This native does not have an official description.
 ---@param key string
----@return integer, any
+---@return integer, integer
 function DatadictGetInt(key) end
 
 ---@deprecated
@@ -223,7 +225,7 @@ ObjectValueGetInteger = DatadictGetInt
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3D2FD9E763B24472)  
 ---This native does not have an official description.
 ---@param key string
----@return string, any
+---@return string, integer
 function DatadictGetString(key) end
 
 ---@deprecated
@@ -242,7 +244,7 @@ ObjectValueGetString = DatadictGetString
 ---7 = Array  
 ---```
 ---@param key string
----@return integer, any
+---@return integer, integer
 function DatadictGetType(key) end
 
 ---@deprecated
@@ -252,7 +254,7 @@ ObjectValueGetType = DatadictGetType
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x46CD3CB66E0825CC)  
 ---This native does not have an official description.
 ---@param key string
----@return vector3, any
+---@return vector3, integer
 function DatadictGetVector(key) end
 
 ---@deprecated
@@ -263,7 +265,7 @@ ObjectValueGetVector3 = DatadictGetVector
 ---This native does not have an official description.
 ---@param key string
 ---@param value boolean
----@return any
+---@return integer
 function DatadictSetBool(key, value) end
 
 ---@deprecated
@@ -274,7 +276,7 @@ ObjectValueAddBoolean = DatadictSetBool
 ---This native does not have an official description.
 ---@param key string
 ---@param value number
----@return any
+---@return integer
 function DatadictSetFloat(key, value) end
 
 ---@deprecated
@@ -285,7 +287,7 @@ ObjectValueAddFloat = DatadictSetFloat
 ---This native does not have an official description.
 ---@param key string
 ---@param value integer
----@return any
+---@return integer
 function DatadictSetInt(key, value) end
 
 ---@deprecated
@@ -296,7 +298,7 @@ ObjectValueAddInteger = DatadictSetInt
 ---This native does not have an official description.
 ---@param key string
 ---@param value string
----@return any
+---@return integer
 function DatadictSetString(key, value) end
 
 ---@deprecated
@@ -309,7 +311,7 @@ ObjectValueAddString = DatadictSetString
 ---@param valueX number
 ---@param valueY number
 ---@param valueZ number
----@return any
+---@return integer
 function DatadictSetVector(key, valueX, valueY, valueZ) end
 
 ---@deprecated
@@ -319,6 +321,9 @@ ObjectValueAddVector3 = DatadictSetVector
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6CC86E78358D5119)  
 ---This native does not have an official description.
 function DatafileClearWatchList() end
+
+---@deprecated
+N_0x6cc86e78358d5119 = DatafileClearWatchList
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD27058A1CA2B13EE)  
@@ -341,10 +346,16 @@ function DatafileDelete() end
 ---@return boolean
 function DatafileDeleteRequestedFile(p0) end
 
+---@deprecated
+N_0x8f5ea1c01d65a100 = DatafileDeleteRequestedFile
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC55854C7D7274882)  
 ---This native does not have an official description.
 function DatafileFlushMissionHeader() end
+
+---@deprecated
+N_0xc55854c7d7274882 = DatafileFlushMissionHeader
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x906B778CA1DC72B6)  
@@ -354,6 +365,9 @@ function DatafileFlushMissionHeader() end
 ---@return string
 function DatafileGetFileDict() end
 
+---@deprecated
+N_0x906b778ca1dc72b6 = DatafileGetFileDict
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x15FF52B809DB2353)  
 ---This native does not have an official description.
@@ -361,12 +375,18 @@ function DatafileGetFileDict() end
 ---@return boolean
 function DatafileHasLoadedFileData(p0) end
 
+---@deprecated
+N_0x15ff52b809db2353 = DatafileHasLoadedFileData
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF8CC1EBE0B62E29F)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@return boolean
 function DatafileHasValidFileData(p0) end
+
+---@deprecated
+N_0xf8cc1ebe0b62e29f = DatafileHasValidFileData
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBEDB96A7584AA8CF)  
@@ -393,12 +413,18 @@ function DatafileHasValidFileData(p0) end
 ---@return boolean
 function DatafileIsSavePending() end
 
+---@deprecated
+N_0xbedb96a7584aa8cf = DatafileIsSavePending
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFCCAE5B92A830878)  
 ---This native does not have an official description.
 ---@param index integer
 ---@return boolean
 function DatafileIsValidRequestId(index) end
+
+---@deprecated
+N_0xfccae5b92a830878 = DatafileIsValidRequestId
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC5238C011AF405E4)  
@@ -428,6 +454,9 @@ LoadUgcFile = DatafileLoadOfflineUgc
 ---@return boolean
 function DatafileSelectActiveFile(p0) end
 
+---@deprecated
+N_0x22da66936e0fff37 = DatafileSelectActiveFile
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x01095C95CD46B624)  
 ---```
@@ -436,6 +465,9 @@ function DatafileSelectActiveFile(p0) end
 ---@param p0 integer
 ---@return boolean
 function DatafileSelectCreatorStats(p0) end
+
+---@deprecated
+N_0x01095c95cd46b624 = DatafileSelectCreatorStats
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA69AC4ADE82B57A4)  
@@ -446,6 +478,9 @@ function DatafileSelectCreatorStats(p0) end
 ---@return boolean
 function DatafileSelectUgcData(p0) end
 
+---@deprecated
+N_0xa69ac4ade82b57a4 = DatafileSelectUgcData
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x52818819057F2B40)  
 ---```
@@ -454,6 +489,9 @@ function DatafileSelectUgcData(p0) end
 ---@param p0 integer
 ---@return boolean
 function DatafileSelectUgcPlayerData(p0) end
+
+---@deprecated
+N_0x52818819057f2b40 = DatafileSelectUgcPlayerData
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9CB0BFA7A9342C3D)  
@@ -465,6 +503,9 @@ function DatafileSelectUgcPlayerData(p0) end
 ---@return boolean
 function DatafileSelectUgcStats(p0, p1) end
 
+---@deprecated
+N_0x9cb0bfa7a9342c3d = DatafileSelectUgcStats
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x83BCCE3224735F05)  
 ---```
@@ -474,6 +515,9 @@ function DatafileSelectUgcStats(p0, p1) end
 ---@return boolean
 function DatafileStartSaveToCloud(filename) end
 
+---@deprecated
+N_0x83bcce3224735f05 = DatafileStartSaveToCloud
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2ED61456317B8178)  
 ---```
@@ -481,11 +525,18 @@ function DatafileStartSaveToCloud(filename) end
 ---```
 function DatafileStoreMissionHeader() end
 
+---@deprecated
+N_0x2ed61456317b8178 = DatafileStoreMissionHeader
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4DFDD9EB705F8140)  
 ---This native does not have an official description.
+---@param p0? boolean
 ---@return boolean, boolean
-function DatafileUpdateSaveToCloud() end
+function DatafileUpdateSaveToCloud(p0) end
+
+---@deprecated
+N_0x4dfdd9eb705f8140 = DatafileUpdateSaveToCloud
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAD6875BBC0FC899C)  
@@ -494,6 +545,9 @@ function DatafileUpdateSaveToCloud() end
 ---```
 ---@param id integer
 function DatafileWatchRequestId(id) end
+
+---@deprecated
+N_0xad6875bbc0fc899c = DatafileWatchRequestId
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6AD0BD5E087866CB)  
@@ -537,6 +591,9 @@ function N_0xdbf860cf1db8e599(p0) end
 ---@return boolean
 function UgcCreateContent(data, dataCount, contentName, description, tagsCsv, contentTypeName, publish) end
 
+---@deprecated
+N_0xc84527e235fca219 = UgcCreateContent
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA5EFC3E847D60507)  
 ---```
@@ -550,6 +607,9 @@ function UgcCreateContent(data, dataCount, contentName, description, tagsCsv, co
 ---@return boolean
 function UgcCreateMission(contentName, description, tagsCsv, contentTypeName, publish) end
 
+---@deprecated
+N_0xa5efc3e847d60507 = UgcCreateMission
+
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x692D808C34A82143)  
 ---```
@@ -560,6 +620,9 @@ function UgcCreateMission(contentName, description, tagsCsv, contentTypeName, pu
 ---@param contentTypeName string
 ---@return boolean
 function UgcSetPlayerData(contentId, rating, contentTypeName) end
+
+---@deprecated
+N_0x692d808c34a82143 = UgcSetPlayerData
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x648E7A5434AF7969)  
@@ -572,8 +635,11 @@ function UgcSetPlayerData(contentId, rating, contentTypeName) end
 ---@param description string
 ---@param tagsCsv string
 ---@param contentTypeName string
----@return boolean, any
+---@return boolean, integer
 function UgcUpdateContent(contentId, dataCount, contentName, description, tagsCsv, contentTypeName) end
+
+---@deprecated
+N_0x648e7a5434af7969 = UgcUpdateContent
 
 ---**`DATAFILE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4645DE9980999E93)  
@@ -588,3 +654,5 @@ function UgcUpdateContent(contentId, dataCount, contentName, description, tagsCs
 ---@return boolean
 function UgcUpdateMission(contentId, contentName, description, tagsCsv, contentTypeName) end
 
+---@deprecated
+N_0x4645de9980999e93 = UgcUpdateMission

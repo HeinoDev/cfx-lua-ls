@@ -216,6 +216,9 @@ function IsEntityOnFire(entity) end
 ---@return boolean
 function IsExplosionActiveInArea(explosionType, x1, y1, z1, x2, y2, z2) end
 
+---@deprecated
+N_0x6070104b699b2ef4 = IsExplosionActiveInArea
+
 ---**`FIRE` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA079A6C51525DC4B)  
 ---See [`IS_POINT_IN_ANGLED_AREA`](#\_0x2A70BAE8883E4C81) for the definition of an angled area.
@@ -307,4 +310,3 @@ function StopEntityFire(entity) end
 ---@param z number
 ---@param radius number
 function StopFireInRange(x, y, z, radius) end
-

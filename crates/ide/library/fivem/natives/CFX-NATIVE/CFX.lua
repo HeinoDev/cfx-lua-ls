@@ -26,9 +26,9 @@ function AddAuthorizedParachutePackModel(modelNameHash) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6228F159)  
----Adds a rectangular blip for the specified coordinates/area.---
----It is recommended to use [SET_BLIP_ROTATION](#\_0xF87683CDF73C3F6E) and [SET_BLIP_COLOUR](#\_0x03D7FB09E75D6B7E) to make the blip not rotate along with the camera.---
----By default, the blip will show as a *regular* blip with the specified color/sprite if it is outside of the minimap view.---
+---Adds a rectangular blip for the specified coordinates/area.
+---It is recommended to use [SET_BLIP_ROTATION](#\_0xF87683CDF73C3F6E) and [SET_BLIP_COLOUR](#\_0x03D7FB09E75D6B7E) to make the blip not rotate along with the camera.
+---By default, the blip will show as a *regular* blip with the specified color/sprite if it is outside of the minimap view.
 ---(Native name is *likely* to actually be ADD_BLIP_FOR_AREA, but due to the usual reasons this can't be confirmed)
 ---
 ---**This is the server-side RPC native equivalent of the client native [\_ADD_BLIP_FOR_AREA](?\_0xCE5D0E5E315DB238).**
@@ -39,6 +39,9 @@ function AddAuthorizedParachutePackModel(modelNameHash) end
 ---@param height number
 ---@return integer
 function AddBlipForArea(x, y, z, width, height) end
+
+---@deprecated
+N_0xce5d0e5e315db238 = AddBlipForArea
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC6F43D0E)  
@@ -54,10 +57,10 @@ function AddBlipForCoord(x, y, z) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30822554)  
 ---Create a blip that by default is red (enemy), you can use [SET_BLIP_AS_FRIENDLY](#\_0xC6F43D0E) to make it blue (friend).\
----Can be used for objects, vehicles and peds.---
----Example of enemy:---
----![enemy](https://i.imgur.com/LIizV6S.png)---
----Example of friend:---
+---Can be used for objects, vehicles and peds.
+---Example of enemy:
+---![enemy](https://i.imgur.com/LIizV6S.png)
+---Example of friend:
 ---![friend](https://i.imgur.com/XrCuvZP.png)
 ---
 ---**This is the server-side RPC native equivalent of the client native [ADD_BLIP_FOR_ENTITY](?\_0x5CDE92C702A8FCE7).**
@@ -67,8 +70,8 @@ function AddBlipForEntity(entity) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4626756C)  
----Create a blip with a radius for the specified coordinates (it doesnt create the blip sprite, so you need to use [AddBlipCoords](#\_0xC6F43D0E))---
----Example image:---
+---Create a blip with a radius for the specified coordinates (it doesnt create the blip sprite, so you need to use [AddBlipCoords](#\_0xC6F43D0E))
+---Example image:
 ---![example](https://i.imgur.com/fDCmHVD.png)
 ---
 ---**This is the server-side RPC native equivalent of the client native [ADD_BLIP_FOR_RADIUS](?\_0x46818D79B1F7499A).**
@@ -133,27 +136,27 @@ function AddMinimapOverlayWithDepth(name, depth) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x70559AC7)  
 ---```
----Applies an Item from a PedDecorationCollection to a ped. These include tattoos and shirt decals.---
----collection - PedDecorationCollection filename hash---
----overlay - Item name hash---
----Example:---
----Entry inside "mpbeach_overlays.xml" ----
----<Item>---
----<uvPos x="0.500000" y="0.500000" />---
----<scale x="0.600000" y="0.500000" />---
----<rotation value="0.000000" />---
----<nameHash>FM_Hair_Fuzz</nameHash>---
----<txdHash>mp_hair_fuzz</txdHash>---
----<txtHash>mp_hair_fuzz</txtHash>---
----<zone>ZONE_HEAD</zone>---
----<type>TYPE_TATTOO</type>---
----<faction>FM</faction>---
----<garment>All</garment>---
----<gender>GENDER_DONTCARE</gender>---
----<award />---
----<awardLevel />---
----</Item>---
----Code:---
+---Applies an Item from a PedDecorationCollection to a ped. These include tattoos and shirt decals.
+---collection - PedDecorationCollection filename hash
+---overlay - Item name hash
+---Example:
+---Entry inside "mpbeach_overlays.xml" -
+---<Item>
+---<uvPos x="0.500000" y="0.500000" />
+---<scale x="0.600000" y="0.500000" />
+---<rotation value="0.000000" />
+---<nameHash>FM_Hair_Fuzz</nameHash>
+---<txdHash>mp_hair_fuzz</txdHash>
+---<txtHash>mp_hair_fuzz</txtHash>
+---<zone>ZONE_HEAD</zone>
+---<type>TYPE_TATTOO</type>
+---<faction>FM</faction>
+---<garment>All</garment>
+---<gender>GENDER_DONTCARE</gender>
+---<award />
+---<awardLevel />
+---</Item>
+---Code:
 ---PED::_0x5F5D1665E352A839(PLAYER::PLAYER_PED_ID(), MISC::GET_HASH_KEY("mpbeach_overlays"), MISC::GET_HASH_KEY("fm_hair_fuzz"))
 ---```
 ---
@@ -187,7 +190,7 @@ function AddReplaceTexture(origTxd, origTxn, newTxd, newTxn) end
 ---function StateBagChangeHandler(bagName: string, key: string, value: any, reserved: number, replicated: boolean);
 ---```
 ---
----*   **bagName**: The internal bag ID for the state bag which changed. This is usually `player:Source`, `entity:NetID`---
+---*   **bagName**: The internal bag ID for the state bag which changed. This is usually `player:Source`, `entity:NetID`
 ---    or `localEntity:Handle`.
 ---*   **key**: The changed key.
 ---*   **value**: The new value stored at key. The old value is still stored in the state bag at the time this callback executes.
@@ -196,7 +199,7 @@ function AddReplaceTexture(origTxd, origTxn, newTxd, newTxn) end
 ---
 ---At this time, the change handler can't opt to reject changes.
 ---
----If bagName refers to an entity, use [GET_ENTITY_FROM_STATE_BAG_NAME](#\_0x4BDF1867) to get the entity handle---
+---If bagName refers to an entity, use [GET_ENTITY_FROM_STATE_BAG_NAME](#\_0x4BDF1867) to get the entity handle
 ---If bagName refers to a player, use [GET_PLAYER_FROM_STATE_BAG_NAME](#\_0xA56135E0) to get the player handle
 ---@param keyFilter string
 ---@param bagFilter string
@@ -221,13 +224,13 @@ function AddTextEntryByHash(entryKey, entryText) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC1C0855A)  
 ---```cpp
----enum eApplyForceTypes {---
----APPLY_TYPE_FORCE = 0,---
----APPLY_TYPE_IMPULSE = 1,---
----APPLY_TYPE_EXTERNAL_FORCE = 2,---
----APPLY_TYPE_EXTERNAL_IMPULSE = 3,---
----APPLY_TYPE_TORQUE = 4,---
----APPLY_TYPE_ANGULAR_IMPULSE = 5---
+---enum eApplyForceTypes {
+---APPLY_TYPE_FORCE = 0,
+---APPLY_TYPE_IMPULSE = 1,
+---APPLY_TYPE_EXTERNAL_FORCE = 2,
+---APPLY_TYPE_EXTERNAL_IMPULSE = 3,
+---APPLY_TYPE_TORQUE = 4,
+---APPLY_TYPE_ANGULAR_IMPULSE = 5
 ---}
 ---```
 ---
@@ -258,8 +261,8 @@ function ApplyWeatherCycles(numEntries, msPerCycle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBB619744)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SMASH_VEHICLE_WINDOW`](#_0x9E5B5E4D2CCD2259) and [`FIX_VEHICLE_WINDOW`](#_0x772282EBEB95E682).
 ---@param vehicle integer
 ---@return boolean
@@ -267,8 +270,8 @@ function AreAllVehicleWindowsIntact(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA274CADB)  
----Break off vehicle wheel by index. The `leaveDebrisTrail` flag requires `putOnFire` to be true.---
-------
+---Break off vehicle wheel by index. The `leaveDebrisTrail` flag requires `putOnFire` to be true.
+---
 ---**NOTE**: In FiveM for GTAV Enhanced, this native is also available on the server. A broken off wheel can only be repaired with [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C). With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, the server writes the synced vehicle health data and only uses `vehicle` and `wheelIndex`. Otherwise it is sent as an RPC to the owner of the vehicle.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -286,24 +289,19 @@ function BreakOffVehicleWheel(vehicle, wheelIndex, leaveDebrisTrail, deleteWheel
 ---@return boolean
 function CallMinimapScaleformFunction(miniMap, fnName) end
 
----**`CFX` `shared`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xFA29D35D)  
----Cancels the currently executing event.
-function CancelEvent() end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x429461C3)  
 ---> This native is deprecated and may be removed in a future version. Use the [Tebex API](https://docs.tebex.io/) instead.
 ---
 ---Returns whether or not the specified player has enough information to start a commerce session for.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function CanPlayerStartCommerceSession(playerSrc) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDD76B263)  
----Resets the screen's draw-origin which was changed by the function [`SET_DRAW_ORIGIN`](#\_0xE10198D5) back to `x=0, y=0`. See [`SET_DRAW_ORIGIN`](#\_0xE10198D5) for further information.
-function ClearDrawOrigin() end
+---**`CFX` `shared`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xFA29D35D)  
+---Cancels the currently executing event.
+function CancelEvent() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2D23D743)  
@@ -341,7 +339,7 @@ function ClearPedTasksImmediately(ped) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x54EA5BCC)  
 ---```
----This executes at the same as speed as PLAYER::SET_PLAYER_WANTED_LEVEL(player, 0, false);---
+---This executes at the same as speed as PLAYER::SET_PLAYER_WANTED_LEVEL(player, 0, false);
 ---PLAYER::GET_PLAYER_WANTED_LEVEL(player); executes in less than half the time. Which means that it's worth first checking if the wanted level needs to be cleared before clearing. However, this is mostly about good code practice and can important in other situations. The difference in time in this example is negligible.
 ---```
 ---
@@ -351,10 +349,10 @@ function ClearPlayerWantedLevel(player) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x34056BB6)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Cancels a pending timed explosion set with [`SET_VEHICLE_TIMED_EXPLOSION`](#_0xDB8CB8E2). This has no effect once the vehicle has exploded.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Cancels a pending timed explosion set with [`SET_VEHICLE_TIMED_EXPLOSION`](#_0xDB8CB8E2). This has no effect once the vehicle has exploded.
+---
 ---**This is a server-side only native, there is no client equivalent.**
 ---@param vehicle integer
 function ClearVehicleTimedExplosion(vehicle) end
@@ -381,10 +379,10 @@ function CommitRuntimeTexture(tex) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBAE491C7)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Copies the damage (deformation, bumpers, windows, lights, sirens, weapon impacts, armoured glass) of the source vehicle to the target vehicle. The damage is added to the damage the target already has, repair the target first with [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) for an exact copy. The armoured glass state is only copied when both vehicles have bullet resistant glass.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Copies the damage (deformation, bumpers, windows, lights, sirens, weapon impacts, armoured glass) of the source vehicle to the target vehicle. The damage is added to the damage the target already has, repair the target first with [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) for an exact copy. The armoured glass state is only copied when both vehicles have bullet resistant glass.
+---
 ---**This is the server-side equivalent of the client native [`COPY_VEHICLE_DAMAGES`](#_0xE44A982368A4AF23).**
 ---@param sourceVehicle integer
 ---@param targetVehicle integer
@@ -399,10 +397,10 @@ function CreateAudioSubmix(name) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB9C5AC6D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Creates a circle collision shape at the specified 2D position with the given radius.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Creates a circle collision shape at the specified 2D position with the given radius.
+---
 ---When an entity enters or leaves a collision shape, the `onColshapeEnter` and `onColshapeExit` events are triggered. Both events are called with the entity handle that triggered them and the collision shape ID.
 ---@param x number
 ---@param y number
@@ -412,10 +410,10 @@ function CreateColshapeCircle(x, y, radius) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x79AE8777)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Creates a cuboid (axis-aligned box) collision shape at the specified 3D position.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Creates a cuboid (axis-aligned box) collision shape at the specified 3D position.
+---
 ---When an entity enters or leaves a collision shape, the `onColshapeEnter` and `onColshapeExit` events are triggered. Both events are called with the entity handle that triggered them and the collision shape ID.
 ---@param x number
 ---@param y number
@@ -428,10 +426,10 @@ function CreateColshapeCuboid(x, y, z, width, depth, height) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x59AD59AC)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Creates a cylinder collision shape at the specified 3D position.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Creates a cylinder collision shape at the specified 3D position.
+---
 ---When an entity enters or leaves a collision shape, the `onColshapeEnter` and `onColshapeExit` events are triggered. Both events are called with the entity handle that triggered them and the collision shape ID.
 ---@param x number
 ---@param y number
@@ -443,10 +441,10 @@ function CreateColshapeCylinder(x, y, z, radius, height) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B055F04)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Creates a polygon collision shape defined by a set of 2D points extruded between `minZ` and `maxZ`. Requires at least 3 points.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Creates a polygon collision shape defined by a set of 2D points extruded between `minZ` and `maxZ`. Requires at least 3 points.
+---
 ---When an entity enters or leaves a collision shape, the `onColshapeEnter` and `onColshapeExit` events are triggered. Both events are called with the entity handle that triggered them and the collision shape ID.
 ---@param minZ number
 ---@param maxZ number
@@ -456,10 +454,10 @@ function CreateColshapePolygon(minZ, maxZ, points) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x58C3F669)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Creates a rotated rectangle collision shape at the specified 3D position.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Creates a rotated rectangle collision shape at the specified 3D position.
+---
 ---When an entity enters or leaves a collision shape, the `onColshapeEnter` and `onColshapeExit` events are triggered. Both events are called with the entity handle that triggered them and the collision shape ID.
 ---@param x number
 ---@param y number
@@ -472,10 +470,10 @@ function CreateColshapeRectangle(x, y, z, width, depth, heading) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB6710ACB)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Creates a sphere collision shape at the specified 3D position with the given radius.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Creates a sphere collision shape at the specified 3D position with the given radius.
+---
 ---When an entity enters or leaves a collision shape, the `onColshapeEnter` and `onColshapeExit` events are triggered. Both events are called with the entity handle that triggered them and the collision shape ID.
 ---@param x number
 ---@param y number
@@ -486,9 +484,9 @@ function CreateColshapeSphere(x, y, z, radius) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEB1C6DD)  
----Creates a volume where water effects do not apply.---
----Useful for preventing water collisions from flooding areas underneath them.---
----This has no effect on waterquads, only water created from drawables and collisions.---
+---Creates a volume where water effects do not apply.
+---Useful for preventing water collisions from flooding areas underneath them.
+---This has no effect on waterquads, only water created from drawables and collisions.
 ---Don't create volumes when your local ped is swimming (e.g. use IS_PED_SWIMMING in your scripts before you call this)
 ---@param xMin number
 ---@param yMin number
@@ -510,7 +508,7 @@ function CreateDui(url, width, height) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2F7AA05C)  
----Creates an object (prop) with the specified model at the specified position, offset on the Z axis by the radius of the object's model.---
+---Creates an object (prop) with the specified model at the specified position, offset on the Z axis by the radius of the object's model.
 ---This object will initially be owned by the creating script as a mission entity, and the model should be loaded already (e.g. using REQUEST_MODEL).
 ---
 ---**This is the server-side RPC native equivalent of the client native [CREATE_OBJECT](?\_0x509D5878EB39E842).**
@@ -526,7 +524,7 @@ function CreateObject(modelHash, x, y, z, isNetwork, netMissionEntity, doorFlag)
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x58040420)  
----Creates an object (prop) with the specified model centered at the specified position.---
+---Creates an object (prop) with the specified model centered at the specified position.
 ---This object will initially be owned by the creating script as a mission entity, and the model should be loaded already (e.g. using REQUEST_MODEL).
 ---
 ---**This is the server-side RPC native equivalent of the client native [CREATE_OBJECT_NO_OFFSET](?\_0x9A294B2138ABB884).**
@@ -542,8 +540,8 @@ function CreateObjectNoOffset(modelHash, x, y, z, isNetwork, netMissionEntity, d
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x389EF71)  
----Creates a ped (biped character, pedestrian, actor) with the specified model at the specified position and heading.---
----This ped will initially be owned by the creating script as a mission entity, and the model should be loaded already---
+---Creates a ped (biped character, pedestrian, actor) with the specified model at the specified position and heading.
+---This ped will initially be owned by the creating script as a mission entity, and the model should be loaded already
 ---(e.g. using REQUEST_MODEL).
 ---
 ---**This is the server-side RPC native equivalent of the client native [CREATE_PED](?\_0xD49F9B0955C367DE).**
@@ -602,7 +600,7 @@ function CreateRuntimeTextureFromImage(txd, txn, fileName) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1F3AC778)  
----Creates a runtime texture dictionary with the specified name.---
+---Creates a runtime texture dictionary with the specified name.
 ---Example:
 ---
 ---```lua
@@ -621,7 +619,7 @@ function CreateTimecycleModifier(modifierName) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD75460A)  
----Creates a vehicle with the specified model at the specified position. This vehicle will initially be owned by the creating---
+---Creates a vehicle with the specified model at the specified position. This vehicle will initially be owned by the creating
 ---script as a mission entity, and the model should be loaded already (e.g. using REQUEST_MODEL).
 ---
 ---```
@@ -641,7 +639,7 @@ function CreateVehicle(modelHash, x, y, z, heading, isNetwork, netMissionEntity)
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6AE51D4B)  
----Equivalent to CREATE_VEHICLE, but it uses 'server setter' logic (like the former CREATE_AUTOMOBILE) as a workaround for---
+---Equivalent to CREATE_VEHICLE, but it uses 'server setter' logic (like the former CREATE_AUTOMOBILE) as a workaround for
 ---reliability concerns regarding entity creation RPC.
 ---
 ---Unlike CREATE_AUTOMOBILE, this supports other vehicle types as well.
@@ -656,8 +654,8 @@ function CreateVehicleServerSetter(modelHash, type, x, y, z, heading) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x16B9F12B)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Deletes an existing collision shape by its ID.
 ---@param colShapeId integer
 function DeleteColshape(colShapeId) end
@@ -702,7 +700,7 @@ function DestroyDui(duiObject) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB1622B17)  
----Disables the editor runtime mode, changing game behavior to not track entity metadata.---
+---Disables the editor runtime mode, changing game behavior to not track entity metadata.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 function DisableEditorRuntime() end
 
@@ -729,7 +727,7 @@ function DisableVehiclePassengerIdleCamera(state) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9C92CDC)  
----Disables the game's world horizon lods rendering (see `farlods.#dd`).---
+---Disables the game's world horizon lods rendering (see `farlods.#dd`).
 ---Using the island hopper natives might also affect this state.
 ---@param state boolean
 function DisableWorldhorizonRendering(state) end
@@ -743,8 +741,8 @@ function DoesBoatSinkWhenWrecked(vehicle) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A2EC46D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether a collision shape with the given ID exists.
 ---@param colShapeId integer
 ---@return boolean
@@ -760,7 +758,7 @@ function DoesEntityExist(entity) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x12038599)  
 ---Returns whether or not the player exists
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function DoesPlayerExist(playerSrc) end
 
@@ -769,7 +767,7 @@ function DoesPlayerExist(playerSrc) end
 ---> This native is deprecated and may be removed in a future version. Use [`DOES_PLAYER_OWN_SKU_EXT`](#\_0xDEF0480B) instead.
 ---
 ---Requests whether or not the player owns the specified SKU.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param skuId integer
 ---@return boolean
 function DoesPlayerOwnSku(playerSrc, skuId) end
@@ -777,17 +775,10 @@ function DoesPlayerOwnSku(playerSrc, skuId) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDEF0480B)  
 ---Requests whether or not the player owns the specified package.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param skuId integer
 ---@return boolean
 function DoesPlayerOwnSkuExt(playerSrc, skuId) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x8B25BC20)  
----In compare to `0x31DC8D3F216D8509` return true if texture its created when `0x31DC8D3F216D8509` return true if you put there any id in valid range
----@param textureId integer
----@return boolean
-function DoesTextureExist(textureId) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC53BB6D3)  
@@ -830,21 +821,6 @@ function DoorSystemGetActive() end
 ---This native does not have an official description.
 ---@return integer
 function DoorSystemGetSize() end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xCD4D9DD5)  
----This native does not have an official description.
----@param x1 number
----@param y1 number
----@param z1 number
----@param x2 number
----@param y2 number
----@param z2 number
----@param red integer
----@param green integer
----@param blue integer
----@param alpha integer
-function DrawBox(x1, y1, z1, x2, y2, z2, red, green, blue, alpha) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF44780E)  
@@ -907,21 +883,6 @@ function DrawGlowSphere(posX, posY, posZ, radius, colorR, colorG, colorB, intens
 function DrawLight() end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xB3426BCC)  
----This native does not have an official description.
----@param x1 number
----@param y1 number
----@param z1 number
----@param x2 number
----@param y2 number
----@param z2 number
----@param red integer
----@param green integer
----@param blue integer
----@param alpha integer
-function DrawLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB856A90)  
 ---Like DRAW_RECT, but it's a line.
 ---@param x1 number
@@ -934,24 +895,6 @@ function DrawLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha) end
 ---@param b integer
 ---@param a integer
 function DrawLine_2d(x1, y1, x2, y2, width, r, g, b, a) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xABD19253)  
----This native does not have an official description.
----@param x1 number
----@param y1 number
----@param z1 number
----@param x2 number
----@param y2 number
----@param z2 number
----@param x3 number
----@param y3 number
----@param z3 number
----@param red integer
----@param green integer
----@param blue integer
----@param alpha integer
-function DrawPoly(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC37C168)  
@@ -970,7 +913,7 @@ function DrawRectRotated(x, y, width, height, rotation, r, g, b, a) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBA0613E1)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param reason string
 function DropPlayer(playerSrc, reason) end
 
@@ -983,7 +926,7 @@ function DuplicateFunctionReference(referenceIdentity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC383871D)  
----Enables the editor runtime mode, changing game behavior to track entity metadata.---
+---Enables the editor runtime mode, changing game behavior to track entity metadata.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 function EnableEditorRuntime() end
 
@@ -1031,7 +974,7 @@ function EnsureEntityStateBag(entity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x780DA86)  
----Enters cursor mode, suppressing mouse movement to the game and displaying a mouse cursor instead. This function supports---
+---Enters cursor mode, suppressing mouse movement to the game and displaying a mouse cursor instead. This function supports
 ---SDK infrastructure and is not intended to be used directly from your code.
 function EnterCursorMode() end
 
@@ -1074,26 +1017,30 @@ function ExperimentalSaveCloneSync(entity) end
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFAA6CB5D)  
 ---This native does not have an official description.
+---@param outEntity? integer
 ---@return integer, integer
-function FindFirstObject() end
+function FindFirstObject(outEntity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB012961)  
 ---This native does not have an official description.
+---@param outEntity? integer
 ---@return integer, integer
-function FindFirstPed() end
+function FindFirstPed(outEntity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3FF9D340)  
 ---This native does not have an official description.
+---@param outEntity? integer
 ---@return integer, integer
-function FindFirstPickup() end
+function FindFirstPickup(outEntity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x15E55694)  
 ---This native does not have an official description.
+---@param outEntity? integer
 ---@return integer, integer
-function FindFirstVehicle() end
+function FindFirstVehicle(outEntity) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD7BEBC5)  
@@ -1106,36 +1053,40 @@ function FindKvp(handle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E129DBF)  
 ---This native does not have an official description.
 ---@param findHandle integer
+---@param outEntity? integer
 ---@return boolean, integer
-function FindNextObject(findHandle) end
+function FindNextObject(findHandle, outEntity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAB09B548)  
 ---This native does not have an official description.
 ---@param findHandle integer
+---@param outEntity? integer
 ---@return boolean, integer
-function FindNextPed(findHandle) end
+function FindNextPed(findHandle, outEntity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4107EF0F)  
 ---This native does not have an official description.
 ---@param findHandle integer
+---@param outEntity? integer
 ---@return boolean, integer
-function FindNextPickup(findHandle) end
+function FindNextPickup(findHandle, outEntity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8839120D)  
 ---This native does not have an official description.
 ---@param findHandle integer
+---@param outEntity? integer
 ---@return boolean, integer
-function FindNextVehicle(findHandle) end
+function FindNextVehicle(findHandle, outEntity) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6B8E990D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Fixes a vehicles window.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Fixes a vehicles window.
+---
 ---**This is the server-side equivalent of the client native [`FIX_VEHICLE_WINDOW`](#_0x772282EBEB95E682).**
 ---@param vehicle integer
 ---@param windowIndex integer
@@ -1178,7 +1129,7 @@ function FreezeEntityPosition(entity, toggle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCF143FB9)  
----Returns all player indices for 'active' physical players known to the client.---
+---Returns all player indices for 'active' physical players known to the client.
 ---The data returned adheres to the following layout:
 ---
 ---```
@@ -1190,13 +1141,13 @@ function GetActivePlayers() end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x62FC38D0)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return number
 function GetAirDragMultiplierForPlayersVehicle(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6886C3FE)  
----Returns all object handles known to the server.---
+---Returns all object handles known to the server.
 ---The data returned adheres to the following layout:
 ---
 ---```
@@ -1207,7 +1158,7 @@ function GetAllObjects() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB8584FEF)  
----Returns all peds handles known to the server.---
+---Returns all peds handles known to the server.
 ---The data returned adheres to the following layout:
 ---
 ---```
@@ -1228,7 +1179,7 @@ function GetAllRopes() end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x81A08523)  
----Returns all track junctions on the client---
+---Returns all track junctions on the client
 ---The data returned adheres to the following structure:
 ---
 ---```
@@ -1253,7 +1204,7 @@ function GetAllVehicleModels() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x332169F5)  
----Returns all vehicle handles known to the server.---
+---Returns all vehicle handles known to the server.
 ---The data returned adheres to the following layout:
 ---
 ---```
@@ -1274,21 +1225,10 @@ function GetAmbientPedRangeMultiplier() end
 ---@return number
 function GetAmbientVehicleRangeMultiplier() end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x2CA8F641)  
----Gets the current aspect ratio
----
----```lua
----local ratio = GetAspectRatio()---
----print(string.format("%.2f", ratio))
----```
----@return number
-function GetAspectRatio() end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEE053B10)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns true when both headlights are broken. This does not include extralights.
 ---@param vehicle integer
 ---@return boolean
@@ -1319,8 +1259,9 @@ function GetCalmingQuadCount() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB0E3A058)  
 ---This native does not have an official description.
 ---@param waterQuad integer
+---@param calmingQuadDampening? number
 ---@return boolean, number
-function GetCalmingQuadDampening(waterQuad) end
+function GetCalmingQuadDampening(waterQuad, calmingQuadDampening) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8F57A89D)  
@@ -1328,14 +1269,6 @@ function GetCalmingQuadDampening(waterQuad) end
 ---@param camera integer
 ---@return vector3, vector3, vector3, vector3
 function GetCamMatrix(camera) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xADA7DB9D)  
----Returns whether a specific client configuration flag is currently enabled.---
----You can find a list of configuration flags in [`SET_CLIENT_CONFIG_BOOL`](#\_0xD174EF7E).
----@param flagIndex integer
----@return boolean
-function GetClientConfigBool(flagIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x59FC24A7)  
@@ -1347,8 +1280,8 @@ function GetClosestTrackNodes(position, radius) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1DC0D547)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Gets the circle collision shape data.
 ---@param colShapeId integer
 ---@return boolean, number, number, number
@@ -1356,8 +1289,8 @@ function GetColshapeCircleData(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9D0BC07C)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Gets the cuboid collision shape data.
 ---@param colShapeId integer
 ---@return boolean, number, number, number, number, number, number
@@ -1365,8 +1298,8 @@ function GetColshapeCuboidData(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x83B79CDA)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Gets the cylinder collision shape data.
 ---@param colShapeId integer
 ---@return boolean, number, number, number, number, number
@@ -1374,8 +1307,8 @@ function GetColshapeCylinderData(colShapeId) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8B7A9C14)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns the dimension (routing bucket) of the collision shape.
 ---@param colShapeId integer
 ---@return integer
@@ -1383,8 +1316,8 @@ function GetColshapeDimension(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCD8BFE8D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Gets the polygon collision shape data. Returns an empty array if the ID is invalid or the shape is not a polygon.
 ---@param colShapeId integer
 ---@return table, number, number
@@ -1392,8 +1325,8 @@ function GetColshapePolygonData(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xED8B05DF)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Gets the rectangle collision shape data.
 ---@param colShapeId integer
 ---@return boolean, number, number, number, number, number, number
@@ -1401,8 +1334,8 @@ function GetColshapeRectangleData(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF94C6DB)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Gets the sphere collision shape data.
 ---@param colShapeId integer
 ---@return boolean, number, number, number, number
@@ -1466,18 +1399,6 @@ function GetCurrentPedWeapon(ped) end
 function GetCurrentResourceName() end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x337F0116)  
----Gets the current screen resolution.
----
----```lua
----local  width, height = GetCurrentScreenResolution()---
----print(string.format("Current screen resolution: %dx%d", width, height))---
----
----```
----@return integer, integer
-function GetCurrentScreenResolution() end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA11BFBA)  
 ---Returns the peer address of the remote game server that the user is currently connected to.
 ---@return string
@@ -1501,23 +1422,23 @@ function GetDuiHandle(duiObject) end
 ---### Coordinates need to be send unpacked (x,y,z)
 ---
 ---```lua
-------
------ Define the allowed model hashes---
----local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }---
-------
------ Get the player's current coordinates---
----local playerCoords = GetEntityCoords(PlayerPedId())---
-------
------ Retrieve all entities of type Object (type 3) within a radius of 10.0 units---
------ that match the allowed model hashes---
------ and sort output entities by distance---
----local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)---
-------
------ Iterate through the list of entities and print their ids---
----for i = 1, #entities do---
----    local entity = entities[i]---
----    print(entity)---
----end---
+---
+----- Define the allowed model hashes
+---local allowedModelHashes = { GetHashKey("p_crate03x"), GetHashKey("p_crate22x") }
+---
+----- Get the player's current coordinates
+---local playerCoords = GetEntityCoords(PlayerPedId())
+---
+----- Retrieve all entities of type Object (type 3) within a radius of 10.0 units
+----- that match the allowed model hashes
+----- and sort output entities by distance
+---local entities = GetEntitiesInRadius(playerCoords.x, playerCoords.y, playerCoords.z, 10.0, 3, true, allowedModelHashes)
+---
+----- Iterate through the list of entities and print their ids
+---for i = 1, #entities do
+---    local entity = entities[i]
+---    print(entity)
+---end
 ---
 ---```
 ---@param x number
@@ -1538,7 +1459,7 @@ function GetEntitiesInRadius(x, y, z, radius, entityType, sortByDistance, models
 ---
 ---This native is intended for singleplayer debugging, and may not be available during multiplayer.
 ---@param entity integer
----@return any
+---@return integer
 function GetEntityAddress(entity) end
 
 ---**`CFX` `client`**  
@@ -1594,7 +1515,7 @@ function GetEntityHealth(entity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEE43540D)  
----Returns the transient entity index for a specified mapdata/entity pair.---
+---Returns the transient entity index for a specified mapdata/entity pair.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 ---@param mapdata integer
 ---@param entity integer
@@ -1603,7 +1524,7 @@ function GetEntityIndexFromMapdata(mapdata, entity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF6B815C5)  
----Retrieves the map data and entity handles from a specific entity.---
+---Retrieves the map data and entity handles from a specific entity.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 ---@param entity integer
 ---@return boolean, integer, integer
@@ -1679,7 +1600,7 @@ function GetEntityScript(entity) end
 ---Gets the current speed of the entity in meters per second.
 ---
 ---```
----To convert to MPH: speed * 2.236936---
+---To convert to MPH: speed * 2.236936
 ---To convert to KPH: speed * 3.6
 ---```
 ---@param entity integer
@@ -1817,18 +1738,18 @@ function GetGameBuildNumber() end
 ---
 ---Possible values:
 ---
----| Return value | Meaning                        |---
----| ------------ | ------------------------------ |---
----| `fxserver`   | Server-side code ('Duplicity') |---
----| `fivem`      | FiveM for GTA V                |---
----| `libertym`   | LibertyM for GTA IV            |---
+---| Return value | Meaning                        |
+---| ------------ | ------------------------------ |
+---| `fxserver`   | Server-side code ('Duplicity') |
+---| `fivem`      | FiveM for GTA V                |
+---| `libertym`   | LibertyM for GTA IV            |
 ---| `redm`       | RedM for Red Dead Redemption 2 |
 ---@return string
 function GetGameName() end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B9D4F50)  
----Returns a list of entity handles (script GUID) for all entities in the specified pool - the data returned is an array as---
+---Returns a list of entity handles (script GUID) for all entities in the specified pool - the data returned is an array as
 ---follows:
 ---
 ---```json
@@ -2163,8 +2084,8 @@ function GetIsHeliEngineRunning(heli) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA0777943)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---From the driver's perspective, is the left headlight broken.
 ---@param vehicle integer
 ---@return boolean
@@ -2172,8 +2093,8 @@ function GetIsLeftVehicleHeadlightDamaged(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF178390B)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---From the driver's perspective, is the right headlight broken.
 ---@param vehicle integer
 ---@return boolean
@@ -2222,13 +2143,21 @@ function GetLandingGearState(vehicle) end
 function GetLastPedInVehicleSeat(vehicle, seatIndex) end
 
 ---**`CFX` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x1363A998)  
+---Returns the zoom level data by index from mapzoomdata.meta file.
+---@param index integer
+---@return boolean, number, number, number, number, number
+function GetMapZoomDataLevel(index) end
+
+---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x30AA6911)  
----Retrieves the map data entity handle.---
+---Retrieves the map data entity handle.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 ---@param mapDataHash integer
 ---@param entityInternalIdx integer
+---@param entityHandle? integer
 ---@return boolean, integer
-function GetMapdataEntityHandle(mapDataHash, entityInternalIdx) end
+function GetMapdataEntityHandle(mapDataHash, entityInternalIdx, entityHandle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2C3CDA93)  
@@ -2251,38 +2180,11 @@ function GetMapdataEntityMatrix(mapDataHash, entityInternalIdx, matrixPtr) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD29D8EDD)  
----Returns the transient map data index for a specified hash.---
+---Returns the transient map data index for a specified hash.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 ---@param mapdataHandle integer | string
 ---@return integer
 function GetMapdataFromHashKey(mapdataHandle) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1363A998)  
----Returns the zoom level data by index from mapzoomdata.meta file.
----@param index integer
----@return boolean, number, number, number, number, number
-function GetMapZoomDataLevel(index) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA6FF71C9)  
----Get the minimap type:
----
----```
----0 = Off,---
----1 = Regular,---
----2 = Expanded,---
----3 = Simple,
----```
----@return integer
-function GetMinimapType() end
-
----**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xDD31EC4E)  
----This native does not have an official description.
----@param ped integer
----@return integer
-function GetMount(ped) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x23B2A641)  
@@ -2291,60 +2193,60 @@ function GetMount(ped) end
 ---#### FiveM:
 ---
 ---```cpp
----enum eNetObjEntityType---
----{---
----    Automobile = 0,---
----    Bike = 1,---
----    Boat = 2,---
----    Door = 3,---
----    Heli = 4,---
----    Object = 5,---
----    Ped = 6,---
----    Pickup = 7,---
----    PickupPlacement = 8,---
----    Plane = 9,---
----    Submarine = 10,---
----    Player = 11,---
----    Trailer = 12,---
----    Train = 13---
+---enum eNetObjEntityType
+---{
+---    Automobile = 0,
+---    Bike = 1,
+---    Boat = 2,
+---    Door = 3,
+---    Heli = 4,
+---    Object = 5,
+---    Ped = 6,
+---    Pickup = 7,
+---    PickupPlacement = 8,
+---    Plane = 9,
+---    Submarine = 10,
+---    Player = 11,
+---    Trailer = 12,
+---    Train = 13
 ---};
 ---```
 ---
 ---#### RedM:
 ---
 ---```cpp
----enum eNetObjEntityType---
----{---
----    Animal = 0,---
----    Automobile = 1,---
----    Bike = 2,---
----    Boat = 3,---
----    Door = 4,---
----    Heli = 5,---
----    Object = 6,---
----    Ped = 7,---
----    Pickup = 8,---
----    PickupPlacement = 9,---
----    Plane = 10,---
----    Submarine = 11,---
----    Player = 12,---
----    Trailer = 13,---
----    Train = 14,---
----    DraftVeh = 15,---
----    StatsTracker = 16,---
----    PropSet = 17,---
----    AnimScene = 18,---
----    GroupScenario = 19,---
----    Herd = 20,---
----    Horse = 21,---
----    WorldState = 22,---
----    WorldProjectile = 23,---
----    Incident = 24,---
----    Guardzone = 25,---
----    PedGroup = 26,---
----    CombatDirector = 27,---
----    PedSharedTargeting = 28,---
----    Persistent = 29---
+---enum eNetObjEntityType
+---{
+---    Animal = 0,
+---    Automobile = 1,
+---    Bike = 2,
+---    Boat = 3,
+---    Door = 4,
+---    Heli = 5,
+---    Object = 6,
+---    Ped = 7,
+---    Pickup = 8,
+---    PickupPlacement = 9,
+---    Plane = 10,
+---    Submarine = 11,
+---    Player = 12,
+---    Trailer = 13,
+---    Train = 14,
+---    DraftVeh = 15,
+---    StatsTracker = 16,
+---    PropSet = 17,
+---    AnimScene = 18,
+---    GroupScenario = 19,
+---    Herd = 20,
+---    Horse = 21,
+---    WorldState = 22,
+---    WorldProjectile = 23,
+---    Incident = 24,
+---    Guardzone = 25,
+---    PedGroup = 26,
+---    CombatDirector = 27,
+---    PedSharedTargeting = 28,
+---    Persistent = 29
 ---};
 ---```
 ---@param entity integer
@@ -2352,16 +2254,45 @@ function GetMount(ped) end
 function GetNetTypeFromEntity(entity) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x2CAFD5E9)  
----This native does not have an official description.
----@return boolean
-function GetNetworkWalkMode() end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBDBA226F)  
 ---This native does not have an official description.
 ---@return integer, integer
 function GetNuiCursorPosition() end
+
+---**`CFX` `server`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xFF7F66AB)  
+---This native does not have an official description.
+---@param playerSrc integer | string
+---@return integer
+function GetNumPlayerIdentifiers(playerSrc) end
+
+---**`CFX` `server`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x63D13184)  
+---This native does not have an official description.
+---@return integer
+function GetNumPlayerIndices() end
+
+---**`CFX` `server`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x619E4A3D)  
+---This native does not have an official description.
+---@param playerSrc integer | string
+---@return integer
+function GetNumPlayerTokens(playerSrc) end
+
+---**`CFX` `shared`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x776E864)  
+---Gets the amount of metadata values with the specified key existing in the specified resource's manifest.
+---See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
+---@param resourceName string
+---@param metadataKey string
+---@return integer
+function GetNumResourceMetadata(resourceName, metadataKey) end
+
+---**`CFX` `shared`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x863F27B)  
+---This native does not have an official description.
+---@return integer
+function GetNumResources() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x889C0FFD)  
@@ -2408,41 +2339,6 @@ function GetNumberOfPedCollectionPropTextureVariations(ped, anchorPoint, collect
 ---@return integer
 function GetNumberOfPedCollectionTextureVariations(ped, componentId, collection, drawableId) end
 
----**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xFF7F66AB)  
----This native does not have an official description.
----@param playerSrc integer|string
----@return integer
-function GetNumPlayerIdentifiers(playerSrc) end
-
----**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x63D13184)  
----This native does not have an official description.
----@return integer
-function GetNumPlayerIndices() end
-
----**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x619E4A3D)  
----This native does not have an official description.
----@param playerSrc integer|string
----@return integer
-function GetNumPlayerTokens(playerSrc) end
-
----**`CFX` `shared`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x776E864)  
----Gets the amount of metadata values with the specified key existing in the specified resource's manifest.---
----See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
----@param resourceName string
----@param metadataKey string
----@return integer
-function GetNumResourceMetadata(resourceName, metadataKey) end
-
----**`CFX` `shared`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x863F27B)  
----This native does not have an official description.
----@return integer
-function GetNumResources() end
-
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF72DF84)  
 ---A getter for [SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME](#\_0xEAE6DCC7EEE3DB1D).
@@ -2468,14 +2364,6 @@ function GetPauseMapPointerWorldPosition() end
 ---@param ped integer
 ---@return integer
 function GetPedArmour(ped) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x9C5E7C9C)  
----Returns the bone matrix of the specified bone id. usefull for entity attachment
----@param ped integer
----@param boneId integer
----@return vector3, vector3, vector3, vector3
-function GetPedBoneMatrix(ped, boneId) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x63458C27)  
@@ -2715,13 +2603,6 @@ function GetPedPropGlobalIndexFromCollection(ped, anchorPoint, collection, propI
 ---@return integer
 function GetPedRelationshipGroupHash(ped) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xA0F3B420)  
----This native does not have an official description.
----@param ped integer
----@return number
-function GetPedScale(ped) end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x84FE084)  
 ---Gets the script task command currently assigned to the ped.
@@ -2752,7 +2633,7 @@ function GetPedSourceOfDeath(ped) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7F4563D3)  
----Gets the type of a ped's specific task given an index of the CPedTaskSpecificDataNode nodes.---
+---Gets the type of a ped's specific task given an index of the CPedTaskSpecificDataNode nodes.
 ---A ped will typically have a task at index 0, if a ped has multiple tasks at once they will be in the order 0, 1, 2, etc.
 ---@param ped integer
 ---@param index integer
@@ -2773,45 +2654,31 @@ function GetPedStealthMovement(ped) end
 ---@return number
 function GetPedSweat(ped) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xF402C171)  
----This native does not have an official description.
----@param ped integer
----@return number
-function GetPedWetness(ped) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x2545ADE0)  
----This native does not have an official description.
----@param ped integer
----@return number
-function GetPedWetnessHeight(ped) end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x433C765D)  
 ---Gets the current camera rotation for a specified player. This native is used server side when using OneSync.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return vector3
 function GetPlayerCameraRotation(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFEE404F9)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return string
 function GetPlayerEndpoint(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x98D244)  
 ---Gets the current fake wanted level for a specified player. This native is used server side when using OneSync.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerFakeWantedLevel(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x586F80FF)  
 ---Gets the focus position (i.e. the position of the active camera in the game world) of a player.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return vector3
 function GetPlayerFocusPos(playerSrc) end
 
@@ -2843,7 +2710,7 @@ function GetPlayerFromStateBagName(bagName) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE52D9680)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return string
 function GetPlayerGuid(playerSrc) end
 
@@ -2852,16 +2719,16 @@ function GetPlayerGuid(playerSrc) end
 ---To get the number of identifiers, use [GET_NUM_PLAYER_IDENTIFIERS](#\_0xFF7F66AB)
 ---
 ---To get a specific type of identifier, use [GET_PLAYER_IDENTIFIER_BY_TYPE](#\_0xA61C8FC6)
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param identiferIndex integer
 ---@return string
 function GetPlayerIdentifier(playerSrc, identiferIndex) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA61C8FC6)  
----Get an identifier from a player by the type of the identifier.---
+---Get an identifier from a player by the type of the identifier.
 ---Known [Identifiers](https://docs.fivem.net/docs/scripting-reference/runtimes/lua/functions/GetPlayerIdentifiers/#identifier-types)
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param identifierType string
 ---@return string
 function GetPlayerIdentifierByType(playerSrc, identifierType) end
@@ -2869,7 +2736,7 @@ function GetPlayerIdentifierByType(playerSrc, identifierType) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x680C90EE)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function GetPlayerInvincible(playerSrc) end
 
@@ -2889,21 +2756,21 @@ function GetPlayerKillFallHeight() end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x427E8E6A)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerLastMsg(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2A50657)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerMaxArmour(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8154E470)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerMaxHealth(playerSrc) end
 
@@ -2931,49 +2798,49 @@ function GetPlayerMeleeWeaponDefenseModifier(playerId) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x406B4B20)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return string
 function GetPlayerName(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E31E993)  
 ---Used to get the player's Ped Entity ID when a valid `playerSrc` is passed.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerPed(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9A928294)  
 ---```cpp
----const int ENET_PACKET_LOSS_SCALE = 65536;---
-------
----enum PeerStatistics---
----{---
----	// PacketLoss will only update once every 10 seconds, use PacketLossEpoch if you want the time---
----	// since the last time the packet loss was updated.---
-------
----	// the amount of packet loss the player has, needs to be scaled with PACKET_LOSS_SCALE---
----	PacketLoss = 0,---
----	// The variance in the packet loss---
----	PacketLossVariance = 1,---
----	// The time since the last packet update in ms, relative to the peers connection time---
----	PacketLossEpoch = 2,---
----	// The mean amount of time it takes for a packet to get to the client (ping)---
----	RoundTripTime = 3,---
----	// The variance in the round trip time---
----	RoundTripTimeVariance = 4,---
----	// Despite their name, these are only updated once every 5 seconds, you can get the last time this was updated with PacketThrottleEpoch---
----	// The last recorded round trip time of a packet---
----	LastRoundTripTime = 5,---
----	// The last round trip time variance---
----	LastRoundTripTimeVariance = 6,---
----	// The time since the last packet throttle update, relative to the peers connection time---
----	PacketThrottleEpoch = 7,---
+---const int ENET_PACKET_LOSS_SCALE = 65536;
+---
+---enum PeerStatistics
+---{
+---	// PacketLoss will only update once every 10 seconds, use PacketLossEpoch if you want the time
+---	// since the last time the packet loss was updated.
+---
+---	// the amount of packet loss the player has, needs to be scaled with PACKET_LOSS_SCALE
+---	PacketLoss = 0,
+---	// The variance in the packet loss
+---	PacketLossVariance = 1,
+---	// The time since the last packet update in ms, relative to the peers connection time
+---	PacketLossEpoch = 2,
+---	// The mean amount of time it takes for a packet to get to the client (ping)
+---	RoundTripTime = 3,
+---	// The variance in the round trip time
+---	RoundTripTimeVariance = 4,
+---	// Despite their name, these are only updated once every 5 seconds, you can get the last time this was updated with PacketThrottleEpoch
+---	// The last recorded round trip time of a packet
+---	LastRoundTripTime = 5,
+---	// The last round trip time variance
+---	LastRoundTripTimeVariance = 6,
+---	// The time since the last packet throttle update, relative to the peers connection time
+---	PacketThrottleEpoch = 7,
 ---};
 ---```
 ---
 ---These statistics only update once every 10 seconds.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param peerStatistic integer
 ---@return integer
 function GetPlayerPeerStatistics(playerSrc, peerStatistic) end
@@ -2981,7 +2848,7 @@ function GetPlayerPeerStatistics(playerSrc, peerStatistic) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF1290D4)  
 ---See [GET_PLAYER_PEER_STATISTICS](#\_0x9A928294) if you want more detailed information, like packet loss, and packet/rtt variance
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerPing(playerSrc) end
 
@@ -2990,7 +2857,7 @@ function GetPlayerPing(playerSrc) end
 ---Gets the routing bucket for the specified player.
 ---
 ---Routing buckets are also known as 'dimensions' or 'virtual worlds' in past echoes, however they are population-aware.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerRoutingBucket(playerSrc) end
 
@@ -3011,18 +2878,18 @@ function GetPlayerStamina(playerId) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9873E404)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerTeam(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7ADE63E1)  
 ---```
----Gets the amount of time player has spent evading the cops.---
----Counter starts and increments only when cops are chasing the player.---
+---Gets the amount of time player has spent evading the cops.
+---Counter starts and increments only when cops are chasing the player.
 ---If the player is evading, the timer will pause.
 ---```
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param lastPursuit boolean
 ---@return integer
 function GetPlayerTimeInPursuit(playerSrc, lastPursuit) end
@@ -3030,14 +2897,14 @@ function GetPlayerTimeInPursuit(playerSrc, lastPursuit) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x67D2E605)  
 ---Gets the current time online for a specified player.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerTimeOnline(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x54C06897)  
 ---Gets a player's token. Tokens can be used to enhance banning logic, however are specific to a server.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param index integer
 ---@return string
 function GetPlayerToken(playerSrc, index) end
@@ -3059,7 +2926,7 @@ function GetPlayerVehicleDefenseModifier(playerId) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x821F2D2C)  
 ---Gets the current known coordinates for the specified player from cops perspective. This native is used server side when using OneSync.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return vector3
 function GetPlayerWantedCentrePosition(playerSrc) end
 
@@ -3068,7 +2935,7 @@ function GetPlayerWantedCentrePosition(playerSrc) end
 ---```
 ---Returns given players wanted level server-side.
 ---```
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return integer
 function GetPlayerWantedLevel(playerSrc) end
 
@@ -3095,28 +2962,28 @@ function GetPlayerWeaponDefenseModifier_2(playerId) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7B0D00C5)  
----A getter for [SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME](#\_0xB3B3359379FE77D3).---
+---A getter for [SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME](#\_0xB3B3359379FE77D3).
 ---Same as vehicle density multiplier.
 ---@return number
 function GetRandomVehicleDensityMultiplier() end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD4BEF069)  
----Returns all commands that are registered in the command system.---
+---Returns all commands that are registered in the command system.
 ---The data returned adheres to the following layout:
 ---
 ---```
----[---
----{---
----"name": "cmdlist",---
----"resource": "resource",---
----"arity" = -1,---
----},---
----{---
----"name": "command1"---
----"resource": "resource_2",---
----"arity" = -1,---
----}---
+---[
+---{
+---"name": "cmdlist",
+---"resource": "resource",
+---"arity" = -1,
+---},
+---{
+---"name": "command1"
+---"resource": "resource_2",
+---"arity" = -1,
+---}
 ---]
 ---```
 ---@return table
@@ -3131,21 +2998,21 @@ function GetResourceByFindIndex(findIndex) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x97628584)  
----Returns all commands registered by the specified resource.---
+---Returns all commands registered by the specified resource.
 ---The data returned adheres to the following layout:
 ---
 ---```
----[---
----{---
----"name": "cmdlist",---
----"resource": "example_resource",---
----"arity" = -1,---
----},---
----{---
----"name": "command1"---
----"resource": "example_resource2",---
----"arity" = -1,---
----}---
+---[
+---{
+---"name": "cmdlist",
+---"resource": "example_resource",
+---"arity" = -1,
+---},
+---{
+---"name": "command1"
+---"resource": "example_resource2",
+---"arity" = -1,
+---}
 ---]
 ---```
 ---@param resource string
@@ -3175,11 +3042,11 @@ function GetResourceKvpString(key) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x964BAB1D)  
----Gets the metadata value at a specified key/index from a resource's manifest.---
+---Gets the metadata value at a specified key/index from a resource's manifest.
 ---See also: [Resource manifest](https://docs.fivem.net/docs/scripting-reference/resource-manifest/)
 ---@param resourceName string
 ---@param metadataKey string
----@param index? integer [default: 0]
+---@param index integer
 ---@return string
 function GetResourceMetadata(resourceName, metadataKey, index) end
 
@@ -3200,12 +3067,12 @@ function GetResourceState(resourceName) end
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA80FFE99)  
 ---```cpp
----enum eRopeFlags---
----{---
----    DrawShadowEnabled = 2,---
----	Breakable = 4,---
----	RopeUnwindingFront = 8,---
----	RopeWinding = 32---
+---enum eRopeFlags
+---{
+---    DrawShadowEnabled = 2,
+---	Breakable = 4,
+---	RopeUnwindingFront = 8,
+---	RopeWinding = 32
 ---}
 ---```
 ---@param rope integer
@@ -3275,17 +3142,6 @@ function GetSeatPedIsUsing(ped) end
 ---@param ped integer
 ---@return integer
 function GetSelectedPedWeapon(ped) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x4301E10C)  
----Returns the result of a shape test, also returning the material of any touched surface.
----
----When used with an asynchronous shape test, this native should be looped until returning 0 or 2, after which the handle is invalidated.
----
----Unless the return value is 2, the other return values are undefined.
----@param shapeTestHandle integer
----@return integer, boolean, vector3, vector3, integer, integer
-function GetShapeTestResultIncludingMaterial(shapeTestHandle) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x78D864C7)  
@@ -3404,8 +3260,9 @@ function GetTrackMaxSpeed(track) end
 ---Gets the coordinates of a specific track node.
 ---@param trackIndex integer
 ---@param trackNode integer
+---@param coords? vector3
 ---@return boolean, vector3
-function GetTrackNodeCoords(trackIndex, trackNode) end
+function GetTrackNodeCoords(trackIndex, trackNode, coords) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x896A0C11)  
@@ -3501,10 +3358,10 @@ function GetTrainTrackIndex(train) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB22B8F78)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Getter for [`SET_TYRE_WEAR_RATE`](#_0xC212205D).---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Getter for [`SET_TYRE_WEAR_RATE`](#_0xC212205D).
+---
 ---**This is the server-side equivalent of the client native [`GET_TYRE_WEAR_RATE`](#_0x6E387895952F4F71).**
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -3520,8 +3377,8 @@ function GetVehicleAlarmTimeLeft(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAF4D6B9F)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_ARMOURED_WINDOW_HEALTH`](#_0xB2F6BD8A).
 ---@param vehicle integer
 ---@param windowIndex integer
@@ -3530,8 +3387,8 @@ function GetVehicleArmouredWindowHealth(vehicle, windowIndex) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC56379DB)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_ARMOURED_WINDOW_PENETRATION_DECALS_COUNT`](#_0x8993C2F).
 ---@param vehicle integer
 ---@param windowIndex integer
@@ -3547,8 +3404,8 @@ function GetVehicleBodyHealth(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x67C9FAA3)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_BUMPER_STATE`](#_0x4716182C).
 ---@param vehicle integer
 ---@param front boolean
@@ -3614,8 +3471,9 @@ function GetVehicleDashboardBoost() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA0DBD08D)  
 ---This native does not have an official description.
 ---@param vehicle integer
+---@param color? integer
 ---@return integer
-function GetVehicleDashboardColour(vehicle) end
+function GetVehicleDashboardColour(vehicle, color) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x435C86F4)  
@@ -3634,16 +3492,16 @@ function GetVehicleDashboardFuel() end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x500FFE9D)  
----Gets the state of the player vehicle's dashboard lights as a bit set---
----indicator_left = 1---
----indicator_right = 2---
----handbrakeLight = 4---
----engineLight = 8---
----ABSLight = 16---
----gasLight = 32---
----oilLight = 64---
----headlights = 128---
----highBeam = 256---
+---Gets the state of the player vehicle's dashboard lights as a bit set
+---indicator_left = 1
+---indicator_right = 2
+---handbrakeLight = 4
+---engineLight = 8
+---ABSLight = 16
+---gasLight = 32
+---oilLight = 64
+---headlights = 128
+---highBeam = 256
 ---batteryLight = 512
 ---@return integer
 function GetVehicleDashboardLights() end
@@ -3687,8 +3545,8 @@ function GetVehicleDashboardVacuum() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x745A5000)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_DEFORMATION_LEVEL`](#_0xCE5DA6C6) and [`SET_VEHICLE_DEFORMATION_FIXED`](#_0x953DA1E1B12C0491).
 ---@param vehicle integer
 ---@param zone integer
@@ -3711,30 +3569,23 @@ function GetVehicleDirtLevel(vehicle) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD72CEF2)  
 ---```lua
----enum_VehicleLockStatus = {---
----    None = 0,---
----    Locked = 2,---
----    LockedForPlayer = 3,---
----    StickPlayerInside = 4, -- Doesn't allow players to exit the vehicle with the exit vehicle key.---
----    CanBeBrokenInto = 7, -- Can be broken into the car. If the glass is broken, the value will be set to 1---
----    CanBeBrokenIntoPersist = 8, -- Can be broken into persist---
----    CannotBeTriedToEnter = 10, -- Cannot be tried to enter (Nothing happens when you press the vehicle enter key).---
+---enum_VehicleLockStatus = {
+---    None = 0,
+---    Locked = 2,
+---    LockedForPlayer = 3,
+---    StickPlayerInside = 4, -- Doesn't allow players to exit the vehicle with the exit vehicle key.
+---    CanBeBrokenInto = 7, -- Can be broken into the car. If the glass is broken, the value will be set to 1
+---    CanBeBrokenIntoPersist = 8, -- Can be broken into persist
+---    CannotBeTriedToEnter = 10, -- Cannot be tried to enter (Nothing happens when you press the vehicle enter key).
 ---}
 ---```
 ---
----It should be [noted](https://forum.cfx.re/t/4863241) that while the [client-side command](#\_0x25BC98A59C2EA962) and its---
----setter distinguish between states 0 (unset) and 1 (unlocked), the game will synchronize both as state 0, so the server-side---
+---It should be [noted](https://forum.cfx.re/t/4863241) that while the [client-side command](#\_0x25BC98A59C2EA962) and its
+---setter distinguish between states 0 (unset) and 1 (unlocked), the game will synchronize both as state 0, so the server-side
 ---command will return only '0' if unlocked.
 ---@param vehicle integer
 ---@return integer
 function GetVehicleDoorLockStatus(vehicle) end
-
----**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1DC50247)  
----Currently it only works when set to "all players".
----@param vehicle integer
----@return integer
-function GetVehicleDoorsLockedForPlayer(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E35C49C)  
@@ -3743,6 +3594,13 @@ function GetVehicleDoorsLockedForPlayer(vehicle) end
 ---@param doorIndex integer
 ---@return integer
 function GetVehicleDoorStatus(vehicle, doorIndex) end
+
+---**`CFX` `server`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x1DC50247)  
+---Currently it only works when set to "all players".
+---@param vehicle integer
+---@return integer
+function GetVehicleDoorsLockedForPlayer(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x21C1DA8E)  
@@ -3767,8 +3625,8 @@ function GetVehicleEngineTemperature(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x86142437)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns the number of fires on the vehicle that were extinguished.
 ---@param vehicle integer
 ---@return integer
@@ -3819,7 +3677,7 @@ function GetVehicleHandbrake(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x642FC12F)  
----Returns the effective handling data of a vehicle as a floating-point value.---
+---Returns the effective handling data of a vehicle as a floating-point value.
 ---Example: `local fSteeringLock = GetVehicleHandlingFloat(vehicle, 'CHandlingData', 'fSteeringLock')`
 ---@param vehicle integer
 ---@param class_ string
@@ -3829,7 +3687,7 @@ function GetVehicleHandlingFloat(vehicle, class_, fieldName) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x27396C75)  
----Returns the effective handling data of a vehicle as an integer value.---
+---Returns the effective handling data of a vehicle as an integer value.
 ---Example: `local modelFlags = GetVehicleHandlingInt(vehicle, 'CHandlingData', 'strModelFlags')`
 ---@param vehicle integer
 ---@param class_ string
@@ -3839,7 +3697,7 @@ function GetVehicleHandlingInt(vehicle, class_, fieldName) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFB341304)  
----Returns the effective handling data of a vehicle as a vector value.---
+---Returns the effective handling data of a vehicle as a vector value.
 ---Example: `local inertiaMultiplier = GetVehicleHandlingVector(vehicle, 'CHandlingData', 'vecInertiaMultiplier')`
 ---@param vehicle integer
 ---@param class_ string
@@ -3892,11 +3750,11 @@ function GetVehicleHomingLockonState(vehicle) end
 ---**Note**: This native only gets the hash value set with `START_VEHICLE_HORN`. If a wrong hash is passed into `START_VEHICLE_HORN`, it will return this wrong hash.
 ---
 ---```cpp
----enum eHornTypes---
----{---
----    NORMAL = 1330140148,---
----    HELDDOWN = -2087385909,---
----    AGGRESSIVE = -92810745---
+---enum eHornTypes
+---{
+---    NORMAL = 1330140148,
+---    HELDDOWN = -2087385909,
+---    AGGRESSIVE = -92810745
 ---}
 ---```
 ---@param vehicle integer
@@ -3914,22 +3772,14 @@ function GetVehicleIndicatorLights(vehicle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCCFF3B6E)  
 ---This native does not have an official description.
 ---@param vehicle integer
+---@param color? integer
 ---@return integer
-function GetVehicleInteriorColour(vehicle) end
-
----**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x42D4DAAB)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Returns the ID of the material the vehicle was last damaged on. The ID is a 64-bit number, so it is returned as a string.
----@param vehicle integer
----@return string
-function GetVehicleLastDamagedMaterial(vehicle) end
+function GetVehicleInteriorColour(vehicle, color) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x963EBB52)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns the entity that last damaged the vehicle with a weapon. Use [`GET_VEHICLE_LAST_DAMAGE_WEAPON`](#_0x4A270AD4) to get the weapon.
 ---@param vehicle integer
 ---@return integer
@@ -3937,12 +3787,21 @@ function GetVehicleLastDamageSource(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4A270AD4)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns the weapon the vehicle was last damaged with. Use [`GET_VEHICLE_LAST_DAMAGE_SOURCE`](#_0x963EBB52) to get the entity that used it.
 ---@param vehicle integer
 ---@return integer
 function GetVehicleLastDamageWeapon(vehicle) end
+
+---**`CFX` `server`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x42D4DAAB)  
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Returns the ID of the material the vehicle was last damaged on. The ID is a 64-bit number, so it is returned as a string.
+---@param vehicle integer
+---@return string
+function GetVehicleLastDamagedMaterial(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7E6E219C)  
@@ -3984,12 +3843,12 @@ function GetVehicleNeonColour(vehicle) end
 ---Getter to check if one of the neon lights of a vehicle is enabled. This native is the server side getter of [IS_VEHICLE_NEON_LIGHT_ENABLED](#\_0x8C4B92553E4766A5).
 ---
 ---```cpp
----enum neonIndex---
----{---
----    NEON_BACK = 0,   // Back neon---
----    NEON_RIGHT = 1,  // Right neon---
----    NEON_LEFT = 2,   // Left neon---
----    NEON_FRONT = 3   // Front neon---
+---enum neonIndex
+---{
+---    NEON_BACK = 0,   // Back neon
+---    NEON_RIGHT = 1,  // Right neon
+---    NEON_LEFT = 2,   // Left neon
+---    NEON_FRONT = 3   // Front neon
 ---};
 ---```
 ---@param vehicle integer
@@ -4006,8 +3865,8 @@ function GetVehicleNextGear(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEDF4B0FC)  
----Returns the number of wheels of the vehicle.---
-------
+---Returns the number of wheels of the vehicle.
+---
 ---**NOTE**: In FiveM for GTAV Enhanced, this native is also available on the server, where it returns the number of wheels reported by the owner of the vehicle.
 ---@param vehicle integer
 ---@return integer
@@ -4038,7 +3897,7 @@ function GetVehicleOilLevel(vehicle) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAFE92319)  
 ---Gets the vehicle the specified Ped is/was in depending on bool value. This native is used server side when using OneSync.
 ---@param ped integer
----@param lastVehicle? boolean [default: false]
+---@param lastVehicle boolean
 ---@return integer
 function GetVehiclePedIsIn(ped, lastVehicle) end
 
@@ -4079,8 +3938,8 @@ function GetVehicleSteeringScale(vehicle) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5F867DC)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_SUSPENSION_HEALTH`](#_0x1E99D55E). On the server, this returns the synced suspension health.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4099,8 +3958,8 @@ GetVehicleCurrentAcceleration = GetVehicleThrottleOffset
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6395DDA6)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns the entity the pending timed explosion of the vehicle is attributed to, see [`SET_VEHICLE_TIMED_EXPLOSION`](#_0xDB8CB8E2).
 ---@param vehicle integer
 ---@return integer
@@ -4108,8 +3967,8 @@ function GetVehicleTimedExplosionCulprit(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1289F86D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns the time until the pending timed explosion of the vehicle, see [`SET_VEHICLE_TIMED_EXPLOSION`](#_0xDB8CB8E2).
 ---@param vehicle integer
 ---@return integer
@@ -4161,25 +4020,25 @@ function GetVehicleType(vehicle) end
 ---Returns the model type of the vehicle as defined by:
 ---
 ---```cpp
----enum VehicleType---
----{---
----	VEHICLE_TYPE_NONE = -1,---
----	VEHICLE_TYPE_CAR = 0,---
----	VEHICLE_TYPE_PLANE = 1,---
----	VEHICLE_TYPE_TRAILER = 2,---
----	VEHICLE_TYPE_QUADBIKE = 3,---
----	VEHICLE_TYPE_DRAFT = 4,---
----	VEHICLE_TYPE_SUBMARINECAR = 5,---
----	VEHICLE_TYPE_AMPHIBIOUS_AUTOMOBILE = 6,---
----	VEHICLE_TYPE_AMPHIBIOUS_QUADBIKE = 7,---
----	VEHICLE_TYPE_HELI = 8,---
----	VEHICLE_TYPE_BLIMP = 9,---
----	VEHICLE_TYPE_AUTOGYRO = 10,---
----	VEHICLE_TYPE_BIKE = 11,---
----	VEHICLE_TYPE_BICYCLE = 12,---
----	VEHICLE_TYPE_BOAT = 13,---
----	VEHICLE_TYPE_TRAIN = 14,---
----	VEHICLE_TYPE_SUBMARINE = 15,---
+---enum VehicleType
+---{
+---	VEHICLE_TYPE_NONE = -1,
+---	VEHICLE_TYPE_CAR = 0,
+---	VEHICLE_TYPE_PLANE = 1,
+---	VEHICLE_TYPE_TRAILER = 2,
+---	VEHICLE_TYPE_QUADBIKE = 3,
+---	VEHICLE_TYPE_DRAFT = 4,
+---	VEHICLE_TYPE_SUBMARINECAR = 5,
+---	VEHICLE_TYPE_AMPHIBIOUS_AUTOMOBILE = 6,
+---	VEHICLE_TYPE_AMPHIBIOUS_QUADBIKE = 7,
+---	VEHICLE_TYPE_HELI = 8,
+---	VEHICLE_TYPE_BLIMP = 9,
+---	VEHICLE_TYPE_AUTOGYRO = 10,
+---	VEHICLE_TYPE_BIKE = 11,
+---	VEHICLE_TYPE_BICYCLE = 12,
+---	VEHICLE_TYPE_BOAT = 13,
+---	VEHICLE_TYPE_TRAIN = 14,
+---	VEHICLE_TYPE_SUBMARINE = 15,
 ---};
 ---```
 ---@param vehicle integer
@@ -4195,8 +4054,8 @@ function GetVehicleTyreSmokeColor(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x43A0C59B)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_WEAPON_IMPACT_POINT_COUNT`](#_0x521A448).
 ---@param vehicle integer
 ---@param direction integer
@@ -4205,8 +4064,8 @@ function GetVehicleWeaponImpactPointCount(vehicle, direction) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x70FE2EFF)  
----Gets brake pressure of a wheel.---
----Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.---
+---Gets brake pressure of a wheel.
+---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---Normal values around 1.0f when braking.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4215,7 +4074,7 @@ function GetVehicleWheelBrakePressure(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC70FA0C7)  
----Gets the flags of a wheel.---
+---Gets the flags of a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4231,22 +4090,9 @@ function GetVehicleWheelFlags(vehicle, wheelIndex) end
 function GetVehicleWheelHealth(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x137260D1)  
----List of known states:
----
----```
----1: Not wheeling.---
----65: Vehicle is ready to do wheelie (burnouting).---
----129: Vehicle is doing wheelie.
----```
----@param vehicle integer
----@return integer
-function GetVehicleWheelieState(vehicle) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3CCF1B49)  
----Gets whether the wheel is powered.---
----Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.---
+---Gets whether the wheel is powered.
+---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---This is a shortcut to a flag in GET_VEHICLE_WHEEL_FLAGS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4255,7 +4101,7 @@ function GetVehicleWheelIsPowered(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD203287)  
----Gets power being sent to a wheel.---
+---Gets power being sent to a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4272,8 +4118,8 @@ function GetVehicleWheelRimColliderSize(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEA1859E5)  
----Gets the rotation speed of a wheel.---
----This is used internally to calcuate GET_VEHICLE_WHEEL_SPEED.---
+---Gets the rotation speed of a wheel.
+---This is used internally to calcuate GET_VEHICLE_WHEEL_SPEED.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4282,7 +4128,7 @@ function GetVehicleWheelRotationSpeed(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4046B66)  
----Returns vehicle's wheels' size (size is the same for all the wheels, cannot get/set specific wheel of vehicle).---
+---Returns vehicle's wheels' size (size is the same for all the wheels, cannot get/set specific wheel of vehicle).
 ---Only works on non-default wheels (returns 0 in case of default wheels).
 ---@param vehicle integer
 ---@return number
@@ -4290,7 +4136,7 @@ function GetVehicleWheelSize(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x149C9DA0)  
----Gets speed of a wheel at the tyre.---
+---Gets speed of a wheel at the tyre.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4299,7 +4145,7 @@ function GetVehicleWheelSpeed(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA0867448)  
----Gets steering angle of a wheel.---
+---Gets steering angle of a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4316,8 +4162,8 @@ function GetVehicleWheelSurfaceMaterial(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B48175B)  
----Gets the current suspension compression of a wheel.---
----Returns a positive value. 0 means the suspension is fully extended, the wheel is off the ground.---
+---Gets the current suspension compression of a wheel.
+---Returns a positive value. 0 means the suspension is fully extended, the wheel is off the ground.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4342,7 +4188,7 @@ function GetVehicleWheelTireColliderWidth(vehicle, wheelIndex) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3BCFEE14)  
----Gets the traction vector length of a wheel.---
+---Gets the traction vector length of a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -4358,7 +4204,7 @@ function GetVehicleWheelType(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9C7B59F9)  
----Returns vehicle's wheels' width (width is the same for all the wheels, cannot get/set specific wheel of vehicle).---
+---Returns vehicle's wheels' width (width is the same for all the wheels, cannot get/set specific wheel of vehicle).
 ---Only works on non-default wheels (returns 0 in case of default wheels).
 ---@param vehicle integer
 ---@return number
@@ -4382,6 +4228,19 @@ function GetVehicleWheelYRotation(vehicle, wheelIndex) end
 
 ---@deprecated
 GetVehicleWheelXrot = GetVehicleWheelYRotation
+
+---**`CFX` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x137260D1)  
+---List of known states:
+---
+---```
+---1: Not wheeling.
+---65: Vehicle is ready to do wheelie (burnouting).
+---129: Vehicle is doing wheelie.
+---```
+---@param vehicle integer
+---@return integer
+function GetVehicleWheelieState(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x13D53892)  
@@ -4453,29 +4312,33 @@ function GetWaterQuadCount() end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x22EA3BD8)  
 ---This native does not have an official description.
 ---@param waterQuad integer
+---@param hasLimitedDepth? integer
 ---@return boolean, integer
-function GetWaterQuadHasLimitedDepth(waterQuad) end
+function GetWaterQuadHasLimitedDepth(waterQuad, hasLimitedDepth) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1DEDBD77)  
 ---This native does not have an official description.
 ---@param waterQuad integer
+---@param isInvisible? integer
 ---@return boolean, integer
-function GetWaterQuadIsInvisible(waterQuad) end
+function GetWaterQuadIsInvisible(waterQuad, isInvisible) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6523816B)  
 ---*level is defined as "z" in water.xml*
 ---@param waterQuad integer
+---@param waterQuadLevel? number
 ---@return boolean, number
-function GetWaterQuadLevel(waterQuad) end
+function GetWaterQuadLevel(waterQuad, waterQuadLevel) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6F4ACBA)  
 ---This native does not have an official description.
 ---@param waterQuad integer
+---@param noStencil? integer
 ---@return boolean, integer
-function GetWaterQuadNoStencil(waterQuad) end
+function GetWaterQuadNoStencil(waterQuad, noStencil) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE2501B8B)  
@@ -4487,15 +4350,17 @@ function GetWaterQuadNoStencil(waterQuad) end
 ---*   **3** Right triangle where the 90 degree angle is at minX, maxY
 ---*   **4** Right triangle where the 90 degree angle is at maxY, maxY
 ---@param waterQuad integer
+---@param waterType? integer
 ---@return boolean, integer
-function GetWaterQuadType(waterQuad) end
+function GetWaterQuadType(waterQuad, waterType) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x865139A3)  
 ---This native does not have an official description.
 ---@param waveQuad integer
+---@param waveQuadAmplitude? number
 ---@return boolean, number
-function GetWaveQuadAmplitude(waveQuad) end
+function GetWaveQuadAmplitude(waveQuad, waveQuadAmplitude) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3F5A61A7)  
@@ -4662,8 +4527,8 @@ function HasVehicleBeenOwnedByPlayer(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8D88E886)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether a timed explosion is pending for the vehicle, see [`SET_VEHICLE_TIMED_EXPLOSION`](#_0xDB8CB8E2).
 ---@param vehicle integer
 ---@return boolean
@@ -4678,7 +4543,7 @@ function IsAceAllowed(object) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFFF65C63)  
----Returns true if the minimap is currently expanded. False if it's the normal minimap state.---
+---Returns true if the minimap is currently expanded. False if it's the normal minimap state.
 ---Use [`IsBigmapFull`](#\_0x66EE14B2) to check if the full map is currently revealed on the minimap.
 ---@return boolean
 function IsBigmapActive() end
@@ -4705,8 +4570,8 @@ function IsBoatWrecked(vehicle) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAAEB581A)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape is a circle type.
 ---@param colShapeId integer
 ---@return boolean
@@ -4714,8 +4579,8 @@ function IsColshapeCircle(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x80A7B8DF)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape is a cuboid type.
 ---@param colShapeId integer
 ---@return boolean
@@ -4723,8 +4588,8 @@ function IsColshapeCuboid(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA9CC9F3D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape is a cylinder type.
 ---@param colShapeId integer
 ---@return boolean
@@ -4732,8 +4597,8 @@ function IsColshapeCylinder(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB5B22C62)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape has a specific entity type enabled for detection.
 ---@param colShapeId integer
 ---@param entityType integer
@@ -4742,8 +4607,8 @@ function IsColshapeEntityTypeSet(colShapeId, entityType) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x91E01B1E)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape is a polygon type.
 ---@param colShapeId integer
 ---@return boolean
@@ -4751,8 +4616,8 @@ function IsColshapePolygon(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAE0F25EA)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape is a rectangle type.
 ---@param colShapeId integer
 ---@return boolean
@@ -4760,8 +4625,8 @@ function IsColshapeRectangle(colShapeId) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC53E0758)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the collision shape is a sphere type.
 ---@param colShapeId integer
 ---@return boolean
@@ -4858,16 +4723,16 @@ function IsHeliTailBoomBreakable(heli) end
 function IsHeliTailBoomBroken(heli) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x98545E6D)  
----Returns the current NUI focus state previously set with `SET_NUI_FOCUS`.
----@return boolean
-function IsNuiFocused() end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x39C9DC92)  
 ---Checks if keyboard input is enabled during NUI focus using `SET_NUI_FOCUS_KEEP_INPUT`.
 ---@return boolean
 function IsNuiFocusKeepingInput() end
+
+---**`CFX` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x98545E6D)  
+---Returns the current NUI focus state previously set with `SET_NUI_FOCUS`.
+---@return boolean
+function IsNuiFocused() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x404794CA)  
@@ -4937,13 +4802,6 @@ function IsPedInAnyVehicle(ped) end
 function IsPedInVehicle(ped, vehicle) end
 
 ---**`CFX` `server`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x43103006)  
----This native does not have an official description.
----@param ped integer
----@return boolean
-function IsPedOnMount(ped) end
-
----**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC833BBE1)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -4967,7 +4825,7 @@ function IsPedUsingActionMode(ped) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDEDAE23D)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param object string
 ---@return boolean
 function IsPlayerAceAllowed(playerSrc, object) end
@@ -4977,47 +4835,47 @@ function IsPlayerAceAllowed(playerSrc, object) end
 ---> This native is deprecated and may be removed in a future version. Use [`IS_PLAYER_COMMERCE_INFO_LOADED_EXT`](#\_0x1D14F4FE) instead.
 ---
 ---Requests whether or not the commerce data for the specified player has loaded.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function IsPlayerCommerceInfoLoaded(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1D14F4FE)  
 ---Requests whether or not the commerce data for the specified player has loaded from Tebex.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function IsPlayerCommerceInfoLoadedExt(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x89A3881A)  
 ---```
----This will return true if the player is evading wanted level, meaning that the wanted level stars are blink.---
----Otherwise will return false.---
-------
+---This will return true if the player is evading wanted level, meaning that the wanted level stars are blink.
+---Otherwise will return false.
+---
 ---If the player is not wanted, it simply returns false.
 ---```
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function IsPlayerEvadingWantedLevel(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1F14F2AC)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function IsPlayerInFreeCamMode(playerSrc) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC7D2C20C)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return boolean
 function IsPlayerUsingSuperJump(playerSrc) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x324DCFA6)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Tests whether a 3D point is inside the specified collision shape.
 ---@param colShapeId integer
 ---@param x number
@@ -5117,8 +4975,8 @@ function IsVehicleAlarmSet(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3FDE5771)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the vehicle is synced as blown up (exploded). See also [`IS_VEHICLE_WRECKED`](#_0xA067F5AD).
 ---@param vehicle integer
 ---@return boolean
@@ -5164,8 +5022,8 @@ function IsVehicleInteriorLightOn(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7AFC9DF5)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_LIGHT_BROKEN`](#_0x611A3234).
 ---@param vehicle integer
 ---@param lightIndex integer
@@ -5188,8 +5046,8 @@ function IsVehiclePreviouslyOwnedByPlayer(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC2FD0CDF)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_SIREN_BROKEN`](#_0xCA955101).
 ---@param vehicle integer
 ---@param sirenIndex integer
@@ -5221,8 +5079,8 @@ function IsVehicleWanted(vehicle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCF1BC668)  
----Getter for [`BREAK_OFF_VEHICLE_WHEEL`](#_0xA274CADB).---
-------
+---Getter for [`BREAK_OFF_VEHICLE_WHEEL`](#_0xA274CADB).
+---
 ---**NOTE**: In FiveM for GTAV Enhanced, this native is also available on the server, where it returns whether the wheel is synced as broken off.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -5231,8 +5089,8 @@ function IsVehicleWheelBrokenOff(vehicle, wheelIndex) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF9E9CF37)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Getter for [`SET_VEHICLE_WHEEL_ON_FIRE`](#_0xC3E1F461). On the server, this returns whether the tyre is synced as burning.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -5249,8 +5107,8 @@ function IsVehicleWindowIntact(vehicle, windowIndex) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA067F5AD)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Returns whether the vehicle is synced as wrecked. See also [`SET_VEHICLE_WRECKED`](#_0xCBBF47AC) and [`IS_VEHICLE_BLOWN_UP`](#_0x3FDE5771).
 ---@param vehicle integer
 ---@return boolean
@@ -5266,7 +5124,7 @@ function LeaveCursorMode() end
 ---> This native is deprecated and may be removed in a future version. Use [`LOAD_PLAYER_COMMERCE_DATA_EXT`](#\_0x7995539E) instead.
 ---
 ---Requests the commerce data for the specified player, including the owned SKUs. Use `IS_PLAYER_COMMERCE_INFO_LOADED` to check if it has loaded.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 function LoadPlayerCommerceData(playerSrc) end
 
 ---**`CFX` `server`**  
@@ -5278,13 +5136,13 @@ function LoadPlayerCommerceData(playerSrc) end
 ---This will not automatically update whenever a client purchases a package, if you want to fetch new purchases you will need to call this native again.
 ---
 ---This native will temporarily cache the players commerce data for 10 seconds, a call to this native after 10 seconds will re-fetch the players commerce data.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 function LoadPlayerCommerceDataExt(playerSrc) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x76A9EE1F)  
----Reads the contents of a text file in a specified resource.---
----If executed on the client, this file has to be included in `files` in the resource manifest.---
+---Reads the contents of a text file in a specified resource.
+---If executed on the client, this file has to be included in `files` in the resource manifest.
 ---Example: `local data = LoadResourceFile("devtools", "data.json")`
 ---@param resourceName string
 ---@param fileName string
@@ -5383,7 +5241,7 @@ function MumbleIsActive() end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB816370A)  
----This native will return true if the user succesfully connected to the voice server.---
+---This native will return true if the user succesfully connected to the voice server.
 ---If the user disabled the voice-chat setting it will return false.
 ---@return boolean
 function MumbleIsConnected() end
@@ -5391,7 +5249,7 @@ function MumbleIsConnected() end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1D5D50C2)  
 ---Checks if the player is currently muted
----@param playerSrc integer|string
+---@param playerSrc integer
 ---@return boolean
 function MumbleIsPlayerMuted(playerSrc) end
 
@@ -5453,9 +5311,9 @@ function MumbleSetAudioInputDistance(distance) end
 ---
 ---The possible intents for this are as follows (backticks are used to represent hashes):
 ---
----| Index | Description |---
----|-|-|---
----| \`speech\` | Default intent |---
+---| Index | Description |
+---|-|-|
+---| \`speech\` | Default intent |
 ---| \`music\` | Disable noise suppression and high pass filter |
 ---@param intentHash integer | string
 function MumbleSetAudioInputIntent(intentHash) end
@@ -5469,7 +5327,7 @@ function MumbleSetAudioOutputDistance(distance) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCC6C2EB1)  
 ---Mutes or unmutes the specified player
----@param playerSrc integer|string
+---@param playerSrc integer
 ---@param toggle boolean
 function MumbleSetPlayerMuted(playerSrc, toggle) end
 
@@ -5523,13 +5381,6 @@ function MumbleSetVolumeOverride(player, volume) end
 ---@param volume number
 function MumbleSetVolumeOverrideByServerId(serverId, volume) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1E2E3177)  
----This native does not have an official description.
----@param netId integer
----@return boolean
-function NetworkDoesEntityExistWithNetworkId(netId) end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B912C3F)  
 ---This native does not have an official description.
@@ -5561,7 +5412,7 @@ function NetworkGetNetworkIdFromEntity(entity) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFFEEF513)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@return vector3
 function NetworkGetVoiceProximityOverrideForPlayer(playerSrc) end
 
@@ -5598,10 +5449,10 @@ function OverridePopGroups(path) end
 ---Setting the state to true and a value between 0 and 2 will cause pedestrian vehicles to react accordingly to sirens.
 ---
 ---```cpp
----enum Reactions {---
----    Left = 0,---
----    Right = 1,---
----    Stop = 2---
+---enum Reactions {
+---    Left = 0,
+---    Right = 1,
+---    Stop = 2
 ---}
 ---```
 ---@param state boolean
@@ -5648,7 +5499,7 @@ function PrepareLight(lightType, flags, x, y, z, r, g, b, intensity) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90892DED)  
----Prints 'structured trace' data to the server `file descriptor 3` channel. This is not generally useful outside of---
+---Prints 'structured trace' data to the server `file descriptor 3` channel. This is not generally useful outside of
 ---server monitoring utilities.
 ---@param jsonString string
 function PrintStructuredTrace(jsonString) end
@@ -5672,8 +5523,8 @@ function ProfilerIsRecording() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA966E104)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Starts recording the network sync of the entity with the given network ID to a file.
 ---@param netId integer
 ---@param compressed boolean
@@ -5682,12 +5533,12 @@ function RecorderStartRecording(netId, compressed, fileName) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xACD27A01)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Starts replaying a previously recorded file. The `mode` argument controls playback behavior:---
-------
----* `0`: Once. Play the recording a single time.---
----* `1`: Loop. Repeat the recording continuously.---
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Starts replaying a previously recorded file. The `mode` argument controls playback behavior:
+---
+---* `0`: Once. Play the recording a single time.
+---* `1`: Loop. Repeat the recording continuously.
 ---* `2`: Perfect loop. Repeat the recording seamlessly.
 ---@param fileName string
 ---@param mode integer
@@ -5696,16 +5547,16 @@ function RecorderStartReplay(fileName, mode) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA124422F)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Stops the recording in progress for the entity with the given network ID.
 ---@param netId integer
 function RecorderStopRecording(netId) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x31A548AC)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Stops the replay with the given replay ID.
 ---@param replayId integer
 function RecorderStopReplay(replayId) end
@@ -5742,7 +5593,7 @@ function RegisterConsoleListener(listener) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B3A363)  
----Registers a specified .gfx file as GFx font library.---
+---Registers a specified .gfx file as GFx font library.
 ---The .gfx file has to be registered with the streamer already.
 ---@param fileName string
 function RegisterFontFile(fileName) end
@@ -5781,22 +5632,6 @@ function RegisterNuiCallback(callbackType, callback) end
 function RegisterNuiCallbackType(callbackType) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x49C1F6DC)  
----Registers a keymap that will be triggered whenever `rawKeyIndex` is pressed or released.
----
----`onKeyUp` and `onKeyDown` will not provide any arguments.
----
----```ts
----function onStateChange();
----```
----@param keymapName string
----@param onKeyDown function
----@param onKeyUp function
----@param rawKeyIndex integer
----@param canBeDisabled boolean
-function RegisterRawKeymap(keymapName, onKeyDown, onKeyUp, rawKeyIndex, canBeDisabled) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA8AE9C2F)  
 ---This native does not have an official description.
 ---@param callbackType string
@@ -5821,17 +5656,17 @@ function RegisterResourceAsset(resourceName, fileName) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x285B43CA)  
----Registers a build task factory for resources.---
+---Registers a build task factory for resources.
 ---The function should return an object (msgpack map) with the following fields:
 ---
 ---```
----{---
----// returns whether the specific resource should be built---
----shouldBuild = func(resourceName: string): bool,---
-------
----// asynchronously start building the specific resource.---
----// call cb when completed---
----build = func(resourceName: string, cb: func(success: bool, status: string): void): void---
+---{
+---// returns whether the specific resource should be built
+---shouldBuild = func(resourceName: string): bool,
+---
+---// asynchronously start building the specific resource.
+---// call cb when completed
+---build = func(resourceName: string, cb: func(success: bool, status: string): void): void
 ---}
 ---```
 ---@param factoryId string
@@ -5840,8 +5675,8 @@ function RegisterResourceBuildTaskFactory(factoryId, factoryFn) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF213AE8D)  
----Registers a custom rope data with the game. For guidance on what these values should be use common:/data/ropedata.xml as a reference.---
----Returns a rope type which can be passed into [ADD_ROPE](#\_0xE832D760399EB220) to use a custom rope design.---
+---Registers a custom rope data with the game. For guidance on what these values should be use common:/data/ropedata.xml as a reference.
+---Returns a rope type which can be passed into [ADD_ROPE](#\_0xE832D760399EB220) to use a custom rope design.
 ---Once a rope data is registered it can be used indefinitely and you should take caution not too register too many as to exceed the games limit.
 ---@param numSections integer
 ---@param radius number
@@ -5898,15 +5733,6 @@ function RegisterStreamingFileFromUrl(registerAs, url) end
 ---@return integer
 function RegisterTrackJunction(trackIndex, trackNode, newIndex, newNode, direction) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x6E38C1B9)  
----Remaps the keymap bound to `keymapName` to `newRawKeyIndex`
----
----Virtual key codes can be found [here](https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes)
----@param keymapName string
----@param newRawKeyIndex integer
-function RemapRawKeymap(keymapName, newRawKeyIndex) end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA44CE817)  
 ---Parameter `p1` does not seem to be used or referenced in game binaries.\
@@ -5919,11 +5745,12 @@ function RemoveAllPedWeapons(ped, p1) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD8C3C1CD)  
----Removes the blip from your map.---
+---Removes the blip from your map.
 ---**Note:** This function only works on the script that created the blip, if you wish to remove blips created by other scripts, see [`SET_THIS_SCRIPT_CAN_REMOVE_BLIPS_CREATED_BY_ANY_SCRIPT`](#\_0xB98236CAAECEF897).
 ---
 ---**This is the server-side RPC native equivalent of the client native [REMOVE_BLIP](?\_0x86A652570E5F25DD).**
----@param blip integer
+---@param blip? integer
+---@return integer
 function RemoveBlip(blip) end
 
 ---**`CFX` `shared`**  
@@ -5934,7 +5761,7 @@ function RemoveConvarChangeListener(cookie) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7BCAA6E7)  
----Removes a dry volume from the game session.---
+---Removes a dry volume from the game session.
 ---See CREATE_DRY_VOLUME for more info
 ---@param handle integer
 function RemoveDryVolume(handle) end
@@ -5959,20 +5786,6 @@ function RemoveReplaceTexture(origTxd, origTxn) end
 ---Removes a handler for changes to a state bag.
 ---@param cookie integer
 function RemoveStateBagChangeHandler(cookie) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x1582C7F2)  
----Removes the specified texture and remove it from the ped.---
----Unlike `0x6BEFAA907B076859` which only marks the texture as "can be reused" (and keeps it until will be reused), this function deletes it right away. Can fix some sync issues. `DOES_TEXTURE_EXIST` can be use to wait until fully unloaded by game
----
----```lua
----RemoveTexture(textureId)---
----while DoesTextureExist(textureId) do ---
----    Wait(0)---
----end
----```
----@param textureId integer
-function RemoveTexture(textureId) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x36DF8612)  
@@ -6007,13 +5820,13 @@ function RemoveWeaponComponentFromPed(ped, weaponHash, componentHash) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9C37F220)  
 ---```
----This native removes a specified weapon from your selected ped.---
----Weapon Hashes: pastebin.com/0wwDZgkF---
----Example:---
----C#:---
----Function.Call(Hash.REMOVE_WEAPON_FROM_PED, Game.Player.Character, 0x99B507EA);---
----C++:---
----WEAPON::REMOVE_WEAPON_FROM_PED(PLAYER::PLAYER_PED_ID(), 0x99B507EA);---
+---This native removes a specified weapon from your selected ped.
+---Weapon Hashes: pastebin.com/0wwDZgkF
+---Example:
+---C#:
+---Function.Call(Hash.REMOVE_WEAPON_FROM_PED, Game.Player.Character, 0x99B507EA);
+---C++:
+---WEAPON::REMOVE_WEAPON_FROM_PED(PLAYER::PLAYER_PED_ID(), 0x99B507EA);
 ---The code above removes the knife from the player.
 ---```
 ---
@@ -6026,9 +5839,9 @@ function RemoveWeaponFromPed(ped, weaponHash) end
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x96F93CCE)  
 ---> This native is deprecated and may be removed in a future version. Use the [Tebex API](https://docs.tebex.io/) instead.
 ---
----Requests the specified player to buy the passed SKU. This'll pop up a prompt on the client, which upon acceptance---
+---Requests the specified player to buy the passed SKU. This'll pop up a prompt on the client, which upon acceptance
 ---will open the browser prompting further purchase details.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param skuId integer
 function RequestPlayerCommerceSession(playerSrc, skuId) end
 
@@ -6039,9 +5852,9 @@ function RequestPlayerCommerceSession(playerSrc, skuId) end
 ---Resource file sets are specified in `fxmanifest.lua` with the following syntax:
 ---
 ---```lua
----file_set 'addon_ui' {---
----    'ui/addon/index.html',---
----    'ui/addon/**.js',---
+---file_set 'addon_ui' {
+---    'ui/addon/index.html',
+---    'ui/addon/**.js',
 ---}
 ---```
 ---
@@ -6061,19 +5874,19 @@ function ResetEntityDrawOutlineRenderTechnique() end
 function ResetFlyThroughWindscreenParams() end
 
 ---**`CFX` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0x11A5B7ED)  
+---Resets values from the zoom level data by index to defaults from mapzoomdata.meta.
+---@param index integer
+function ResetMapZoomDataLevel(index) end
+
+---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8143FA4F)  
----Resets mapdata entity transform matrix to its original state.---
+---Resets mapdata entity transform matrix to its original state.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 ---@param mapDataHash integer
 ---@param entityInternalIdx integer
 ---@return boolean
 function ResetMapdataEntityMatrix(mapDataHash, entityInternalIdx) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x11A5B7ED)  
----Resets values from the zoom level data by index to defaults from mapzoomdata.meta.
----@param index integer
-function ResetMapZoomDataLevel(index) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x79A12861)  
@@ -6096,7 +5909,7 @@ function ResetWater() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA09E7E7B)  
----Writes the specified data to a file in the specified resource.---
+---Writes the specified data to a file in the specified resource.
 ---Using a length of `-1` will automatically detect the length assuming the data is a C string.
 ---@param resourceName string
 ---@param fileName string
@@ -6107,7 +5920,7 @@ function SaveResourceFile(resourceName, fileName, data, dataLength) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x636F097F)  
----Scans the resources in the specified resource root. This function is only available in the 'monitor mode' process and is---
+---Scans the resources in the specified resource root. This function is only available in the 'monitor mode' process and is
 ---not available for user resources.
 ---@param rootPath string
 ---@param callback function
@@ -6190,8 +6003,8 @@ function SendNuiMessage(jsonString) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA42A3DBF)  
----Adds a cooldown between instances of moving and then aiming.---
----Can be optionally used to hinder 'speedboosting'---
+---Adds a cooldown between instances of moving and then aiming.
+---Can be optionally used to hinder 'speedboosting'
 ---To turn off, set value to 0
 ---@param value integer
 function SetAimCooldown(value) end
@@ -6220,16 +6033,16 @@ function SetAudioSubmixEffectParamInt(submixId, effectSlot, paramIndex, paramVal
 ---
 ---The parameter values for this effect are as follows (backticks are used to represent hashes):
 ---
----| Index | Type | Description |---
----|-|-|-|---
----| \`enabled\` | int | Enables or disables RadioFX on this DSP. |---
----| \`default\` | int | Sets default parameters for the RadioFX DSP and enables it. |---
----| \`freq_low\` | float |  |---
----| \`freq_hi\` | float |  |---
----| \`fudge\` | float |  |---
----| \`rm_mod_freq\` | float |  |---
----| \`rm_mix\` | float |  |---
----| \`o_freq_lo\` | float |  |---
+---| Index | Type | Description |
+---|-|-|-|
+---| \`enabled\` | int | Enables or disables RadioFX on this DSP. |
+---| \`default\` | int | Sets default parameters for the RadioFX DSP and enables it. |
+---| \`freq_low\` | float |  |
+---| \`freq_hi\` | float |  |
+---| \`fudge\` | float |  |
+---| \`rm_mod_freq\` | float |  |
+---| \`rm_mix\` | float |  |
+---| \`o_freq_lo\` | float |  |
 ---| \`o_freq_hi\` | float |  |
 ---@param submixId integer
 ---@param effectSlot integer
@@ -6237,9 +6050,9 @@ function SetAudioSubmixEffectRadioFx(submixId, effectSlot) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x825DC0D1)  
----Sets the volumes for the sound channels in a submix effect.---
----Values can be between 0.0 and 1.0.---
----Channel 5 and channel 6 are not used in voice chat but are believed to be center and LFE channels.---
+---Sets the volumes for the sound channels in a submix effect.
+---Values can be between 0.0 and 1.0.
+---Channel 5 and channel 6 are not used in voice chat but are believed to be center and LFE channels.
 ---Output slot starts at 0 for the first ADD_AUDIO_SUBMIX_OUTPUT call then incremented by 1 on each subsequent call.
 ---@param submixId integer
 ---@param outputSlot integer
@@ -6251,15 +6064,9 @@ function SetAudioSubmixEffectRadioFx(submixId, effectSlot) end
 ---@param channel6Volume number
 function SetAudioSubmixOutputVolumes(submixId, outputSlot, frontLeftVolume, frontRightVolume, rearLeftVolume, rearRightVolume, channel5Volume, channel6Volume) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xC44C2F44)  
----This native does not have an official description.
----@param toggle boolean
-function SetBackfaceculling(toggle) end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8DBBB0B9)  
----Sets the displayed sprite for a specific blip.---
+---Sets the displayed sprite for a specific blip.
 ---There's a [list of sprites](https://docs.fivem.net/docs/game-references/blips/) on the FiveM documentation site.
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_BLIP_SPRITE](?\_0xDF735600A4696DAF).**
@@ -6286,28 +6093,10 @@ function SetCalmingQuadBounds(waterQuad, minX, minY, maxX, maxY) end
 ---@return boolean
 function SetCalmingQuadDampening(calmingQuad, dampening) end
 
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xD174EF7E)  
----```cpp
----enum ClientConfigFlag---
----{---
----    WeaponsNoAutoReload = 0,---
----	UIVisibleWhenDead = 1,---
----	DisableDeathAudioScene = 2,---
----	DisableRemoteAttachments = 3---
----}
----```
----
----Sets the value of a client configuration flag.---
----This native allows enabling or disabling specific one-time client-side features.
----@param flagIndex integer
----@param enabled boolean
-function SetClientConfigBool(flagIndex, enabled) end
-
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x38482191)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Sets the dimension (routing bucket) of the collision shape. Only entities in the same dimension will trigger enter/exit events.
 ---@param colShapeId integer
 ---@param dimension integer
@@ -6315,8 +6104,8 @@ function SetColshapeDimension(colShapeId, dimension) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB3A4D128)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Sets whether the collision shape should detect a specific entity type.
 ---@param colShapeId integer
 ---@param entityType integer
@@ -6353,14 +6142,6 @@ function SetConvarServerInfo(varName, value) end
 ---@param weaponHash integer | string
 ---@param bForceInHand boolean
 function SetCurrentPedWeapon(ped, weaponHash, bForceInHand) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x8A7A8DAC)  
----This native does not have an official description.
----@param x number
----@param y number
----@return boolean
-function SetCursorLocation(x, y) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x79780FD2)  
@@ -6422,17 +6203,6 @@ function SetDiscordRichPresenceAssetSmallText(text) end
 function SetDiscordRichPresenceAssetText(text) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xE10198D5)  
----Sets the on-screen drawing origin for draw-functions in world coordinates.
----
----The effect can be reset by calling [`CLEAR_DRAW_ORIGIN`](#\_0xDD76B263) and is limited to 32 different origins each frame.
----@param x number
----@param y number
----@param z number
----@param is2d boolean
-function SetDrawOrigin(x, y, z, is2d) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF761D9F3)  
 ---Navigates the specified DUI browser to a different URL.
 ---@param duiObject integer
@@ -6464,7 +6234,7 @@ function SetEntityCoords(entity, xPos, yPos, zPos, alive, deadFlag, ragdollFlag,
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD3A183A3)  
----It overrides the default distance culling radius of an entity. Set to `0.0` to reset.---
+---It overrides the default distance culling radius of an entity. Set to `0.0` to reset.
 ---If you want to interact with an entity outside of your players' scopes set the radius to a huge number.
 ---
 ---**WARNING**: Culling natives are deprecated and have known, [unfixable issues](https://forum.cfx.re/t/issue-with-culling-radius-and-server-side-entities/4900677/4)
@@ -6495,51 +6265,51 @@ function SetEntityDrawOutlineColor(red, green, blue, alpha) end
 ---List of known technique group's:
 ---
 ---```
----alt0---
----alt1---
----alt2---
----alt3---
----alt4---
----alt5---
----alt6---
----alt7---
----alt8---
----blit---
----cube---
----default---
----geometry---
----imposter---
----imposterdeferred---
----lightweight0---
----lightweight0CutOut---
----lightweight0CutOutTint---
----lightweight0WaterRefractionAlpha---
----lightweight4---
----lightweight4CutOut---
----lightweight4CutOutTint---
----lightweight4WaterRefractionAlpha---
----lightweight8---
----lightweight8CutOut---
----lightweight8CutOutTint---
----lightweight8WaterRefractionAlpha---
----lightweightHighQuality0---
----lightweightHighQuality0CutOut---
----lightweightHighQuality0WaterRefractionAlpha---
----lightweightHighQuality4---
----lightweightHighQuality4CutOut---
----lightweightHighQuality4WaterRefractionAlpha---
----lightweightHighQuality8---
----lightweightHighQuality8CutOut---
----lightweightHighQuality8WaterRefractionAlpha---
----lightweightNoCapsule4---
----lightweightNoCapsule8---
----multilight---
----tessellate---
----ui---
----unlit---
----waterreflection---
----waterreflectionalphaclip---
----waterreflectionalphacliptint---
+---alt0
+---alt1
+---alt2
+---alt3
+---alt4
+---alt5
+---alt6
+---alt7
+---alt8
+---blit
+---cube
+---default
+---geometry
+---imposter
+---imposterdeferred
+---lightweight0
+---lightweight0CutOut
+---lightweight0CutOutTint
+---lightweight0WaterRefractionAlpha
+---lightweight4
+---lightweight4CutOut
+---lightweight4CutOutTint
+---lightweight4WaterRefractionAlpha
+---lightweight8
+---lightweight8CutOut
+---lightweight8CutOutTint
+---lightweight8WaterRefractionAlpha
+---lightweightHighQuality0
+---lightweightHighQuality0CutOut
+---lightweightHighQuality0WaterRefractionAlpha
+---lightweightHighQuality4
+---lightweightHighQuality4CutOut
+---lightweightHighQuality4WaterRefractionAlpha
+---lightweightHighQuality8
+---lightweightHighQuality8CutOut
+---lightweightHighQuality8WaterRefractionAlpha
+---lightweightNoCapsule4
+---lightweightNoCapsule8
+---multilight
+---tessellate
+---ui
+---unlit
+---waterreflection
+---waterreflectionalphaclip
+---waterreflectionalphacliptint
 ---wdcascade
 ---```
 ---@param techniqueGroup string
@@ -6594,29 +6364,29 @@ function SetEntityMatrix(entity, forwardX, forwardY, forwardZ, rightX, rightY, r
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x489E9162)  
 ---```cpp
----enum EntityOrphanMode {---
----    // Default, this will delete the entity when it isn't relevant to any players---
----    // NOTE: this *doesn't* mean when they're no longer in scope---
----    DeleteWhenNotRelevant = 0,---
----    // The entity will be deleted whenever its original owner disconnects---
----    // NOTE: if this is set when the entities original owner has already left it will be---
----    // marked for deletion (similar to just calling DELETE_ENTITY)---
----    DeleteOnOwnerDisconnect = 1,---
----    // The entity will never be deleted by the server when it does relevancy checks---
----    // you should only use this on entities that need to be relatively persistent---
----    KeepEntity = 2,---
----    // Same as KeepEntity, but the client is also unable to delete the entity.---
----    // This mode is exclusive to FiveM for GTAV Enhanced.---
----    ServerProtected = 3---
----}---
----```---
-------
----Sets what the server will do when the entity no longer has its original owner. By default the server will cleanup entities that it considers "no longer relevant".---
-------
----When used on trains, this native will recursively call onto all attached carriages.---
-------
----**NOTE**: When used with `KeepEntity` (2) this native only guarantees that the ***server*** will not delete the entity, client requests to delete the entity will still work perfectly fine.---
-------
+---enum EntityOrphanMode {
+---    // Default, this will delete the entity when it isn't relevant to any players
+---    // NOTE: this *doesn't* mean when they're no longer in scope
+---    DeleteWhenNotRelevant = 0,
+---    // The entity will be deleted whenever its original owner disconnects
+---    // NOTE: if this is set when the entities original owner has already left it will be
+---    // marked for deletion (similar to just calling DELETE_ENTITY)
+---    DeleteOnOwnerDisconnect = 1,
+---    // The entity will never be deleted by the server when it does relevancy checks
+---    // you should only use this on entities that need to be relatively persistent
+---    KeepEntity = 2,
+---    // Same as KeepEntity, but the client is also unable to delete the entity.
+---    // This mode is exclusive to FiveM for GTAV Enhanced.
+---    ServerProtected = 3
+---}
+---```
+---
+---Sets what the server will do when the entity no longer has its original owner. By default the server will cleanup entities that it considers "no longer relevant".
+---
+---When used on trains, this native will recursively call onto all attached carriages.
+---
+---**NOTE**: When used with `KeepEntity` (2) this native only guarantees that the ***server*** will not delete the entity, client requests to delete the entity will still work perfectly fine.
+---
 ---**NOTE**: The `ServerProtected` (3) mode is exclusive to FiveM for GTAV Enhanced. It behaves like `KeepEntity`, except client requests to delete the entity are also blocked.
 ---@param entity integer
 ---@param orphanMode integer
@@ -6736,7 +6506,7 @@ function SetGlobalPassengerMassMultiplier(massMul) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFE8064E3)  
----Sets a global handling override for a specific vehicle class. The name is supposed to match the `handlingName` field from handling.meta.---
+---Sets a global handling override for a specific vehicle class. The name is supposed to match the `handlingName` field from handling.meta.
 ---Example: `SetHandlingField('AIRTUG', 'CHandlingData', 'fSteeringLock', 360.0)`
 ---@param vehicle string
 ---@param class_ string
@@ -6746,7 +6516,7 @@ function SetHandlingField(vehicle, class_, fieldName, value) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x90DD01C)  
----Sets a global handling override for a specific vehicle class. The name is supposed to match the `handlingName` field from handling.meta.---
+---Sets a global handling override for a specific vehicle class. The name is supposed to match the `handlingName` field from handling.meta.
 ---Example: `SetHandlingFloat('AIRTUG', 'CHandlingData', 'fSteeringLock', 360.0)`
 ---@param vehicle string
 ---@param class_ string
@@ -6765,7 +6535,7 @@ function SetHandlingInt(vehicle, class_, fieldName, value) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7F9D543)  
----Sets a global handling override for a specific vehicle class. The name is supposed to match the `handlingName` field from handling.meta.---
+---Sets a global handling override for a specific vehicle class. The name is supposed to match the `handlingName` field from handling.meta.
 ---Example: `SetHandlingVector('AIRTUG', 'CHandlingData', 'vecCentreOfMassOffset', vector3(0.0, 0.0, -5.0))`
 ---@param vehicle string
 ---@param class_ string
@@ -6859,21 +6629,21 @@ function SetHealthConfigWritheFromBulletThreshold(configName, newValue) end
 ---The handler function assumes the following signature:
 ---
 ---```ts
----function HttpHandler(---
----  request: {---
----    address: string;---
----    headers: Record<string, string>;---
----    method: string;---
----    path: string;---
----    setDataHandler(handler: (data: string) => void): void;---
----    setDataHandler(handler: (data: ArrayBuffer) => void, binary: 'binary'): void;---
----    setCancelHandler(handler: () => void): void;---
----  },---
----  response: {---
----    writeHead(code: number, headers?: Record<string, string | string[]>): void;---
----    write(data: string): void;---
----    send(data?: string): void;---
----  }---
+---function HttpHandler(
+---  request: {
+---    address: string;
+---    headers: Record<string, string>;
+---    method: string;
+---    path: string;
+---    setDataHandler(handler: (data: string) => void): void;
+---    setDataHandler(handler: (data: ArrayBuffer) => void, binary: 'binary'): void;
+---    setCancelHandler(handler: () => void): void;
+---  },
+---  response: {
+---    writeHead(code: number, headers?: Record<string, string | string[]>): void;
+---    write(data: string): void;
+---    send(data?: string): void;
+---  }
 ---): void;
 ---```
 ---
@@ -6906,12 +6676,6 @@ function SetHudComponentAlign(id, horizontalAlign, verticalAlign) end
 ---@param x number
 ---@param y number
 function SetHudComponentSize(id, x, y) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x85A10FFD)  
----Sets whether or not ownership checks should be performed while trying to stow a carriable on a hunting wagon.
----@param ignore boolean
-function SetIgnoreVehicleOwnershipForStowing(ignore) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x87F43553)  
@@ -6959,10 +6723,10 @@ function SetInteriorPortalRoomTo(interiorId, portalIndex, roomTo) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x423F7E39)  
----Overwrite the games default CPortalTracker interior detection range.---
+---Overwrite the games default CPortalTracker interior detection range.
 ---This fixes potentially unwanted behaviour in the base game and allows you to build custom interiors with larger ceiling heights without running into graphical glitches.
 ---
----By default CPortalTracker will probe 4 units downward trying to reach collisions that are part of the interior the entity is in.---
+---By default CPortalTracker will probe 4 units downward trying to reach collisions that are part of the interior the entity is in.
 ---If no collision can be found 16 units are used in some circumstances.
 ---
 ---There are 30+ hard coded special cases, only some of them exposed via script (for example `ENABLE_STADIUM_PROBES_THIS_FRAME`).
@@ -7166,7 +6930,7 @@ function SetLightTexture(textureDict, textureHash) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB58679D)  
----Change the light type of a already created light.---
+---Change the light type of a already created light.
 ---Certain light type needs more configurations to work properly (Like direction, flags or size)
 ---@param lightType integer
 function SetLightType(lightType) end
@@ -7214,7 +6978,7 @@ function SetMapZoomDataLevel(index, zoomScale, zoomSpeed, scrollSpeed, tilesX, t
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x36CA2554)  
----Overrides how many real ms are equal to one game minute.---
+---Overrides how many real ms are equal to one game minute.
 ---A setter for [`GetMillisecondsPerGameMinute`](#\_0x2F8B4D1C595B11DB).
 ---@param value integer
 function SetMillisecondsPerGameMinute(value) end
@@ -7249,19 +7013,6 @@ function SetMinimapComponentPosition(name, alignX, alignY, posX, posY, sizeX, si
 function SetMinimapOverlayDisplay(miniMap, x, y, xScale, yScale, alpha) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x5FB53015)  
----Possible Types:
----
----```
----0 = Off,---
----1 = Regular,---
----2 = Expanded,---
----3 = Simple,
----```
----@param type integer
-function SetMinimapType(type) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7F6B8D75)  
 ---**This native is deprecated and does nothing!**
 ---@param modelHash integer | string
@@ -7281,12 +7032,6 @@ function SetMpGamerTagsUseVehicleBehavior(enabled) end
 ---Sets the maximum distance at which all tags will be visible and which beyond will not be displayed. Distance is measured from the camera position.
 ---@param distance number
 function SetMpGamerTagsVisibleDistance(distance) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x55188D2D)  
----This native does not have an official description.
----@param enabled boolean
-function SetNetworkWalkMode(enabled) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x5B98AE30)  
@@ -7322,8 +7067,8 @@ function SetPedAmmo(ped, weaponHash, ammo) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4E3A0CC4)  
 ---```
----Sets the armor of the specified ped.---
----ped: The Ped to set the armor of.---
+---Sets the armor of the specified ped.
+---ped: The Ped to set the armor of.
 ---amount: A value between 0 and 100 indicating the value to set the Ped's armor to.
 ---```
 ---
@@ -7405,38 +7150,38 @@ function SetPedCollectionPropIndex(ped, anchorPoint, collection, propIndex, text
 ---
 ---### MP Freemode list of components
 ---
----**0**: Face---
----**1**: Mask---
----**2**: Hair---
----**3**: Torso---
----**4**: Leg---
----**5**: Parachute / bag---
----**6**: Shoes---
----**7**: Accessory---
----**8**: Undershirt---
----**9**: Kevlar---
----**10**: Badge---
----**11**: Torso 2---
+---**0**: Face
+---**1**: Mask
+---**2**: Hair
+---**3**: Torso
+---**4**: Leg
+---**5**: Parachute / bag
+---**6**: Shoes
+---**7**: Accessory
+---**8**: Undershirt
+---**9**: Kevlar
+---**10**: Badge
+---**11**: Torso 2
 ---List of Component IDs
 ---
 ---```cpp
----// Components---
----enum ePedVarComp---
----{---
----PV_COMP_INVALID = 0xFFFFFFFF,---
----PV_COMP_HEAD = 0, // "HEAD"---
----PV_COMP_BERD = 1, // "BEARD"---
----PV_COMP_HAIR = 2, // "HAIR"---
----PV_COMP_UPPR = 3, // "UPPER"---
----PV_COMP_LOWR = 4, // "LOWER"---
----PV_COMP_HAND = 5, // "HAND"---
----PV_COMP_FEET = 6, // "FEET"---
----PV_COMP_TEEF = 7, // "TEETH"---
----PV_COMP_ACCS = 8, // "ACCESSORIES"---
----PV_COMP_TASK = 9, // "TASK"---
----PV_COMP_DECL = 10, // "DECL"---
----PV_COMP_JBIB = 11, // "JBIB"---
----PV_COMP_MAX = 12,---
+---// Components
+---enum ePedVarComp
+---{
+---PV_COMP_INVALID = 0xFFFFFFFF,
+---PV_COMP_HEAD = 0, // "HEAD"
+---PV_COMP_BERD = 1, // "BEARD"
+---PV_COMP_HAIR = 2, // "HAIR"
+---PV_COMP_UPPR = 3, // "UPPER"
+---PV_COMP_LOWR = 4, // "LOWER"
+---PV_COMP_HAND = 5, // "HAND"
+---PV_COMP_FEET = 6, // "FEET"
+---PV_COMP_TEEF = 7, // "TEETH"
+---PV_COMP_ACCS = 8, // "ACCESSORIES"
+---PV_COMP_TASK = 9, // "TASK"
+---PV_COMP_DECL = 10, // "DECL"
+---PV_COMP_JBIB = 11, // "JBIB"
+---PV_COMP_MAX = 12,
 ---};
 ---```
 ---
@@ -7451,472 +7196,472 @@ function SetPedComponentVariation(ped, componentId, drawableId, textureId, palet
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9CFBE10D)  
 ---```cpp
----// Potential names and hash collisions included as comments---
----enum ePedConfigFlags {---
----CPED_CONFIG_FLAG_CreatedByFactory = 0,---
----CPED_CONFIG_FLAG_CanBeShotInVehicle = 1,---
----CPED_CONFIG_FLAG_NoCriticalHits = 2,---
----CPED_CONFIG_FLAG_DrownsInWater = 3,---
----CPED_CONFIG_FLAG_DrownsInSinkingVehicle = 4,---
----CPED_CONFIG_FLAG_DiesInstantlyWhenSwimming = 5,---
----CPED_CONFIG_FLAG_HasBulletProofVest = 6,---
----CPED_CONFIG_FLAG_UpperBodyDamageAnimsOnly = 7,---
----CPED_CONFIG_FLAG_NeverFallOffSkis = 8,---
----CPED_CONFIG_FLAG_NeverEverTargetThisPed = 9,---
----CPED_CONFIG_FLAG_ThisPedIsATargetPriority = 10,---
----CPED_CONFIG_FLAG_TargettableWithNoLos = 11,---
----CPED_CONFIG_FLAG_DoesntListenToPlayerGroupCommands = 12,---
----CPED_CONFIG_FLAG_NeverLeavesGroup = 13,---
----CPED_CONFIG_FLAG_DoesntDropWeaponsWhenDead = 14,---
----CPED_CONFIG_FLAG_SetDelayedWeaponAsCurrent = 15,---
----CPED_CONFIG_FLAG_KeepTasksAfterCleanUp = 16,---
----CPED_CONFIG_FLAG_BlockNonTemporaryEvents = 17,---
----CPED_CONFIG_FLAG_HasAScriptBrain = 18,---
----CPED_CONFIG_FLAG_WaitingForScriptBrainToLoad = 19,---
----CPED_CONFIG_FLAG_AllowMedicsToReviveMe = 20,---
----CPED_CONFIG_FLAG_MoneyHasBeenGivenByScript = 21,---
----CPED_CONFIG_FLAG_NotAllowedToCrouch = 22,---
----CPED_CONFIG_FLAG_DeathPickupsPersist = 23,---
----CPED_CONFIG_FLAG_IgnoreSeenMelee = 24,---
----CPED_CONFIG_FLAG_ForceDieIfInjured = 25,---
----CPED_CONFIG_FLAG_DontDragMeOutCar = 26,---
----CPED_CONFIG_FLAG_StayInCarOnJack = 27,---
----CPED_CONFIG_FLAG_ForceDieInCar = 28,---
----CPED_CONFIG_FLAG_GetOutUndriveableVehicle = 29,---
----CPED_CONFIG_FLAG_WillRemainOnBoatAfterMissionEnds = 30,---
----CPED_CONFIG_FLAG_DontStoreAsPersistent = 31,---
----CPED_CONFIG_FLAG_WillFlyThroughWindscreen = 32,---
----CPED_CONFIG_FLAG_DieWhenRagdoll = 33,---
----CPED_CONFIG_FLAG_HasHelmet = 34,---
----CPED_CONFIG_FLAG_UseHelmet = 35,---
----CPED_CONFIG_FLAG_DontTakeOffHelmet = 36,---
----CPED_CONFIG_FLAG_HideInCutscene = 37,---
----CPED_CONFIG_FLAG_PedIsEnemyToPlayer = 38,---
----CPED_CONFIG_FLAG_DisableEvasiveDives = 39,---
----CPED_CONFIG_FLAG_PedGeneratesDeadBodyEvents = 40,---
----CPED_CONFIG_FLAG_DontAttackPlayerWithoutWantedLevel = 41,---
----CPED_CONFIG_FLAG_DontInfluenceWantedLevel = 42,---
----CPED_CONFIG_FLAG_DisablePlayerLockon = 43,---
----CPED_CONFIG_FLAG_DisableLockonToRandomPeds = 44,---
----CPED_CONFIG_FLAG_AllowLockonToFriendlyPlayers = 45,---
----_0xDB115BFA = 46,---
----CPED_CONFIG_FLAG_PedBeingDeleted = 47,---
----CPED_CONFIG_FLAG_BlockWeaponSwitching = 48,---
----CPED_CONFIG_FLAG_BlockGroupPedAimedAtResponse = 49,---
----CPED_CONFIG_FLAG_WillFollowLeaderAnyMeans = 50,---
----CPED_CONFIG_FLAG_BlippedByScript = 51,---
----CPED_CONFIG_FLAG_DrawRadarVisualField = 52,---
----CPED_CONFIG_FLAG_StopWeaponFiringOnImpact = 53,---
----CPED_CONFIG_FLAG_DissableAutoFallOffTests = 54,---
----CPED_CONFIG_FLAG_SteerAroundDeadBodies = 55,---
----CPED_CONFIG_FLAG_ConstrainToNavMesh = 56,---
----CPED_CONFIG_FLAG_SyncingAnimatedProps = 57,---
----CPED_CONFIG_FLAG_IsFiring = 58,---
----CPED_CONFIG_FLAG_WasFiring = 59,---
----CPED_CONFIG_FLAG_IsStanding = 60,---
----CPED_CONFIG_FLAG_WasStanding = 61,---
----CPED_CONFIG_FLAG_InVehicle = 62,---
----CPED_CONFIG_FLAG_OnMount = 63,---
----CPED_CONFIG_FLAG_AttachedToVehicle = 64,---
----CPED_CONFIG_FLAG_IsSwimming = 65,---
----CPED_CONFIG_FLAG_WasSwimming = 66,---
----CPED_CONFIG_FLAG_IsSkiing = 67,---
----CPED_CONFIG_FLAG_IsSitting = 68,---
----CPED_CONFIG_FLAG_KilledByStealth = 69,---
----CPED_CONFIG_FLAG_KilledByTakedown = 70,---
----CPED_CONFIG_FLAG_Knockedout = 71,---
----CPED_CONFIG_FLAG_ClearRadarBlipOnDeath = 72,---
----CPED_CONFIG_FLAG_JustGotOffTrain = 73,---
----CPED_CONFIG_FLAG_JustGotOnTrain = 74,---
----CPED_CONFIG_FLAG_UsingCoverPoint = 75,---
----CPED_CONFIG_FLAG_IsInTheAir = 76,---
----CPED_CONFIG_FLAG_KnockedUpIntoAir = 77,---
----CPED_CONFIG_FLAG_IsAimingGun = 78,---
----CPED_CONFIG_FLAG_HasJustLeftCar = 79,---
----CPED_CONFIG_FLAG_TargetWhenInjuredAllowed = 80,---
----CPED_CONFIG_FLAG_CurrLeftFootCollNM = 81,---
----CPED_CONFIG_FLAG_PrevLeftFootCollNM = 82,---
----CPED_CONFIG_FLAG_CurrRightFootCollNM = 83,---
----CPED_CONFIG_FLAG_PrevRightFootCollNM = 84,---
----CPED_CONFIG_FLAG_HasBeenBumpedInCar = 85,---
----CPED_CONFIG_FLAG_InWaterTaskQuitToClimbLadder = 86,---
----CPED_CONFIG_FLAG_NMTwoHandedWeaponBothHandsConstrained = 87,---
----CPED_CONFIG_FLAG_CreatedBloodPoolTimer = 88,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromAnyPedImpact = 89,---
----CPED_CONFIG_FLAG_GroupPedFailedToEnterCover = 90,---
----CPED_CONFIG_FLAG_AlreadyChattedOnPhone = 91,---
----CPED_CONFIG_FLAG_AlreadyReactedToPedOnRoof = 92,---
----CPED_CONFIG_FLAG_ForcePedLoadCover = 93,---
----CPED_CONFIG_FLAG_BlockCoweringInCover = 94,---
----CPED_CONFIG_FLAG_BlockPeekingInCover = 95,---
----CPED_CONFIG_FLAG_JustLeftCarNotCheckedForDoors = 96,---
----CPED_CONFIG_FLAG_VaultFromCover = 97,---
----CPED_CONFIG_FLAG_AutoConversationLookAts = 98,---
----CPED_CONFIG_FLAG_UsingCrouchedPedCapsule = 99,---
----CPED_CONFIG_FLAG_HasDeadPedBeenReported = 100,---
----CPED_CONFIG_FLAG_ForcedAim = 101,---
----CPED_CONFIG_FLAG_SteersAroundPeds = 102,---
----CPED_CONFIG_FLAG_SteersAroundObjects = 103,---
----CPED_CONFIG_FLAG_OpenDoorArmIK = 104,---
----CPED_CONFIG_FLAG_ForceReload = 105,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromVehicleImpact = 106,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromBulletImpact = 107,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromExplosions = 108,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromFire = 109,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromElectrocution = 110,---
----CPED_CONFIG_FLAG_IsBeingDraggedToSafety = 111,---
----CPED_CONFIG_FLAG_HasBeenDraggedToSafety = 112,---
----CPED_CONFIG_FLAG_KeepWeaponHolsteredUnlessFired = 113,---
----CPED_CONFIG_FLAG_ForceScriptControlledKnockout = 114,---
----CPED_CONFIG_FLAG_FallOutOfVehicleWhenKilled = 115,---
----CPED_CONFIG_FLAG_GetOutBurningVehicle = 116,---
----CPED_CONFIG_FLAG_BumpedByPlayer = 117,---
----CPED_CONFIG_FLAG_RunFromFiresAndExplosions = 118,---
----CPED_CONFIG_FLAG_TreatAsPlayerDuringTargeting = 119,---
----CPED_CONFIG_FLAG_IsHandCuffed = 120,---
----CPED_CONFIG_FLAG_IsAnkleCuffed = 121,---
----CPED_CONFIG_FLAG_DisableMelee = 122,---
----CPED_CONFIG_FLAG_DisableUnarmedDrivebys = 123,---
----CPED_CONFIG_FLAG_JustGetsPulledOutWhenElectrocuted = 124,---
----CPED_CONFIG_FLAG_UNUSED_REPLACE_ME = 125,---
----CPED_CONFIG_FLAG_WillNotHotwireLawEnforcementVehicle = 126,---
----CPED_CONFIG_FLAG_WillCommandeerRatherThanJack = 127,---
----CPED_CONFIG_FLAG_CanBeAgitated = 128,---
----CPED_CONFIG_FLAG_ForcePedToFaceLeftInCover = 129,---
----CPED_CONFIG_FLAG_ForcePedToFaceRightInCover = 130,---
----CPED_CONFIG_FLAG_BlockPedFromTurningInCover = 131,---
----CPED_CONFIG_FLAG_KeepRelationshipGroupAfterCleanUp = 132,---
----CPED_CONFIG_FLAG_ForcePedToBeDragged = 133,---
----CPED_CONFIG_FLAG_PreventPedFromReactingToBeingJacked = 134,---
----CPED_CONFIG_FLAG_IsScuba = 135,---
----CPED_CONFIG_FLAG_WillArrestRatherThanJack = 136,---
----CPED_CONFIG_FLAG_RemoveDeadExtraFarAway = 137,---
----CPED_CONFIG_FLAG_RidingTrain = 138,---
----CPED_CONFIG_FLAG_ArrestResult = 139,---
----CPED_CONFIG_FLAG_CanAttackFriendly = 140,---
----CPED_CONFIG_FLAG_WillJackAnyPlayer = 141,---
----CPED_CONFIG_FLAG_BumpedByPlayerVehicle = 142,---
----CPED_CONFIG_FLAG_DodgedPlayerVehicle = 143,---
----CPED_CONFIG_FLAG_WillJackWantedPlayersRatherThanStealCar = 144,---
----CPED_CONFIG_FLAG_NoCopWantedAggro = 145,---
----CPED_CONFIG_FLAG_DisableLadderClimbing = 146,---
----CPED_CONFIG_FLAG_StairsDetected = 147,---
----CPED_CONFIG_FLAG_SlopeDetected = 148,---
----CPED_CONFIG_FLAG_HelmetHasBeenShot = 149,---
----CPED_CONFIG_FLAG_CowerInsteadOfFlee = 150,---
----CPED_CONFIG_FLAG_CanActivateRagdollWhenVehicleUpsideDown = 151,---
----CPED_CONFIG_FLAG_AlwaysRespondToCriesForHelp = 152,---
----CPED_CONFIG_FLAG_DisableBloodPoolCreation = 153,---
----CPED_CONFIG_FLAG_ShouldFixIfNoCollision = 154,---
----CPED_CONFIG_FLAG_CanPerformArrest = 155,---
----CPED_CONFIG_FLAG_CanPerformUncuff = 156,---
----CPED_CONFIG_FLAG_CanBeArrested = 157,---
----CPED_CONFIG_FLAG_MoverConstrictedByOpposingCollisions = 158,---
----CPED_CONFIG_FLAG_PlayerPreferFrontSeatMP = 159,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromImpactObject = 160,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromMelee = 161,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromWaterJet = 162,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromDrowning = 163,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromFalling = 164,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromRubberBullet = 165,---
----CPED_CONFIG_FLAG_IsInjured = 166,---
----CPED_CONFIG_FLAG_DontEnterVehiclesInPlayersGroup = 167,---
----CPED_CONFIG_FLAG_SwimmingTasksRunning = 168,---
----CPED_CONFIG_FLAG_PreventAllMeleeTaunts = 169,---
----CPED_CONFIG_FLAG_ForceDirectEntry = 170,---
----CPED_CONFIG_FLAG_AlwaysSeeApproachingVehicles = 171,---
----CPED_CONFIG_FLAG_CanDiveAwayFromApproachingVehicles = 172,---
----CPED_CONFIG_FLAG_AllowPlayerToInterruptVehicleEntryExit = 173,---
----CPED_CONFIG_FLAG_OnlyAttackLawIfPlayerIsWanted = 174,---
----CPED_CONFIG_FLAG_PlayerInContactWithKinematicPed = 175,---
----CPED_CONFIG_FLAG_PlayerInContactWithSomethingOtherThanKinematicPed = 176,---
----CPED_CONFIG_FLAG_PedsJackingMeDontGetIn = 177,---
----CPED_CONFIG_FLAG_AdditionalRappellingPed = 178,---
----CPED_CONFIG_FLAG_PedIgnoresAnimInterruptEvents = 179,---
----CPED_CONFIG_FLAG_IsInCustody = 180,---
----CPED_CONFIG_FLAG_ForceStandardBumpReactionThresholds = 181,---
----CPED_CONFIG_FLAG_LawWillOnlyAttackIfPlayerIsWanted = 182,---
----CPED_CONFIG_FLAG_IsAgitated = 183,---
----CPED_CONFIG_FLAG_PreventAutoShuffleToDriversSeat = 184,---
----CPED_CONFIG_FLAG_UseKinematicModeWhenStationary = 185,---
----CPED_CONFIG_FLAG_EnableWeaponBlocking = 186,---
----CPED_CONFIG_FLAG_HasHurtStarted = 187,---
----CPED_CONFIG_FLAG_DisableHurt = 188,---
----CPED_CONFIG_FLAG_PlayerIsWeird = 189,---
----CPED_CONFIG_FLAG_PedHadPhoneConversation = 190,---
----CPED_CONFIG_FLAG_BeganCrossingRoad = 191,---
----CPED_CONFIG_FLAG_WarpIntoLeadersVehicle = 192,---
----CPED_CONFIG_FLAG_DoNothingWhenOnFootByDefault = 193,---
----CPED_CONFIG_FLAG_UsingScenario = 194,---
----CPED_CONFIG_FLAG_VisibleOnScreen = 195,---
----CPED_CONFIG_FLAG_DontCollideWithKinematic = 196,---
----CPED_CONFIG_FLAG_ActivateOnSwitchFromLowPhysicsLod = 197,---
----CPED_CONFIG_FLAG_DontActivateRagdollOnPedCollisionWhenDead = 198,---
----CPED_CONFIG_FLAG_DontActivateRagdollOnVehicleCollisionWhenDead = 199,---
----CPED_CONFIG_FLAG_HasBeenInArmedCombat = 200,---
----CPED_CONFIG_FLAG_UseDiminishingAmmoRate = 201,---
----CPED_CONFIG_FLAG_Avoidance_Ignore_All = 202,---
----CPED_CONFIG_FLAG_Avoidance_Ignored_by_All = 203,---
----CPED_CONFIG_FLAG_Avoidance_Ignore_Group1 = 204,---
----CPED_CONFIG_FLAG_Avoidance_Member_of_Group1 = 205,---
----CPED_CONFIG_FLAG_ForcedToUseSpecificGroupSeatIndex = 206,---
----CPED_CONFIG_FLAG_LowPhysicsLodMayPlaceOnNavMesh = 207,---
----CPED_CONFIG_FLAG_DisableExplosionReactions = 208,---
----CPED_CONFIG_FLAG_DodgedPlayer = 209,---
----CPED_CONFIG_FLAG_WaitingForPlayerControlInterrupt = 210,---
----CPED_CONFIG_FLAG_ForcedToStayInCover = 211,---
----CPED_CONFIG_FLAG_GeneratesSoundEvents = 212,---
----CPED_CONFIG_FLAG_ListensToSoundEvents = 213,---
----CPED_CONFIG_FLAG_AllowToBeTargetedInAVehicle = 214,---
----CPED_CONFIG_FLAG_WaitForDirectEntryPointToBeFreeWhenExiting = 215,---
----CPED_CONFIG_FLAG_OnlyRequireOnePressToExitVehicle = 216,---
----CPED_CONFIG_FLAG_ForceExitToSkyDive = 217,---
----CPED_CONFIG_FLAG_SteersAroundVehicles = 218,---
----CPED_CONFIG_FLAG_AllowPedInVehiclesOverrideTaskFlags = 219,---
----CPED_CONFIG_FLAG_DontEnterLeadersVehicle = 220,---
----CPED_CONFIG_FLAG_DisableExitToSkyDive = 221,---
----CPED_CONFIG_FLAG_ScriptHasDisabledCollision = 222,---
----CPED_CONFIG_FLAG_UseAmbientModelScaling = 223,---
----CPED_CONFIG_FLAG_DontWatchFirstOnNextHurryAway = 224,---
----CPED_CONFIG_FLAG_DisablePotentialToBeWalkedIntoResponse = 225,---
----CPED_CONFIG_FLAG_DisablePedAvoidance = 226,---
----CPED_CONFIG_FLAG_ForceRagdollUponDeath = 227,---
----CPED_CONFIG_FLAG_CanLosePropsOnDamage = 228,---
----CPED_CONFIG_FLAG_DisablePanicInVehicle = 229,---
----CPED_CONFIG_FLAG_AllowedToDetachTrailer = 230,---
----CPED_CONFIG_FLAG_HasShotBeenReactedToFromFront = 231,---
----CPED_CONFIG_FLAG_HasShotBeenReactedToFromBack = 232,---
----CPED_CONFIG_FLAG_HasShotBeenReactedToFromLeft = 233,---
----CPED_CONFIG_FLAG_HasShotBeenReactedToFromRight = 234,---
----CPED_CONFIG_FLAG_AllowBlockDeadPedRagdollActivation = 235,---
----CPED_CONFIG_FLAG_IsHoldingProp = 236,---
----CPED_CONFIG_FLAG_BlocksPathingWhenDead = 237,---
----CPED_CONFIG_FLAG_ForcePlayNormalScenarioExitOnNextScriptCommand = 238,---
----CPED_CONFIG_FLAG_ForcePlayImmediateScenarioExitOnNextScriptCommand = 239,---
----CPED_CONFIG_FLAG_ForceSkinCharacterCloth = 240,---
----CPED_CONFIG_FLAG_LeaveEngineOnWhenExitingVehicles = 241,---
----CPED_CONFIG_FLAG_PhoneDisableTextingAnimations = 242,---
----CPED_CONFIG_FLAG_PhoneDisableTalkingAnimations = 243,---
----CPED_CONFIG_FLAG_PhoneDisableCameraAnimations = 244,---
----CPED_CONFIG_FLAG_DisableBlindFiringInShotReactions = 245,---
----CPED_CONFIG_FLAG_AllowNearbyCoverUsage = 246,---
----CPED_CONFIG_FLAG_InStrafeTransition = 247,---
----CPED_CONFIG_FLAG_CanPlayInCarIdles = 248,---
----CPED_CONFIG_FLAG_CanAttackNonWantedPlayerAsLaw = 249,---
----CPED_CONFIG_FLAG_WillTakeDamageWhenVehicleCrashes = 250,---
----CPED_CONFIG_FLAG_AICanDrivePlayerAsRearPassenger = 251,---
----CPED_CONFIG_FLAG_PlayerCanJackFriendlyPlayers = 252,---
----CPED_CONFIG_FLAG_OnStairs = 253,---
----CPED_CONFIG_FLAG_SimulatingAiming = 254,---
----CPED_CONFIG_FLAG_AIDriverAllowFriendlyPassengerSeatEntry = 255,---
----CPED_CONFIG_FLAG_ParentCarIsBeingRemoved = 256,---
----CPED_CONFIG_FLAG_AllowMissionPedToUseInjuredMovement = 257,---
----CPED_CONFIG_FLAG_CanLoseHelmetOnDamage = 258,---
----CPED_CONFIG_FLAG_NeverDoScenarioExitProbeChecks = 259,---
----CPED_CONFIG_FLAG_SuppressLowLODRagdollSwitchWhenCorpseSettles = 260,---
----CPED_CONFIG_FLAG_PreventUsingLowerPrioritySeats = 261,---
----CPED_CONFIG_FLAG_JustLeftVehicleNeedsReset = 262,---
----CPED_CONFIG_FLAG_TeleportIfCantReachPlayer = 263,---
----CPED_CONFIG_FLAG_PedsInVehiclePositionNeedsReset = 264,---
----CPED_CONFIG_FLAG_PedsFullyInSeat = 265,---
----CPED_CONFIG_FLAG_AllowPlayerLockOnIfFriendly = 266,---
----CPED_CONFIG_FLAG_UseCameraHeadingForDesiredDirectionLockOnTest = 267,---
----CPED_CONFIG_FLAG_TeleportToLeaderVehicle = 268,---
----CPED_CONFIG_FLAG_Avoidance_Ignore_WeirdPedBuffer = 269,---
----CPED_CONFIG_FLAG_OnStairSlope = 270,---
----CPED_CONFIG_FLAG_HasPlayedNMGetup = 271,---
----CPED_CONFIG_FLAG_DontBlipCop = 272,---
----CPED_CONFIG_FLAG_SpawnedAtExtendedRangeScenario = 273,---
----CPED_CONFIG_FLAG_WalkAlongsideLeaderWhenClose = 274,---
----CPED_CONFIG_FLAG_KillWhenTrapped = 275,---
----CPED_CONFIG_FLAG_EdgeDetected = 276,---
----CPED_CONFIG_FLAG_AlwaysWakeUpPhysicsOfIntersectedPeds = 277,---
----CPED_CONFIG_FLAG_EquippedAmbientLoadOutWeapon = 278,---
----CPED_CONFIG_FLAG_AvoidTearGas = 279,---
----CPED_CONFIG_FLAG_StoppedSpeechUponFreezing = 280,---
----CPED_CONFIG_FLAG_DisableGoToWritheWhenInjured = 281,---
----CPED_CONFIG_FLAG_OnlyUseForcedSeatWhenEnteringHeliInGroup = 282,---
----CPED_CONFIG_FLAG_ThrownFromVehicleDueToExhaustion = 283,---
----CPED_CONFIG_FLAG_UpdateEnclosedSearchRegion = 284,---
----CPED_CONFIG_FLAG_DisableWeirdPedEvents = 285,---
----CPED_CONFIG_FLAG_ShouldChargeNow = 286,---
----CPED_CONFIG_FLAG_RagdollingOnBoat = 287,---
----CPED_CONFIG_FLAG_HasBrandishedWeapon = 288,---
----CPED_CONFIG_FLAG_AllowMinorReactionsAsMissionPed = 289,---
----CPED_CONFIG_FLAG_BlockDeadBodyShockingEventsWhenDead = 290,---
----CPED_CONFIG_FLAG_PedHasBeenSeen = 291,---
----CPED_CONFIG_FLAG_PedIsInReusePool = 292,---
----CPED_CONFIG_FLAG_PedWasReused = 293,---
----CPED_CONFIG_FLAG_DisableShockingEvents = 294,---
----CPED_CONFIG_FLAG_MovedUsingLowLodPhysicsSinceLastActive = 295,---
----CPED_CONFIG_FLAG_NeverReactToPedOnRoof = 296,---
----CPED_CONFIG_FLAG_ForcePlayFleeScenarioExitOnNextScriptCommand = 297,---
----CPED_CONFIG_FLAG_JustBumpedIntoVehicle = 298,---
----CPED_CONFIG_FLAG_DisableShockingDrivingOnPavementEvents = 299,---
----CPED_CONFIG_FLAG_ShouldThrowSmokeNow = 300,---
----CPED_CONFIG_FLAG_DisablePedConstraints = 301,---
----CPED_CONFIG_FLAG_ForceInitialPeekInCover = 302,---
----CPED_CONFIG_FLAG_CreatedByDispatch = 303,---
----CPED_CONFIG_FLAG_PointGunLeftHandSupporting = 304,---
----CPED_CONFIG_FLAG_DisableJumpingFromVehiclesAfterLeader = 305,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromPlayerPedImpact = 306,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromAiRagdollImpact = 307,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromPlayerRagdollImpact = 308,---
----CPED_CONFIG_FLAG_DisableQuadrupedSpring = 309,---
----CPED_CONFIG_FLAG_IsInCluster = 310,---
----CPED_CONFIG_FLAG_ShoutToGroupOnPlayerMelee = 311,---
----CPED_CONFIG_FLAG_IgnoredByAutoOpenDoors = 312,---
----CPED_CONFIG_FLAG_PreferInjuredGetup = 313,---
----CPED_CONFIG_FLAG_ForceIgnoreMeleeActiveCombatant = 314,---
----CPED_CONFIG_FLAG_CheckLoSForSoundEvents = 315,---
----CPED_CONFIG_FLAG_JackedAbandonedCar = 316,---
----CPED_CONFIG_FLAG_CanSayFollowedByPlayerAudio = 317,---
----CPED_CONFIG_FLAG_ActivateRagdollFromMinorPlayerContact = 318,---
----CPED_CONFIG_FLAG_HasPortablePickupAttached = 319,---
----CPED_CONFIG_FLAG_ForcePoseCharacterCloth = 320,---
----CPED_CONFIG_FLAG_HasClothCollisionBounds = 321,---
----CPED_CONFIG_FLAG_HasHighHeels = 322,---
----CPED_CONFIG_FLAG_TreatAsAmbientPedForDriverLockOn = 323,---
----CPED_CONFIG_FLAG_DontBehaveLikeLaw = 324,---
----CPED_CONFIG_FLAG_SpawnedAtScenario = 325,---
----CPED_CONFIG_FLAG_DisablePoliceInvestigatingBody = 326,---
----CPED_CONFIG_FLAG_DisableWritheShootFromGround = 327,---
----CPED_CONFIG_FLAG_LowerPriorityOfWarpSeats = 328,---
----CPED_CONFIG_FLAG_DisableTalkTo = 329,---
----CPED_CONFIG_FLAG_DontBlip = 330,---
----CPED_CONFIG_FLAG_IsSwitchingWeapon = 331,---
----CPED_CONFIG_FLAG_IgnoreLegIkRestrictions = 332,---
----CPED_CONFIG_FLAG_ScriptForceNoTimesliceIntelligenceUpdate = 333,---
----CPED_CONFIG_FLAG_JackedOutOfMyVehicle = 334,---
----CPED_CONFIG_FLAG_WentIntoCombatAfterBeingJacked = 335,---
----CPED_CONFIG_FLAG_DontActivateRagdollForVehicleGrab = 336,---
----CPED_CONFIG_FLAG_ForcePackageCharacterCloth = 337,---
----CPED_CONFIG_FLAG_DontRemoveWithValidOrder = 338,---
----CPED_CONFIG_FLAG_AllowTaskDoNothingTimeslicing = 339,---
----CPED_CONFIG_FLAG_ForcedToStayInCoverDueToPlayerSwitch = 340,---
----CPED_CONFIG_FLAG_ForceProneCharacterCloth = 341,---
----CPED_CONFIG_FLAG_NotAllowedToJackAnyPlayers = 342,---
----CPED_CONFIG_FLAG_InToStrafeTransition = 343,---
----CPED_CONFIG_FLAG_KilledByStandardMelee = 344,---
----CPED_CONFIG_FLAG_AlwaysLeaveTrainUponArrival = 345,---
----CPED_CONFIG_FLAG_ForcePlayDirectedNormalScenarioExitOnNextScriptCommand = 346,---
----CPED_CONFIG_FLAG_OnlyWritheFromWeaponDamage = 347,---
----CPED_CONFIG_FLAG_UseSloMoBloodVfx = 348,---
----CPED_CONFIG_FLAG_EquipJetpack = 349,---
----CPED_CONFIG_FLAG_PreventDraggedOutOfCarThreatResponse = 350,---
----CPED_CONFIG_FLAG_ScriptHasCompletelyDisabledCollision = 351,---
----CPED_CONFIG_FLAG_NeverDoScenarioNavChecks = 352,---
----CPED_CONFIG_FLAG_ForceSynchronousScenarioExitChecking = 353,---
----CPED_CONFIG_FLAG_ThrowingGrenadeWhileAiming = 354,---
----CPED_CONFIG_FLAG_HeadbobToRadioEnabled = 355,---
----CPED_CONFIG_FLAG_ForceDeepSurfaceCheck = 356,---
----CPED_CONFIG_FLAG_DisableDeepSurfaceAnims = 357,---
----CPED_CONFIG_FLAG_DontBlipNotSynced = 358,---
----CPED_CONFIG_FLAG_IsDuckingInVehicle = 359,---
----CPED_CONFIG_FLAG_PreventAutoShuffleToTurretSeat = 360,---
----CPED_CONFIG_FLAG_DisableEventInteriorStatusCheck = 361,---
----CPED_CONFIG_FLAG_HasReserveParachute = 362,---
----CPED_CONFIG_FLAG_UseReserveParachute = 363,---
----CPED_CONFIG_FLAG_TreatDislikeAsHateWhenInCombat = 364,---
----CPED_CONFIG_FLAG_OnlyUpdateTargetWantedIfSeen = 365,---
----CPED_CONFIG_FLAG_AllowAutoShuffleToDriversSeat = 366,---
----CPED_CONFIG_FLAG_DontActivateRagdollFromSmokeGrenade = 367,---
----CPED_CONFIG_FLAG_LinkMBRToOwnerOnChain = 368,---
----CPED_CONFIG_FLAG_AmbientFriendBumpedByPlayer = 369,---
----CPED_CONFIG_FLAG_AmbientFriendBumpedByPlayerVehicle = 370,---
----CPED_CONFIG_FLAG_InFPSUnholsterTransition = 371,---
----CPED_CONFIG_FLAG_PreventReactingToSilencedCloneBullets = 372,---
----CPED_CONFIG_FLAG_DisableInjuredCryForHelpEvents = 373,---
----CPED_CONFIG_FLAG_NeverLeaveTrain = 374,---
----CPED_CONFIG_FLAG_DontDropJetpackOnDeath = 375,---
----CPED_CONFIG_FLAG_UseFPSUnholsterTransitionDuringCombatRoll = 376,---
----CPED_CONFIG_FLAG_ExitingFPSCombatRoll = 377,---
----CPED_CONFIG_FLAG_ScriptHasControlOfPlayer = 378,---
----CPED_CONFIG_FLAG_PlayFPSIdleFidgetsForProjectile = 379,---
----CPED_CONFIG_FLAG_DisableAutoEquipHelmetsInBikes = 380,---
----CPED_CONFIG_FLAG_DisableAutoEquipHelmetsInAircraft = 381,---
----CPED_CONFIG_FLAG_WasPlayingFPSGetup = 382,---
----CPED_CONFIG_FLAG_WasPlayingFPSMeleeActionResult = 383,---
----CPED_CONFIG_FLAG_PreferNoPriorityRemoval = 384,---
----CPED_CONFIG_FLAG_FPSFidgetsAbortedOnFire = 385,---
----CPED_CONFIG_FLAG_ForceFPSIKWithUpperBodyAnim = 386,---
----CPED_CONFIG_FLAG_SwitchingCharactersInFirstPerson = 387,---
----CPED_CONFIG_FLAG_IsClimbingLadder = 388,---
----CPED_CONFIG_FLAG_HasBareFeet = 389,---
----CPED_CONFIG_FLAG_UNUSED_REPLACE_ME_2 = 390,---
----CPED_CONFIG_FLAG_GoOnWithoutVehicleIfItIsUnableToGetBackToRoad = 391,---
----CPED_CONFIG_FLAG_BlockDroppingHealthSnacksOnDeath = 392,---
----CPED_CONFIG_FLAG_ResetLastVehicleOnVehicleExit = 393,---
----CPED_CONFIG_FLAG_ForceThreatResponseToNonFriendToFriendMeleeActions = 394,---
----CPED_CONFIG_FLAG_DontRespondToRandomPedsDamage = 395,---
----CPED_CONFIG_FLAG_AllowContinuousThreatResponseWantedLevelUpdates = 396,---
----CPED_CONFIG_FLAG_KeepTargetLossResponseOnCleanup = 397,---
----CPED_CONFIG_FLAG_PlayersDontDragMeOutOfCar = 398,---
----CPED_CONFIG_FLAG_BroadcastRepondedToThreatWhenGoingToPointShooting = 399,---
----CPED_CONFIG_FLAG_IgnorePedTypeForIsFriendlyWith = 400,---
----CPED_CONFIG_FLAG_TreatNonFriendlyAsHateWhenInCombat = 401,---
----CPED_CONFIG_FLAG_DontLeaveVehicleIfLeaderNotInVehicle = 402,---
----CPED_CONFIG_FLAG_ChangeFromPermanentToAmbientPopTypeOnMigration = 403,---
----CPED_CONFIG_FLAG_AllowMeleeReactionIfMeleeProofIsOn = 404,---
----CPED_CONFIG_FLAG_UsingLowriderLeans = 405,---
----CPED_CONFIG_FLAG_UsingAlternateLowriderLeans = 406,---
----CPED_CONFIG_FLAG_UseNormalExplosionDamageWhenBlownUpInVehicle = 407,---
----CPED_CONFIG_FLAG_DisableHomingMissileLockForVehiclePedInside = 408,---
----CPED_CONFIG_FLAG_DisableTakeOffScubaGear = 409,---
----CPED_CONFIG_FLAG_IgnoreMeleeFistWeaponDamageMult = 410,---
----CPED_CONFIG_FLAG_LawPedsCanFleeFromNonWantedPlayer = 411,---
----CPED_CONFIG_FLAG_ForceBlipSecurityPedsIfPlayerIsWanted = 412,---
----CPED_CONFIG_FLAG_IsHolsteringWeapon = 413,---
----CPED_CONFIG_FLAG_UseGoToPointForScenarioNavigation = 414,---
----CPED_CONFIG_FLAG_DontClearLocalPassengersWantedLevel = 415,---
----CPED_CONFIG_FLAG_BlockAutoSwapOnWeaponPickups = 416,---
----CPED_CONFIG_FLAG_ThisPedIsATargetPriorityForAI = 417,---
----CPED_CONFIG_FLAG_IsSwitchingHelmetVisor = 418,---
----CPED_CONFIG_FLAG_ForceHelmetVisorSwitch = 419,---
----CPED_CONFIG_FLAG_IsPerformingVehicleMelee = 420,---
----CPED_CONFIG_FLAG_UseOverrideFootstepPtFx = 421,---
----CPED_CONFIG_FLAG_DisableVehicleCombat = 422,---
----CPED_CONFIG_FLAG_TreatAsFriendlyForTargetingAndDamage = 423,---
----CPED_CONFIG_FLAG_AllowBikeAlternateAnimations = 424,---
----CPED_CONFIG_FLAG_TreatAsFriendlyForTargetingAndDamageNonSynced = 425,---
----CPED_CONFIG_FLAG_UseLockpickVehicleEntryAnimations = 426,---
----CPED_CONFIG_FLAG_IgnoreInteriorCheckForSprinting = 427,---
----CPED_CONFIG_FLAG_SwatHeliSpawnWithinLastSpottedLocation = 428,---
----CPED_CONFIG_FLAG_DisableStartEngine = 429,---
----CPED_CONFIG_FLAG_IgnoreBeingOnFire = 430,---
----CPED_CONFIG_FLAG_DisableTurretOrRearSeatPreference = 431,---
----CPED_CONFIG_FLAG_DisableWantedHelicopterSpawning = 432,---
----CPED_CONFIG_FLAG_UseTargetPerceptionForCreatingAimedAtEvents = 433,---
----CPED_CONFIG_FLAG_DisableHomingMissileLockon = 434,---
----CPED_CONFIG_FLAG_ForceIgnoreMaxMeleeActiveSupportCombatants = 435,---
----CPED_CONFIG_FLAG_StayInDefensiveAreaWhenInVehicle = 436,---
----CPED_CONFIG_FLAG_DontShoutTargetPosition = 437,---
----CPED_CONFIG_FLAG_DisableHelmetArmor = 438,---
----CPED_CONFIG_FLAG_CreatedByConcealedPlayer = 439,---
----CPED_CONFIG_FLAG_PermanentlyDisablePotentialToBeWalkedIntoResponse = 440,---
----CPED_CONFIG_FLAG_PreventVehExitDueToInvalidWeapon = 441,---
----CPED_CONFIG_FLAG_IgnoreNetSessionFriendlyFireCheckForAllowDamage = 442,---
----CPED_CONFIG_FLAG_DontLeaveCombatIfTargetPlayerIsAttackedByPolice = 443,---
----CPED_CONFIG_FLAG_CheckLockedBeforeWarp = 444,---
----CPED_CONFIG_FLAG_DontShuffleInVehicleToMakeRoom = 445,---
----CPED_CONFIG_FLAG_GiveWeaponOnGetup = 446,---
----CPED_CONFIG_FLAG_DontHitVehicleWithProjectiles = 447,---
----CPED_CONFIG_FLAG_DisableForcedEntryForOpenVehiclesFromTryLockedDoor = 448,---
----CPED_CONFIG_FLAG_FiresDummyRockets = 449,---
----CPED_CONFIG_FLAG_PedIsArresting = 450,---
----CPED_CONFIG_FLAG_IsDecoyPed = 451,---
----CPED_CONFIG_FLAG_HasEstablishedDecoy = 452,---
----CPED_CONFIG_FLAG_BlockDispatchedHelicoptersFromLanding = 453,---
----CPED_CONFIG_FLAG_DontCryForHelpOnStun = 454,---
----CPED_CONFIG_FLAG_HitByTranqWeapon = 455,---
----CPED_CONFIG_FLAG_CanBeIncapacitated = 456,---
----CPED_CONFIG_FLAG_ForcedAimFromArrest = 457,---
----CPED_CONFIG_FLAG_DontChangeTargetFromMelee = 458,---
----_0x4376ABF2 = 459,---
----CPED_CONFIG_FLAG_RagdollFloatsIndefinitely = 460,---
----CPED_CONFIG_FLAG_BlockElectricWeaponDamage = 461,---
----_0x262A3B8E = 462,---
----_0x1AA79A25 = 463,---
+---// Potential names and hash collisions included as comments
+---enum ePedConfigFlags {
+---CPED_CONFIG_FLAG_CreatedByFactory = 0,
+---CPED_CONFIG_FLAG_CanBeShotInVehicle = 1,
+---CPED_CONFIG_FLAG_NoCriticalHits = 2,
+---CPED_CONFIG_FLAG_DrownsInWater = 3,
+---CPED_CONFIG_FLAG_DrownsInSinkingVehicle = 4,
+---CPED_CONFIG_FLAG_DiesInstantlyWhenSwimming = 5,
+---CPED_CONFIG_FLAG_HasBulletProofVest = 6,
+---CPED_CONFIG_FLAG_UpperBodyDamageAnimsOnly = 7,
+---CPED_CONFIG_FLAG_NeverFallOffSkis = 8,
+---CPED_CONFIG_FLAG_NeverEverTargetThisPed = 9,
+---CPED_CONFIG_FLAG_ThisPedIsATargetPriority = 10,
+---CPED_CONFIG_FLAG_TargettableWithNoLos = 11,
+---CPED_CONFIG_FLAG_DoesntListenToPlayerGroupCommands = 12,
+---CPED_CONFIG_FLAG_NeverLeavesGroup = 13,
+---CPED_CONFIG_FLAG_DoesntDropWeaponsWhenDead = 14,
+---CPED_CONFIG_FLAG_SetDelayedWeaponAsCurrent = 15,
+---CPED_CONFIG_FLAG_KeepTasksAfterCleanUp = 16,
+---CPED_CONFIG_FLAG_BlockNonTemporaryEvents = 17,
+---CPED_CONFIG_FLAG_HasAScriptBrain = 18,
+---CPED_CONFIG_FLAG_WaitingForScriptBrainToLoad = 19,
+---CPED_CONFIG_FLAG_AllowMedicsToReviveMe = 20,
+---CPED_CONFIG_FLAG_MoneyHasBeenGivenByScript = 21,
+---CPED_CONFIG_FLAG_NotAllowedToCrouch = 22,
+---CPED_CONFIG_FLAG_DeathPickupsPersist = 23,
+---CPED_CONFIG_FLAG_IgnoreSeenMelee = 24,
+---CPED_CONFIG_FLAG_ForceDieIfInjured = 25,
+---CPED_CONFIG_FLAG_DontDragMeOutCar = 26,
+---CPED_CONFIG_FLAG_StayInCarOnJack = 27,
+---CPED_CONFIG_FLAG_ForceDieInCar = 28,
+---CPED_CONFIG_FLAG_GetOutUndriveableVehicle = 29,
+---CPED_CONFIG_FLAG_WillRemainOnBoatAfterMissionEnds = 30,
+---CPED_CONFIG_FLAG_DontStoreAsPersistent = 31,
+---CPED_CONFIG_FLAG_WillFlyThroughWindscreen = 32,
+---CPED_CONFIG_FLAG_DieWhenRagdoll = 33,
+---CPED_CONFIG_FLAG_HasHelmet = 34,
+---CPED_CONFIG_FLAG_UseHelmet = 35,
+---CPED_CONFIG_FLAG_DontTakeOffHelmet = 36,
+---CPED_CONFIG_FLAG_HideInCutscene = 37,
+---CPED_CONFIG_FLAG_PedIsEnemyToPlayer = 38,
+---CPED_CONFIG_FLAG_DisableEvasiveDives = 39,
+---CPED_CONFIG_FLAG_PedGeneratesDeadBodyEvents = 40,
+---CPED_CONFIG_FLAG_DontAttackPlayerWithoutWantedLevel = 41,
+---CPED_CONFIG_FLAG_DontInfluenceWantedLevel = 42,
+---CPED_CONFIG_FLAG_DisablePlayerLockon = 43,
+---CPED_CONFIG_FLAG_DisableLockonToRandomPeds = 44,
+---CPED_CONFIG_FLAG_AllowLockonToFriendlyPlayers = 45,
+---_0xDB115BFA = 46,
+---CPED_CONFIG_FLAG_PedBeingDeleted = 47,
+---CPED_CONFIG_FLAG_BlockWeaponSwitching = 48,
+---CPED_CONFIG_FLAG_BlockGroupPedAimedAtResponse = 49,
+---CPED_CONFIG_FLAG_WillFollowLeaderAnyMeans = 50,
+---CPED_CONFIG_FLAG_BlippedByScript = 51,
+---CPED_CONFIG_FLAG_DrawRadarVisualField = 52,
+---CPED_CONFIG_FLAG_StopWeaponFiringOnImpact = 53,
+---CPED_CONFIG_FLAG_DissableAutoFallOffTests = 54,
+---CPED_CONFIG_FLAG_SteerAroundDeadBodies = 55,
+---CPED_CONFIG_FLAG_ConstrainToNavMesh = 56,
+---CPED_CONFIG_FLAG_SyncingAnimatedProps = 57,
+---CPED_CONFIG_FLAG_IsFiring = 58,
+---CPED_CONFIG_FLAG_WasFiring = 59,
+---CPED_CONFIG_FLAG_IsStanding = 60,
+---CPED_CONFIG_FLAG_WasStanding = 61,
+---CPED_CONFIG_FLAG_InVehicle = 62,
+---CPED_CONFIG_FLAG_OnMount = 63,
+---CPED_CONFIG_FLAG_AttachedToVehicle = 64,
+---CPED_CONFIG_FLAG_IsSwimming = 65,
+---CPED_CONFIG_FLAG_WasSwimming = 66,
+---CPED_CONFIG_FLAG_IsSkiing = 67,
+---CPED_CONFIG_FLAG_IsSitting = 68,
+---CPED_CONFIG_FLAG_KilledByStealth = 69,
+---CPED_CONFIG_FLAG_KilledByTakedown = 70,
+---CPED_CONFIG_FLAG_Knockedout = 71,
+---CPED_CONFIG_FLAG_ClearRadarBlipOnDeath = 72,
+---CPED_CONFIG_FLAG_JustGotOffTrain = 73,
+---CPED_CONFIG_FLAG_JustGotOnTrain = 74,
+---CPED_CONFIG_FLAG_UsingCoverPoint = 75,
+---CPED_CONFIG_FLAG_IsInTheAir = 76,
+---CPED_CONFIG_FLAG_KnockedUpIntoAir = 77,
+---CPED_CONFIG_FLAG_IsAimingGun = 78,
+---CPED_CONFIG_FLAG_HasJustLeftCar = 79,
+---CPED_CONFIG_FLAG_TargetWhenInjuredAllowed = 80,
+---CPED_CONFIG_FLAG_CurrLeftFootCollNM = 81,
+---CPED_CONFIG_FLAG_PrevLeftFootCollNM = 82,
+---CPED_CONFIG_FLAG_CurrRightFootCollNM = 83,
+---CPED_CONFIG_FLAG_PrevRightFootCollNM = 84,
+---CPED_CONFIG_FLAG_HasBeenBumpedInCar = 85,
+---CPED_CONFIG_FLAG_InWaterTaskQuitToClimbLadder = 86,
+---CPED_CONFIG_FLAG_NMTwoHandedWeaponBothHandsConstrained = 87,
+---CPED_CONFIG_FLAG_CreatedBloodPoolTimer = 88,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromAnyPedImpact = 89,
+---CPED_CONFIG_FLAG_GroupPedFailedToEnterCover = 90,
+---CPED_CONFIG_FLAG_AlreadyChattedOnPhone = 91,
+---CPED_CONFIG_FLAG_AlreadyReactedToPedOnRoof = 92,
+---CPED_CONFIG_FLAG_ForcePedLoadCover = 93,
+---CPED_CONFIG_FLAG_BlockCoweringInCover = 94,
+---CPED_CONFIG_FLAG_BlockPeekingInCover = 95,
+---CPED_CONFIG_FLAG_JustLeftCarNotCheckedForDoors = 96,
+---CPED_CONFIG_FLAG_VaultFromCover = 97,
+---CPED_CONFIG_FLAG_AutoConversationLookAts = 98,
+---CPED_CONFIG_FLAG_UsingCrouchedPedCapsule = 99,
+---CPED_CONFIG_FLAG_HasDeadPedBeenReported = 100,
+---CPED_CONFIG_FLAG_ForcedAim = 101,
+---CPED_CONFIG_FLAG_SteersAroundPeds = 102,
+---CPED_CONFIG_FLAG_SteersAroundObjects = 103,
+---CPED_CONFIG_FLAG_OpenDoorArmIK = 104,
+---CPED_CONFIG_FLAG_ForceReload = 105,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromVehicleImpact = 106,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromBulletImpact = 107,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromExplosions = 108,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromFire = 109,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromElectrocution = 110,
+---CPED_CONFIG_FLAG_IsBeingDraggedToSafety = 111,
+---CPED_CONFIG_FLAG_HasBeenDraggedToSafety = 112,
+---CPED_CONFIG_FLAG_KeepWeaponHolsteredUnlessFired = 113,
+---CPED_CONFIG_FLAG_ForceScriptControlledKnockout = 114,
+---CPED_CONFIG_FLAG_FallOutOfVehicleWhenKilled = 115,
+---CPED_CONFIG_FLAG_GetOutBurningVehicle = 116,
+---CPED_CONFIG_FLAG_BumpedByPlayer = 117,
+---CPED_CONFIG_FLAG_RunFromFiresAndExplosions = 118,
+---CPED_CONFIG_FLAG_TreatAsPlayerDuringTargeting = 119,
+---CPED_CONFIG_FLAG_IsHandCuffed = 120,
+---CPED_CONFIG_FLAG_IsAnkleCuffed = 121,
+---CPED_CONFIG_FLAG_DisableMelee = 122,
+---CPED_CONFIG_FLAG_DisableUnarmedDrivebys = 123,
+---CPED_CONFIG_FLAG_JustGetsPulledOutWhenElectrocuted = 124,
+---CPED_CONFIG_FLAG_UNUSED_REPLACE_ME = 125,
+---CPED_CONFIG_FLAG_WillNotHotwireLawEnforcementVehicle = 126,
+---CPED_CONFIG_FLAG_WillCommandeerRatherThanJack = 127,
+---CPED_CONFIG_FLAG_CanBeAgitated = 128,
+---CPED_CONFIG_FLAG_ForcePedToFaceLeftInCover = 129,
+---CPED_CONFIG_FLAG_ForcePedToFaceRightInCover = 130,
+---CPED_CONFIG_FLAG_BlockPedFromTurningInCover = 131,
+---CPED_CONFIG_FLAG_KeepRelationshipGroupAfterCleanUp = 132,
+---CPED_CONFIG_FLAG_ForcePedToBeDragged = 133,
+---CPED_CONFIG_FLAG_PreventPedFromReactingToBeingJacked = 134,
+---CPED_CONFIG_FLAG_IsScuba = 135,
+---CPED_CONFIG_FLAG_WillArrestRatherThanJack = 136,
+---CPED_CONFIG_FLAG_RemoveDeadExtraFarAway = 137,
+---CPED_CONFIG_FLAG_RidingTrain = 138,
+---CPED_CONFIG_FLAG_ArrestResult = 139,
+---CPED_CONFIG_FLAG_CanAttackFriendly = 140,
+---CPED_CONFIG_FLAG_WillJackAnyPlayer = 141,
+---CPED_CONFIG_FLAG_BumpedByPlayerVehicle = 142,
+---CPED_CONFIG_FLAG_DodgedPlayerVehicle = 143,
+---CPED_CONFIG_FLAG_WillJackWantedPlayersRatherThanStealCar = 144,
+---CPED_CONFIG_FLAG_NoCopWantedAggro = 145,
+---CPED_CONFIG_FLAG_DisableLadderClimbing = 146,
+---CPED_CONFIG_FLAG_StairsDetected = 147,
+---CPED_CONFIG_FLAG_SlopeDetected = 148,
+---CPED_CONFIG_FLAG_HelmetHasBeenShot = 149,
+---CPED_CONFIG_FLAG_CowerInsteadOfFlee = 150,
+---CPED_CONFIG_FLAG_CanActivateRagdollWhenVehicleUpsideDown = 151,
+---CPED_CONFIG_FLAG_AlwaysRespondToCriesForHelp = 152,
+---CPED_CONFIG_FLAG_DisableBloodPoolCreation = 153,
+---CPED_CONFIG_FLAG_ShouldFixIfNoCollision = 154,
+---CPED_CONFIG_FLAG_CanPerformArrest = 155,
+---CPED_CONFIG_FLAG_CanPerformUncuff = 156,
+---CPED_CONFIG_FLAG_CanBeArrested = 157,
+---CPED_CONFIG_FLAG_MoverConstrictedByOpposingCollisions = 158,
+---CPED_CONFIG_FLAG_PlayerPreferFrontSeatMP = 159,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromImpactObject = 160,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromMelee = 161,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromWaterJet = 162,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromDrowning = 163,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromFalling = 164,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromRubberBullet = 165,
+---CPED_CONFIG_FLAG_IsInjured = 166,
+---CPED_CONFIG_FLAG_DontEnterVehiclesInPlayersGroup = 167,
+---CPED_CONFIG_FLAG_SwimmingTasksRunning = 168,
+---CPED_CONFIG_FLAG_PreventAllMeleeTaunts = 169,
+---CPED_CONFIG_FLAG_ForceDirectEntry = 170,
+---CPED_CONFIG_FLAG_AlwaysSeeApproachingVehicles = 171,
+---CPED_CONFIG_FLAG_CanDiveAwayFromApproachingVehicles = 172,
+---CPED_CONFIG_FLAG_AllowPlayerToInterruptVehicleEntryExit = 173,
+---CPED_CONFIG_FLAG_OnlyAttackLawIfPlayerIsWanted = 174,
+---CPED_CONFIG_FLAG_PlayerInContactWithKinematicPed = 175,
+---CPED_CONFIG_FLAG_PlayerInContactWithSomethingOtherThanKinematicPed = 176,
+---CPED_CONFIG_FLAG_PedsJackingMeDontGetIn = 177,
+---CPED_CONFIG_FLAG_AdditionalRappellingPed = 178,
+---CPED_CONFIG_FLAG_PedIgnoresAnimInterruptEvents = 179,
+---CPED_CONFIG_FLAG_IsInCustody = 180,
+---CPED_CONFIG_FLAG_ForceStandardBumpReactionThresholds = 181,
+---CPED_CONFIG_FLAG_LawWillOnlyAttackIfPlayerIsWanted = 182,
+---CPED_CONFIG_FLAG_IsAgitated = 183,
+---CPED_CONFIG_FLAG_PreventAutoShuffleToDriversSeat = 184,
+---CPED_CONFIG_FLAG_UseKinematicModeWhenStationary = 185,
+---CPED_CONFIG_FLAG_EnableWeaponBlocking = 186,
+---CPED_CONFIG_FLAG_HasHurtStarted = 187,
+---CPED_CONFIG_FLAG_DisableHurt = 188,
+---CPED_CONFIG_FLAG_PlayerIsWeird = 189,
+---CPED_CONFIG_FLAG_PedHadPhoneConversation = 190,
+---CPED_CONFIG_FLAG_BeganCrossingRoad = 191,
+---CPED_CONFIG_FLAG_WarpIntoLeadersVehicle = 192,
+---CPED_CONFIG_FLAG_DoNothingWhenOnFootByDefault = 193,
+---CPED_CONFIG_FLAG_UsingScenario = 194,
+---CPED_CONFIG_FLAG_VisibleOnScreen = 195,
+---CPED_CONFIG_FLAG_DontCollideWithKinematic = 196,
+---CPED_CONFIG_FLAG_ActivateOnSwitchFromLowPhysicsLod = 197,
+---CPED_CONFIG_FLAG_DontActivateRagdollOnPedCollisionWhenDead = 198,
+---CPED_CONFIG_FLAG_DontActivateRagdollOnVehicleCollisionWhenDead = 199,
+---CPED_CONFIG_FLAG_HasBeenInArmedCombat = 200,
+---CPED_CONFIG_FLAG_UseDiminishingAmmoRate = 201,
+---CPED_CONFIG_FLAG_Avoidance_Ignore_All = 202,
+---CPED_CONFIG_FLAG_Avoidance_Ignored_by_All = 203,
+---CPED_CONFIG_FLAG_Avoidance_Ignore_Group1 = 204,
+---CPED_CONFIG_FLAG_Avoidance_Member_of_Group1 = 205,
+---CPED_CONFIG_FLAG_ForcedToUseSpecificGroupSeatIndex = 206,
+---CPED_CONFIG_FLAG_LowPhysicsLodMayPlaceOnNavMesh = 207,
+---CPED_CONFIG_FLAG_DisableExplosionReactions = 208,
+---CPED_CONFIG_FLAG_DodgedPlayer = 209,
+---CPED_CONFIG_FLAG_WaitingForPlayerControlInterrupt = 210,
+---CPED_CONFIG_FLAG_ForcedToStayInCover = 211,
+---CPED_CONFIG_FLAG_GeneratesSoundEvents = 212,
+---CPED_CONFIG_FLAG_ListensToSoundEvents = 213,
+---CPED_CONFIG_FLAG_AllowToBeTargetedInAVehicle = 214,
+---CPED_CONFIG_FLAG_WaitForDirectEntryPointToBeFreeWhenExiting = 215,
+---CPED_CONFIG_FLAG_OnlyRequireOnePressToExitVehicle = 216,
+---CPED_CONFIG_FLAG_ForceExitToSkyDive = 217,
+---CPED_CONFIG_FLAG_SteersAroundVehicles = 218,
+---CPED_CONFIG_FLAG_AllowPedInVehiclesOverrideTaskFlags = 219,
+---CPED_CONFIG_FLAG_DontEnterLeadersVehicle = 220,
+---CPED_CONFIG_FLAG_DisableExitToSkyDive = 221,
+---CPED_CONFIG_FLAG_ScriptHasDisabledCollision = 222,
+---CPED_CONFIG_FLAG_UseAmbientModelScaling = 223,
+---CPED_CONFIG_FLAG_DontWatchFirstOnNextHurryAway = 224,
+---CPED_CONFIG_FLAG_DisablePotentialToBeWalkedIntoResponse = 225,
+---CPED_CONFIG_FLAG_DisablePedAvoidance = 226,
+---CPED_CONFIG_FLAG_ForceRagdollUponDeath = 227,
+---CPED_CONFIG_FLAG_CanLosePropsOnDamage = 228,
+---CPED_CONFIG_FLAG_DisablePanicInVehicle = 229,
+---CPED_CONFIG_FLAG_AllowedToDetachTrailer = 230,
+---CPED_CONFIG_FLAG_HasShotBeenReactedToFromFront = 231,
+---CPED_CONFIG_FLAG_HasShotBeenReactedToFromBack = 232,
+---CPED_CONFIG_FLAG_HasShotBeenReactedToFromLeft = 233,
+---CPED_CONFIG_FLAG_HasShotBeenReactedToFromRight = 234,
+---CPED_CONFIG_FLAG_AllowBlockDeadPedRagdollActivation = 235,
+---CPED_CONFIG_FLAG_IsHoldingProp = 236,
+---CPED_CONFIG_FLAG_BlocksPathingWhenDead = 237,
+---CPED_CONFIG_FLAG_ForcePlayNormalScenarioExitOnNextScriptCommand = 238,
+---CPED_CONFIG_FLAG_ForcePlayImmediateScenarioExitOnNextScriptCommand = 239,
+---CPED_CONFIG_FLAG_ForceSkinCharacterCloth = 240,
+---CPED_CONFIG_FLAG_LeaveEngineOnWhenExitingVehicles = 241,
+---CPED_CONFIG_FLAG_PhoneDisableTextingAnimations = 242,
+---CPED_CONFIG_FLAG_PhoneDisableTalkingAnimations = 243,
+---CPED_CONFIG_FLAG_PhoneDisableCameraAnimations = 244,
+---CPED_CONFIG_FLAG_DisableBlindFiringInShotReactions = 245,
+---CPED_CONFIG_FLAG_AllowNearbyCoverUsage = 246,
+---CPED_CONFIG_FLAG_InStrafeTransition = 247,
+---CPED_CONFIG_FLAG_CanPlayInCarIdles = 248,
+---CPED_CONFIG_FLAG_CanAttackNonWantedPlayerAsLaw = 249,
+---CPED_CONFIG_FLAG_WillTakeDamageWhenVehicleCrashes = 250,
+---CPED_CONFIG_FLAG_AICanDrivePlayerAsRearPassenger = 251,
+---CPED_CONFIG_FLAG_PlayerCanJackFriendlyPlayers = 252,
+---CPED_CONFIG_FLAG_OnStairs = 253,
+---CPED_CONFIG_FLAG_SimulatingAiming = 254,
+---CPED_CONFIG_FLAG_AIDriverAllowFriendlyPassengerSeatEntry = 255,
+---CPED_CONFIG_FLAG_ParentCarIsBeingRemoved = 256,
+---CPED_CONFIG_FLAG_AllowMissionPedToUseInjuredMovement = 257,
+---CPED_CONFIG_FLAG_CanLoseHelmetOnDamage = 258,
+---CPED_CONFIG_FLAG_NeverDoScenarioExitProbeChecks = 259,
+---CPED_CONFIG_FLAG_SuppressLowLODRagdollSwitchWhenCorpseSettles = 260,
+---CPED_CONFIG_FLAG_PreventUsingLowerPrioritySeats = 261,
+---CPED_CONFIG_FLAG_JustLeftVehicleNeedsReset = 262,
+---CPED_CONFIG_FLAG_TeleportIfCantReachPlayer = 263,
+---CPED_CONFIG_FLAG_PedsInVehiclePositionNeedsReset = 264,
+---CPED_CONFIG_FLAG_PedsFullyInSeat = 265,
+---CPED_CONFIG_FLAG_AllowPlayerLockOnIfFriendly = 266,
+---CPED_CONFIG_FLAG_UseCameraHeadingForDesiredDirectionLockOnTest = 267,
+---CPED_CONFIG_FLAG_TeleportToLeaderVehicle = 268,
+---CPED_CONFIG_FLAG_Avoidance_Ignore_WeirdPedBuffer = 269,
+---CPED_CONFIG_FLAG_OnStairSlope = 270,
+---CPED_CONFIG_FLAG_HasPlayedNMGetup = 271,
+---CPED_CONFIG_FLAG_DontBlipCop = 272,
+---CPED_CONFIG_FLAG_SpawnedAtExtendedRangeScenario = 273,
+---CPED_CONFIG_FLAG_WalkAlongsideLeaderWhenClose = 274,
+---CPED_CONFIG_FLAG_KillWhenTrapped = 275,
+---CPED_CONFIG_FLAG_EdgeDetected = 276,
+---CPED_CONFIG_FLAG_AlwaysWakeUpPhysicsOfIntersectedPeds = 277,
+---CPED_CONFIG_FLAG_EquippedAmbientLoadOutWeapon = 278,
+---CPED_CONFIG_FLAG_AvoidTearGas = 279,
+---CPED_CONFIG_FLAG_StoppedSpeechUponFreezing = 280,
+---CPED_CONFIG_FLAG_DisableGoToWritheWhenInjured = 281,
+---CPED_CONFIG_FLAG_OnlyUseForcedSeatWhenEnteringHeliInGroup = 282,
+---CPED_CONFIG_FLAG_ThrownFromVehicleDueToExhaustion = 283,
+---CPED_CONFIG_FLAG_UpdateEnclosedSearchRegion = 284,
+---CPED_CONFIG_FLAG_DisableWeirdPedEvents = 285,
+---CPED_CONFIG_FLAG_ShouldChargeNow = 286,
+---CPED_CONFIG_FLAG_RagdollingOnBoat = 287,
+---CPED_CONFIG_FLAG_HasBrandishedWeapon = 288,
+---CPED_CONFIG_FLAG_AllowMinorReactionsAsMissionPed = 289,
+---CPED_CONFIG_FLAG_BlockDeadBodyShockingEventsWhenDead = 290,
+---CPED_CONFIG_FLAG_PedHasBeenSeen = 291,
+---CPED_CONFIG_FLAG_PedIsInReusePool = 292,
+---CPED_CONFIG_FLAG_PedWasReused = 293,
+---CPED_CONFIG_FLAG_DisableShockingEvents = 294,
+---CPED_CONFIG_FLAG_MovedUsingLowLodPhysicsSinceLastActive = 295,
+---CPED_CONFIG_FLAG_NeverReactToPedOnRoof = 296,
+---CPED_CONFIG_FLAG_ForcePlayFleeScenarioExitOnNextScriptCommand = 297,
+---CPED_CONFIG_FLAG_JustBumpedIntoVehicle = 298,
+---CPED_CONFIG_FLAG_DisableShockingDrivingOnPavementEvents = 299,
+---CPED_CONFIG_FLAG_ShouldThrowSmokeNow = 300,
+---CPED_CONFIG_FLAG_DisablePedConstraints = 301,
+---CPED_CONFIG_FLAG_ForceInitialPeekInCover = 302,
+---CPED_CONFIG_FLAG_CreatedByDispatch = 303,
+---CPED_CONFIG_FLAG_PointGunLeftHandSupporting = 304,
+---CPED_CONFIG_FLAG_DisableJumpingFromVehiclesAfterLeader = 305,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromPlayerPedImpact = 306,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromAiRagdollImpact = 307,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromPlayerRagdollImpact = 308,
+---CPED_CONFIG_FLAG_DisableQuadrupedSpring = 309,
+---CPED_CONFIG_FLAG_IsInCluster = 310,
+---CPED_CONFIG_FLAG_ShoutToGroupOnPlayerMelee = 311,
+---CPED_CONFIG_FLAG_IgnoredByAutoOpenDoors = 312,
+---CPED_CONFIG_FLAG_PreferInjuredGetup = 313,
+---CPED_CONFIG_FLAG_ForceIgnoreMeleeActiveCombatant = 314,
+---CPED_CONFIG_FLAG_CheckLoSForSoundEvents = 315,
+---CPED_CONFIG_FLAG_JackedAbandonedCar = 316,
+---CPED_CONFIG_FLAG_CanSayFollowedByPlayerAudio = 317,
+---CPED_CONFIG_FLAG_ActivateRagdollFromMinorPlayerContact = 318,
+---CPED_CONFIG_FLAG_HasPortablePickupAttached = 319,
+---CPED_CONFIG_FLAG_ForcePoseCharacterCloth = 320,
+---CPED_CONFIG_FLAG_HasClothCollisionBounds = 321,
+---CPED_CONFIG_FLAG_HasHighHeels = 322,
+---CPED_CONFIG_FLAG_TreatAsAmbientPedForDriverLockOn = 323,
+---CPED_CONFIG_FLAG_DontBehaveLikeLaw = 324,
+---CPED_CONFIG_FLAG_SpawnedAtScenario = 325,
+---CPED_CONFIG_FLAG_DisablePoliceInvestigatingBody = 326,
+---CPED_CONFIG_FLAG_DisableWritheShootFromGround = 327,
+---CPED_CONFIG_FLAG_LowerPriorityOfWarpSeats = 328,
+---CPED_CONFIG_FLAG_DisableTalkTo = 329,
+---CPED_CONFIG_FLAG_DontBlip = 330,
+---CPED_CONFIG_FLAG_IsSwitchingWeapon = 331,
+---CPED_CONFIG_FLAG_IgnoreLegIkRestrictions = 332,
+---CPED_CONFIG_FLAG_ScriptForceNoTimesliceIntelligenceUpdate = 333,
+---CPED_CONFIG_FLAG_JackedOutOfMyVehicle = 334,
+---CPED_CONFIG_FLAG_WentIntoCombatAfterBeingJacked = 335,
+---CPED_CONFIG_FLAG_DontActivateRagdollForVehicleGrab = 336,
+---CPED_CONFIG_FLAG_ForcePackageCharacterCloth = 337,
+---CPED_CONFIG_FLAG_DontRemoveWithValidOrder = 338,
+---CPED_CONFIG_FLAG_AllowTaskDoNothingTimeslicing = 339,
+---CPED_CONFIG_FLAG_ForcedToStayInCoverDueToPlayerSwitch = 340,
+---CPED_CONFIG_FLAG_ForceProneCharacterCloth = 341,
+---CPED_CONFIG_FLAG_NotAllowedToJackAnyPlayers = 342,
+---CPED_CONFIG_FLAG_InToStrafeTransition = 343,
+---CPED_CONFIG_FLAG_KilledByStandardMelee = 344,
+---CPED_CONFIG_FLAG_AlwaysLeaveTrainUponArrival = 345,
+---CPED_CONFIG_FLAG_ForcePlayDirectedNormalScenarioExitOnNextScriptCommand = 346,
+---CPED_CONFIG_FLAG_OnlyWritheFromWeaponDamage = 347,
+---CPED_CONFIG_FLAG_UseSloMoBloodVfx = 348,
+---CPED_CONFIG_FLAG_EquipJetpack = 349,
+---CPED_CONFIG_FLAG_PreventDraggedOutOfCarThreatResponse = 350,
+---CPED_CONFIG_FLAG_ScriptHasCompletelyDisabledCollision = 351,
+---CPED_CONFIG_FLAG_NeverDoScenarioNavChecks = 352,
+---CPED_CONFIG_FLAG_ForceSynchronousScenarioExitChecking = 353,
+---CPED_CONFIG_FLAG_ThrowingGrenadeWhileAiming = 354,
+---CPED_CONFIG_FLAG_HeadbobToRadioEnabled = 355,
+---CPED_CONFIG_FLAG_ForceDeepSurfaceCheck = 356,
+---CPED_CONFIG_FLAG_DisableDeepSurfaceAnims = 357,
+---CPED_CONFIG_FLAG_DontBlipNotSynced = 358,
+---CPED_CONFIG_FLAG_IsDuckingInVehicle = 359,
+---CPED_CONFIG_FLAG_PreventAutoShuffleToTurretSeat = 360,
+---CPED_CONFIG_FLAG_DisableEventInteriorStatusCheck = 361,
+---CPED_CONFIG_FLAG_HasReserveParachute = 362,
+---CPED_CONFIG_FLAG_UseReserveParachute = 363,
+---CPED_CONFIG_FLAG_TreatDislikeAsHateWhenInCombat = 364,
+---CPED_CONFIG_FLAG_OnlyUpdateTargetWantedIfSeen = 365,
+---CPED_CONFIG_FLAG_AllowAutoShuffleToDriversSeat = 366,
+---CPED_CONFIG_FLAG_DontActivateRagdollFromSmokeGrenade = 367,
+---CPED_CONFIG_FLAG_LinkMBRToOwnerOnChain = 368,
+---CPED_CONFIG_FLAG_AmbientFriendBumpedByPlayer = 369,
+---CPED_CONFIG_FLAG_AmbientFriendBumpedByPlayerVehicle = 370,
+---CPED_CONFIG_FLAG_InFPSUnholsterTransition = 371,
+---CPED_CONFIG_FLAG_PreventReactingToSilencedCloneBullets = 372,
+---CPED_CONFIG_FLAG_DisableInjuredCryForHelpEvents = 373,
+---CPED_CONFIG_FLAG_NeverLeaveTrain = 374,
+---CPED_CONFIG_FLAG_DontDropJetpackOnDeath = 375,
+---CPED_CONFIG_FLAG_UseFPSUnholsterTransitionDuringCombatRoll = 376,
+---CPED_CONFIG_FLAG_ExitingFPSCombatRoll = 377,
+---CPED_CONFIG_FLAG_ScriptHasControlOfPlayer = 378,
+---CPED_CONFIG_FLAG_PlayFPSIdleFidgetsForProjectile = 379,
+---CPED_CONFIG_FLAG_DisableAutoEquipHelmetsInBikes = 380,
+---CPED_CONFIG_FLAG_DisableAutoEquipHelmetsInAircraft = 381,
+---CPED_CONFIG_FLAG_WasPlayingFPSGetup = 382,
+---CPED_CONFIG_FLAG_WasPlayingFPSMeleeActionResult = 383,
+---CPED_CONFIG_FLAG_PreferNoPriorityRemoval = 384,
+---CPED_CONFIG_FLAG_FPSFidgetsAbortedOnFire = 385,
+---CPED_CONFIG_FLAG_ForceFPSIKWithUpperBodyAnim = 386,
+---CPED_CONFIG_FLAG_SwitchingCharactersInFirstPerson = 387,
+---CPED_CONFIG_FLAG_IsClimbingLadder = 388,
+---CPED_CONFIG_FLAG_HasBareFeet = 389,
+---CPED_CONFIG_FLAG_UNUSED_REPLACE_ME_2 = 390,
+---CPED_CONFIG_FLAG_GoOnWithoutVehicleIfItIsUnableToGetBackToRoad = 391,
+---CPED_CONFIG_FLAG_BlockDroppingHealthSnacksOnDeath = 392,
+---CPED_CONFIG_FLAG_ResetLastVehicleOnVehicleExit = 393,
+---CPED_CONFIG_FLAG_ForceThreatResponseToNonFriendToFriendMeleeActions = 394,
+---CPED_CONFIG_FLAG_DontRespondToRandomPedsDamage = 395,
+---CPED_CONFIG_FLAG_AllowContinuousThreatResponseWantedLevelUpdates = 396,
+---CPED_CONFIG_FLAG_KeepTargetLossResponseOnCleanup = 397,
+---CPED_CONFIG_FLAG_PlayersDontDragMeOutOfCar = 398,
+---CPED_CONFIG_FLAG_BroadcastRepondedToThreatWhenGoingToPointShooting = 399,
+---CPED_CONFIG_FLAG_IgnorePedTypeForIsFriendlyWith = 400,
+---CPED_CONFIG_FLAG_TreatNonFriendlyAsHateWhenInCombat = 401,
+---CPED_CONFIG_FLAG_DontLeaveVehicleIfLeaderNotInVehicle = 402,
+---CPED_CONFIG_FLAG_ChangeFromPermanentToAmbientPopTypeOnMigration = 403,
+---CPED_CONFIG_FLAG_AllowMeleeReactionIfMeleeProofIsOn = 404,
+---CPED_CONFIG_FLAG_UsingLowriderLeans = 405,
+---CPED_CONFIG_FLAG_UsingAlternateLowriderLeans = 406,
+---CPED_CONFIG_FLAG_UseNormalExplosionDamageWhenBlownUpInVehicle = 407,
+---CPED_CONFIG_FLAG_DisableHomingMissileLockForVehiclePedInside = 408,
+---CPED_CONFIG_FLAG_DisableTakeOffScubaGear = 409,
+---CPED_CONFIG_FLAG_IgnoreMeleeFistWeaponDamageMult = 410,
+---CPED_CONFIG_FLAG_LawPedsCanFleeFromNonWantedPlayer = 411,
+---CPED_CONFIG_FLAG_ForceBlipSecurityPedsIfPlayerIsWanted = 412,
+---CPED_CONFIG_FLAG_IsHolsteringWeapon = 413,
+---CPED_CONFIG_FLAG_UseGoToPointForScenarioNavigation = 414,
+---CPED_CONFIG_FLAG_DontClearLocalPassengersWantedLevel = 415,
+---CPED_CONFIG_FLAG_BlockAutoSwapOnWeaponPickups = 416,
+---CPED_CONFIG_FLAG_ThisPedIsATargetPriorityForAI = 417,
+---CPED_CONFIG_FLAG_IsSwitchingHelmetVisor = 418,
+---CPED_CONFIG_FLAG_ForceHelmetVisorSwitch = 419,
+---CPED_CONFIG_FLAG_IsPerformingVehicleMelee = 420,
+---CPED_CONFIG_FLAG_UseOverrideFootstepPtFx = 421,
+---CPED_CONFIG_FLAG_DisableVehicleCombat = 422,
+---CPED_CONFIG_FLAG_TreatAsFriendlyForTargetingAndDamage = 423,
+---CPED_CONFIG_FLAG_AllowBikeAlternateAnimations = 424,
+---CPED_CONFIG_FLAG_TreatAsFriendlyForTargetingAndDamageNonSynced = 425,
+---CPED_CONFIG_FLAG_UseLockpickVehicleEntryAnimations = 426,
+---CPED_CONFIG_FLAG_IgnoreInteriorCheckForSprinting = 427,
+---CPED_CONFIG_FLAG_SwatHeliSpawnWithinLastSpottedLocation = 428,
+---CPED_CONFIG_FLAG_DisableStartEngine = 429,
+---CPED_CONFIG_FLAG_IgnoreBeingOnFire = 430,
+---CPED_CONFIG_FLAG_DisableTurretOrRearSeatPreference = 431,
+---CPED_CONFIG_FLAG_DisableWantedHelicopterSpawning = 432,
+---CPED_CONFIG_FLAG_UseTargetPerceptionForCreatingAimedAtEvents = 433,
+---CPED_CONFIG_FLAG_DisableHomingMissileLockon = 434,
+---CPED_CONFIG_FLAG_ForceIgnoreMaxMeleeActiveSupportCombatants = 435,
+---CPED_CONFIG_FLAG_StayInDefensiveAreaWhenInVehicle = 436,
+---CPED_CONFIG_FLAG_DontShoutTargetPosition = 437,
+---CPED_CONFIG_FLAG_DisableHelmetArmor = 438,
+---CPED_CONFIG_FLAG_CreatedByConcealedPlayer = 439,
+---CPED_CONFIG_FLAG_PermanentlyDisablePotentialToBeWalkedIntoResponse = 440,
+---CPED_CONFIG_FLAG_PreventVehExitDueToInvalidWeapon = 441,
+---CPED_CONFIG_FLAG_IgnoreNetSessionFriendlyFireCheckForAllowDamage = 442,
+---CPED_CONFIG_FLAG_DontLeaveCombatIfTargetPlayerIsAttackedByPolice = 443,
+---CPED_CONFIG_FLAG_CheckLockedBeforeWarp = 444,
+---CPED_CONFIG_FLAG_DontShuffleInVehicleToMakeRoom = 445,
+---CPED_CONFIG_FLAG_GiveWeaponOnGetup = 446,
+---CPED_CONFIG_FLAG_DontHitVehicleWithProjectiles = 447,
+---CPED_CONFIG_FLAG_DisableForcedEntryForOpenVehiclesFromTryLockedDoor = 448,
+---CPED_CONFIG_FLAG_FiresDummyRockets = 449,
+---CPED_CONFIG_FLAG_PedIsArresting = 450,
+---CPED_CONFIG_FLAG_IsDecoyPed = 451,
+---CPED_CONFIG_FLAG_HasEstablishedDecoy = 452,
+---CPED_CONFIG_FLAG_BlockDispatchedHelicoptersFromLanding = 453,
+---CPED_CONFIG_FLAG_DontCryForHelpOnStun = 454,
+---CPED_CONFIG_FLAG_HitByTranqWeapon = 455,
+---CPED_CONFIG_FLAG_CanBeIncapacitated = 456,
+---CPED_CONFIG_FLAG_ForcedAimFromArrest = 457,
+---CPED_CONFIG_FLAG_DontChangeTargetFromMelee = 458,
+---_0x4376ABF2 = 459,
+---CPED_CONFIG_FLAG_RagdollFloatsIndefinitely = 460,
+---CPED_CONFIG_FLAG_BlockElectricWeaponDamage = 461,
+---_0x262A3B8E = 462,
+---_0x1AA79A25 = 463,
 ---}
 ---```
 ---
@@ -7938,7 +7683,7 @@ function SetPedDefaultComponentVariation(ped) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xEC09DB1B)  
----Used for freemode (online) characters.---
+---Used for freemode (online) characters.
 ---Indices:
 ---
 ---1.  black
@@ -7979,8 +7724,8 @@ function SetPedEyeColor(ped, index) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6C8D4458)  
----Sets the various freemode face features, e.g. nose length, chin shape.---
----**Indexes (From 0 to 19):**---
+---Sets the various freemode face features, e.g. nose length, chin shape.
+---**Indexes (From 0 to 19):**
 ---Parentheses indicate morph scale/direction as in (-1.0 to 1.0)
 ---
 ---*   **0**: Nose Width (Thin/Wide)
@@ -8002,8 +7747,8 @@ function SetPedEyeColor(ped, index) end
 ---*   **16**: Chin Bone Length (In/Out or Backward/Forward)
 ---*   **17**: Chin Bone Shape (Pointed/Square)
 ---*   **18**: Chin Hole (Chin Bum)
----*   **19**: Neck Thickness (Thin/Thick)---
----    **Note:**---
+---*   **19**: Neck Thickness (Thin/Thick)
+---    **Note:**
 ---    You may need to call [`SetPedHeadBlendData`](#\_0x9414E18B9434C2FE) prior to calling this native in order for it to work.
 ---
 ---**This is the server-side RPC native equivalent of the client native [\_SET_PED_FACE_FEATURE](?\_0x71A5C1DBA060049E).**
@@ -8031,9 +7776,9 @@ SetPedHairColor = SetPedHairTint
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x60746B88)  
----For more info and the list of faceIDs please refer to [this](https://gtaforums.com/topic/858970-all-gtao-face-ids-pedset-ped-head-blend-data-explained) topic. Note that the Skin and Shape IDs are shared. This native will use this same list for both Skin and Shape IDs.---
----**Other information:**---
----IDs start at zero and go Male Non-DLC, Female Non-DLC, Male DLC, and Female DLC.---
+---For more info and the list of faceIDs please refer to [this](https://gtaforums.com/topic/858970-all-gtao-face-ids-pedset-ped-head-blend-data-explained) topic. Note that the Skin and Shape IDs are shared. This native will use this same list for both Skin and Shape IDs.
+---**Other information:**
+---IDs start at zero and go Male Non-DLC, Female Non-DLC, Male DLC, and Female DLC.
 ---This native function is often called prior to calling natives such as:
 ---
 ---*   [`SetPedHairColor`](#\_0xA23FE32C)
@@ -8058,24 +7803,24 @@ function SetPedHeadBlendData(ped, shapeFirstID, shapeSecondID, shapeThirdID, ski
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD28DBA90)  
 ---```
----OverlayID ranges from 0 to 12, index from 0 to _GET_NUM_OVERLAY_VALUES(overlayID)-1, and opacity from 0.0 to 1.0.---
----overlayID       Part                  Index, to disable---
----0               Blemishes             0 - 23, 255---
----1               Facial Hair           0 - 28, 255---
----2               Eyebrows              0 - 33, 255---
----3               Ageing                0 - 14, 255---
----4               Makeup                0 - 74, 255---
----5               Blush                 0 - 6, 255---
----6               Complexion            0 - 11, 255---
----7               Sun Damage            0 - 10, 255---
----8               Lipstick              0 - 9, 255---
----9               Moles/Freckles        0 - 17, 255---
----10              Chest Hair            0 - 16, 255---
----11              Body Blemishes        0 - 11, 255---
+---OverlayID ranges from 0 to 12, index from 0 to _GET_NUM_OVERLAY_VALUES(overlayID)-1, and opacity from 0.0 to 1.0.
+---overlayID       Part                  Index, to disable
+---0               Blemishes             0 - 23, 255
+---1               Facial Hair           0 - 28, 255
+---2               Eyebrows              0 - 33, 255
+---3               Ageing                0 - 14, 255
+---4               Makeup                0 - 74, 255
+---5               Blush                 0 - 6, 255
+---6               Complexion            0 - 11, 255
+---7               Sun Damage            0 - 10, 255
+---8               Lipstick              0 - 9, 255
+---9               Moles/Freckles        0 - 17, 255
+---10              Chest Hair            0 - 16, 255
+---11              Body Blemishes        0 - 11, 255
 ---12              Add Body Blemishes    0 - 1, 255
 ---```
 ---
----**Note:**---
+---**Note:**
 ---You may need to call [`SetPedHeadBlendData`](#\_0x9414E18B9434C2FE) prior to calling this native in order for it to work.
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_PED_HEAD_OVERLAY](?\_0x48F44967FA05CC1E).**
@@ -8088,11 +7833,11 @@ function SetPedHeadOverlay(ped, overlayID, index, opacity) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x78935A27)  
 ---```
----Used for freemode (online) characters.---
+---Used for freemode (online) characters.
 ---Called after SET_PED_HEAD_OVERLAY().
 ---```
 ---
----**Note:**---
+---**Note:**
 ---You may need to call [`SetPedHeadBlendData`](#\_0x9414E18B9434C2FE) prior to calling this native in order for it to work.
 ---
 ---**This is the server-side RPC native equivalent of the client native [\_SET_PED_HEAD_OVERLAY_COLOR](?\_0x497BF74A7B9CB952).**
@@ -8125,7 +7870,7 @@ function SetPedMeleeCombatLimits(primaryCount, secondaryCount, populationPedCoun
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAF12A05D)  
----Sets a ped model's health config.---
+---Sets a ped model's health config.
 ---Takes effect only after setting player model with `SET_PLAYER_MODEL`.
 ---@param modelHash integer | string
 ---@param configName string
@@ -8144,30 +7889,30 @@ function SetPedModelPersonality(modelHash, personalityHash) end
 ---
 ---### MP Freemode list of props
 ---
----**0**: Hats---
----**1**: Glasses---
----**2**: Ears---
----**6**: Watches---
----**7**: Bracelets---
+---**0**: Hats
+---**1**: Glasses
+---**2**: Ears
+---**6**: Watches
+---**7**: Bracelets
 ---List of Prop IDs
 ---
 ---```cpp
----enum eAnchorPoints---
----{---
----ANCHOR_HEAD = 0, // "p_head"---
----ANCHOR_EYES = 1, // "p_eyes"---
----ANCHOR_EARS = 2, // "p_ears"---
----ANCHOR_MOUTH = 3, // "p_mouth"---
----ANCHOR_LEFT_HAND = 4, // "p_lhand"---
----ANCHOR_RIGHT_HAND = 5, // "p_rhand"---
----ANCHOR_LEFT_WRIST = 6, // "p_lwrist"---
----ANCHOR_RIGHT_WRIST = 7, // "p_rwrist"---
----ANCHOR_HIP = 8, // "p_lhip"---
----ANCHOR_LEFT_FOOT = 9, // "p_lfoot"---
----ANCHOR_RIGHT_FOOT = 10, // "p_rfoot"---
----ANCHOR_PH_L_HAND = 11, // "ph_lhand"---
----ANCHOR_PH_R_HAND = 12, // "ph_rhand"---
----NUM_ANCHORS = 13,---
+---enum eAnchorPoints
+---{
+---ANCHOR_HEAD = 0, // "p_head"
+---ANCHOR_EYES = 1, // "p_eyes"
+---ANCHOR_EARS = 2, // "p_ears"
+---ANCHOR_MOUTH = 3, // "p_mouth"
+---ANCHOR_LEFT_HAND = 4, // "p_lhand"
+---ANCHOR_RIGHT_HAND = 5, // "p_rhand"
+---ANCHOR_LEFT_WRIST = 6, // "p_lwrist"
+---ANCHOR_RIGHT_WRIST = 7, // "p_rwrist"
+---ANCHOR_HIP = 8, // "p_lhip"
+---ANCHOR_LEFT_FOOT = 9, // "p_lfoot"
+---ANCHOR_RIGHT_FOOT = 10, // "p_rfoot"
+---ANCHOR_PH_L_HAND = 11, // "ph_lhand"
+---ANCHOR_PH_R_HAND = 12, // "ph_rhand"
+---NUM_ANCHORS = 13,
 ---};
 ---```
 ---
@@ -8200,7 +7945,7 @@ function SetPedRandomProps(ped) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCFF6FF66)  
----PED::SET_PED_RESET_FLAG(PLAYER::PLAYER_PED_ID(), 240, 1);---
+---PED::SET_PED_RESET_FLAG(PLAYER::PLAYER_PED_ID(), 240, 1);
 ---Known values:
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_PED_RESET_FLAG](?\_0xC1E8A365BF3B29F2).**
@@ -8215,8 +7960,8 @@ function SetPedResetFlag(ped, flagId, doReset) end
 ---
 ---### Ragdoll Types
 ---
----**0**: CTaskNMRelax---
----**1**: CTaskNMScriptControl: Hardcoded not to work in networked environments.---
+---**0**: CTaskNMRelax
+---**1**: CTaskNMScriptControl: Hardcoded not to work in networked environments.
 ---**Else**: CTaskNMBalance
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_PED_TO_RAGDOLL](?\_0xAE99FB955581844A).**
@@ -8232,24 +7977,24 @@ function SetPedToRagdoll(ped, minTime, maxTime, ragdollType, bAbortIfInjured, bA
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFA12E286)  
 ---```cpp
----enum eNMFallType {---
----TYPE_FROM_HIGH = 0,---
----TYPE_OVER_WALL = 1,---
----TYPE_DOWN_STAIRS = 2,---
----TYPE_DIE_TYPES = 3,---
----TYPE_DIE_FROM_HIGH = 4,---
----TYPE_DIE_OVER_WALL = 5,---
----TYPE_DIE_DOWN_STAIRS = 6---
+---enum eNMFallType {
+---TYPE_FROM_HIGH = 0,
+---TYPE_OVER_WALL = 1,
+---TYPE_DOWN_STAIRS = 2,
+---TYPE_DIE_TYPES = 3,
+---TYPE_DIE_FROM_HIGH = 4,
+---TYPE_DIE_OVER_WALL = 5,
+---TYPE_DIE_DOWN_STAIRS = 6
 ---}
 ---```
 ---
 ---```
----Return variable is never used in R*'s scripts.---
----Not sure what p2 does. It seems like it would be a time judging by it's usage in R*'s scripts, but didn't seem to affect anything in my testings.---
----x, y, and z are coordinates, most likely to where the ped will fall.---
----p7 is probably the force of the fall, but untested, so I left the variable name the same.---
----p8 to p13 are always 0f in R*'s scripts.---
----(Simplified) Example of the usage of the function from R*'s scripts:---
+---Return variable is never used in R*'s scripts.
+---Not sure what p2 does. It seems like it would be a time judging by it's usage in R*'s scripts, but didn't seem to affect anything in my testings.
+---x, y, and z are coordinates, most likely to where the ped will fall.
+---p7 is probably the force of the fall, but untested, so I left the variable name the same.
+---p8 to p13 are always 0f in R*'s scripts.
+---(Simplified) Example of the usage of the function from R*'s scripts:
 ---ped::set_ped_to_ragdoll_with_fall(ped, 1500, 2000, 1, -entity::get_entity_forward_vector(ped), 1f, 0f, 0f, 0f, 0f, 0f, 0f);
 ---```
 ---
@@ -8274,26 +8019,26 @@ function SetPedToRagdollWithFall(ped, minTime, maxTime, nFallType, dirX, dirY, d
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB300F03)  
 ---Purpose: The game's default values for these make shooting while traveling Left quite a bit slower than shooting while traveling right (This could be a game-balance thing?)
 ---
----Default Min: -45 Degrees---
+---Default Min: -45 Degrees
 ---Default Max: 135 Degrees
 ---
 ---```
----   \ ,- ~ ||~ - ,---
+---   \ ,- ~ ||~ - ,
 ---, ' \    x   x    ' ,
 ---```
 ---
----,      \    x    x   x  ,---
----,         \  x     x      ,---
----,            \     x    x  ,---
----,              \      x    ,---
----,                \   x     ,---
----,                 \   x x ,---
----,                  \  x ,---
----,                 , '---
+---,      \    x    x   x  ,
+---,         \  x     x      ,
+---,            \     x    x  ,
+---,              \      x    ,
+---,                \   x     ,
+---,                 \   x x ,
+---,                  \  x ,
+---,                 , '
 ---' - , \_ \_ \_ ,  '  \\
 ---
----If the transition angle is within the shaded portion (x), there will be no transition(Quicker)---
----The angle corresponds to where you are looking(North on the circle) vs. the heading of your Ped.---
+---If the transition angle is within the shaded portion (x), there will be no transition(Quicker)
+---The angle corresponds to where you are looking(North on the circle) vs. the heading of your Ped.
 ---Note: For some reason,
 ---
 ---You can set these values to whatever you'd like with this native, but keep in mind that the transitional spin is only clockwise for some reason.
@@ -8306,19 +8051,19 @@ function SetPedTurningThresholds(min, max) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD17AFCD8)  
 ---```
----Flags:---
----SPC_AMBIENT_SCRIPT = (1 << 1),---
----SPC_CLEAR_TASKS = (1 << 2),---
----SPC_REMOVE_FIRES = (1 << 3),---
----SPC_REMOVE_EXPLOSIONS = (1 << 4),---
----SPC_REMOVE_PROJECTILES = (1 << 5),---
----SPC_DEACTIVATE_GADGETS = (1 << 6),---
----SPC_REENABLE_CONTROL_ON_DEATH = (1 << 7),---
----SPC_LEAVE_CAMERA_CONTROL_ON = (1 << 8),---
----SPC_ALLOW_PLAYER_DAMAGE = (1 << 9),---
----SPC_DONT_STOP_OTHER_CARS_AROUND_PLAYER = (1 << 10),---
----SPC_PREVENT_EVERYBODY_BACKOFF = (1 << 11),---
----SPC_ALLOW_PAD_SHAKE = (1 << 12)---
+---Flags:
+---SPC_AMBIENT_SCRIPT = (1 << 1),
+---SPC_CLEAR_TASKS = (1 << 2),
+---SPC_REMOVE_FIRES = (1 << 3),
+---SPC_REMOVE_EXPLOSIONS = (1 << 4),
+---SPC_REMOVE_PROJECTILES = (1 << 5),
+---SPC_DEACTIVATE_GADGETS = (1 << 6),
+---SPC_REENABLE_CONTROL_ON_DEATH = (1 << 7),
+---SPC_LEAVE_CAMERA_CONTROL_ON = (1 << 8),
+---SPC_ALLOW_PLAYER_DAMAGE = (1 << 9),
+---SPC_DONT_STOP_OTHER_CARS_AROUND_PLAYER = (1 << 10),
+---SPC_PREVENT_EVERYBODY_BACKOFF = (1 << 11),
+---SPC_ALLOW_PAD_SHAKE = (1 << 12)
 ---See: https://alloc8or.re/gta5/doc/enums/eSetPlayerControlFlag.txt
 ---```
 ---
@@ -8330,11 +8075,11 @@ function SetPlayerControl(player, bHasControl, flags) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8A2FBAD4)  
----Sets the culling radius for the specified player.---
+---Sets the culling radius for the specified player.
 ---Set to `0.0` to reset.
 ---
 ---**WARNING**: Culling natives are deprecated and have known, [unfixable issues](https://forum.cfx.re/t/issue-with-culling-radius-and-server-side-entities/4900677/4)
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param radius number
 function SetPlayerCullingRadius(playerSrc, radius) end
 
@@ -8363,7 +8108,7 @@ function SetPlayerMaxStamina(playerId, maxStamina) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x774A4C54)  
----Set the model for a specific Player. Note that this will destroy the current Ped for the Player and create a new one, any reference to the old ped will be invalid after calling this.---
+---Set the model for a specific Player. Note that this will destroy the current Ped for the Player and create a new one, any reference to the old ped will be invalid after calling this.
 ---As per usual, make sure to request the model first and wait until it has loaded.
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_PLAYER_MODEL](?\_0x00A1CADD00108836).**
@@ -8376,7 +8121,7 @@ function SetPlayerModel(player, model) end
 ---Sets the routing bucket for the specified player.
 ---
 ---Routing buckets are also known as 'dimensions' or 'virtual worlds' in past echoes, however they are population-aware.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param bucket integer
 function SetPlayerRoutingBucket(playerSrc, bucket) end
 
@@ -8390,7 +8135,7 @@ function SetPlayerStamina(playerId, stamina) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC02CAF6)  
----the status of default voip system. It affects on `NETWORK_IS_PLAYER_TALKING` and `mp_facial` animation.---
+---the status of default voip system. It affects on `NETWORK_IS_PLAYER_TALKING` and `mp_facial` animation.
 ---This function doesn't need to be called every frame, it works like a switcher.
 ---@param player integer
 ---@param state boolean
@@ -8398,14 +8143,14 @@ function SetPlayerTalkingOverride(player, state) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE7AC6D1B)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Sets how far the player can be heard in spatial voice channels. This does not affect how far the player can hear others.---
-------
----The range can only shorten the distance: in each spatial channel, the player is heard within the smaller of this range and the `maxDistance` of the channel. A range of 0 uses the maximum distance of the channel.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Sets how far the player can be heard in spatial voice channels. This does not affect how far the player can hear others.
+---
+---The range can only shorten the distance: in each spatial channel, the player is heard within the smaller of this range and the `maxDistance` of the channel. A range of 0 uses the maximum distance of the channel.
+---
 ---**This is a server-side only native. It sets the same range as the deprecated client native [`MUMBLE_SET_TALKER_PROXIMITY`](#_0x74E927B0).**
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param proximityRange number
 ---@return boolean
 function SetPlayerVoiceProximityRange(playerSrc, proximityRange) end
@@ -8496,10 +8241,10 @@ function SetRopesCreateNetworkWorldState(shouldCreate) end
 ---
 ---Lockdown modes are:
 ---
----| Mode       | Meaning                                                    |---
----| ---------- | ---------------------------------------------------------- |---
----| `strict`   | No entities can be created by clients at all.              |---
----| `relaxed`  | Only script-owned entities created by clients are blocked. |---
+---| Mode       | Meaning                                                    |
+---| ---------- | ---------------------------------------------------------- |
+---| `strict`   | No entities can be created by clients at all.              |
+---| `relaxed`  | Only script-owned entities created by clients are blocked. |
 ---| `inactive` | Clients can create any entity they want.                   |
 ---@param bucketId integer
 ---@param mode string
@@ -8571,25 +8316,6 @@ function SetStateBagValue(bagName, keyName, valueData, valueLength, replicated) 
 function SetTextChatEnabled(enabled) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xADA9255D)  
----Sets the text font for the current text drawing command.
----@param fontId integer
-function SetTextFontForCurrentCommand(fontId) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x68CDFA60)  
----This native does not have an official description.
----@param justifyType integer
-function SetTextJustification(justifyType) end
-
----**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0x6F60AB54)  
----This native does not have an official description.
----@param start number
----@param _end number
-function SetTextWrap(start, _end) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x6E0A422B)  
 ---This native does not have an official description.
 ---@param modifierName string
@@ -8636,12 +8362,6 @@ function SetTrackMaxSpeed(track, newSpeed) end
 function SetTrainDoorOpenRatio(train, doorIndex, ratio) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xD4D1BA63)  
----Enables or disables whether train doors should be forced open whilst a player is inside the train. This is enabled by default in multiplayer.
----@param forceOpen boolean
-function SetTrainsForceDoorsOpen(forceOpen) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x61CB74A0)  
 ---This native does not have an official description.
 ---@param train integer
@@ -8655,14 +8375,20 @@ function SetTrainState(train, state) end
 ---@param state boolean
 function SetTrainStopAtStations(train, state) end
 
+---**`CFX` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xD4D1BA63)  
+---Enables or disables whether train doors should be forced open whilst a player is inside the train. This is enabled by default in multiplayer.
+---@param forceOpen boolean
+function SetTrainsForceDoorsOpen(forceOpen) end
+
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC212205D)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Sets the wear rate of a tyre. The owner of the vehicle applies it, worn tyres lose grip over time. The owner wears the tyre down at this rate, so a high rate bursts it quickly.---
-------
----With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Sets the wear rate of a tyre. The owner of the vehicle applies it, worn tyres lose grip over time. The owner wears the tyre down at this rate, so a high rate bursts it quickly.
+---
+---With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.
+---
 ---**This is the server-side equivalent of the client native [`SET_TYRE_WEAR_RATE`](#_0x01894E2EDE923CA2). Use [`GET_TYRE_WEAR_RATE`](#_0xB22B8F78) to read it.**
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -8687,10 +8413,10 @@ function SetVehicleAlarmTimeLeft(vehicle, time) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB2F6BD8A)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Damages an armoured (bullet resistant) window of the vehicle. Only works for vehicles with bullet resistant glass, see [`GET_VEHICLE_HAS_BULLET_RESISTANT_GLASS`](#_0x9FDA8733). The health can only be lowered, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair it.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Damages an armoured (bullet resistant) window of the vehicle. Only works for vehicles with bullet resistant glass, see [`GET_VEHICLE_HAS_BULLET_RESISTANT_GLASS`](#_0x9FDA8733). The health can only be lowered, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair it.
+---
 ---**This is a server-side only native, there is no client equivalent. Use [`GET_VEHICLE_ARMOURED_WINDOW_HEALTH`](#_0xAF4D6B9F) to read it.**
 ---@param vehicle integer
 ---@param windowIndex integer
@@ -8699,10 +8425,10 @@ function SetVehicleArmouredWindowHealth(vehicle, windowIndex, health) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8993C2F)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Raises the number of bullet penetration decals of an armoured (bullet resistant) window of the vehicle. Only synced while the window is damaged (health below 100.0), see [`SET_VEHICLE_ARMOURED_WINDOW_HEALTH`](#_0xB2F6BD8A). Clients only add decals, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to remove them.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Raises the number of bullet penetration decals of an armoured (bullet resistant) window of the vehicle. Only synced while the window is damaged (health below 100.0), see [`SET_VEHICLE_ARMOURED_WINDOW_HEALTH`](#_0xB2F6BD8A). Clients only add decals, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to remove them.
+---
 ---**This is a server-side only native, there is no client equivalent. Use [`GET_VEHICLE_ARMOURED_WINDOW_PENETRATION_DECALS_COUNT`](#_0xC56379DB) to read it.**
 ---@param vehicle integer
 ---@param windowIndex integer
@@ -8729,10 +8455,10 @@ function SetVehicleBodyHealth(vehicle, value) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x4716182C)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Breaks the front or rear bumper of the vehicle. The state can only get worse (intact -> bouncing -> broken off), use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair it.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Breaks the front or rear bumper of the vehicle. The state can only get worse (intact -> bouncing -> broken off), use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair it.
+---
 ---**This is a server-side only native, there is no client equivalent. Use [`IS_VEHICLE_BUMPER_BOUNCING`](#_0x27B926779DEB502D), [`IS_VEHICLE_BUMPER_BROKEN_OFF`](#_0x468056A6BB6F3846) or [`GET_VEHICLE_BUMPER_STATE`](#_0x67C9FAA3) to read it.**
 ---@param vehicle integer
 ---@param front boolean
@@ -8748,7 +8474,7 @@ function SetVehicleClutch(vehicle, clutch) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA557AEAD)  
----Sets the selected vehicle's colors to their default value (specific variant specified using the colorCombination parameter).---
+---Sets the selected vehicle's colors to their default value (specific variant specified using the colorCombination parameter).
 ---Range of possible values for colorCombination is currently unknown, I couldn't find where these values are stored either (Disquse's guess was vehicles.meta but I haven't seen it in there.)
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_VEHICLE_COLOUR_COMBINATION](?\_0x33E8CD3322E2FE31).**
@@ -8758,7 +8484,7 @@ function SetVehicleColourCombination(vehicle, colorCombination) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x57F24253)  
----colorPrimary & colorSecondary are the paint indexes for the vehicle.---
+---colorPrimary & colorSecondary are the paint indexes for the vehicle.
 ---For a list of valid paint indexes, view: pastebin.com/pwHci0xK
 ---
 ---**This is the server-side RPC native equivalent of the client native [SET_VEHICLE_COLOURS](?\_0x4F1D4BE3A7F24601).**
@@ -8809,20 +8535,20 @@ function SetVehicleCustomSecondaryColour(vehicle, r, g, b) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDD2920C8)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Fixes the deformation of a vehicle, the vehicle health is not changed. Runs on the owner of the vehicle, the server state is updated once the owner reports the repaired vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Fixes the deformation of a vehicle, the vehicle health is not changed. Runs on the owner of the vehicle, the server state is updated once the owner reports the repaired vehicle.
+---
 ---**This is the server-side RPC native equivalent of the client native [`SET_VEHICLE_DEFORMATION_FIXED`](#_0x953DA1E1B12C0491).**
 ---@param vehicle integer
 function SetVehicleDeformationFixed(vehicle) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCE5DA6C6)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Deforms one zone of the vehicle. The level can only be raised, use [`SET_VEHICLE_DEFORMATION_FIXED`](#_0x953DA1E1B12C0491) or [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair it.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Deforms one zone of the vehicle. The level can only be raised, use [`SET_VEHICLE_DEFORMATION_FIXED`](#_0x953DA1E1B12C0491) or [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair it.
+---
 ---**This is a server-side only native, there is no client equivalent. Use [`GET_VEHICLE_DEFORMATION_LEVEL`](#_0x745A5000) to read it.**
 ---@param vehicle integer
 ---@param zone integer
@@ -8857,29 +8583,29 @@ function SetVehicleDoorBroken(vehicle, doorIndex, deleteDoor) end
 ---```
 ---
 ---```cpp
----enum eVehicleLockState {---
----// No specific lock state, vehicle behaves according to the game's default settings.---
----VEHICLELOCK_NONE = 0,---
----// Vehicle is fully unlocked, allowing free entry by players and NPCs.---
----VEHICLELOCK_UNLOCKED = 1,---
----// Vehicle is locked, preventing entry by players and NPCs.---
----VEHICLELOCK_LOCKED = 2,---
----// Vehicle locks out only players, allowing NPCs to enter.---
----VEHICLELOCK_LOCKOUT_PLAYER_ONLY = 3,---
----// Vehicle is locked once a player enters, preventing others from entering.---
----VEHICLELOCK_LOCKED_PLAYER_INSIDE = 4,---
----// Vehicle starts in a locked state, but may be unlocked through game events.---
----VEHICLELOCK_LOCKED_INITIALLY = 5,---
----// Forces the vehicle's doors to shut and lock.---
----VEHICLELOCK_FORCE_SHUT_DOORS = 6,---
----// Vehicle is locked but can still be damaged.---
----VEHICLELOCK_LOCKED_BUT_CAN_BE_DAMAGED = 7,---
----// Vehicle is locked, but its trunk/boot remains unlocked.---
----VEHICLELOCK_LOCKED_BUT_BOOT_UNLOCKED = 8,---
----// Vehicle is locked and does not allow passengers, except for the driver.---
----VEHICLELOCK_LOCKED_NO_PASSENGERS = 9,---
----// Vehicle is completely locked, preventing entry entirely, even if previously inside.---
----VEHICLELOCK_CANNOT_ENTER = 10---
+---enum eVehicleLockState {
+---// No specific lock state, vehicle behaves according to the game's default settings.
+---VEHICLELOCK_NONE = 0,
+---// Vehicle is fully unlocked, allowing free entry by players and NPCs.
+---VEHICLELOCK_UNLOCKED = 1,
+---// Vehicle is locked, preventing entry by players and NPCs.
+---VEHICLELOCK_LOCKED = 2,
+---// Vehicle locks out only players, allowing NPCs to enter.
+---VEHICLELOCK_LOCKOUT_PLAYER_ONLY = 3,
+---// Vehicle is locked once a player enters, preventing others from entering.
+---VEHICLELOCK_LOCKED_PLAYER_INSIDE = 4,
+---// Vehicle starts in a locked state, but may be unlocked through game events.
+---VEHICLELOCK_LOCKED_INITIALLY = 5,
+---// Forces the vehicle's doors to shut and lock.
+---VEHICLELOCK_FORCE_SHUT_DOORS = 6,
+---// Vehicle is locked but can still be damaged.
+---VEHICLELOCK_LOCKED_BUT_CAN_BE_DAMAGED = 7,
+---// Vehicle is locked, but its trunk/boot remains unlocked.
+---VEHICLELOCK_LOCKED_BUT_BOOT_UNLOCKED = 8,
+---// Vehicle is locked and does not allow passengers, except for the driver.
+---VEHICLELOCK_LOCKED_NO_PASSENGERS = 9,
+---// Vehicle is completely locked, preventing entry entirely, even if previously inside.
+---VEHICLELOCK_CANNOT_ENTER = 10
 ---};
 ---```
 ---
@@ -8890,12 +8616,12 @@ function SetVehicleDoorsLocked(vehicle, doorLockStatus) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1B760FB5)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Sets the engine health of the vehicle. It is stored as a whole number in the synced vehicle health data.---
-------
----With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Sets the engine health of the vehicle. It is stored as a whole number in the synced vehicle health data.
+---
+---With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.
+---
 ---**This is the server-side equivalent of the client native [`SET_VEHICLE_ENGINE_HEALTH`](#_0x45F6D8EEF34ABEF1). Use [`GET_VEHICLE_ENGINE_HEALTH`](#_0x8880038A) to read it.**
 ---@param vehicle integer
 ---@param health number
@@ -8910,10 +8636,10 @@ function SetVehicleEngineTemperature(vehicle, temperature) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x17469AA1)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Fixes the vehicle: deformation, bumpers, windows, lights, sirens and weapon impacts. Runs on the owner of the vehicle, the server state is updated once the owner reports the repaired vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Fixes the vehicle: deformation, bumpers, windows, lights, sirens and weapon impacts. Runs on the owner of the vehicle, the server state is updated once the owner reports the repaired vehicle.
+---
 ---**This is the server-side RPC native equivalent of the client native [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C).**
 ---@param vehicle integer
 function SetVehicleFixed(vehicle) end
@@ -8951,7 +8677,7 @@ function SetVehicleGravityAmount(vehicle, gravity) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2BA40795)  
----Sets a handling override for a specific vehicle. Certain handling flags can only be set globally using `SET_HANDLING_FIELD`, this might require some experimentation.---
+---Sets a handling override for a specific vehicle. Certain handling flags can only be set globally using `SET_HANDLING_FIELD`, this might require some experimentation.
 ---Example: `SetVehicleHandlingField(vehicle, 'CHandlingData', 'fSteeringLock', 360.0)`
 ---@param vehicle integer
 ---@param class_ string
@@ -8961,7 +8687,7 @@ function SetVehicleHandlingField(vehicle, class_, fieldName, value) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x488C86D2)  
----Sets a handling override for a specific vehicle. Certain handling flags can only be set globally using `SET_HANDLING_FLOAT`, this might require some experimentation.---
+---Sets a handling override for a specific vehicle. Certain handling flags can only be set globally using `SET_HANDLING_FLOAT`, this might require some experimentation.
 ---Example: `SetVehicleHandlingFloat(vehicle, 'CHandlingData', 'fSteeringLock', 360.0)`
 ---@param vehicle integer
 ---@param class_ string
@@ -8996,12 +8722,12 @@ function SetVehicleHighGear(vehicle, gear) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x611A3234)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Breaks or fixes a light of the vehicle.---
-------
----**This is a server-side only native, there is no client equivalent. Use [`IS_VEHICLE_LIGHT_BROKEN`](#_0x7AFC9DF5) to read it.**---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Breaks or fixes a light of the vehicle.
+---
+---**This is a server-side only native, there is no client equivalent. Use [`IS_VEHICLE_LIGHT_BROKEN`](#_0x7AFC9DF5) to read it.**
+---
 ---**NOTE**: The game doesn't allow you to repair lights once they've been broken, even when you're within range.
 ---@param vehicle integer
 ---@param lightIndex integer
@@ -9039,12 +8765,12 @@ function SetVehicleOilLevel(vehicle, level) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x660A3692)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Sets the petrol tank health of the vehicle. It is stored as a whole number in the synced vehicle health data.---
-------
----With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Sets the petrol tank health of the vehicle. It is stored as a whole number in the synced vehicle health data.
+---
+---With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.
+---
 ---**This is the server-side equivalent of the client native [`SET_VEHICLE_PETROL_TANK_HEALTH`](#_0x70DB57649FA8D0D8). Use [`GET_VEHICLE_PETROL_TANK_HEALTH`](#_0xE41595CE) to read it.**
 ---@param vehicle integer
 ---@param health number
@@ -9066,10 +8792,10 @@ function SetVehicleRollBias(vehicle, value) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCA955101)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Breaks or fixes a siren light of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Breaks or fixes a siren light of the vehicle.
+---
 ---**This is a server-side only native, there is no client equivalent. Use [`IS_VEHICLE_SIREN_BROKEN`](#_0xC2FD0CDF) to read it.**
 ---@param vehicle integer
 ---@param sirenIndex integer
@@ -9092,10 +8818,10 @@ function SetVehicleSteeringScale(vehicle, scale) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1E99D55E)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Sets the suspension health of a wheel. Damaged suspension sags and reduces handling.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Sets the suspension health of a wheel. Damaged suspension sags and reduces handling.
+---
 ---On the server, with server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data and the clients apply it. Otherwise it is sent as an RPC to the owner of the vehicle.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9104,8 +8830,8 @@ function SetVehicleSuspensionHealth(vehicle, wheelIndex, health) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB3439A01)  
----Sets the height of the vehicle's suspension.---
----This changes the same value set by Suspension in the mod shop.---
+---Sets the height of the vehicle's suspension.
+---This changes the same value set by Suspension in the mod shop.
 ---Negatives values raise the car. Positive values lower the car.
 ---
 ---This is change is visual only. The collision of the vehicle will not move.
@@ -9115,12 +8841,12 @@ function SetVehicleSuspensionHeight(vehicle, newHeight) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDB8CB8E2)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Arms a timed explosion: the vehicle blows up `timeFromNow` milliseconds from now, and the explosion is attributed to `culprit`. The time is converted to the shared network clock, so every client explodes the vehicle at the same time.---
-------
----With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle game state. Otherwise it is sent as an RPC to the owner of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Arms a timed explosion: the vehicle blows up `timeFromNow` milliseconds from now, and the explosion is attributed to `culprit`. The time is converted to the shared network clock, so every client explodes the vehicle at the same time.
+---
+---With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle game state. Otherwise it is sent as an RPC to the owner of the vehicle.
+---
 ---**This is the server-side equivalent of the client native [`SET_VEHICLE_TIMED_EXPLOSION`](#_0x2E0A74E1002380B1). Use [`HAS_VEHICLE_TIMED_EXPLOSION`](#_0x8D88E886) and [`GET_VEHICLE_TIMED_EXPLOSION_TIME_LEFT`](#_0x1289F86D) to read it, and [`CLEAR_VEHICLE_TIMED_EXPLOSION`](#_0x34056BB6) to cancel it.**
 ---@param vehicle integer
 ---@param culprit integer
@@ -9136,12 +8862,12 @@ function SetVehicleTurboPressure(vehicle, pressure) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x89D28068)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Bursts a tyre of the vehicle. The `tyresCanBurst` setting of the vehicle is not checked, because it is not synced.---
-------
----With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Bursts a tyre of the vehicle. The `tyresCanBurst` setting of the vehicle is not checked, because it is not synced.
+---
+---With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.
+---
 ---**This is the server-side equivalent of the client native [`SET_VEHICLE_TYRE_BURST`](#_0xEC6A202EE4960385). Use [`IS_VEHICLE_TYRE_BURST`](#_0x48C80210) to read it.**
 ---@param vehicle integer
 ---@param tyreIndex integer
@@ -9151,12 +8877,12 @@ function SetVehicleTyreBurst(vehicle, tyreIndex, onRim, damage) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xA42EFA6B)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Fixes a burst tyre of the vehicle. The clients repair tyres that are no longer damaged in the synced vehicle health data. A broken off wheel or a burning tyre stays, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair those.---
-------
----With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Fixes a burst tyre of the vehicle. The clients repair tyres that are no longer damaged in the synced vehicle health data. A broken off wheel or a burning tyre stays, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to repair those.
+---
+---With server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle.
+---
 ---**This is the server-side equivalent of the client native [`SET_VEHICLE_TYRE_FIXED`](#_0x6E13FC662B882D1D). Use [`IS_VEHICLE_TYRE_BURST`](#_0x48C80210) to read it.**
 ---@param vehicle integer
 ---@param tyreIndex integer
@@ -9164,10 +8890,10 @@ function SetVehicleTyreFixed(vehicle, tyreIndex) end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x521A448)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Raises the number of weapon impacts (bullet holes) synced for one side of the vehicle. Clients only add new impacts, so the count can only be raised, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to remove them.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Raises the number of weapon impacts (bullet holes) synced for one side of the vehicle. Clients only add new impacts, so the count can only be raised, use [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) to remove them.
+---
 ---**This is a server-side only native, there is no client equivalent. Use [`GET_VEHICLE_WEAPON_IMPACT_POINT_COUNT`](#_0x43A0C59B) or [`HAS_VEHICLE_BEEN_DAMAGED_BY_BULLETS`](#_0xB8AF3137) to read it.**
 ---@param vehicle integer
 ---@param direction integer
@@ -9176,8 +8902,8 @@ function SetVehicleWeaponImpactPointCount(vehicle, direction, count) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE80F4E31)  
----Sets brake pressure of a wheel.---
----Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.---
+---Sets brake pressure of a wheel.
+---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---Normal values around 1.0f
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9186,7 +8912,7 @@ function SetVehicleWheelBrakePressure(vehicle, wheelIndex, pressure) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xD2B9E90D)  
----Sets the flags of a wheel.---
+---Sets the flags of a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9202,25 +8928,10 @@ function SetVehicleWheelFlags(vehicle, wheelIndex, flags) end
 function SetVehicleWheelHealth(vehicle, wheelIndex, health) end
 
 ---**`CFX` `client`**  
----[Native Documentation](https://docs.fivem.net/natives/?_0xEAB8DB65)  
----Example script: https://pastebin.com/J6XGbkCW
----
----List of known states:
----
----```
----1: Not wheeling.---
----65: Vehicle is ready to do wheelie (burnouting).---
----129: Vehicle is doing wheelie.
----```
----@param vehicle integer
----@param state integer
-function SetVehicleWheelieState(vehicle, state) end
-
----**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD5291A0)  
----Sets whether the wheel is powered.---
----On all wheel drive cars this works to change which wheels receive power, but if a car's fDriveBiasFront doesn't send power to that wheel, it won't get power anyway. This can be fixed by changing the fDriveBiasFront with SET_VEHICLE_HANDLING_FLOAT.---
----Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.---
+---Sets whether the wheel is powered.
+---On all wheel drive cars this works to change which wheels receive power, but if a car's fDriveBiasFront doesn't send power to that wheel, it won't get power anyway. This can be fixed by changing the fDriveBiasFront with SET_VEHICLE_HANDLING_FLOAT.
+---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---This is a shortcut to a flag in SET_VEHICLE_WHEEL_FLAGS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9229,10 +8940,10 @@ function SetVehicleWheelIsPowered(vehicle, wheelIndex, powered) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC3E1F461)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Sets a tyre of the vehicle on fire or extinguishes it. The fire burns the tyre down to the rim. A burst, burnt or broken off tyre can't be set on fire, only [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) restores it.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Sets a tyre of the vehicle on fire or extinguishes it. The fire burns the tyre down to the rim. A burst, burnt or broken off tyre can't be set on fire, only [`SET_VEHICLE_FIXED`](#_0x115722B1B9C14C1C) restores it.
+---
 ---On the server, with server setters (the `server_setters` ConVar, enabled by default) or server authority (`server_authority`) enabled, this writes the synced vehicle health data. Otherwise it is sent as an RPC to the owner of the vehicle. The owner burns the tyre down and reports it as usual: the tyre ends up burst on the rim and stops burning. Setting a burst or broken off tyre on fire raises a warning.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9241,7 +8952,7 @@ function SetVehicleWheelOnFire(vehicle, wheelIndex, toggle) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC6146043)  
----Sets power being sent to a wheel.---
+---Sets power being sent to a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9258,7 +8969,7 @@ function SetVehicleWheelRimColliderSize(vehicle, wheelIndex, value) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x35ED100D)  
----Sets the rotation speed of a wheel.---
+---Sets the rotation speed of a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9267,8 +8978,8 @@ function SetVehicleWheelRotationSpeed(vehicle, wheelIndex, speed) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x53AB5C35)  
----Sets vehicle's wheels' size (size is the same for all the wheels, cannot get/set specific wheel of vehicle).---
----Only works on non-default wheels.---
+---Sets vehicle's wheels' size (size is the same for all the wheels, cannot get/set specific wheel of vehicle).
+---Only works on non-default wheels.
 ---Returns whether change was successful (can be false if trying to set size for non-default wheels).
 ---@param vehicle integer
 ---@param size number
@@ -9293,7 +9004,7 @@ function SetVehicleWheelTireColliderWidth(vehicle, wheelIndex, value) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x85C85A3A)  
----Sets the traction vector length of a wheel.---
+---Sets the traction vector length of a wheel.
 ---Max number of wheels can be retrieved with the native GET_VEHICLE_NUMBER_OF_WHEELS.
 ---@param vehicle integer
 ---@param wheelIndex integer
@@ -9302,8 +9013,8 @@ function SetVehicleWheelTractionVectorLength(vehicle, wheelIndex, length) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x64C3F1C0)  
----Sets vehicle's wheels' width (width is the same for all the wheels, cannot get/set specific wheel of vehicle).---
----Only works on non-default wheels.---
+---Sets vehicle's wheels' width (width is the same for all the wheels, cannot get/set specific wheel of vehicle).
+---Only works on non-default wheels.
 ---Returns whether change was successful (can be false if trying to set width for non-default wheels).
 ---@param vehicle integer
 ---@param width number
@@ -9312,14 +9023,14 @@ function SetVehicleWheelWidth(vehicle, width) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xBD6357D)  
----Adjusts the offset of the specified wheel relative to the wheel's axle center.---
----Needs to be called every frame in order to function properly, as GTA will reset the offset otherwise.---
+---Adjusts the offset of the specified wheel relative to the wheel's axle center.
+---Needs to be called every frame in order to function properly, as GTA will reset the offset otherwise.
 ---This function can be especially useful to set the track width of a vehicle, for example:
 ---
 ---```
----function SetVehicleFrontTrackWidth(vehicle, width)---
----SetVehicleWheelXOffset(vehicle, 0, -width/2)---
----SetVehicleWheelXOffset(vehicle, 1, width/2)---
+---function SetVehicleFrontTrackWidth(vehicle, width)
+---SetVehicleWheelXOffset(vehicle, 0, -width/2)
+---SetVehicleWheelXOffset(vehicle, 1, width/2)
 ---end
 ---```
 ---@param vehicle integer
@@ -9338,14 +9049,29 @@ function SetVehicleWheelYRotation(vehicle, wheelIndex, value) end
 ---@deprecated
 SetVehicleWheelXrot = SetVehicleWheelYRotation
 
+---**`CFX` `client`**  
+---[Native Documentation](https://docs.fivem.net/natives/?_0xEAB8DB65)  
+---Example script: https://pastebin.com/J6XGbkCW
+---
+---List of known states:
+---
+---```
+---1: Not wheeling.
+---65: Vehicle is ready to do wheelie (burnouting).
+---129: Vehicle is doing wheelie.
+---```
+---@param vehicle integer
+---@param state integer
+function SetVehicleWheelieState(vehicle, state) end
+
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCBBF47AC)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Wrecks the vehicle on every client, including the owner. With `blowUp`, the clients blow it up (explosion, fire and the burnt look). Otherwise it is only marked as wrecked, like a sunk vehicle. A wrecked vehicle can't be restored, recreate it instead.---
-------
----This always writes the synced vehicle health data, there is no RPC. Calling it on a vehicle that is already wrecked raises a warning, the kind of wreck can't be changed afterwards.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Wrecks the vehicle on every client, including the owner. With `blowUp`, the clients blow it up (explosion, fire and the burnt look). Otherwise it is only marked as wrecked, like a sunk vehicle. A wrecked vehicle can't be restored, recreate it instead.
+---
+---This always writes the synced vehicle health data, there is no RPC. Calling it on a vehicle that is already wrecked raises a warning, the kind of wreck can't be changed afterwards.
+---
 ---**This is a server-side only native. Use [`IS_VEHICLE_WRECKED`](#_0xA067F5AD) and [`IS_VEHICLE_BLOWN_UP`](#_0x3FDE5771) to read it.**
 ---@param vehicle integer
 ---@param blowUp boolean
@@ -9375,7 +9101,7 @@ function SetVisualSettingFloat(name, value) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9FCD2EE6)  
----Sets world clip boundaries for water quads file (water.xml, water_heistisland.xml)---
+---Sets world clip boundaries for water quads file (water.xml, water_heistisland.xml)
 ---Used internally by LOAD_GLOBAL_WATER_FILE
 ---@param minX integer
 ---@param minY integer
@@ -9474,9 +9200,9 @@ function SetWaveQuadBounds(waveQuad, minX, minY, maxX, maxY) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC9341A3)  
----directionX/Y should be constrained between -1.0 and 1.0---
----A positive value will create the wave starting at min and rolling towards max---
----A negative value will create the wave starting at max and rolling towards min---
+---directionX/Y should be constrained between -1.0 and 1.0
+---A positive value will create the wave starting at min and rolling towards max
+---A negative value will create the wave starting at max and rolling towards min
 ---Applying both values allows you to make diagonal waves
 ---@param waveQuad integer
 ---@param directionX number
@@ -9500,7 +9226,7 @@ function SetWeaponRecoilShakeAmplitude(weaponHash, amplitude) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDFD8F6DE)  
----Disables weapons aim blocking due to environment for local player.---
+---Disables weapons aim blocking due to environment for local player.
 ---For non-player peds [SET_PED_ENABLE_WEAPON_BLOCKING](#\_0x97A790315D3831FD) can be used.
 ---@param state boolean
 function SetWeaponsNoAimBlocking(state) end
@@ -9536,7 +9262,7 @@ function SetWeatherOwnedByNetwork(network) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xF1BD2CEF)  
----Modifies the radius scale used in the simulation of wet cloth physics.---
+---Modifies the radius scale used in the simulation of wet cloth physics.
 ---This affects how cloth behaves when wet, changing how it sticks or reacts to movement.
 ---@param scale number
 function SetWetClothPinRadiusScale(scale) end
@@ -9548,10 +9274,10 @@ function ShutdownLoadingScreenNui() end
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xDDD9A8C2)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
----Smashes a vehicles window.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
+---Smashes a vehicles window.
+---
 ---**This is the server-side equivalent of the client native [`SMASH_VEHICLE_WINDOW`](#_0x9E5B5E4D2CCD2259).**
 ---@param vehicle integer
 ---@param windowIndex integer
@@ -9597,8 +9323,8 @@ function StopResource(resourceName) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xCB0D8932)  
 ---```
----Makes the specified ped attack the target ped.---
----p2 should be 0---
+---Makes the specified ped attack the target ped.
+---p2 should be 0
 ---p3 should be 16
 ---```
 ---
@@ -9612,11 +9338,11 @@ function TaskCombatPed(ped, targetPed, p2, p3) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x2B84D1C4)  
 ---```
----Example:---
----TASK::TASK_DRIVE_BY(l_467[1/*22*/], PLAYER::PLAYER_PED_ID(), 0, 0.0, 0.0, 2.0, 300.0, 100, 0, ${firing_pattern_burst_fire_driveby});---
----Needs working example. Doesn't seem to do anything.---
----I marked p2 as targetVehicle as all these shooting related tasks seem to have that in common.---
----I marked p6 as distanceToShoot as if you think of GTA's Logic with the native SET_VEHICLE_SHOOT natives, it won't shoot till it gets within a certain distance of the target.---
+---Example:
+---TASK::TASK_DRIVE_BY(l_467[1/*22*/], PLAYER::PLAYER_PED_ID(), 0, 0.0, 0.0, 2.0, 300.0, 100, 0, ${firing_pattern_burst_fire_driveby});
+---Needs working example. Doesn't seem to do anything.
+---I marked p2 as targetVehicle as all these shooting related tasks seem to have that in common.
+---I marked p6 as distanceToShoot as if you think of GTA's Logic with the native SET_VEHICLE_SHOOT natives, it won't shoot till it gets within a certain distance of the target.
 ---I marked p7 as pedAccuracy as it seems it's mostly 100 (Completely Accurate), 75, 90, etc. Although this could be the ammo count within the gun, but I highly doubt it. I will change this comment once I find out if it's ammo count or not.
 ---```
 ---
@@ -9636,8 +9362,8 @@ function TaskDriveBy(driverPed, targetPed, targetVehicle, targetX, targetY, targ
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB8689B4E)  
 ---```
----speed 1.0 = walk, 2.0 = run---
----p5 1 = normal, 3 = teleport to vehicle, 8 = normal/carjack ped from seat, 16 = teleport directly into vehicle---
+---speed 1.0 = walk, 2.0 = run
+---p5 1 = normal, 3 = teleport to vehicle, 8 = normal/carjack ped from seat, 16 = teleport directly into vehicle
 ---p6 is always 0
 ---```
 ---
@@ -9679,52 +9405,52 @@ function TaskGoStraightToCoord(ped, x, y, z, speed, timeout, targetHeading, dist
 ---Tells a ped to go to a coord by any means.
 ---
 ---```cpp
----enum eDrivingMode {---
----DF_StopForCars = 1,---
----DF_StopForPeds = 2,---
----DF_SwerveAroundAllCars = 4,---
----DF_SteerAroundStationaryCars = 8,---
----DF_SteerAroundPeds = 16,---
----DF_SteerAroundObjects = 32,---
----DF_DontSteerAroundPlayerPed = 64,---
----DF_StopAtLights = 128,---
----DF_GoOffRoadWhenAvoiding = 256,---
----DF_DriveIntoOncomingTraffic = 512,---
----DF_DriveInReverse = 1024,---
----// If pathfinding fails, cruise randomly instead of going on a straight line---
----DF_UseWanderFallbackInsteadOfStraightLine = 2048,---
----DF_AvoidRestrictedAreas = 4096,---
----// These only work on MISSION_CRUISE---
----DF_PreventBackgroundPathfinding = 8192,---
----DF_AdjustCruiseSpeedBasedOnRoadSpeed = 16384,---
----DF_UseShortCutLinks =  262144,---
----DF_ChangeLanesAroundObstructions = 524288,---
----// cruise tasks ignore this anyway--only used for goto's---
----DF_UseSwitchedOffNodes =  2097152,---
----// if you're going to be primarily driving off road---
----DF_PreferNavmeshRoute =  4194304,---
----// Only works for planes using MISSION_GOTO, will cause them to drive along the ground instead of fly---
----DF_PlaneTaxiMode =  8388608,---
----DF_ForceStraightLine = 16777216,---
----DF_UseStringPullingAtJunctions = 33554432,---
----DF_AvoidHighways = 536870912,---
----DF_ForceJoinInRoadDirection = 1073741824,---
----// Standard driving mode. stops for cars, peds, and lights, goes around stationary obstructions---
----DRIVINGMODE_STOPFORCARS = 786603, // DF_StopForCars|DF_StopForPeds|DF_SteerAroundObjects|DF_SteerAroundStationaryCars|DF_StopAtLights|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions,		// Obey lights too---
----// Like the above, but doesn't steer around anything in its way - will only wait instead.---
----DRIVINGMODE_STOPFORCARS_STRICT = 262275, // DF_StopForCars|DF_StopForPeds|DF_StopAtLights|DF_UseShortCutLinks, // Doesn't deviate an inch.---
----// Default "alerted" driving mode. drives around everything, doesn't obey lights---
----DRIVINGMODE_AVOIDCARS = 786469, // DF_SwerveAroundAllCars|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions|DF_StopForCars,---
----// Very erratic driving. difference between this and AvoidCars is that it doesn't use the brakes at ALL to help with steering---
----DRIVINGMODE_AVOIDCARS_RECKLESS = 786468, // DF_SwerveAroundAllCars|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions,---
----// Smashes through everything---
----DRIVINGMODE_PLOUGHTHROUGH = 262144, // DF_UseShortCutLinks---
----// Drives normally except for the fact that it ignores lights---
----DRIVINGMODE_STOPFORCARS_IGNORELIGHTS = 786475, // DF_StopForCars|DF_SteerAroundStationaryCars|DF_StopForPeds|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions---
----// Try to swerve around everything, but stop for lights if necessary---
----DRIVINGMODE_AVOIDCARS_OBEYLIGHTS = 786597, // DF_SwerveAroundAllCars|DF_StopAtLights|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions|DF_StopForCars---
----// Swerve around cars, be careful around peds, and stop for lights---
----DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS = 786599 // DF_SwerveAroundAllCars|DF_StopAtLights|DF_StopForPeds|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions|DF_StopForCars---
+---enum eDrivingMode {
+---DF_StopForCars = 1,
+---DF_StopForPeds = 2,
+---DF_SwerveAroundAllCars = 4,
+---DF_SteerAroundStationaryCars = 8,
+---DF_SteerAroundPeds = 16,
+---DF_SteerAroundObjects = 32,
+---DF_DontSteerAroundPlayerPed = 64,
+---DF_StopAtLights = 128,
+---DF_GoOffRoadWhenAvoiding = 256,
+---DF_DriveIntoOncomingTraffic = 512,
+---DF_DriveInReverse = 1024,
+---// If pathfinding fails, cruise randomly instead of going on a straight line
+---DF_UseWanderFallbackInsteadOfStraightLine = 2048,
+---DF_AvoidRestrictedAreas = 4096,
+---// These only work on MISSION_CRUISE
+---DF_PreventBackgroundPathfinding = 8192,
+---DF_AdjustCruiseSpeedBasedOnRoadSpeed = 16384,
+---DF_UseShortCutLinks =  262144,
+---DF_ChangeLanesAroundObstructions = 524288,
+---// cruise tasks ignore this anyway--only used for goto's
+---DF_UseSwitchedOffNodes =  2097152,
+---// if you're going to be primarily driving off road
+---DF_PreferNavmeshRoute =  4194304,
+---// Only works for planes using MISSION_GOTO, will cause them to drive along the ground instead of fly
+---DF_PlaneTaxiMode =  8388608,
+---DF_ForceStraightLine = 16777216,
+---DF_UseStringPullingAtJunctions = 33554432,
+---DF_AvoidHighways = 536870912,
+---DF_ForceJoinInRoadDirection = 1073741824,
+---// Standard driving mode. stops for cars, peds, and lights, goes around stationary obstructions
+---DRIVINGMODE_STOPFORCARS = 786603, // DF_StopForCars|DF_StopForPeds|DF_SteerAroundObjects|DF_SteerAroundStationaryCars|DF_StopAtLights|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions,		// Obey lights too
+---// Like the above, but doesn't steer around anything in its way - will only wait instead.
+---DRIVINGMODE_STOPFORCARS_STRICT = 262275, // DF_StopForCars|DF_StopForPeds|DF_StopAtLights|DF_UseShortCutLinks, // Doesn't deviate an inch.
+---// Default "alerted" driving mode. drives around everything, doesn't obey lights
+---DRIVINGMODE_AVOIDCARS = 786469, // DF_SwerveAroundAllCars|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions|DF_StopForCars,
+---// Very erratic driving. difference between this and AvoidCars is that it doesn't use the brakes at ALL to help with steering
+---DRIVINGMODE_AVOIDCARS_RECKLESS = 786468, // DF_SwerveAroundAllCars|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions,
+---// Smashes through everything
+---DRIVINGMODE_PLOUGHTHROUGH = 262144, // DF_UseShortCutLinks
+---// Drives normally except for the fact that it ignores lights
+---DRIVINGMODE_STOPFORCARS_IGNORELIGHTS = 786475, // DF_StopForCars|DF_SteerAroundStationaryCars|DF_StopForPeds|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions
+---// Try to swerve around everything, but stop for lights if necessary
+---DRIVINGMODE_AVOIDCARS_OBEYLIGHTS = 786597, // DF_SwerveAroundAllCars|DF_StopAtLights|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions|DF_StopForCars
+---// Swerve around cars, be careful around peds, and stop for lights
+---DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS = 786599 // DF_SwerveAroundAllCars|DF_StopAtLights|DF_StopForPeds|DF_SteerAroundObjects|DF_UseShortCutLinks|DF_ChangeLanesAroundObstructions|DF_StopForCars
 ---};
 ---```
 ---
@@ -9743,9 +9469,9 @@ function TaskGoToCoordAnyMeans(ped, x, y, z, fMoveBlendRatio, vehicle, bUseLongR
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x374827C2)  
 ---```
----The entity will move towards the target until time is over (duration) or get in target's range (distance). p5 and p6 are unknown, but you could leave p5 = 1073741824 or 100 or even 0 (didn't see any difference but on the decompiled scripts, they use 1073741824 mostly) and p6 = 0---
----Note: I've only tested it on entity -> ped and target -> vehicle. It could work differently on other entities, didn't try it yet.---
----Example: TASK::TASK_GO_TO_ENTITY(pedHandle, vehicleHandle, 5000, 4.0, 100, 1073741824, 0)---
+---The entity will move towards the target until time is over (duration) or get in target's range (distance). p5 and p6 are unknown, but you could leave p5 = 1073741824 or 100 or even 0 (didn't see any difference but on the decompiled scripts, they use 1073741824 mostly) and p6 = 0
+---Note: I've only tested it on entity -> ped and target -> vehicle. It could work differently on other entities, didn't try it yet.
+---Example: TASK::TASK_GO_TO_ENTITY(pedHandle, vehicleHandle, 5000, 4.0, 100, 1073741824, 0)
 ---Ped will run towards the vehicle for 5 seconds and stop when time is over or when he gets 4 meters(?) around the vehicle (with duration = -1, the task duration will be ignored).
 ---```
 ---
@@ -9762,8 +9488,8 @@ function TaskGoToEntity(entity, target, duration, distance, speed, p5, p6) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8DCC19C5)  
 ---```
----In the scripts, p3 was always -1.---
----p3 seems to be duration or timeout of turn animation.---
+---In the scripts, p3 was always -1.
+---p3 seems to be duration or timeout of turn animation.
 ---Also facingPed can be 0 or -1 so ped will just raise hands up.
 ---```
 ---
@@ -9788,14 +9514,14 @@ function TaskLeaveAnyVehicle(ped, p1, flags) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x7B1141C6)  
 ---```
----Flags from decompiled scripts:---
----0 = normal exit and closes door.---
----1 = normal exit and closes door.---
----16 = teleports outside, door kept closed.  (This flag does not seem to work for the front seats in buses, NPCs continue to exit normally)---
----64 = normal exit and closes door, maybe a bit slower animation than 0.---
----256 = normal exit but does not close the door.---
----4160 = ped is throwing himself out, even when the vehicle is still.---
----262144 = ped moves to passenger seat first, then exits normally---
+---Flags from decompiled scripts:
+---0 = normal exit and closes door.
+---1 = normal exit and closes door.
+---16 = teleports outside, door kept closed.  (This flag does not seem to work for the front seats in buses, NPCs continue to exit normally)
+---64 = normal exit and closes door, maybe a bit slower animation than 0.
+---256 = normal exit but does not close the door.
+---4160 = ped is throwing himself out, even when the vehicle is still.
+---262144 = ped moves to passenger seat first, then exits normally
 ---Others to be tried out: 320, 512, 131072.
 ---```
 ---
@@ -9810,39 +9536,39 @@ function TaskLeaveVehicle(ped, vehicle, flags) end
 ---[Animations list](https://alexguirre.github.io/animations-list/)
 ---
 ---```cpp
----enum eScriptedAnimFlags---
----{---
----AF_LOOPING = 1,---
----AF_HOLD_LAST_FRAME = 2,---
----AF_REPOSITION_WHEN_FINISHED = 4,---
----AF_NOT_INTERRUPTABLE = 8,---
----AF_UPPERBODY = 16,---
----AF_SECONDARY = 32,---
----AF_REORIENT_WHEN_FINISHED = 64,---
----AF_ABORT_ON_PED_MOVEMENT = 128,---
----AF_ADDITIVE = 256,---
----AF_TURN_OFF_COLLISION = 512,---
----AF_OVERRIDE_PHYSICS = 1024,---
----AF_IGNORE_GRAVITY = 2048,---
----AF_EXTRACT_INITIAL_OFFSET = 4096,---
----AF_EXIT_AFTER_INTERRUPTED = 8192,---
----AF_TAG_SYNC_IN = 16384,---
----AF_TAG_SYNC_OUT = 32768,---
----AF_TAG_SYNC_CONTINUOUS = 65536,---
----AF_FORCE_START = 131072,---
----AF_USE_KINEMATIC_PHYSICS = 262144,---
----AF_USE_MOVER_EXTRACTION = 524288,---
----AF_HIDE_WEAPON = 1048576,---
----AF_ENDS_IN_DEAD_POSE = 2097152,---
----AF_ACTIVATE_RAGDOLL_ON_COLLISION = 4194304,---
----AF_DONT_EXIT_ON_DEATH = 8388608,---
----AF_ABORT_ON_WEAPON_DAMAGE = 16777216,---
----AF_DISABLE_FORCED_PHYSICS_UPDATE = 33554432,---
----AF_PROCESS_ATTACHMENTS_ON_START = 67108864,---
----AF_EXPAND_PED_CAPSULE_FROM_SKELETON = 134217728,---
----AF_USE_ALTERNATIVE_FP_ANIM = 268435456,---
----AF_BLENDOUT_WRT_LAST_FRAME = 536870912,---
----AF_USE_FULL_BLENDING = 1073741824---
+---enum eScriptedAnimFlags
+---{
+---AF_LOOPING = 1,
+---AF_HOLD_LAST_FRAME = 2,
+---AF_REPOSITION_WHEN_FINISHED = 4,
+---AF_NOT_INTERRUPTABLE = 8,
+---AF_UPPERBODY = 16,
+---AF_SECONDARY = 32,
+---AF_REORIENT_WHEN_FINISHED = 64,
+---AF_ABORT_ON_PED_MOVEMENT = 128,
+---AF_ADDITIVE = 256,
+---AF_TURN_OFF_COLLISION = 512,
+---AF_OVERRIDE_PHYSICS = 1024,
+---AF_IGNORE_GRAVITY = 2048,
+---AF_EXTRACT_INITIAL_OFFSET = 4096,
+---AF_EXIT_AFTER_INTERRUPTED = 8192,
+---AF_TAG_SYNC_IN = 16384,
+---AF_TAG_SYNC_OUT = 32768,
+---AF_TAG_SYNC_CONTINUOUS = 65536,
+---AF_FORCE_START = 131072,
+---AF_USE_KINEMATIC_PHYSICS = 262144,
+---AF_USE_MOVER_EXTRACTION = 524288,
+---AF_HIDE_WEAPON = 1048576,
+---AF_ENDS_IN_DEAD_POSE = 2097152,
+---AF_ACTIVATE_RAGDOLL_ON_COLLISION = 4194304,
+---AF_DONT_EXIT_ON_DEATH = 8388608,
+---AF_ABORT_ON_WEAPON_DAMAGE = 16777216,
+---AF_DISABLE_FORCED_PHYSICS_UPDATE = 33554432,
+---AF_PROCESS_ATTACHMENTS_ON_START = 67108864,
+---AF_EXPAND_PED_CAPSULE_FROM_SKELETON = 134217728,
+---AF_USE_ALTERNATIVE_FP_ANIM = 268435456,
+---AF_BLENDOUT_WRT_LAST_FRAME = 536870912,
+---AF_USE_FULL_BLENDING = 1073741824
 ---}
 ---```
 ---
@@ -9862,7 +9588,7 @@ function TaskPlayAnim(ped, animDictionary, animationName, blendInSpeed, blendOut
 
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x3DDEB0E6)  
----Similar in functionality to [`TASK_PLAY_ANIM`](#\_0xEA47FE3719165B94), except the position and rotation parameters let you specify the initial position and rotation of the task. The ped is teleported to the position specified.---
+---Similar in functionality to [`TASK_PLAY_ANIM`](#\_0xEA47FE3719165B94), except the position and rotation parameters let you specify the initial position and rotation of the task. The ped is teleported to the position specified.
 ---[Animations list](https://alexguirre.github.io/animations-list/)
 ---
 ---**This is the server-side RPC native equivalent of the client native [TASK_PLAY_ANIM_ADVANCED](?\_0x83CDB10EA29B370B).**
@@ -9911,13 +9637,13 @@ function TaskShootAtCoord(ped, x, y, z, duration, firingPattern) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAC0631C9)  
 ---```
----//this part of the code is to determine at which entity the player is aiming, for example if you want to create a mod where you give orders to peds---
----Entity aimedentity;---
----Player player = PLAYER::PLAYER_ID();---
----PLAYER::_GET_AIMED_ENTITY(player, &aimedentity);---
----//bg is an array of peds---
----TASK::TASK_SHOOT_AT_ENTITY(bg[i], aimedentity, 5000, MISC::GET_HASH_KEY("FIRING_PATTERN_FULL_AUTO"));---
----in practical usage, getting the entity the player is aiming at and then task the peds to shoot at the entity, at a button press event would be better.---
+---//this part of the code is to determine at which entity the player is aiming, for example if you want to create a mod where you give orders to peds
+---Entity aimedentity;
+---Player player = PLAYER::PLAYER_ID();
+---PLAYER::_GET_AIMED_ENTITY(player, &aimedentity);
+---//bg is an array of peds
+---TASK::TASK_SHOOT_AT_ENTITY(bg[i], aimedentity, 5000, MISC::GET_HASH_KEY("FIRING_PATTERN_FULL_AUTO"));
+---in practical usage, getting the entity the player is aiming at and then task the peds to shoot at the entity, at a button press event would be better.
 ---Firing Pattern Hash Information: https://pastebin.com/Px036isB
 ---```
 ---
@@ -9934,7 +9660,7 @@ function TaskShootAtEntity(entity, target, duration, firingPattern) end
 ---NativeDB Introduced: v323
 ---```
 ---
----Warp a ped into a vehicle.---
+---Warp a ped into a vehicle.
 ---**Note**: It's better to use [`TASK_ENTER_VEHICLE`](#\_0xC20E50AA46D09CA8) with the flag "warp" flag instead of this native.
 ---
 ---**This is the server-side RPC native equivalent of the client native [TASK_WARP_PED_INTO_VEHICLE](?\_0x9A7D091411C5F684).**
@@ -9946,7 +9672,7 @@ function TaskWarpPedIntoVehicle(ped, vehicle, seatIndex) end
 ---**`CFX` `server`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1E35DBBA)  
 ---This native does not have an official description.
----@param playerSrc integer|string
+---@param playerSrc integer | string
 ---@param reason string
 function TempBanPlayer(playerSrc, reason) end
 
@@ -9996,8 +9722,8 @@ function TriggerServerEventInternal(eventName, eventPayload, payloadLength) end
 
 ---**`CFX` `shared`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9F73FDC)  
----> This native only works in FiveM for GTAV Enhanced.---
-------
+---> This native only works in FiveM for GTAV Enhanced.
+---
 ---Unregisters a command that was previously registered with [`REGISTER_COMMAND`](#_0x5FA79B0F), using the command ID returned by that native.
 ---@param commandId integer
 function UnregisterCommand(commandId) end
@@ -10012,7 +9738,7 @@ function UnregisterRawNuiCallback(callbackType) end
 
 ---**`CFX` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC52CB91)  
----Transiently updates the entity with the specified mapdata index and entity index.---
+---Transiently updates the entity with the specified mapdata index and entity index.
 ---This function supports SDK infrastructure and is not intended to be used directly from your code.
 ---@param mapdata integer
 ---@param entity integer
@@ -10032,4 +9758,3 @@ function VerifyPasswordHash(password, hash) end
 ---Returns whether or not the currently executing event was canceled.
 ---@return boolean
 function WasEventCanceled() end
-

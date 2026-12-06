@@ -6,11 +6,17 @@
 ---@return boolean
 function LoadingscreenGetLoadFreemode() end
 
+---@deprecated
+N_0xef7d17bc6c85264c = LoadingscreenGetLoadFreemode
+
 ---**`LOADINGSCREEN` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x8AA464D4E0F6ACCD)  
 ---This native does not have an official description.
 ---@return boolean
 function LoadingscreenGetLoadFreemodeWithEventName() end
+
+---@deprecated
+N_0x8aa464d4e0f6accd = LoadingscreenGetLoadFreemodeWithEventName
 
 ---**`LOADINGSCREEN` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC6DC823253FBB366)  
@@ -18,6 +24,8 @@ function LoadingscreenGetLoadFreemodeWithEventName() end
 ---@return boolean
 function LoadingscreenIsLoadingFreemode() end
 
+---@deprecated
+N_0xc6dc823253fbb366 = LoadingscreenIsLoadingFreemode
 ---@deprecated
 IsUiLoadingMultiplayer = LoadingscreenIsLoadingFreemode
 
@@ -27,6 +35,9 @@ IsUiLoadingMultiplayer = LoadingscreenIsLoadingFreemode
 ---@param toggle boolean
 function LoadingscreenSetIsLoadingFreemode(toggle) end
 
+---@deprecated
+N_0xc7e7181c09f33b69 = LoadingscreenSetIsLoadingFreemode
+
 ---**`LOADINGSCREEN` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xB0C56BD3D808D863)  
 ---This native does not have an official description.
@@ -35,6 +46,8 @@ function LoadingscreenSetLoadFreemode(toggle) end
 
 ---@deprecated
 GetBroadcastFinshedLosSound = LoadingscreenSetLoadFreemode
+---@deprecated
+N_0xb0c56bd3d808d863 = LoadingscreenSetLoadFreemode
 
 ---**`LOADINGSCREEN` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFC309E94546FCDB5)  
@@ -44,6 +57,8 @@ GetBroadcastFinshedLosSound = LoadingscreenSetLoadFreemode
 ---@param toggle boolean
 function LoadingscreenSetLoadFreemodeWithEventName(toggle) end
 
+---@deprecated
+N_0xfc309e94546fcdb5 = LoadingscreenSetLoadFreemodeWithEventName
 ---@deprecated
 IsInLoadingScreen = LoadingscreenSetLoadFreemodeWithEventName
 
@@ -61,4 +76,3 @@ ReturnZero = N_0xf2ca003f167e21d2
 ---This native does not have an official description.
 ---@param toggle boolean
 function N_0xfa1e0e893d915215(toggle) end
-

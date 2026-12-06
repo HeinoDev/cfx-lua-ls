@@ -5,6 +5,9 @@
 ---This will disable the ability to make camera changes in R\* Editor.
 function DisableRockstarEditorCameraChanges() end
 
+---@deprecated
+N_0xaf66dcee6609b148 = DisableRockstarEditorCameraChanges
+
 ---**`RECORDING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x1897CA71995A90B4)  
 ---Checks if you're recording.
@@ -84,6 +87,9 @@ function N_0xf854439efbb3b583() end
 ---@return boolean
 function SaveRecordingClip() end
 
+---@deprecated
+N_0x644546ec5287471b = SaveRecordingClip
+
 ---**`RECORDING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC3AC2FFF9612AC81)  
 ---Starts recording a replay.\
@@ -91,10 +97,16 @@ function SaveRecordingClip() end
 ---@param mode integer
 function StartRecording(mode) end
 
+---@deprecated
+N_0xc3ac2fff9612ac81 = StartRecording
+
 ---**`RECORDING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x88BB3507ED41A240)  
 ---Stops recording and discards the recorded clip.
 function StopRecordingAndDiscardClip() end
+
+---@deprecated
+N_0x88bb3507ed41a240 = StopRecordingAndDiscardClip
 
 ---**`RECORDING` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x071A5197D6AFC8B3)  
@@ -109,3 +121,5 @@ StopRecording = StopRecordingAndSaveClip
 ---Disable recording for this frame only.
 function StopRecordingThisFrame() end
 
+---@deprecated
+N_0xeb2d525b57f42b40 = StopRecordingThisFrame

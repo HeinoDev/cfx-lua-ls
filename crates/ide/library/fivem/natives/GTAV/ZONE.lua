@@ -198,4 +198,3 @@ function OverridePopscheduleVehicleModel(scheduleId, vehicleHash) end
 ---@param zoneId integer
 ---@param toggle boolean
 function SetZoneEnabled(zoneId, toggle) end
-

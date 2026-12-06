@@ -81,7 +81,7 @@ const CORE_RULE_DOCS: &[(&str, &str)] = &[
     ("discard-returns", "A call statement whose function is `---@nodiscard` (a local function, a workspace function or the library's: `string.format(...)` alone) (LuaLS)."),
     (
         "param-type-mismatch",
-        "An argument whose type surely does not fit the `---@param` type of a function of the same file. Silent when either side is a type declared elsewhere, a generic, an alias or a `fun` shape, and for the rest of a file whose flow budget ran out (LuaLS).",
+        "An argument whose type surely does not fit the `---@param` type of a function of the same file. Silent when either side is a type declared elsewhere, a generic, an alias or a `fun` shape, and for the rest of a file whose flow budget ran out (LuaLS). On a native: a string or function for an `integer`, `number` or `boolean` parameter, which FiveM passes as the string's address.",
     ),
     (
         "assign-type-mismatch",
@@ -173,7 +173,7 @@ const CORE_RULE_DOCS: &[(&str, &str)] = &[
     ),
     (
         "undefined-field",
-        "A field read (`v.f`, `v:m()`) on a value of a `---@class` that neither the class nor its parents declare and no code writes under that name. Narrower than LuaLS: only classes declared in this file alone (parents too), without `[K]` index fields or a basic parent such as `table`; a name written as a field anywhere in the file or in another file of the resource, or a computed write in the file, keeps it silent.",
+        "A field read (`v.f`, `v:m()`) on a value of a `---@class` that neither the class nor its parents declare and no code writes under that name. Narrower than LuaLS: a class this file alone declares, or one only other files of the resource or of the resources it names declare (not while one of those resources has files that cannot be read), parents too, without `[K]` index fields or a basic parent such as `table`; a name written as a field anywhere in the file, in another file of the resource or in a resource it names, or a computed write in the file, keeps it silent.",
     ),
     (
         "undefined-doc-name",
@@ -250,8 +250,20 @@ const CORE_RULE_DOCS: &[(&str, &str)] = &[
         "A trigger sending fewer arguments than the handlers of the event require (a `---@param` whose type does not allow nil and that the body never tests for nil).",
     ),
     (
+        "fivem/event-argument-type",
+        "A trigger sending a literal string, number or boolean, or a table constructor, where the `---@param` type of every handler of the event takes no such value (`TriggerServerEvent('shop:buy', 'apple')` to a handler documented `---@param amount integer`).",
+    ),
+    (
         "fivem/wrong-side-native",
         "A client-only native in a server file or a server-only native in a client file (side from fxmanifest.lua, native side from the native docs).",
+    ),
+    (
+        "fivem/renamed-native",
+        "A native called by an old name or its `N_0x` hash name: docs.fivem.net lists it as an alias of a newer name, which the fix writes. FiveM still defines the old one.",
+    ),
+    (
+        "fivem/enhanced-only-native",
+        "A native that only works in FiveM for GTA V Enhanced, in a resource whose fxmanifest.lua `games` also lists Legacy (`gta5`, `common`), with no `IsGameEnhancedVersion()` / `gamename` convar check around the call.",
     ),
     ("fivem/backtick-hash", "A CfxLua backtick hash: hashes are written with `joaat(\"name\")` (owner decision)."),
     ("fivem/gethashkey", "`GetHashKey(x)` goes through the native bridge; `joaat(x)` is a plain Lua function."),

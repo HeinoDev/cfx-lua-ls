@@ -9,24 +9,24 @@ function ActivatePhysics(entity) end
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE832D760399EB220)  
 ---```
----Creates a rope at the specific position, that extends in the specified direction when not attached to any entities.---
----__---
----Rope does NOT interact with anything you attach it to, in some cases it make interact with the world AFTER it breaks (seems to occur if you set the type to -1).---
+---Creates a rope at the specific position, that extends in the specified direction when not attached to any entities.
+---__
+---Rope does NOT interact with anything you attach it to, in some cases it make interact with the world AFTER it breaks (seems to occur if you set the type to -1).
 ---Rope will sometimes contract and fall to the ground like you'd expect it to, but since it doesn't interact with the world the effect is just jaring.
 ---```
 ---
 ---There are 8 different rope types in the base game. Full rope data can be found in `ropedata.xml`.
 ---
 ---```cpp
----enum ePhysicsRopeType {---
----    RopeThin = 0, // Verticies: 1, Radius: 0.03, Textures: rope & rope_n---
----    RopeWire6 = 1, // Verticies: 4, Radius: 0.015, Textures: steel_cable & steel_cable_n---
----    RopeWire32 = 2, // Verticies: 32, Radius: 0.025, Textures: steel_cable & steel_cable_n---
----    RopeMesh = 3, // Verticies: 6, Radius: 0.03, Textures: rope & rope_n---
----    RopeThinWire32 = 4, // Verticies: 32, Radius: 0.01, Textures: rope & rope_n---
----    RopeReins = 5, // Verticies: 32, Radius: 0.005, Textures: rope & rope_n---
----    RopeThin4 = 6, // Verticies: 4, Radius: 0.03, Textures: rope & rope_n---
----    RopeWire64 = 7 // Verticies: 64, Radius: 0.025, Textures: steel_cable & steel_cable_n---
+---enum ePhysicsRopeType {
+---    RopeThin = 0, // Verticies: 1, Radius: 0.03, Textures: rope & rope_n
+---    RopeWire6 = 1, // Verticies: 4, Radius: 0.015, Textures: steel_cable & steel_cable_n
+---    RopeWire32 = 2, // Verticies: 32, Radius: 0.025, Textures: steel_cable & steel_cable_n
+---    RopeMesh = 3, // Verticies: 6, Radius: 0.03, Textures: rope & rope_n
+---    RopeThinWire32 = 4, // Verticies: 32, Radius: 0.01, Textures: rope & rope_n
+---    RopeReins = 5, // Verticies: 32, Radius: 0.005, Textures: rope & rope_n
+---    RopeThin4 = 6, // Verticies: 4, Radius: 0.03, Textures: rope & rope_n
+---    RopeWire64 = 7 // Verticies: 64, Radius: 0.025, Textures: steel_cable & steel_cable_n
 ---}
 ---```
 ---@param x number
@@ -45,8 +45,9 @@ function ActivatePhysics(entity) end
 ---@param lockFromFront boolean
 ---@param timeMultiplier number
 ---@param breakable boolean
----@return integer, any
-function AddRope(x, y, z, rotX, rotY, rotZ, maxLength, ropeType, initLength, minLength, lengthChangeRate, onlyPPU, collisionOn, lockFromFront, timeMultiplier, breakable) end
+---@param unkPtr? integer
+---@return integer, integer
+function AddRope(x, y, z, rotX, rotY, rotZ, maxLength, ropeType, initLength, minLength, lengthChangeRate, onlyPPU, collisionOn, lockFromFront, timeMultiplier, breakable, unkPtr) end
 
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE37F721824571784)  
@@ -123,7 +124,8 @@ function DeleteChildRope(ropeId) end
 ---You should check if the rope exists before trying to delete it, see [DOES_ROPE_EXIST](#\_0xFD5448BE3111ED96).
 ---
 ---For an example on how to use this native please refer to [ADD_ROPE](#\_0xE832D760399EB220)
----@param ropeId integer
+---@param ropeId? integer
+---@return integer
 function DeleteRope(ropeId) end
 
 ---**`PHYSICS` `client`**  
@@ -140,11 +142,14 @@ function DetachRopeFromEntity(ropeId, entity) end
 ---@return boolean
 function DoesRopeBelongToThisScript(ropeId) end
 
+---@deprecated
+N_0x271c9d3aca5d6409 = DoesRopeBelongToThisScript
+
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFD5448BE3111ED96)  
 ---For an example on how to use this native please refer to [ADD_ROPE](#\_0xE832D760399EB220)
----@param ropeId integer
----@return boolean
+---@param ropeId? integer
+---@return boolean, integer
 function DoesRopeExist(ropeId) end
 
 ---**`PHYSICS` `client`**  
@@ -173,6 +178,8 @@ function GetDamping(entity, type) end
 ---@return boolean
 function GetHasObjectFragInst(object) end
 
+---@deprecated
+N_0x0c112765300c7e1e = GetHasObjectFragInst
 ---@deprecated
 DoesEntityHaveFragInst = GetHasObjectFragInst
 
@@ -219,8 +226,9 @@ function N_0x36ccb9be67b970fd(ropeId, p1) end
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x84DE3B5FB3E666F0)  
 ---This native does not have an official description.
+---@param ropeId? integer
 ---@return boolean, integer
-function N_0x84de3b5fb3e666f0() end
+function N_0x84de3b5fb3e666f0(ropeId) end
 
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x9EBD751E5787BAF2)  
@@ -358,6 +366,9 @@ function RopeResetLength(ropeId, length) end
 ---@param p1 any
 function RopeSetUpdateOrder(ropeId, p1) end
 
+---@deprecated
+N_0xdc57a637a20006ed = RopeSetUpdateOrder
+
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xC8D667EE52114ABA)  
 ---This native does not have an official description.
@@ -415,6 +426,9 @@ function SetDisableFragDamage(object, toggle) end
 ---@param toggle boolean
 function SetEntityProofUnk(entity, toggle) end
 
+---@deprecated
+N_0x15f944730c832252 = SetEntityProofUnk
+
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xAA6A6098851C396F)  
 ---Toggles "Arena Mode", a global flag that affects physics, damage, and handling for all vehicles.
@@ -434,6 +448,9 @@ function SetEntityProofUnk(entity, toggle) end
 ---```
 ---@param toggle boolean
 function SetLaunchControlEnabled(toggle) end
+
+---@deprecated
+N_0xaa6a6098851c396f = SetLaunchControlEnabled
 
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x538D1179EC1AA9A9)  
@@ -465,4 +482,3 @@ function StopRopeWinding(ropeId) end
 ---@param ropeId integer
 ---@param vertex integer
 function UnpinRopeVertex(ropeId, vertex) end
-

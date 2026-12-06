@@ -84,6 +84,10 @@ python -I tools/extract_codestyle_tests.py ref/emmylua-codestyle/Test/src crates
 python -I tools/extract_luals_names.py ref/luals/test crates/ide/tests/data/luals_names.json
 # regenerate the embedded library after moving ref/luals or ref/fivem-lls-addon
 ref/luals-bin/bin/lua-language-server.exe tools/gen_library.lua .
+# GTA V / CFX natives and native facts (old names, Enhanced-only) from static.cfx.re/natives,
+# the data of docs.fivem.net (the `natives` workflow runs both every Monday and opens a PR)
+python -I tools/gen_natives.py
+python -I tools/gen_native_facts.py
 # lint over a corpus (text summary per code on stderr; --format json|sarif, --level hint, --fix)
 target/release/cfx-lua-ls check <corpus A>
 # MCP server smoke test: one JSON-RPC message per line on stdin

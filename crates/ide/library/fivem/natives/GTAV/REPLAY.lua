@@ -9,6 +9,9 @@
 ---```
 function ActivateRockstarEditor() end
 
+---@deprecated
+N_0x49da8145672b2725 = ActivateRockstarEditor
+
 ---**`REPLAY` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x95AB8B5C992C7B58)  
 ---```
@@ -61,3 +64,5 @@ function N_0xe058175f8eafe79a(p0) end
 ---```
 function ResetEditorValues() end
 
+---@deprecated
+N_0x3353d13f09307691 = ResetEditorValues

@@ -26,6 +26,8 @@ GetRaycastResult = GetShapeTestResult
 function GetShapeTestResultIncludingMaterial(shapeTestHandle) end
 
 ---@deprecated
+N_0x65287525d951f6be = GetShapeTestResultIncludingMaterial
+---@deprecated
 GetShapeTestResultEx = GetShapeTestResultIncludingMaterial
 
 ---**`SHAPETEST` `client`**  
@@ -35,6 +37,8 @@ GetShapeTestResultEx = GetShapeTestResultIncludingMaterial
 ---@param entity integer
 function ReleaseScriptGuidFromEntity(entity) end
 
+---@deprecated
+N_0x2b3334bca57cd799 = ReleaseScriptGuidFromEntity
 ---@deprecated
 ShapeTestResultEntity = ReleaseScriptGuidFromEntity
 
@@ -69,6 +73,9 @@ StartShapeTestRay = StartExpensiveSynchronousShapeTestLosProbe
 ---@return integer
 function StartShapeTestBound(entity, flags1, flags2) end
 
+---@deprecated
+N_0x37181417ce7c8900 = StartShapeTestBound
+
 ---**`SHAPETEST` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x052837721A854EC7)  
 ---See [`START_SHAPE_TEST_LOS_PROBE`](#\_0x7EE9F5D83DD4F90E) for flags.
@@ -77,6 +84,9 @@ function StartShapeTestBound(entity, flags1, flags2) end
 ---@param flags2 integer
 ---@return integer
 function StartShapeTestBoundingBox(entity, flags1, flags2) end
+
+---@deprecated
+N_0x052837721a854ec7 = StartShapeTestBoundingBox
 
 ---**`SHAPETEST` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFE466162C4401D18)  
@@ -96,6 +106,9 @@ function StartShapeTestBoundingBox(entity, flags1, flags2) end
 ---@param p12 integer
 ---@return integer
 function StartShapeTestBox(x, y, z, x1, y1, z1, rotX, rotY, rotZ, p9, flags, entity, p12) end
+
+---@deprecated
+N_0xfe466162c4401d18 = StartShapeTestBox
 
 ---**`SHAPETEST` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0x28579D1B8F8AAC80)  
@@ -165,6 +178,9 @@ Cast_3dRayPointToPoint = StartShapeTestCapsule
 ---@return integer
 function StartShapeTestLosProbe(x1, y1, z1, x2, y2, z2, traceFlags, entity, optionFlags) end
 
+---@deprecated
+N_0x7ee9f5d83dd4f90e = StartShapeTestLosProbe
+
 ---**`SHAPETEST` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xFF6BE494C7987F34)  
 ---Since it is only used in the PC version, likely some mouse-friendly shape test. Uses **in** vector arguments.
@@ -177,13 +193,14 @@ function StartShapeTestLosProbe(x1, y1, z1, x2, y2, z2, traceFlags, entity, opti
 ---```
 ---
 ---See [`START_SHAPE_TEST_LOS_PROBE`](#\_0x7EE9F5D83DD4F90E) for flags.
----@param pVec1 vector3
----@param pVec2 vector3
 ---@param flag integer
 ---@param entity integer
 ---@param flag2 integer
----@return integer
-function StartShapeTestSurroundingCoords(pVec1, pVec2, flag, entity, flag2) end
+---@return integer, vector3, vector3
+function StartShapeTestSurroundingCoords(flag, entity, flag2) end
+
+---@deprecated
+N_0xff6be494c7987f34 = StartShapeTestSurroundingCoords
 
 ---**`SHAPETEST` `client`**  
 ---[Native Documentation](https://docs.fivem.net/natives/?_0xE6AC6C45FBE83004)  
@@ -202,5 +219,6 @@ function StartShapeTestSurroundingCoords(pVec1, pVec2, flag, entity, flag2) end
 function StartShapeTestSweptSphere(x1, y1, z1, x2, y2, z2, radius, flags, entity, p9) end
 
 ---@deprecated
+N_0xe6ac6c45fbe83004 = StartShapeTestSweptSphere
+---@deprecated
 StartShapeTestCapsule_2 = StartShapeTestSweptSphere
-
